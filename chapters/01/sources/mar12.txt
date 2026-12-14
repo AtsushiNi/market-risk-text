@@ -1,0 +1,182 @@
+===== page 1 =====
+1 / 5
+Basel Committee on
+Banking Supervision
+MAR
+Calculation of RWA for
+market risk
+MAR12
+Deﬁnition of trading desk
+This chapter deﬁnes a trading desk, which is
+the level at which model approval is granted.
+Version eﬀective as of 01
+January 2023
+First version in the format of the consolidated
+framework updated to take account of the
+revised implementation date announced on 27
+March 2020.
+
+===== page 2 =====
+2 / 5
+ 
+This document has been generated on 14/12/2026 based on the Basel Framework data
+available on the BIS website (www.bis.org).
+ 
+© Bank for International Settlements 2026. All rights reserved.
+
+===== page 3 =====
+3 / 5
+12.1
+For the purposes of market risk capital calculations, a trading desk is a group of traders or
+trading accounts that implements a well deﬁned business strategy operating within a clear risk
+management structure.
+12.2
+Trading desks are deﬁned by the bank but subject to the regulatory approval of the supervisor
+for capital purposes.
+A bank should be allowed to propose the trading desk structure per their organisational
+1.
+structure, consistent with the requirements set out in MAR12.4.
+A bank must prepare a policy document for each trading desk it deﬁnes, documenting
+2.
+how the bank satisﬁes the key elements in MAR12.4.
+Supervisors will treat the deﬁnition of the trading desk as part of the initial model
+3.
+approval for the trading desk, as well as ongoing approval:
+Supervisors may determine, based on the size of the bank’s overall trading
+1.
+operations, whether the proposed trading desk deﬁnitions are suﬃciently granular.
+Supervisors should check that the bank’s proposed deﬁnition of trading desk meets
+2.
+the criteria listed in key elements set out in MAR12.4.
+12.3
+Within this supervisory approved trading desk structure, banks may further deﬁne operational
+subdesks without the need for supervisory approval. These subdesks would be for internal
+operational purposes only and would not be used in the market risk capital framework.
+12.4
+The key attributes of a trading desk are as follows:
+A trading desk for the purposes of the regulatory capital charge is an unambiguously
+1.
+deﬁned group of traders or trading accounts.
+A trading account is an indisputable and unambiguous unit of observation in
+1.
+accounting for trading activity.
+The trading desk must have one head trader and can have up to two head traders
+2.
+provided their roles, responsibilities and authorities are either clearly separated or
+one has ultimate oversight over the other.
+(i)
+The head trader must have direct oversight of the group of traders or trading
+accounts.
+(ii)
+Each trader or each trading account in the trading desk must have a clearly deﬁned
+specialty (or specialities).
+Each trading account must only be assigned to a single trading desk. The desk
+3.
+must have a clearly deﬁned risk scope consistent with its pre-established
+objectives. The scope should include speciﬁcation of the desk’s overall risk class
+and permitted risk factors.
+
+===== page 4 =====
+4 / 5
+There is a presumption that traders (as well as head traders) are allocated to one
+4.
+trading desk. A bank can deviate from this presumption and may assign an
+individual trader to work across several trading desks provided it can be justiﬁed to
+the supervisor on the basis of sound management, business and/or resource
+allocation reasons. Such assignments must not be made for the only purpose of
+avoiding other trading desk requirements (eg to optimise the likelihood of success
+in the backtesting and proﬁt and loss attribution tests).
+The trading desk must have a clear reporting line to bank senior management, and
+5.
+should have a clear and formal compensation policy clearly linked to the pre-
+established objectives of the trading desk.
+A trading desk must have a well deﬁned and documented business strategy, including an
+2.
+annual budget and regular management information reports (including revenue, costs
+and risk-weighted assets).
+There must be a clear description of the economics of the business strategy for the
+1.
+trading desk, its primary activities and trading/hedging strategies.
+(i)
+Economics: what is the economics behind the strategy (eg trading on the shape of
+the yield curve)? How much of the activities are customer driven? Does it entail
+trade origination and structuring, or execution services, or both?
+(ii)
+Primary activities: what is the list of permissible instruments and, out of this list,
+which are the instruments most frequently traded?
+(iii)
+Trading/hedging strategies: how would these instruments be hedged, what are the
+expected slippages and mismatches of hedges, and what is the expected holding
+period for positions?
+The management team at the trading desk (starting from the head trader) must
+2.
+have a clear annual plan for the budgeting and staﬃng of the trading desk.
+A trading desk’s documented business strategy must include regular Management
+3.
+Information reports, covering revenue, costs and risk-weighted assets for the
+trading desk.
+A trading desk must have a clear risk management structure.
+3.
+Risk management responsibilities: the bank must identify key groups and
+1.
+personnel responsible for overseeing the risk-taking activities at the trading desk.
+A trading desk must clearly deﬁne trading limits based on the business strategy of
+2.
+the trading desk and these limits must be reviewed at least annually by senior
+management at the bank. In setting limits, the trading desk must have:
+(i)
+well deﬁned trading limits or directional exposures at the trading desk level that
+are based on the appropriate market risk metric (eg sensitivity of credit spread risk
+and/or jump-to-default for a credit trading desk), or just overall notional limits; and
+(ii)
+well deﬁned trader mandates.
+
+===== page 5 =====
+5 / 5
+A trading desk must produce, at least weekly, appropriate risk management
+3.
+reports. This would include, at a minimum: proﬁt and loss reports, which would be
+periodically reviewed, validated and modiﬁed (if necessary) by Product Control; and
+internal and regulatory risk measure reports, including trading desk value-at-risk
+(VaR) / expected shortfall (ES), trading desk VaR/ES sensitivities to risk factors,
+backtesting and p-value.
+12.5
+The bank must prepare, evaluate, and have available for supervisors the following for all
+trading desks:
+inventory ageing reports;
+1.
+daily limit reports including exposures, limit breaches, and follow-up action;
+2.
+reports on intraday limits and respective utilisation and breaches for banks with active
+3.
+intraday trading; and
+reports on the assessment of market liquidity.
+4.
+12.6
+Any foreign exchange or commodity positions held in the banking book must be included in the
+market risk capital requirement as set out in MAR11.1. For regulatory capital calculation
+purposes, these positions will be treated as if they were held on notional trading desks within
+the trading book.
+2 FAQs
+FAQ1
+How should the requirement for a “notional trading desk” be interpreted for
+banking book FX and commodities positions?
+A “notional trading desk” is a trading desk that need not have traders or trading
+accounts assigned to it, and need not meet the qualitative trading desk
+requirements set out in MAR12.
+Banks that wish to use the internal models approach (IMA) to measure the FX or
+commodity risk of such “notional trading desks” must take either or both of the
+following actions:
+-
+transfer all or part of banking book FX and commodity risks to another trading desk
+via intra-trading book internal risk transfers (IRTs) (where trading desk
+requirements would continue to apply as appropriate for that desk), and/or
+-
+apply for IMA approval for the notional trading desk. In this case, the notional desk
+only needs to meet the quantitative trading desk requirements.
+FAQ2
+Does the standard permit certain traders (ie global treasury desk heads or
+department heads) to have ownership and responsibilities in both trading book and
+banking book portfolios?
+Yes.
+

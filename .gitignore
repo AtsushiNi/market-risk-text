@@ -2,3 +2,6 @@
 __pycache__/
 *.pyc
 .venv/
+
+# 資料の原本（大きいので Git に入れない。URL は各章の SOURCES.md）
+chapters/*/sources/raw/

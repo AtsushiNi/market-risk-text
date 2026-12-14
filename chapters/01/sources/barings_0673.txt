@@ -1,0 +1,1924 @@
+===== page 4 (OCR) =====
+===== page 12 (OCR) =====
+1.6
+
+1.7
+
+1.8
+
+19
+
+1.10
+
+1.11
+
+1. Introduction
+
+The members of BoBS wish to commend the entire inquiry team led by Mr Watt for the
+expeditious and thorough way in which they conducted the investigation and for the
+assistance and advice they provided to us throughout the inquiry, which was of a very
+high professional standard.
+
+Insofar as the report is concerned with the supervision of Barings by the Bank, the
+Securities and Futures Authority (SFA) and other regulators, it is based upon an
+investigation conducted on behalf of the independent members of BoBS only, and the
+conclusions expressed are those of the independent members alone.
+
+Course of the investigation
+
+Members of the investigation team have held meetings and discussions with directors
+and employees of Barings plc and its subsidiaries (the Barings Group) and
+representatives of regulators, supervisors and other parties in the UK, Singapore,
+Japan, Hong Kong, the United States and other jurisdictions. At the same time copies
+of certain documents were obtained from: the Barings Group in London, Singapore,
+Japan and Hong Kong; Coopers & Lybrand (C&L) in London; the Bank; the SFA; and
+other sources. This evidence has been analysed and interviews have been conducted
+in London and Tokyo with Barings Group directors and employees past and present,
+C&L London, and employees of the Bank and the SFA. Some of the interviewees have
+been interviewed on more than one occasion. When transcripts were taken of
+interviews, the interviewees were provided with transcripts of their interviews and
+invited to correct or make comments on the transcripts. We wish to acknowledge the
+assistance of those who were interviewed and whose names appear as Appendix I.
+Appendix II lists the names of other people referred to in the report.
+
+The inquiry has been prevented from having the same degree of access in Singapore.
+Moreover, the inquiry has not been able to speak to Mr Nick Leeson, formerly General
+Manager and Head Trader, BFS, who is currently held in custody in Frankfurt,
+pending resolution of an application for his extradition to Singapore.
+
+We have concentrated our investigation on the affairs of Baring Investment Bank (BIB),
+the organisation of which is described in Section 2, and on the individuals most
+directly concerned in the events that led to the collapse. We have not, asa
+consequence, addressed broader issues relating to the governance of Barings plc and
+the Board of that company, except insofar as individual directors were involved in the
+business of BIB.
+
+We invited those persons who we considered might be affected by our preliminary
+proposed conclusions to make representations and observations on them prior to the
+finalisation of the report. Careful consideration has been given to the representations
+and comments made, whether orally or in writing, by those persons who responded to
+such invitations and changes have been made when points were accepted. It should
+be made clear, however, that many of the conclusions are not accepted by the persons
+to whom they relate. In arriving at our conclusions in relation to individuals and
+institutions we have been mindful that our understanding of the events described in
+the report was derived following the collapse of Barings. We consider that these
+conclusions reflect the information which was, or reasonably should have been,
+known at the relevant time.
+===== page 13 (OCR) =====
+1.12
+
+1.13
+
+1.14
+
+1.15
+
+1.16
+
+1.17
+
+1. Introduction
+
+Format of the report
+
+A short description of the Barings Group, the regulatory environment in which it
+operated, its auditors and management, the nature of BFS’s trading and the events
+immediately preceding the collapse is provided in this introductory section. We also
+describe the limitations on the access we have had to information relevant to the
+inquiry and the resulting implications. Appendix III provides a list of abbreviations
+used in the report and Appendix IV contains a glossary of some of the technical terms
+used. Appendices V and VI provide a description of the relevant instruments traded
+and the exchanges on which they are traded.
+
+From the second half of 1992 until the collapse the Barings Group was engaged ina
+major restructuring, by which its banking and securities businesses were gradually
+being brought together under the umbrella of BIB. This represented a time of
+considerable change in the culture and organisation of those businesses and it is
+relevant to describe these changes in order to set into context the events concerning
+BFS during this same period. This description appears in Section 2.
+
+Sections 3 and 4 cover the trading activity in BFS during the period July 1992 to
+
+24 February 1995. This trading was executed on the Singapore International Monetary
+Exchange (SIMEX), the Osaka Securities Exchange (OSE), the Tokyo Stock Exchange
+(TSE) and the Tokyo International Financial Futures Exchange (TIFFE). Until the time
+of the collapse BIB’s London management believed the trading activity conducted
+within BFS to be very profitable and that it made a major contribution to the overall
+profits of the Barings Group. However, the true nature and profitability of the trading
+were concealed. The methods of concealment are described in Section 5. The actual
+trading carried out by BFS required substantial funding from Barings in London and
+Japan. The provision of this funding is described in Section 6. Section 7 describes the
+failings in BIB’s internal controls which were central to the failure to detect the
+unauthorised trading conducted by BFS. Our analysis of the actual trading activities
+carried on within BFS has revealed that during the financial years 1993 and 1994 there
+were significant unidentified and unreported losses in respect of BFS's activities: the
+effects of adjusting the reported results of Barings plc to take account of the concealed
+losses are analysed in Section 8.
+
+The internal audit of BFS in 1994 and the role of the external auditors are described in
+Sections 9 and 10 respectively. The reporting to supervisors and regulators by Barings,
+and the supervision and regulation of Barings, are covered in Sections 11 and 12
+respectively. Section 13 contains our conclusions as to the factors leading to the
+collapse.
+
+Finally, Section 14 sets out the lessons which we believe arise from the collapse of
+Barings for authorised institutions, the Bank and for the UK system of regulation
+generally.
+
+In referring to individuals we have adopted the convention throughout this report of
+introducing them by their full name and title on their first mention and thereafter
+referring to them by surname only, unless the full name is required to avoid confusion.
+This convention is intended to simplify the report and no discourtesy to anyone is
+intended.
+===== page 14 (OCR) =====
+1.18
+
+1.19
+
+1.20
+
+1.21
+
+1.22
+
+1.23
+
+1.24
+
+1. Introduction
+
+Summary history, structure and principal activities of Barings
+
+At the time of the collapse Baring Brothers & Co., Ltd (BB&Co) was the longest
+established merchant banking business in the City of London. Since the foundation of
+the business as a partnership in 1762 it had been privately controlled and had
+remained independent. BBé&Co was founded in 1890 to carry on the business of the
+bank in succession to the original partnership. In November 1985 Barings plc acquired
+the share capital of BB&Co and became the parent company of the Barings Group. In
+1991 the Barings Group acquired a 40% equity interest in Dillon, Read & Co Inc (Dillon
+Read), a US investment bank based in New York.
+
+The voting share capital of Barings plc was held by its executive management and the
+non-voting share capital was held by the Baring Foundation, a UK registered charity.
+
+In addition to BB&Co, the other two principal operating companies of Barings plc were
+Baring Asset Management Limited (BAM), which provided a wide range of fund and
+asset management services, and Baring Securities Limited (BSL), itself a subsidiary of
+BB&Co, which generally operated through subsidiaries as a broker dealer in the Asia
+Pacific region, Japan, Latin America, London and New York. Appendix VII includes
+charts setting out the corporate structure of the Barings Group as at 31 December 1994.
+BAM and the corporate finance activities of BB&Co are not referred to in any detail in
+the report as they are not considered relevant to the inquiry. Hereafter, when we refer
+to Barings we mean BIB and its component companies and operating units, principally
+BB&Co and BSL.
+
+BB&Co was an authorised bank, based in London, with branches in Singapore and
+Hong Kong. BAM also owned two banks: Banque Baring Brothers (Suisse) S.A. and
+Baring Brothers (Guernsey) Limited.
+
+The business of what became BSL was acquired from Henderson Crosthwaite by
+BB&Co in 1984. BSL was incorporated in the Cayman Islands, although its head office,
+management and accounting records were all based in London. BSL had a large
+number of overseas operating subsidiaries including two which are of particular
+relevance to this inquiry, namely BFS and Baring Securities (Japan) Limited (BSJ).
+
+Regulatory environment
+
+The Barings Group’s operations across the world were subject to the supervision of a
+variety of different supervisors. Of these, only supervision by certain UK, Singaporean
+and Japanese supervisors are relevant to the inquiry.
+
+The Bank authorised BB&Co (which was therefore an authorised institution) under the
+Act to accept deposits. The Bank was therefore responsible for monitoring whether
+BB&Co continued to meet the criteria set by the Act for its continuing authorisation.
+The minimum criteria for authorisation are contained in Schedule 3 to the Act and the
+most relevant are summarised in Appendix XIV. The Bank was also responsible for
+the consolidated supervision of the Barings Group. This entailed the receipt and
+analysis of data on the consolidated (Group-wide) capital ratios and consolidated large
+exposures and the assessment of the risks to BB&Co emanating from the non-bank
+parts of Barings; it did not entail actual supervision of the non-bank parts of the
+Group. The limits on the Bank’s responsibilities in respect of its role as the
+===== page 18 (OCR) =====
+1.42
+
+1.43
+
+1.44
+
+1.45
+
+1.46
+
+1.47
+
+1.48
+
+1. Introduction
+
+the Japanese exchanges, and reasoned therefore that the net value of the two holdings
+would not be affected by price movements on the exchanges. However, as is set out in
+Sections 4 and 5, BFS did not in fact hold matched positions and the value of its
+positions was substantially affected by price movements on the exchanges.
+
+Events leading up to the collapse
+
+In March 1992 Leeson was transferred from London to Barings’ operations in
+Singapore. After passing local examinations, he himself began trading on the floor of
+SIMEX. At about the same time, or in early 1993, he was appointed General Manager
+of BFS.
+
+In July 1992 account ‘88888’ was opened in BFS’s records as a ‘client’ account. As we
+describe in Sections 4 and 5, this account was used to conceal the unauthorised trading
+activities of BFS through 1993, 1994 and up to 23 February 1995,
+
+In July and August 1994, a BSL internal audit team of three visited Singapore to
+perform a review of the operations of Barings’ offices in Singapore and other nearby
+countries. BFS’s operations were reviewed by one member of the team, Mr James
+Baker, an Internal Audit staff member, BSL. The report of the visit was finalised in
+October 1994. It identified, among other items, that there was a lack of segregation of
+duties between BFS’s front and back offices. The report, and the issues arising from it,
+are described in Section 9.
+
+By January 1995 management of Barings in London became aware of market concerns
+and rumours regarding the scale of Barings’ trading activities on OSE (Section 7) and
+the possibility that Barings had a customer who could not meet a margin call. Barings
+received a telephone call on 27 January 1995 from the Bank for International
+Settlements (BIS) who had heard rumours to the effect that Barings had margin losses
+in the Nikkei contract and could not meet its margin calls. These market concerns and
+rumours do not appear to have caused management undue alarm because
+management thought that, unbeknown to the rumour mongers, Barings’ positions
+were matched with equal and opposite positions on SIMEX.
+
+In January 1995 SIMEX noted from its financial surveillance programme that BFS
+appeared to be financing the positions of clients, in particular those in account ‘88888’.
+On 11 January 1995, SIMEX wrote to BFS, in Singapore, asking for an explanation for
+this.
+
+From late January 1995 the size of the gross matched positions entered into by BFS on
+SIMEX and the Japanese exchanges increased, as reported to the Barings Asset and
+Liability Committee (ALCO) in London which discussed the associated funding issues
+and the market perception of Barings’ positions. On 26 January 1995 ALCO instructed
+that Leeson be ordered not to increase and, where possible, to reduce the size of the
+positions, but these instructions were not complied with in the period up to the
+collapse.
+
+On 27 January 1995 C&L Singapore faxed a note to C&L London which identified that
+there was an amount of ¥7.778 billion (some £50 million) in BFS’s 31 December 1994
+balance sheet apparently due from Spear, Leeds & Kellogg (SLK), a New York based
+specialist and securities trader. On or before 1 February 1995 C&L London informed
+===== page 19 (OCR) =====
+1.49
+
+1.50
+
+1.51
+
+1.52
+
+1.53
+
+1. Introduction
+
+Mr Geoffrey Broadhurst, Group Finance Director, BIB, of this supposed transaction.
+This supposed receivable was identified by us as one of the techniques used by Leeson
+to conceal the balance on account ‘88888’ which recorded the unauthorised trading
+activities. We describe it in more detail in Section 7, and deal with its use in
+concealment in Section 5, with its relevance to external audit in Section 10 and with its
+relevance to large exposure reporting to the Bank in Section 11.
+
+On 31 January 1995 ALCO in London discussed a letter dated 27 January 1995 from
+SIMEX to BFS, a copy of which had been sent to London. The letter presented a
+summary of BFS’s positions at 30 December 1994, and reminded BFS of its
+responsibilities to ensure that it had sufficient funds to enable it to fulfill its financial
+obligations to SIMEX.
+
+On 3 February 1995 Bax sent a memorandum to Norris, Broadhurst, Ron Baker, Mr Jan
+Hopkins (Director and Head of Group Treasury and Risk, BIB (from 23 August 1994)
+and Director of BB&Co) and Mr Tony Gamby (Settlements Director, BIB (from
+
+1 January 1994), and Director of BB&Co) headed “SIMEX” and reading in part: “As
+you know recent incidents have highlighted the current operational weaknesses of our
+SIMEX business and an urgent need for a new approach ... The growing volumes
+traded on SIMEX have meant Leeson can no longer continue to run the trading and
+settlement roles effectively. In any case, it has long been acknowledged that there are
+control weaknesses in this arrangement”. The incidents referred to were not explained
+in the memorandum but clearly included a reference to SLK.
+
+In the week beginning 6 February 1995 Mr Tony Hawes, Group Treasurer, BIB, visited
+Singapore with Mr Tony Railton, Futures and Options Settlements Senior Clerk, BIB, in
+an attempt to resolve a number of issues. Tony Hawes told us his agenda was to:
+
+(a) understand the issue raised by Barings’ auditors, C&L, in relation to the large
+purported debtor of some ¥7.778 billion (£50 million), (referred to in paragraph
+1.48), in BFS’s 31 December 1994 balance sheet;
+
+(b) _ finalise a written response to the letter dated 27 January 1995 from SIMEX to BFS,
+in which SIMEX had sought reassurance from Barings as to its ability to fund
+large payments to SIMEX at short notice;
+
+(c) _ brief his colleague, Railton, on: “improving the book-keeping and treasury in
+Singapore so that we would receive in London information that would allow us
+to identify what all the margin they were putting up there was for and to ensure
+that we were funding it correctly, we would know which clients we were
+lending money to and provide all the information which had been lacking up to
+that point”; and
+
+(d) arrange larger daylight overdraft facilities with local banks.
+
+Railton told us that he felt that he was sent out in order to understand how the BFS
+Settlements Department worked and to provide cover for Ms Norhaslinda Hassan, the
+BFS Senior Settlements Clerk, who was on maternity leave.
+
+Tony Hawes spent the week of 6 February 1995 in Singapore. He was unable to
+resolve the first of his issues, but did not believe the matter was urgent as he was told
+===== page 23 (OCR) =====
+1.69
+
+1.70
+
+1.71
+
+1. Introduction
+
+Careful analysis of these indicators is important. There were substantial realised and
+unrealised losses resulting from BFS’s unauthorised activities in 1993 and 1994, The
+information provided to the inquiry indicates that, at 31 December 1994, the
+cumulative concealed losses were £208 million. The majority of the trading losses
+incurred by BFS's activities occurred in 1995 (Section 4); the loss at 27 February 1995
+being £827 million. If management had identified and realised the significance of the
+unauthorised activities in Singapore, depending on the date of discovery, Barings
+might have been saved from insolvency (although it would still have incurred a very
+substantial loss).
+
+The indicators as identified by the inquiry are:
+
+(a) The identification of the lack of segregation of duties in BFS between front and
+back offices, which was subsequently reflected in the internal audit report
+following the review of BFS’s operations which was conducted in July and
+August 1994;
+
+(b) The high level of funding required to finance BFS’s trading activities;
+
+(c) The unreconciled balance of funds (the ‘top up’ account) transferred from
+Barings in London to BFS for margins;
+
+(d) The apparent high profitability of BFS’s trading activities relative to the low level
+of risk as perceived and authorised by Barings’ management in London;
+
+(e) The discovery of the purported transaction relating to an apparent receivable of
+¥7.778 billion (approximately £50 million) from one customer (SLK) of BFS as at
+31 December 1994;
+
+(f) | The letter sent by SIMEX to BFS on 11 January 1995 (which was not
+communicated to London at that time), which included specific reference to
+account ‘88888’ and its large funding requirements; and the letter sent by SIMEX
+to BFS on 27 January 1995 (which was communicated to London) in which
+SIMEX sought assurance regarding BFS’s ability to fund its margin calls should
+there be adverse market movements;
+
+(g) Issues and questions arising out of Barings’ reporting of large exposures and
+client money to supervisors and regulators;
+
+(h) The high level of inter-exchange arbitrage (or ‘switching’) positions without any
+application of gross limits; and
+
+(i) Market concerns circulating in January and February 1995.
+
+Limitations on access to documents and individuals
+
+The inquiry has not had unfettered access to all relevant directors and employees of
+the Barings Group and its records, or to third parties who hold, or may hold, relevant
+
+information. Indeed, we have not been able to perform some important investigation
+work. The position is summarised in the following paragraphs.
+
+13
+===== page 24 (OCR) =====
+1.72
+
+1.73
+
+1.74
+
+1. Introduction
+
+In London, we have been able to interview all relevant directors and employees of the
+Barings Group. Although we have not had direct access to the offices of the Barings
+Group, we have been provided with copies of all the significant documents that we
+requested, with the exception of certain electronic mail messages which apparently
+have not been retained. We had requested access to Barings’ electronic mail messages
+(either stored in hard copy or electronic form) sent and received by certain members of
+management and staff at Barings in London and BFS. We are informed that not all of
+these messages were routinely stored. In the case of messages sent from BSL’s offices
+in America Square in November 1994 and January 1995, the computer tape archive is
+either missing or is corrupted. We have not had any access to electronic messages
+archived by BFS. Accordingly, we have not had full access to this source of
+information. During our investigation, we also requested access to telephone records
+and recordings for certain members of staff and management of the Barings’ offices in
+London, Singapore and Tokyo. Barings’ policy, generally, was to record the telephone
+lines of dealers, settlements staff and selected other personnel. In the course of our
+work we reviewed the telephone recordings available for Walz, Mr Fernando Gueler
+(Head Proprietary Equity Derivatives Trader, BSJ) and Mr Adrian Brindle (FPG
+Trader, Tokyo) for the period 23 January 1995 to 27 February 1995. Additionally we
+obtained transcripts of calls made by Ron Baker in New York during the period from
+26 January 1995 to 27 January 1995. We were not, however, granted access to any
+telephone recordings made in Singapore which might have included lines for Leeson,
+Bax and Jones. Individuals who had taped lines may have chosen to take calls on or
+transfer calls to other extensions which were not taped.
+
+In Tokyo, we have had free access to all the relevant documents, directors and
+employees of BS]. BNP, whose Tokyo office was the only external client of BFS, has
+not permitted the inquiry access to its employees or documents.
+
+In Singapore, we have been provided with copies of a limited number of documents
+by BFS and SIMEX. There remain a number of very significant categories of
+documents which we have not been permitted to examine, including BFS’s bank
+statements. Similarly, while we have spoken to some BFS directors and employees on
+a brief and informal basis, we have not been permitted by the Judicial Managers (see
+below) to interview any of these important witnesses, while they remain in Singapore,
+nor to review any tape recordings of BFS telephone calls. Almost all the figures,
+analysis and conclusions in Sections 4 and 5 are derived from the inquiry’s analysis of
+a photocopy of the ‘88888’ account statement originally found by Tony Hawes. We
+were also given a copy of the same document by Jones. To verify this information we
+would need access to further SIMEX statements, BFS’s records and selected BFS
+directors and employees. Since the collapse, a number of individuals and entities
+based in Singapore have had control of access to relevant documentation and
+individuals. The current situation in relation to each is as follows:
+
+14
+===== page 25 (OCR) =====
+(d)
+
+e)
+
+1. Introduction
+
+Judicial Managers - The Judicial Managers retain custody of the majority of BFS’s
+records. They initially provided some documents, but thereafter did not permit
+the inquiry team access to any further documents requested, nor have they
+permitted interviews of BFS’s employees without directions from the Court. An
+application for directions to be given access to information held by the Judicial
+Managers was therefore made on behalf of BoBS to the Court on 27 April 1995.
+The Court declined to give the directions requested principally because
+insufficient commercial benefit could be shown to accrue to BFS as a
+consequence of the proposed exchange of information between the inquiry and
+the Judicial Managers. The Judicial Managers did not support this application
+nor did they oppose it. However they did permit Bax and Jones to make
+representations to us in response to our notification of our provisional
+conclusions;
+
+Singapore Inspectors (the Inspectors) - The Inspectors, who are partners of Price
+Waterhouse, were appointed on 10 March 1995 by the Singapore Minister of
+Finance to investigate the collapse of Barings under their Companies Act. The
+Inspectors have not given the inquiry team access to the documents and
+information they control because they maintain that there is no ‘gateway’ for
+them to disclose information to any party other than their Minister of Finance.
+The Singapore Minister of Finance, in turn, has not permitted the inquiry access
+due, we understand, to legal constraints in Singapore. The joint administrators
+of Barings plc have given the Inspectors access to documents and members of
+staff in London. As a person appointed under Section 41 of the Act, Mr Watt has
+been able to obtain copies of transcripts of those interviews the Inspectors
+conducted in London. The investigation team has met the Inspectors and their
+representatives to discuss particular aspects of the investigation. While they did
+not provide the inquiry with any documents, apart from the transcripts, this has
+gone some way to assist the inquiry in overcoming the difficulties caused by the
+lack of access to documents and individuals in Singapore. However, there
+remain significant areas in which we lack information;
+
+Commercial Affairs Department (CAD) - CAD is responsible for conducting the
+criminal inquiry into BFS’s and Leeson’s activities in Singapore. They have a
+number of relevant documents under their control. CAD did not permit the
+inquiry access to these documents without approval from the Judicial Managers
+of BFS, which was not forthcoming;
+
+C&L Singapore - We have not been permitted access to C&L Singapore’s
+workpapers relating to the 1994 audit of BFS or had the opportunity to interview
+their personnel. C&L Singapore has declined our request for access, stating that
+its obligations to respect its client’s confidentiality prevent it assisting us;
+
+D&T - We have not been permitted access to the D&T workpapers relating to the
+1992 and 1993 audits of BFS or had the opportunity to interview their personnel;
+
+15
+===== page 26 (OCR) =====
+1.75
+
+1.76
+
+1.77
+
+1.78
+
+1. Introduction
+
+(f) | SIMEX and Citibank (Singapore) - We have approached both institutions in an
+attempt to verify the authenticity, accuracy and completeness of the transactions
+recorded in the ‘88888’ account statement we have obtained. SIMEX would be
+able to provide an independent record of BFS’s dealing, and Citibank copies of
+BFS’s banking records. Initially SIMEX provided some statements of daily
+transactions by BFS, but, apart from that, both institutions informed us that the
+Judicial Managers, to whom obligations of confidentiality are owed, would not
+consent to the release of further information to the inquiry; and
+
+(g) SIMEX - We have not been permitted to see the detailed supervisory working
+papers relating to SIMEX’s supervision of BFS, nor to interview SIMEX’s staff
+responsible for that supervision (paragraph 12.161).
+
+In Appendix IX we describe the steps we have taken in attempting to gain access to the
+information held in Singapore.
+
+The inquiry has identified a number of third parties with whom BFS and Leeson in
+particular had a trading relationship. The investigation team has had limited
+discussions with some of these parties, but has not been able to examine their detailed
+trading records freely or conduct interviews with them.
+
+Leeson has been invited to cooperate with the inquiry, but has declined to do so as
+long as he remains liable to be extradited to Singapore. There are no available means
+of compelling him to assist. Through his solicitors, he has been informed of the
+conclusions we have reached about his part in the collapse. His solicitors in a letter
+dated 22 June 1995 have replied to us: “We note the preliminary conclusions reached
+by your enquiry relating to Mr Leeson. These conclusions are inaccurate in various
+respects. Indeed, in relation to certain of the matters they betray a fundamental
+misunderstanding of the actual events. Unfortunately, given the uncertainty
+regarding Mr Leeson’s position we are not able to provide you with a detailed
+response to your letter”. Since receipt of this letter we understand that information
+has been provided by Leeson through his solicitors to the Serious Fraud Office (SFO)
+pursuant to undertakings of confidentiality which does not enable the SFO to pass this
+information to us. We have received no communication from Leeson since his
+solicitor’s letter of 22 June 1995 that his unwillingness to respond to our requests for
+information or our invitations to comment upon our conclusions has altered.
+
+Implications of limited access
+
+The implications of not having had access to the information described above are as
+follows:
+
+(a) we have not been able to verify with Leeson the strategy which lay behind the
+unauthorised trading conducted by BFS or to understand his motivation;
+
+(b) we have not been able to verify the entries (and therefore the losses) on account
+‘88888’ against records held by SIMEX;
+
+(c) we have not been able to exclude the possibility that anyone else at Barings
+
+(Singapore, London, Tokyo or elsewhere) was involved in this unauthorised
+trading;
+
+16
+===== page 27 (OCR) =====
+1. Introduction
+
+(d) we have not been able to exclude the possibility that third parties were involved
+in unlawful activities with any employees of Barings;
+
+(e) we have not been able to exclude the possibility that any of the funds sent by
+BSL, BSLL and BSJ to BFS have been misappropriated;
+
+(f) | we have not been able thoroughly to investigate the management roles of Bax
+and Jones;
+
+(g) we have not been able to review and conclude on the adequacy of the work
+performed by BFS’s auditors; and
+
+(h) we have not been able to review and conclude on the adequacy of SIMEX’s
+supervision of BFS’s activities.
+
+1.79 The contents of this report are based on information to which we have been able to
+obtain access, including that provided to us in interviews. In view of the limitations
+on access to information which we have described, it is possible that material new facts
+may subsequently come to light. Despite these limitations, we consider that we have
+been able to ascertain the causes of the collapse of Barings, and to identify some
+important lessons for the future.
+
+17
+===== page 28 (OCR) =====
+CREATION AND MANAGEMENT OF BARING INVESTMENT
+BANK (1992 - 1995)
+
+2.1
+
+2.2
+
+2.3
+
+24
+
+2.5
+
+2.6
+
+Introduction
+
+The activities of BFS which are the subject of this inquiry were conducted during the
+period July 1992 to February 1995 when a major internal reconstruction was being
+tackled by the Barings Group. Hitherto autonomous businesses with very different
+cultures were being combined and a major management reorganisation was being put
+in place.
+
+This section describes the evolution of BIB with particular reference to the major
+organisational and management changes that had taken place since 1992.
+
+To set the evolution of BIB into context, we describe the background to BB&Co and
+BSL and their differing cultures. We then explain the reorganisation of BSL in 1992/93
+and the establishment of BIB during the course of the following eighteen months,
+indicating some of the management issues and problems faced during this period. The
+management control of FPG and within it the equity derivatives business and BFS are
+central to this inquiry and hence we also describe how these businesses were
+organised and how they fitted into Barings’ organisational structure. We go on to
+describe the responsibilities for risk management and financial control in BIB and, in
+the final part of this section, we comment on Barings’ remuneration policy.
+
+Background to BB&Co and BSL
+
+BB&Co was previously a merchant bank specialising in corporate finance and debt
+trading. In 1984 BB&Co acquired the stockbroking business of Henderson
+Crosthwaite, a UK based stockbroker which had strong connections in the Asian
+equity markets and which was headed by Mr Christopher Heath. This led to the
+formation of BSL of which Heath became Chairman. It was Barings’ first significant
+involvement in the equity securities business.
+
+Barings ran its banking and securities activities as separately managed business units,
+occupying different offices in the City of London. Only Tuckey was a member of the
+Board of Directors of both BB&Co and BSL. The banking side, under the umbrella of
+BB&Co, continued to focus on its traditional core activities, which were mostly based
+in the United Kingdom, although there were offices in Asia.
+
+The management control of BB&Co was exercised through four committees:
+Management, Credit, Underwriting and Treasury and Trading. Decisions on strategy
+and operational matters, credit risk, underwriting risk and market risk were taken by
+the relevant committee. The committees comprised the senior executives of the
+merchant banking business together with individual managers relevant to the
+particular area of activity. The presence, importance and effective operation of the
+committees resulted in the merchant banking business having a relatively strong
+culture of management and internal control, which permeated through the BB&Co
+organisation. BBé&Co also had an established internal audit function which
+maintained appropriate lines of communication with Barings plc management and the
+external auditors.
+
+18
+===== page 29 (OCR) =====
+2.7
+
+2.8
+
+2.9
+
+2.10
+
+2.11
+
+2.12
+
+2. Creation and management of BIB
+
+Other than in respect of its corporate finance advisory work, BB&Co was essentially in
+a risk business, taking its own credit and market risk positions. It was vital to the
+overall control of the business that a regime and culture of control were in place.
+Tuckey told us that Barings had always been run in a: “risk averse way”.
+
+The securities side, under the umbrella of BSL, had a major presence in the distribution
+of Japanese equities to foreign investors. It also made markets and held house
+positions in Japanese equities. During the late 1980s, BSL was a significant force in the
+Japanese warrant market, making substantial profits from the distribution and trading
+of equity warrants and providing highly publicised levels of profit related
+remuneration to its directors and employees. Also, during this period BSL opened a
+number of new offices in emerging market countries which significantly increased its
+cost base. This growth placed some strain on the regulatory capital of BSL and further
+capital was provided, which was funded by short term bank borrowings.
+Management was concerned that this short term bank funding of long term capital in
+BSL could be withdrawn by the banks. This concern was a significant factor leading to
+the idea of solo consolidation of BB&Co with BSL for Bank reporting purposes which
+was implemented in November 1993 (paragraphs 11.21 to 11.29).
+
+Until the second half of 1992 BSL was run by Heath. Although there was a
+Management Committee, there was no formal management structure. The
+Management Committee was, we were told, not effective and, according to Norris,
+became “redundant”. Key decisions were taken by Heath and/or Mr Andrew Bayliss,
+the then Deputy Chairman of BSL.
+
+BSL was a business led by its front office with poor lines of communication between
+the front and back offices. From our discussions with Barings’ management in place in
+1994, we understand that little respect seems to have been held by the traders for
+senior back office management. The Risk Committee, which was formed in October
+1993, was of diminishing effectiveness according to Mr Sajeed Sacranie (who at the
+time of the collapse was Personal Assistant to the Chief Executive Officer of BIB and
+who was Risk Manager of BSL for a period during 1993 and 1994). Although BSL was
+a broking business, it also conducted business for the ‘house’ (i.e. for its own account)
+and it was the ‘house’ Japanese warrant arbitrage business, developed on the back of
+its distribution capability, that provided substantial profits in the late 1980s.
+
+Through the late 1980s and early 1990s BSL rapidly increased its number of personnel
+and offices and expanded into new markets, but did not develop formal systems of
+control commensurate with its fast growing and diversifying business.
+
+The systems of management and internal controls in BSL were known to have been
+weak, as implied by the extensive management letter submitted to management by the
+external auditors, C&L, in 1992 and the problems in SFA reporting in the same year.
+Broadhurst told us: Gareth Davies, who was the C&L partner, thought the control
+environment in Baring Securities needed significant bolstering”. In interview, Davies
+told us: “In 1992, we had quite a few problems with our SFA return and some of the
+controls ... Significant effort had been put into London the last two years ... A lot of
+effort had been put into control”. C&L’s planning documents for 1992 state: “There is
+a good attitude towards controls and in general the control environment can be relied
+upon, although the depth of this attitude is in some doubt”. At that time there was no
+internal audit function in BSL.
+
+19
+===== page 42 (OCR) =====
+2.64
+
+2.65
+
+2.66
+
+2.67
+
+2.68
+
+2. Creation and management of BIB
+
+Tuckey visited Singapore principally to meet clients and to review the Barings
+operations generally with Bax. Maclean told us he had not visited Singapore for a
+number of years. Barnett had not visited Singapore since becoming Chief Operating
+Officer. Gamby and Ron Baker had visited once in 1994, for a few days each.
+Broadhurst normally visited once a year but in 1994 had made three visits. Barings’
+management viewed their business in Asia as important to the Group results, although
+BFS was never discussed at the Asian Management Committee, indicating that London
+took a direct interest itself in BFS.
+
+BFS was run as a separate operation from BSS although Bax and Jones had, we
+consider, local responsibility for operational matters and both were directors of the
+company. There was clearly communication and contact between Leeson and Bax,
+and between Leeson and Jones; however, it is equally clear that Bax and Jones were
+much more focused on BSS than BFS. Leeson was in frequent contact with Gueler and
+Killian in Tokyo until the first half of 1994, and increasingly thereafter with Walz and
+Ron Baker in London. There was also daily contact between Leeson or his settlements
+staff, BS] in Tokyo and Baring Securities Group Treasury (BSGT), a branch of BB&Co,
+and BSL in London, concerning position reporting and requests for funding.
+
+Although it has been mentioned to us that there were a number of reconciliations of
+accounting records performed within BFS (to SIMEX statements, bank accounts, and
+client accounts), the lack of segregation of duties between front office and back office
+rendered these controls ineffective and allowed information sent to SIMEX, BSJ and
+BSL to be manipulated, as described in Section 5.
+
+Risk management in BIB
+
+Risk management in BSL was under the supervision of the Risk Committee formed in
+October 1993. It met daily to discuss the risks in BSL proprietary trading positions and
+once a week discussed credit issues for which purpose Maclean and Hopkins would
+attend. From 1 January 1994 the Risk Committee was attended by Ron Baker or Walz
+to discuss Equity Financial Products trading. The information provided to the Risk
+Committee comprised gross positions on proprietary trading, counterparty excess
+reports and daily profit and loss figures.
+
+In November 1994, BSL’s Risk Committee was merged with BB&Co’s Treasury
+Committee to form ALCO, which met daily and was attended by an average of five
+members, although there was no quorum. Others (e.g. Walz, Blyth) were invited to
+attend depending on the subjects under discussion. The meetings were minuted by
+Smith. ALCO would review the regular information package containing a summary of
+the previous day’s results, credit issues and forward agenda; the minutes of the
+previous meeting; reports showing BIB’s exposure to market risk; and any other
+documents presented for consideration. The title and purpose of each of the market
+risk reports are described in Appendix XI. Examples of the positions reported in
+respect of ‘switching’ are described in paragraph 3.47 and relevant ALCO meetings are
+described in paragraphs 7.29 to 7.53.
+
+Between June 1993 and October 1994, Sacranie had direct responsibility for risk
+monitoring, reporting initially to Broadhurst and later to Hopkins, who reported to
+Norris. Broadhurst told us that, at that time, he (Broadhurst) had no previous risk
+management experience. Commenting on the BSL Risk Committee, Sacranie told us:
+
+32
+===== page 64 (OCR) =====
+44
+
+4.5
+
+4.6
+
+4.7
+
+4. Unauthorised trading activities
+
+in option contracts, both analyses being for the period from the beginning of January
+1995 to 27 February 1995. Finally, in paragraphs 4.95 to 4.99 we describe how the
+losses from both futures and options trading developed during late January and early
+February 1995, leading to the collapse of Barings.
+
+Impact of the Kobe earthquake
+
+The Kobe earthquake on 17 January 1995 had a major effect on the Japanese equity and
+bond markets. Shortly after the earthquake, the price of Nikkei futures contracts
+started falling sharply whilst the JGB futures started rising. It appears the market felt,
+at that time, that the falling Japanese stock market would be detrimental to the growth
+of the Japanese economy and would therefore result in a decrease in interest rates,
+causing a stronger bond market.
+
+Account ‘88888’
+
+We understand that account ‘88888’ was set up at the beginning of July 1992 although
+we have not seen the account opening form. The account was designated internally as
+a ‘client’ account and was described as an error account on BFS’s system. It is normal
+practice for an exchange member to maintain a client ‘error’ account since out-trades
+and other differences arise in the course of broking ‘client’ business. It is, however,
+apparent that Leeson used this account to create additional profits in the authorised
+‘switching’ account, by ‘parking’ losses in account ‘88888’, and also to take substantial
+proprietary positions.
+
+The balance on account ‘88888’ was allowed to grow and the cumulative losses were
+not recognised in the accounting records, management accounts or financial accounts
+of BFS or any other Barings Group company.
+
+We have analysed the monthly movements in account ‘88888’ from July 1992 to
+
+27 February 1995 in order to identify the build-up of losses arising from both futures
+and options transactions. The losses represent the daily realised and unrealised profit
+and loss on the positions in account ‘88888’. A summary of the losses at key dates is
+set out in Figure 4.1, followed by a graph in Figure 4.2 showing the build-up of the
+cumulative losses during the period since July 1992.
+===== page 65 (OCR) =====
+4. Unauthorised trading activities
+
+Figure: 4.1
+
+¥ millions 1Jul 92 to 1 Jan 93 to 1Jan 94 to 1Jul 94 to 1 Jan 95 to
+31 Dec 92 31 Dec 93 30 Jun 94 31 Dec 94 27 Feb 95
+
+Cumulative loss
+brought forward - 395 4,032 18,920 33,502
+
+Loss for the period 395 3,637 14,888 14,582 96,368
+
+Cumulative loss
+carried forward 395 4,032 18,920 33,502 129,870
+
+£ millions (equivalent)
+
+Cumulative loss
+brought forward - 2 23 116 208
+
+Loss for the period 2 21 93 92 619
+
+Cumulative loss
+carried forward 2 23 116 208 827
+
+Source: Account ‘88888’ and available SIMEX statements
+
+Note: The losses for the period expressed in Sterling equivalent are translated from Yen at the average
+rate of exchange for the period. The cumulative losses in Sterling are the totals of the translated
+losses in £ millions and do not take account of the effect of revaluing these losses at the period
+end exchange rates. Had this revaluation been carried out, the cumulative loss at 27 February
+1995 would have been £846 million instead of £827 million. This difference of £19 million is
+taken into account in the reconciliation presented in Figure 4.5.
+
+55
+===== page 66 (OCR) =====
+48
+
+4.9
+
+4.10
+
+4. Unauthorised trading activities
+
+Figure: 4.2
+
+Cumulative loss on account '88888' from 31 July 1992 to 27 February 1995
+
+20,000
+
+0 s
+31uuh92 31 Oct92_— B34 Jan93—-BOApr93 34 Jul93. 31 Oct F jan4 30Apr94. 31 Jul94 31 Oct94 «34 Jan
+-20,000 . - - -- ---~-~~---~-------------------~-----------"47---
+
+40,000 | — ee ee 2 ~~~ - ~~ ----- -------------->
+
+60,000 | - - -~------------------------~--~------------------------------+-
+
+¥ millions
+
+80,000 | ------------ ww eee ee eee eee  - - -
+
+10,000 } — -------------~- Be eee ee ee ee
+
+120,000 + - - - --------------+--- a
+
+-140,000
+
+Source: Account ‘88888’ and available SIMEX statements
+
+We have not analysed the build-up of the constituent parts of these losses prior to
+31 December 1994, as essential documentation for earlier periods has not been made
+available to us. The cumulative loss at 31 December 1994 is analysed in Figure 4.3.
+
+Figure: 4.3
+¥ millions £ millions
+(equivalent)
+Unrealised futures gain 140 1
+Unrealised options gain 10,068 63
+Realised loss (43,710) (272)
+Cumulative loss at 31 December 1994 (33,502) (208)
+
+Source: Account ‘88888’ and available SIMEX statements
+
+The unrealised gains refer to the mark-to-market gain on open futures and options
+positions at the 1994 year end. The realised loss refers to transactions which had been
+closed or which had matured and which, by definition, had been settled with SIMEX
+in cash.
+
+As the amounts in Figure 4.1 show, the cumulative loss at 31 December 1993 was
+¥4,032 million (£23 million), a significant amount in the context of Barings Group profit
+before tax for the year (£100 million after charging £100 million to the group bonus
+pool). Thereafter the amount of the cumulative losses increased significantly. In the
+six months to 30 June 1994, a period for which Barings reported unaudited interim
+
+56
+===== page 88 (OCR) =====
+CONCEALMENT OF TRADING ACTIVITIES IN BARING
+FUTURES (SINGAPORE) PTE LIMITED
+
+5.1
+
+5.2
+
+5.3
+
+5.4
+
+5.5
+
+In this section we describe the techniques used by Leeson to conceal his unauthorised
+trading from Barings’ management, the method he employed to reduce the margins
+due to SIMEX and the method he employed to enhance his reported profitability.
+
+Concealment of account ‘88888’
+
+The analysis in Section 4 shows that the London client account ‘88888’ maintained
+within BFS had been used by Leeson for over two and a half years to take
+unauthorised trading positions. The fact that Leeson was able to conceal the positions
+and losses recorded in this account caused the collapse of Barings on 26 February 1995.
+
+Account ‘88888’ was set up in July 1992. Bax has told us that he understands that
+account 88888’ was originally opened as an error account. As such it is not likely, he
+believes, that it was opened by Leeson, but rather by the person who established BFS’s
+operational systems. At its inception, the account was included in the following
+reports, sent electronically each day by BFS to London:
+
+Report Content
+
+Trade file Activity for the day
+
+Price file Closing settlement prices
+
+Margin file Initial and maintenance margin by account and currency
+London gross Details of positions
+
+However, we were informed by Dr. Edmund Wong, a systems consultant to BFS, that
+he received, on or around 8 July 1992, specific instructions from Leeson to change the
+software program to exclude account “88888’ from all these reports, with the exception
+of the margin file (paragraph 6.131 to 6.138). We were told by Wong that this
+continued to be the case throughout the period up to the collapse on 26 February 1995.
+It appears, therefore, that Leeson intended to use account ‘88888’ for unauthorised
+activity from the outset, and that the action noted above was designed to exclude the
+account from the books and records of Barings.
+
+In London, Barings’ management and other personnel have said that at no time until
+Thursday 23 February 1995 were they aware of the existence of account ‘88888’.
+However, as noted in paragraph 5.3, the margin file sent to London did include
+account ‘88888’ but we were told that this was not noticed or appreciated.
+
+In Singapore, reference was made to account ‘88888’ in a letter from SIMEX to Jones
+dated 11 January 1995. SIMEX expressed. concern about the funding of margin in
+respect of the ‘BSL - Customer Segregated Account’ and suggested it appeared that
+BFS might be financing the margins of customers - which is against the rules of SIMEX
+- to the extent of US$100 million. This amount was computed purely by reference to
+account ‘88888’ and ignored the margin attributable to bona fide customer accounts in
+the ‘BSL - Customer Segregated Account’. Jones responded to SIMEX on 25 January
+1995, addressing some of the matters raised in the 11 January 1995 letter, but not
+referring to account ‘88888’. Jones told us that this response was drafted by Leeson
+
+78
+===== page 131 (OCR) =====
+7.12
+
+7.13
+
+7.14
+
+7.15
+
+7.16
+
+7. Internal controls
+
+concern of his and he was responsible only for the monthly management accounts”
+(paragraph 2.64).
+
+Evidence was given to the inquiry which indicated that Leeson was, in view of his
+high levels of reported profitability, considered to be a ‘star performer’: and that there
+was a concern not to do anything which might upset him. Hopkins told us: “Leeson
+was his [Ron Baker's] star trader; he did not want him roughed up”. Fraser told us:
+“in so far as one had a feeling about him [it was] ‘for God’s sake don’t interfere’”. Ron
+Baker told us: “I thought Nick [Leeson] was a lone star and did his own thing at the
+time”. Ron Baker told us that Bax indicated that if there were issues to be taken up
+further with Leeson, Bax would take them up himself. Gueler told us: “Because he
+[Leeson] was so trusted, he was regarded as almost a miracle worker. He had a lot of
+
+free rein to do what he had to do”.
+
+This lack of management supervision, alone, may not have enabled Leeson to establish
+the large unauthorised positions which caused the collapse of Barings. However, there
+were several other significant control failures which, taken together, meant that these
+unauthorised positions went undetected, until it was too late to save Barings.
+
+Lack of segregation of duties in Singapore
+
+Leeson had responsibility for both the front office and back office so that all
+reconciliations and other detailed control procedures in BFS were rendered ineffective.
+The internal audit report of 1994 recommended that the back office be reorganised so
+that Leeson was no longer directly responsible for it (paragraph 9.23). Tuckey told us
+that this recommendation was: “very important [and seemed] to me to be
+fundamental”. In a letter to us, Norris stated that: “I accept that the combination of
+Leeson’s positions in front and back offices constituted a most serious failing, in the
+context of the failure to implement the recommendations of the internal audit report to
+segregate front and back office duties and to reinforce the independent supervision in
+Singapore of BFS’s activities. The intent of the recommendations of the report (which
+recognised the need for the General Manager to retain involvement in both front and
+back office matters), as I understood them, was to preserve the interface necessary
+between front and back offices which, in general, maximises the efficiency of securities
+operations, while introducing the necessary checks and balances in terms of
+independent supervision”.
+
+Insufficient action taken in response to warning signals
+
+Management was aware of a number of warning signals concerning the activities of
+BFS. Management did not act in a timely or vigorous enough manner to investigate
+these activities and the role of relevant members of management involved is described
+in paragraphs 7.29 to 7.53.
+
+No risk management function in Singapore
+
+During 1994, the risk management process received increased management attention
+with the appointment of risk controllers in London, Tokyo and Hong Kong, but not in
+Singapore. In November 1994 it was agreed that the financial controller of BFS would
+perform this function. Yong had not started in this role by the time of the collapse
+(paragraph 2.71).
+
+121
+===== page 244 (OCR) =====
+13.13
+
+13.14
+
+13.15
+
+13.16
+
+13.17
+
+13. Conclusions
+
+or follow up on, identified problems; and because there was inadequate
+communication between departments and between individuals.
+
+Lack of segregation of Leeson’s duties
+
+The fact that Leeson was permitted throughout to remain in charge of both front office
+and back office at BFS was a most serious failing. Witnesses whom we have
+interviewed on this point agreed that the need for a separation of responsibilities was
+fundamental. Tony Hawes, the Group Treasurer, had relatively early on (in February
+1994) identified this as unsatisfactory. He subsequently made his views known to
+James Baker, prior to James Baker's internal audit of BFS undertaken in July/ August
+1994. Although the internal audit did not unearth the existence of the unauthorised
+activities, the internal audit report did make specific recommendations as to the
+separation of roles. These recommendations were never implemented.
+
+At the local operational level Jones (who had responsibility for Barings’ operations in
+Singapore and was a Director of BFS) seems to have taken no significant steps to give
+effect to the recommended segregation of duties; even though in his management
+response to the report he had stated that with immediate effect Leeson would cease to
+perform certain functions and that he (Jones) would ensure the adequate supervision
+of all settlement and recording processes. We consider that this failure to put into
+effect his management response to these recommendations in the internal audit report
+was reprehensible. Further, Bax (Director of BFS and Regional Manager of South
+Asian Region) failed to concern himself with, or check as to, the implementation of the
+internal audit report.
+
+The internal audit report was circulated widely among management in London and
+was generally acknowledged as important. Copies were seen by (among others)
+Norris, Chief Executive Officer of BIB; Broadhurst, Group Finance Director of BIB, who
+had personally taken an active role in the drafting of the report; Hopkins, Director of
+Group Treasury and Risk of BIB; Barnett, Chief Operating Officer of BIB; and Ron
+Baker, Head of FPG. Yet by February 1995 nothing had been done to implement the
+recommendations of the report as to the segregation of duties. Most of those who
+received the report said that they considered that it was the responsibility of others
+(and particularly Singapore management) to implement. We consider, however, that
+management in London was not justified in simply assuming that these
+recommendations would be acted upon. The points raised by the report on
+segregation of duties were of such importance that we consider that it was necessary
+for checks to have been made to ensure that they had been implemented. But there
+was no internal communication in this respect, and the necessary steps to give prompt
+effect to the recommendations were not taken. It is significant that when Railton,
+Futures and Options Settlements Senior Clerk of BIB, was eventually sent out to
+Singapore in February 1995, the discrepancies caused by Leeson’s unauthorised
+trading were uncovered within a relatively short space of time.
+
+Supervision of BFS
+Leeson was not properly supervised.
+
+Leeson’s back office functions were never effectively monitored; and to the extent that
+there were other staff in the back office in Singapore they were relatively junior and, it
+
+234
+===== page 245 (OCR) =====
+13.18
+
+13.19
+
+13.20
+
+13. Conclusions
+
+would seem, simply obeyed Leeson’s instructions. The matter was compounded by
+the fact that Jones concerned himself primarily with the affairs of BSS and devoted
+little attention to BFS. Bax took no steps to ensure that the appropriate degree of
+supervision and internal control was in place. Thus BFS was operated almost entirely
+by Leeson alone.
+
+This lack of supervision was reflected in the failure on the part of Jones to deal
+satisfactorily with the letters of SIMEX to BFS of 11 January 1995 (marked for Jones’
+attention) and 27 January 1995. These letters were important. The letter of 11 January
+1995, which referred to account ‘88888’, queried the accuracy of information provided
+by BFS relating to certain margin requirements, complained of the lack of information
+and explanations in the absence of Leeson and referred to a possible violation of
+SIMEX rules by BFS’s financing the trading margins of clients; yet Jones did not send a
+copy of this letter to Barings in London at the time and essentially left it to Leeson to
+draft the response. The letter of 27 January 1995 sought an assurance of BFS’s ability to
+fund its margin calls; and, although a copy of this was sent (by Bax) to Barings in
+London, it should have caused Jones to investigate why such a letter had been sent
+and to check that adequate answers to it were given; especially in the light of the letter
+of 11 January 1995 received some two weeks earlier.
+
+The lack of supervision of BFS extended elsewhere. The Head of FPG in BSJ, Gueler,
+who was based in Tokyo and was experienced in the operation of Japanese markets,
+accepted that he had responsibility for analysing the risks on Leeson’s intra-day
+trading activities from 1992 until the last quarter of 1994 (thereafter Walz had principal
+responsibility). He did not have a clear understanding of the extent of the supervision
+which he was to have over BFS’s trading activities, and has disputed that he was
+responsible for supervising Leeson’s switching activities. Whatever the precise
+position was as to his responsibilities in this regard, knowing as he did that BFS’s
+trading activities were not properly supervised, he should not have allowed this lack
+of proper supervision to continue. We also consider that he should have questioned
+with management the high reported profitability of the switching activities before he
+actually did so in October 1994. Further, although they had responsibility for the
+financial products traded on a proprietary basis within BFS, neither Ron Baker nor
+Walz checked properly on BFS’s trading activities. This unsatisfactory position was
+made worse by the fact that reporting lines with regard to Leeson were not clearly
+understood; there were no clearly laid down reporting lines for Leeson, through the
+management chain, to Ron Baker; and there was also uncertainty as to whether Ron
+Baker reported to Maclean or Norris.
+
+Nor did senior management in London address the position adequately. Norris had
+identified Jones as being extremely difficult to manage within the matrix structure of
+organisation which had been introduced by 1993. Indeed, Norris had formed the view
+in 1993 that Jones should be replaced; although, in the event, he decided not to do so,
+mainly because he did not want to cause any upset for Bax. It was also the case that
+Broadhurst and Jones were barely on speaking terms. We express no criticism in
+principle of a matrix structure; but such a structure can only work effectively,
+especially in a global operation, with tight controls, with a clear understanding of
+individual responsibilities and with managers at the ‘hubs’ communicating effectively.
+This did not happen in the case of BFS and, given the perception which senior
+management of BIB had of Jones (which was that he was a poor communicator and
+that he undertook little involvement in the affairs of BFS, as opposed to BSS) the risk of
+
+235
+===== page 246 (OCR) =====
+13.21
+
+13.22
+
+13.23
+
+13. Conclusions
+
+a failure of operational controls relating to BFS should have been recognised and acted
+upon at an early stage.
+
+A further significant failing was that Barings did not control the high level of BFS’s
+‘switching’ positions by the use of gross limits or otherwise (and notwithstanding the
+fact that James Baker had made a recommendation that this be considered in the
+internal audit report) . This was imprudent. The responsibility for this lay with Ron
+Baker (as Head of FPG), Walz (as Head of Equity Financial Products), Hopkins (as
+Director of Group Treasury and Risk) and Norris (as Chief Executive Officer). In
+addition, Ron Baker and Walz should have taken more vigorous steps than they did to
+require Leeson not to increase, and where possible to reduce, his positions in
+accordance with the decision of ALCO on 26 January 1995. In fact, Leeson’s positions
+increased after that date.
+
+Funding of BFS
+
+The manner in which Barings in London funded the trading of BFS was wholly
+unsatisfactory. Evidence given to the inquiry indicated that Leeson regarded Barings
+in London as the ‘cash cow’. Significant US Dollar amounts were regularly remitted
+through BSL’s client account by way of ‘top up’ to BFS without any clear
+understanding on the part of Barings’ management on whose behalf those monies
+were to be applied, and without any real demur. This level of funding became ever
+higher, both in absolute terms and in terms relative to the authorised ‘switching’
+activities. At the time of the collapse the balance of the ‘top up’ payments exceeded
+£300 million.
+
+(1) Settlements and Treasury
+
+There was no clear understanding as to whether or to what extent the sums requested
+by BFS were for client trading or for house trading. In consequence the true position
+was not reflected in the accounts. The Settlements Department was simply not able to
+reconcile the ‘top up’ payments as loans to clients; and yet that is how the payments
+seem to have been considered (to the extent that the matter was thought about at all)
+by most of senior management. The requests by BFS to Barings in London were, for
+the most part, acted on without question. Granger, Manager of Futures and Options
+Settlements, BIB, was concerned that she could not reconcile the payments as loans to
+clients; and was concerned that BSL’s client account might be funding house trading.
+However, she failed to raise her concerns with Gamby, Director of Settlements, or to
+ensure that those problems which she had identified were appraised by him. Granger
+further appreciated that inadequate information for the funding requests was being
+provided by BFS which could not be verified. She should have had a proper
+understanding of what these large advances actually represented and for what
+purpose they were being paid before they were authorised (mainly by her) to be paid.
+Gamby knew that Granger was authorising payments by SWIFT to BFS, only part of
+which were recoverable from London clients. He was also aware that Granger had
+expressed concerns about the flow of information coming from BFS. We consider that
+Gamby, as Director of Settlements, should himself have taken steps to understand
+what these payments to BFS actually represented and for what purpose they were
+being paid. Yet neither Gamby nor Granger took sufficient steps to address the
+position.
+
+236
+===== page 247 (OCR) =====
+13.24
+
+13.25
+
+13.26
+
+13.27
+
+13. Conclusions
+
+Granger mentioned her concerns about the lack of reconciliation and about the
+inadequacy of information provided by BFS to Tony Hawes, Group Treasurer. Tony
+Hawes had by the end of 1993 himself realised that there was a lack of reconciliation.
+This issue was eventually (by the autumn of 1994) raised by Tony Hawes with
+Hopkins. Hopkins told us that he was extremely concerned about it. Furthermore,
+James Baker (who had himself previously had the point mentioned to him by Tony
+Hawes) in his internal audit report had recommended a review by Group Treasury of
+BFS’s funding requirements. Yet no effective attempt was made, whether by Hopkins
+or Tony Hawes or anyone else, to follow up these concerns and recommendations and
+no prompt and detailed investigation was undertaken into the precise basis for the
+funding of BFS. Nor was there any significant attempt to consider the Group position
+taking into account the funding of BFS by Barings both in London and in Japan.
+
+The upshot was that nothing was done (by the Settlements Department or Treasury
+Department) properly to respond to the problems identified, in spite of the increasing
+level of funding and the inadequate details provided by BFS in its requests for
+payments.
+
+(2) Credit
+
+There was no system in place to ensure that the credit aspects of this funding were
+reviewed. Although there were clear credit implications if the sums were indeed
+considered to be advances on behalf of clients, the Credit Committee did not pay
+attention to the growth in the advances as recorded on the balance sheets. Tony
+Hawes was, from late 1993 to August 1994, responsible for BSL’s credit unit: knowing
+that the ‘top up’ payments were not reconciled to client records, while believing that
+they represented loans to clients, he should have assessed the credit implications.
+Hopkins, as Director of Group Treasury and Risk from 23 August 1994 with
+responsibility for credit matters relating to BSL until the end of 1994, recognised that
+there were weaknesses in the credit department. By the autumn of 1994 he was also
+aware (having been told by Tony Hawes, as noted above) that there was a lack of
+reconciliation to client records of the advances to BFS. We consider that Hopkins and
+Tony Hawes both have responsibility for the credit failings in this respect. Maclean, as
+Chairman of the Credit Committee, believed that BSL gave credit to clients in a way
+which the credit department of BB&Co would not have accepted: we consider that, as
+Chairman of the Committee, it was his responsibility to ensure that proper details
+about what he understood to be advances to clients were put before the Committee for
+their consideration. Russell only became Head of Credit of BIB on 1 January 1995, but
+his appointment had previously been announced in August 1994; and he had had
+increasing involvement with BSL’s credit department during 1994 and had formed the
+view that there were shortcomings in it. It was unfortunate that he did not promptly
+address these shortcomings within BSL from 1 January 1995.
+
+(3) Financial Controls
+
+There was a failure of financial controls with regard to the ‘top up’ payments. There
+should have been a proper understanding of what the large advances as shown on the
+weekly balance sheets (of which the advances to BFS were, in fact, a major component)
+actually represented and for what purpose they were being paid. Maclean, as Head of
+Banking; Barnett, as Chief Operating Officer; Broadhurst, as Group Finance Director
+(and who had, moreover, agreed with an initial recommendation in an earlier draft of
+
+237
+===== page 248 (OCR) =====
+13.28
+
+13.29
+
+13.30
+
+13.31
+
+13.32
+
+13. Conclusions
+
+the internal audit report that margin call reconciliation procedures for BFS should be
+introduced); and Tony Hawes, as Group Treasurer share responsibility in this regard.
+In addition, Broadhurst and Tony Hawes should have checked that adequate
+verification of the requests from BFS was being undertaken. Indeed, if it was
+considered that these advances were advances to clients, there should have been a
+detailed assessment of the question of charging clients for the costs of the advances, or
+at the very least, of the cost to Barings of making such advances.
+
+Norris was aware of a continuing debate about the level of funding of BFS and of the
+‘switching’ activities as a whole. We consider that he must, as Chief Executive Officer,
+take some responsibility for failing to acquaint himself with the position and to make
+enquiries as to the precise basis of funding being provided to BFS or as to the
+reconciliation to underlying records of the sums advanced.
+
+Level of reported profitability of BFS
+
+There was no sufficiently informed assessment as to how BFS could generate such
+large (reported) profits from activities perceived to be essentially risk free (being
+matched ‘switching’ activities). Given the very high level of reported profitability, this
+was a serious failure. This issue of the profitability of the ‘switching’ activities was of
+such significance that it ought to have been given much more detailed and critical
+assessment than it received. Yet there was no informed analysis or appraisal of the
+issue; indeed, to the extent that queries were from time to time raised about it they
+seem to have been answered without any thorough investigation. We consider that
+the responsibility for this rests with the highest level of management within BIB,
+including Tuckey, Norris, Maclean, Barnett, Hopkins, Ron Baker and Broadhurst; and
+ultimately must be shared by Peter Baring, as Chairman of Barings ple.
+
+Neither Ron Baker (with responsibility, as Head of FPG, for Leeson’s proprietary
+trading from the end of 1993), nor Walz (as Head of Equity Financial Products and
+having responsibility for risk for Equity Financial Products) had, in our view, any real
+understanding of the nature or true profit potential of BFS’s apparent trading
+activities; and even while they expected Treasury to fund BFS’s ever increasing
+requirements, they failed to familiarise themselves with what Leeson was doing or to
+exercise a sufficient degree of supervision over BFS’s trading activities. Moreover,
+neither Norris, as Chief Executive Officer, nor Maclean, as Head of Banking (of which
+Division FPG became part), took sufficient steps to satisfy themselves that Ron Baker
+had proper management control over BFS’s trading activities.
+
+Implications of the SLK receivable
+
+We consider that the incident communicated by C&L Singapore to London by the
+beginning of February 1995 of the alleged receivable from SLK in the sterling
+equivalent of around £50 million - which the information now available indicates to be
+a spurious transaction - required much more prompt and firm action by senior
+management in London and Singapore than it received.
+
+There was no clear understanding in London of what had actually happened, but we
+were told that the matter was regarded at the time as very unusual. On one version of
+events (known at least to Broadhurst by the beginning of February 1995) Leeson
+appeared to have involved BFS, in some way, in trading or broking an OTC option
+
+238
+===== page 260 (OCR) =====
+14.
+
+LESSONS ARISING FROM THE COLLAPSE OF BARINGS
+
+14.1
+
+14.2
+
+14.3
+
+14.4
+
+Introduction
+
+Barings’ collapse was due to the unauthorised and ultimately catastrophic activities of,
+it appears, one individual (Leeson) that went undetected as a consequence of a failure
+of management and other internal controls of the most basic kind. Management failed
+at various levels and in a variety of ways, described in the earlier sections of this
+report, to institute a proper system of internal controls, to enforce accountability for all
+profits, risks and operations, and adequately to follow up on a number of warning
+signals over a prolonged period. Neither the external auditors nor the regulators
+discovered Leeson’s unauthorised activities.
+
+Management and directors of all financial institutions will draw lessons for
+themselves. However, we would emphasise the following five significant lessons of
+the Barings case, which we discuss later in this section, to which particular attention
+needs to be paid:
+
+(a) Management teams have a duty to understand fully the businesses they manage;
+
+(b) Responsibility for each business activity has to be clearly established and
+communicated;
+
+(c) Clear segregation of duties is fundamental to any effective control system;
+
+(d) Relevant internal controls, including independent risk management, have to be
+established for all business activities;
+
+(e) Top management and the Audit Committee have to ensure that significant
+weaknesses, identified to them by internal audit or otherwise, are resolved
+quickly;
+
+The failings at Barings were not a consequence of the complexity of the business, but
+were primarily a failure on the part of a number of individuals to do their jobs
+properly. Both before and since the collapse of Barings much has been written about
+the derivatives markets. While the use of futures and options contracts did enable
+Leeson to take much greater levels of risk (through their leverage) than might have
+been the case in some other markets, it was his ability to act without authority and
+without detection that brought Barings down.
+
+The standards and practices required of external auditors in the UK are found in
+auditing guidelines issued by the Auditing Practices Board. These include specific
+guidance for the auditors of banks which are presently being revised. We do not think
+that it is for us to anticipate these revised guidelines. We would emphasise the
+importance of a close working relationship between internal and external auditors,
+both in the UK and in respect of overseas subsidiaries, including exchanging
+significant information such as that contained in internal audit reports and
+management letters. We do not think it necessary or appropriate for us to refer further
+to lessons for external auditors.
+
+250
+===== page 261 (OCR) =====
+14.5
+
+14.6
+
+14.7
+
+14. Lessons arising from the collapse
+
+The events leading up to the collapse of Barings do not, in our view, of themselves
+point to the need for any fundamental change to the framework of regulation in the
+UK. There is, however, a need for improvements in the existing arrangements.
+Mindful of our terms of reference we concentrate our comments on regulation to the
+UK system of regulation and, in view of our experience, the majority of the lessons we
+draw relate to the Bank.
+
+We believe that some of our comments on the Bank may also be relevant to the SFA:
+understanding the business and associated risks; liaising with internal auditors,
+external auditors and, for larger institutions, the Audit Committee; and liaising with
+other regulators. We set out in paragraph 14.63 a particular recommendation
+concerning the extent to which the SFA should have regard to companies related to a
+member firm. We also set out in Appendix XV a number of other matters for
+consideration by the SFA.
+
+While it is outside our terms of reference to comment on broader issues facing the
+derivatives markets, we do note and welcome the initiatives which have been taken by
+the SIB and the Commodity Futures Trading Commission (through the Windsor
+Declaration and their commitment to further studies), the Futures Industry Association
+(in its recent report on financial integrity recommendations for futures and options
+markets and market participants), and by other regulatory bodies and trade
+associations. These initiatives have addressed international cooperation and
+information sharing as part of their remit, and have also considered some of the
+internal control implications of the collapse of Barings. We would also note that all of
+the positions on the Far Eastern exchanges in which Barings executed derivatives
+trades, were either liquidated (proprietary positions) or transferred to other clearing
+members (client positions) at, we understand, no loss to the exchanges, members of the
+exchanges or their clients, following the collapse of Barings.
+
+251
+===== page 262 (OCR) =====
+14.8
+
+14.9
+
+14.10
+
+14.11
+
+14.12
+
+14. Lessons arising from the collapse
+
+LESSONS FOR MANAGEMENT
+
+Management teams have the duty to understand fully the businesses they manage
+
+Senior management is responsible for directing the business which, for many financial
+institutions, has become increasingly complex and diverse. What is essentially the
+same business may now operate in a number of financial centres and marketplaces,
+through varying legal entities and under different legal and regulatory jurisdictions.
+Also, the reliance on trading activities to generate an increasing proportion of total
+revenues has changed the nature of risk for many institutions within the industry.
+Rapid product innovation and sophisticated technology, alongside vastly improved
+communication systems, have to be understood and managed actively.
+
+At Barings, neither the top management nor the relevant members of the management
+of the FPG had a satisfactory understanding of the business that was purported to be
+transacted in BFS, despite the significant profits that were reported and the funding
+that it required.
+
+Barings’ experience shows it to be absolutely essential that top management
+understand the broad nature of all the material activities of the institution for which
+they are responsible and that product management have a detailed understanding of
+all aspects of the activities they manage. This detailed understanding must include a
+thorough and continuing analysis of the risk and potential return of each product, how
+they relate to one another, and the type of control systems required to reduce the risk
+of error or fraud to a level acceptable to the institution. Management must
+demonstrate in their everyday actions their belief in, and insistence on, the operation
+of strong and relevant controls throughout the institution. This is particularly
+important in high volume, volatile products where the associated risks are
+correspondingly higher. This understanding, which is no less important in the case of
+an area of business which is perceived to be very profitable, can be gained through an
+appreciation of the specific market characteristics, the risks the institution faces, the
+competitive position of the institution in the relevant marketplace, the identity and
+requirements of customers, and the basis of the reported profits and risks.
+
+It is important for the relevant managers to make visits with reasonable frequency to
+overseas offices engaged in trading, especially where the office is geographically
+remote from the head office. These visits should include discussions with traders, risk
+managers, office managers and support staff about the activities, and talking to
+competitors and other institutions in the market (such as exchanges), about the
+perceptions of the institution’s activities and traders. It is only with an understanding
+and feel for the business that management will be able to ensure that it receives the
+right information and can ask the right questions. Senior managers at Barings did not
+have this level of understanding and also did not enquire into the activities of BFS in
+sufficient depth, even when a number of warning signals arose.
+
+Responsibility for each business activity has to be clearly established and
+communicated
+
+We have described in Section 2 of our report the ambiguities that existed in Barings
+concerning the reporting lines of Leeson. Whatever form of organisational structure is
+
+252
+===== page 263 (OCR) =====
+14.13
+
+14.14
+
+14.15
+
+14.16
+
+14. Lessons arising from the collapse
+
+chosen by an institution, clearly defined lines of responsibility and accountability
+covering all activities must be established and all managers and employees informed
+of the reporting structure. The identification of accountability extends beyond profit
+performance to encompass risks, clients, support operations and personnel issues.
+
+All institutions should maintain an up-to-date organisational chart which shows
+clearly all reporting lines and who is accountable to whom and for what. There must
+be no gaps and no room for any confusion so that the situation of one manager
+believing another manager has responsibility for an issue, and vice versa, is avoided.
+Each individual in the institution should have a job description which clearly identifies
+his or her responsibilities and to whom and for what he or she is accountable. It is
+often said that the de facto reporting lines are determined by those who propose or set
+remuneration levels. It is therefore important that this is recognised when forming the
+organisational structure, especially when a substantial portion of an individual's
+income is in the form of bonus.
+
+The need for clarity in accountability becomes increasingly important in a structure
+where an individual is responsible to one manager for a certain part of the business
+and to one or more other managers for other aspects of the business. This form of
+organisational structure is commonly referred to as a ‘matrix’ and was used by
+Barings. We make no criticism of the matrix style of management and, indeed, would
+observe that many institutions successfully operate such a matrix.
+
+Nonetheless, there are some specific lessons to be learnt from the Barings collapse for
+organisations which operate a form of matrix structure. First, in a structure which has
+responsibility for products on a global basis and responsibility for operations on a local
+basis, the integrity of the controls over the activities of the local office must not be
+compromised. This means that the management of the local office must have a clear
+understanding of the business that is being conducted within the sphere of their
+geographical responsibility, notwithstanding reporting lines which are established
+along product lines. While local management may not be involved in day-to-day
+business decisions, it should have the authority to act to ensure that standards of
+control prescribed by the organisation are adhered to. Secondly, activities which are
+out of the mainstream may not find a natural home in the organisational structure and
+the risks of such activities being unmanaged and unsupervised is thus increased
+substantially. Close attention must therefore be given to ensuring a proper level of
+management control is exerted over such activities. Thirdly, because of the
+distribution of accountabilities and responsibilities in a matrix style organisation
+which involves dual reporting lines, effective communication between senior
+managers is essential.
+
+When an institution is making significant changes to its organisational structure, as in
+the case of Barings during the two years prior to the collapse, the risk of there being a
+lack of accountability for parts of the business or ambiguities in reporting
+responsibilities is substantially increased, particularly when the reorganisation
+involves bringing together business units having very different characteristics and
+management cultures. It is therefore important when an institution is moving from
+one structure to another, that senior management ensure lines of responsibility are
+clear and that there is independent monitoring of internal controls at each stage of
+transition.
+
+253
+===== page 264 (OCR) =====
+14.17
+
+14.18
+
+14.19
+
+14.20
+
+14.21
+
+14, Lessons arising from the collapse
+
+Clear segregation of duties is fundamental to any effective control system
+
+Perhaps the clearest lesson that emerges from the Barings collapse is that institutions
+must recognise the dangers of not segregating responsibility for ‘front office’ and ‘back
+office’ functions. Clear segregation of duties is a fundamental principle of internal
+control in all businesses and has long been recognised as the first line of protection
+against the risk of fraudulent or unauthorised activities. In the exceptional case of
+segregation of duties not being feasible due, for example, to the small size of the
+operation, controls must be established such that they compensate for the increased
+risks this brings, including close and regular scrutiny by internal audit. Management
+should also be wary of situations where it is apparent that only one individual is able
+to field all the key questions about a particular activity.
+
+The term ‘back office’ typically covers trade entry, settlements and reconciliations. By
+necessity, it is often the case that ‘back office’ personnel work closely with traders on a
+day by day basis. However, this close and necessary working relationship must not
+develop to the point where the ‘back office’ becomes subordinate to the traders, as it
+appears happened in BFS. Institutions should have documented procedures and
+controls covering all aspects of transaction processing, accounting and reporting.
+Personnel who are asked to deviate from these should question why, and if they are
+dissatisfied with the answer given should be encouraged to report the matter
+immediately to senior management.
+
+Relevant internal controls, including independent risk management, have to be
+established for all business activities
+
+A breakdown in, or absence of, internal controls at a basic and fundamental level
+enabled Leeson to conduct unauthorised activities without detection. Each institution
+must determine for itself the controls most relevant and applicable to its business.
+However, we draw attention to aspects of control which the collapse of Barings
+confirm are of crucial importance.
+
+A significant lesson concerns the failure of Barings London adequately to establish and
+verify the purpose of various large payments to BFS before they were processed. A
+basic principle of prudent management is the maintenance of robust systems of
+verification and reconciliation in the settlements function, irrespective of whether the
+payments are to group companies or third parties.
+
+A particular concern in the case of Barings was that the funding from London to
+Singapore, much of which purported to be on behalf of clients and which therefore
+apparently generated client credit exposure, was not subject to the same rigour of
+checks and verification as if the payments had been drawdowns ona standard loan
+arrangement. All institutions should ensure that they have controls to identify the
+points at which a credit exposure may arise and to ensure that the exposure has been
+properly approved before payment is made. The sum of individual client loans should
+be reconciled to the total client loans shown in the balance sheet on a regular basis.
+Institutions which have acquired or developed securities businesses should take
+particular care to ensure that they have adequate controls over credit risk, an area
+which was weak in Barings.
+
+254
+===== page 265 (OCR) =====
+14.22
+
+14.23
+
+14.24
+
+14.25
+
+14.26
+
+14.27
+
+14. Lessons arising from the collapse
+
+A related matter concerns the co-mingling of house and client monies in payments
+made for margin. Institutions should distinguish between payments made on behalf
+of the house and those on behalf of clients: whenever possible before payment, but,
+failing that, as soon thereafter as possible, so that the necessary checks can be
+performed and the correct accounting entries raised.
+
+A number of industry studies have strongly advocated the establishment within a
+financial institution of an independent risk management function overseeing all
+activities, including trading activities, and covering all aspects of risk. We support this
+view.
+
+A primary objective of the risk management function is to ensure that limits are set for
+each business. These limits should reflect the risks being run and the level of risk that
+management is willing to take. The function also should serve as an independent
+check to ensure that traders operate within their limits; that exceptions are reported
+and actioned promptly; that sensitivity to changes in the market and their impact on
+the value of the position are assessed and reported; and should ensure that profits and
+losses are regularly recomputed and reconciled to the accounting records and, if
+necessary, the records maintained by the traders.
+
+Unlike the situation at Barings, where Group Treasury and Risk focused on market
+and credit risk, an independent risk management function should oversee all types of
+risk. These other risks include: liquidity risk, concentration risk, operational risk, legal
+or documentation risk and reputational risk. Senior management in particular should
+be concerned about the risk of its institution attracting an adverse reputation and the
+impact of that on its business.
+
+For the ‘switching’ activity, Barings only considered outright market risk (i.e. net long
+or short positions), reflected in the close of day market risk limit of zero and a small
+intra-day market risk limit. They did not establish gross position limits for each side of
+the ‘switching’ positions. Furthermore, an arbitrage business such as ‘switching’
+attracts basis risk between two different markets (i.e. price movements are not one
+hundred percent positively correlated) and also exposes the institution to the
+settlement characteristics of these different markets, creating liquidity and funding
+risk. The events at Barings show the need for institutions to consider setting gross
+limits in respect of their arbitrage activities. Institutions should also consider
+allocating funding limits amongst its activities, relating them to the various risk limits.
+
+Barings erroneously concluded that BFS’s activities were low risk. Higher risk
+activities not only necessitate stronger and more extensive internal controls but also
+provide opportunities for higher remuneration levels for employees engaged in, or
+managing, them. We do not consider it is for us to suggest to institutions how they
+should reward their management and employees and, if there is a bonus element in
+the remuneration arrangements, how the bonus should be calculated, shared and paid.
+However, we would note that the opportunity to earn significant bonus based on
+revenue or profit, in relation to base salary, emphasises the need for vigilance in the
+design of the systems of internal controls.
+
+255
+===== page 266 (OCR) =====
+14.28
+
+14.29
+
+14.30
+
+14.31
+
+14, Lessons arising from the collapse
+
+Top management and the Audit Committee have to ensure that significant
+weaknesses, identified to them by internal audit or otherwise, are resolved quickly
+
+A few months prior to the collapse, Barings established a group internal audit
+function. Prior to that the internal audit functions in the bank and in the securities
+business were separate and there was no effective communication between them.
+
+For institutions engaged in a variety of activities we consider that the internal audit
+function should be established or overseen at group level. This would facilitate critical
+issues or weaknesses being communicated to top management on a timely basis and
+enable the head of internal audit to plan or review the allocation of resources across
+the entire group. The greater the size, risk, complexity or geographical spread of the
+business, the greater the need for experienced internal auditors with strong technical
+abilities and expertise in the relevant market sectors.
+
+Internal audit should coordinate its activities with the external auditors and
+communicate key findings to them. The head of internal audit should have
+unrestricted access to the Chief Executive Officer, Chairman and the Chairman of the
+Audit Committee, irrespective of the person to whom he or she reports. Internal audit
+should be a core part of an institution’s control systems and we think it essential that it
+is accorded a status in the organisation which it often lacks. One of the responsibilities
+of the Audit Committee should be to satisfy itself on the effectiveness of the internal
+audit function.
+
+By the time of the collapse, neither senior management nor internal audit had followed
+up to ensure the implementation of the management actions as agreed following the
+recommendations in the October 1994 internal audit report on BFS. In preparing
+internal audit reports, major control weaknesses should be highlighted, and a
+management action plan to remedy the weaknesses should be agreed with a timetable.
+It is the responsibility of management to implement internal audit recommendations
+and, when major issues arise, to ensure they are remedied expeditiously. In the case of
+significant weaknesses, internal audit should plan return visits within a short period of
+the completion of the audit to ensure corrective action has been taken. Failure of
+management to implement recommendations within a timeframe agreed with internal
+audit should be reported to the Audit Committee.
+
+256
+===== page 267 (OCR) =====
+14.32
+
+14,33
+
+14.34
+
+14.35
+
+14.36
+
+14. Lessons arising from the collapse
+
+LESSONS FOR THE BANK OF ENGLAND
+
+Introduction
+
+The Bank is responsible for the consolidated supervision of all major UK banking
+groups. The Bank has no responsibility for the direct supervision of companies within
+banking groups which are not authorised by it (even where it is the consolidated
+supervisor of such groups). Such powers as it has in respect of such companies are
+exercisable only to the extent that such companies may adversely affect the interests of
+depositors with the bank itself.
+
+The matter with which we are primarily concerned in this section is how the Bank’s
+existing arrangements for the supervision of groups, such as Barings, with substantial
+operations outside the banking entity, should be improved.
+
+Understanding the business and associated risks
+
+In its conduct of consolidated supervision of banking groups the Bank has hitherto
+concentrated on collecting data from such groups concerning their consolidated capital
+adequacy and consolidated large exposures. We understand that this approach is
+followed by many regulators abroad and is currently regarded as good practice. We
+believe the collection and monitoring of this information is important and should
+continue to form an important part of the Bank's consolidated supervision.
+
+However, we recommend that the Bank should go further than this. We believe the
+Bank should explore ways of increasing its understanding of the non-banking businesses
+(particularly financial services businesses) undertaken by those banking groups for
+which it is responsible for consolidated supervision, and how those businesses
+interrelate to one another and to such groups’ banking businesses. It should also seek to
+obtain a more comprehensive understanding of how the risks in those businesses are
+controlled by the management of the group. By doing this the Bank will be better able to
+determine which companies within those groups, or which activities of such companies,
+are so significant that problems with respect to them might reasonably be expected to
+pose difficulties for the bank. In doing this the Bank should ensure that it defines clearly
+its relationship with other regulators, since their responsibilities for the regulation of the
+relevant entities within a group are unchanged. However, it should also co-ordinate
+effectively with them, possibly including assembling joint teams of supervisors with
+other regulators in appropriate cases.
+
+We urge the Bank to prepare internal guidelines to assist its staff in identifying those
+parts or activities of a banking group which are capable of posing material risks to the
+bank concerned and to advise them of the steps which they should take to assess and
+monitor, and to ensure that safeguards are in place to protect depositors against, such
+risks. We understand that the Bank has been progressively setting up regular bilateral
+meetings with the management of significant overseas, and non-banking UK based,
+businesses for some time. Such meetings should be formally incorporated as a
+requirement in management guidelines and should include questioning, inter alia, the
+sources of profitability, sources of funding and control systems within relevant parts of
+the group. Where a banking group has substantial operations overseas this should result
+in an increased dialogue between the Bank and the relevant local regulator regarding
+such operations.
+
+257
+===== page 268 (OCR) =====
+14.37
+
+14.38
+
+14.39
+
+14.40
+
+14.41
+
+14.42
+
+14. Lessons arising from the collapse
+
+The Bank should ensure that it understands the key elements of the management and
+control structures of those banking groups where it is responsible for consolidated
+supervision. Where the Bank has confidence in the management of an institution its
+practice has been to discuss organisational issues at regular prudential meetings. In
+some instances, it has received details of changes to management responsibilities but, as
+with Barings, this has not always been the case. As previously stated, the potential for
+confusion as to management responsibilities is greatest during the course of a
+reorganisation. The Bank should receive prior notice of a significant reorganisation
+within, and of significant new operations being commenced by, a banking group,
+together with relevant reporting responsibilities. What is significant for one institution
+may not be for another and we have, accordingly, requested the Bank to develop
+proposals to BoBS regarding the most practical way in which our recommendation can
+be implemented.
+
+The information currently received by the Bank goes some way in assisting the Bank in
+the discharge of its supervisory responsibilities. However we think that, to enable the
+Bank to improve its understanding of the businesses of the institutions it supervises
+and to ask relevant questions of management, the scope of the returns currently
+submitted should be extended to include more information about the businesses of the
+groups as a whole. For example, this might include details of profitability by product
+line. The Bank should review the existing content of returns with this objective in
+mind.
+
+We are concerned that senior management of institutions may not always be aware of
+the standards of accuracy being applied in the preparation of returns to the Bank. The
+monitoring of these returns forms a central part of the Bank’s supervisory approach and
+therefore it is of fundamental importance that they are accurate in all material aspects.
+We believe that senior management should more openly acknowledge their
+responsibility for the accuracy of the returns and that a senior director previously
+notified to the Bank under Section 36(1) of the Act should be nominated by the
+institution to sign the most important returns - the BSD 1 and the LE - on behalf of the
+board of the institution. We think this will emphasise to management the need to ensure
+high standards within the institution. The nominated director should meet the Bank at
+least once each year (probably as part of a prudential meeting) to discuss the accuracy
+and timely completion of returns.
+
+Solo consolidation
+
+We have described in Section 12 the meaning of solo consolidation. Because of the
+failure of controls in Barings, following the solo consolidation of BSL with BB&Co, funds
+which as a matter of law constituted loans by BB&Co to BSL were passed to BFS without
+
+We understand that solo consolidation was originally intended to facilitate the utilisation
+of special purpose financing vehicles by banks.
+
+The solo consolidation of a bank and a substantial UK securities company poses a
+number of difficult issues with regard to the division of supervisory responsibilities
+between the Bank and the SFA, in particular because the bank may incur exposures to its
+securities subsidiary without limit, and therefore the Bank places increased reliance on
+the regulation by the SFA of that subsidiary. We consider that solo consolidation of any
+
+258
