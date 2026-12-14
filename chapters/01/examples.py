@@ -196,10 +196,11 @@ def ex8():
     print("フロントと相手の確認書:")
     for row in reconcile(front, confirm):
         print("  ", row)
-    right = T["T3"]["notional"] - T["T4"]["notional"]
-    wrong = T["T3"]["notional"] + T["T4"]["notional"]
-    print(f"為替の差し引き: 正しい記録ではドル買い {right:,}、取り違えた記録ではドル買い {wrong:,}")
-    print(f"ドルが 1% 動いたときの変化: 正しい記録 {right * 0.01:.1f}、取り違えた記録 {wrong * 0.01:.1f}")
+    def net(rec):
+        return sum(n if side == "ドル買い" else -n for side, n in rec.values() if side.startswith("ドル"))
+    right, wrong = net(confirm), net(front)
+    print(f"為替の差し引き: 確認書どおり（X1 を含む） ドル買い {right:,}、フロントの記録 ドル買い {wrong:,}、ずれ {wrong - right:,}")
+    print(f"ドルが 1% 動いたときの変化: 確認書どおり {right * 0.01:.1f}、フロントの記録 {wrong * 0.01:.1f}")
 
 
 # ---------------------------------------------------------------- 9
