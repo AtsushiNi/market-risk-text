@@ -1,0 +1,498 @@
+# Gregory, The xVA Challenge, 4th ed. (Wiley, 2020) — 目次（全文）
+# 出典: https://media.wiley.com/product_data/excerpt/75/11195089/1119508975-8.pdf （出版社公開のPDF）。取得 2026-12-12
+# 注: PDFから機械的に抽出したため、ところどころ2行が1行につながっている
+
+Contents Contents
+List of Spreadsheets xix
+List of Appendices xxi
+Acknowledgements xxiii
+About the Author xxv
+Section 1 Basics
+1 Introduction 3
+2 Derivatives 5
+2.1 Introduction 5
+2.2 The Derivatives Market 6
+2.2.1 Exchange-traded and OTC Derivatives 6
+2.2.2 Clearing 8
+2.2.3 MarketOverview 9
+2.2.4 MarketParticipants and Collateralisation 11
+2.2.5 Banks and End Users 2.2.6 ISDADocumentation 16
+2.2.7 CreditDerivatives 17
+2.2.8 Financial Weapons of Mass Destruction 2.2.9 TheLehman Brothers Bankruptcy 19
+2.3 DerivativeRisks 20
+2.3.1 MarketRisk 21
+2.3.2 CreditRisk 21
+2.3.3 Operational and Legal Risk 2.3.4 LiquidityRisk 22
+COPYRIGHTED MATERIAL14
+18
+22
+2.3.5 Integration ofRisk Types 23
+2.3.6 CounterpartyRisk 23
+2.4 Systemic Risk ofDerivatives 24
+2.4.1 Overview 24
+2.4.2 SpecialPurpose Vehicles 24
+2.4.3 DerivativesProductCompanies 25
+2.4.4 Monolinesand CDPCs 26
+2.5 The Global Financial Crisis and Central Clearing ofOTC Derivatives 28
+2.5.1 OTCDerivativesand theCrisis 28
+2.5.2 OTCDerivativesClearing 29
+viii Contents
+2.5.3 CCPsin theGlobal Financial Crisis 31
+2.5.4 The ClearingMandate 32
+2.5.5 Bilateral Margin Requirements 33
+2.5.6 CCPsin Context 34
+2.6 DerivativesRisk Modelling 36
+2.6.1 Value-at-risk 36
+2.6.2 Models 38
+2.6.3 Correlationand Dependency 39
+3 Counterparty Risk and Beyond 41
+3.1 CounterpartyRisk 41
+3.1.1 CounterpartyRisk Versus LendingRisk 41
+3.1.2 Settlement,Pre-settlement,and Margin Period ofRisk 42
+3.1.3 MitigatingCounterpartyRisk 45
+3.1.4 ProductType 46
+3.1.5 CreditLimits 48
+3.1.6 CreditValue Adjustment 50
+3.1.7 WhatDoes CVARepresent? 51
+3.1.8 HedgingCounterparty Risk and the CVADesk 52
+3.2 Beyond CounterpartyRisk 54
+3.2.1 Overview 54
+3.2.2 Economic Costsof aDerivative 54
+3.2.3 xVATerms 55
+3.3 Componentsof xVA 57
+3.3.1 Overview 57
+3.3.2 Valuation and Mark-to-market 57
+3.3.3 Replacement Costand CreditExposure 58
+3.3.4 DefaultProbability, CreditMigration, and CreditSpreads 59
+3.3.5 Recovery and Loss GivenDefault 60
+3.3.6 Funding, Collateral, and Capital Costs 61
+4 Regulation 63
+4.1 Regulation and theGlobal Financial Crisis 63
+4.2 Capital Requirements 64
+4.2.1 Overview 64
+4.2.2 Capital Ratios 65
+4.2.3 Risk Type 67
+4.2.4 Market Risk Capital 68
+4.2.5 CVACapital 69
+4.2.6 CCRCapital 70
+4.2.7 Leverage Ratio 70
+4.2.8 Capital Floors 71
+4.2.9 Large Exposure Framework 72
+4.2.10 Bank Stress Tests 73
+4.2.11 PrudentValuation 73
+4.3 Liquidity 73
+4.3.1 Overview 73
+Contents ix
+4.3.2 High-qualityLiquid Assets 74
+4.3.3 LiquidityCoverage Ratio 75
+4.3.4 NetStableFunding Ratio 76
+4.4 Clearing and Margining 77
+4.4.1 Central Clearing 77
+4.4.2 Bilateral Margin Requirements 81
+4.4.3 Exemptions 82
+4.4.4 CCPCapital Requirements 84
+5 What is xVA? 85
+5.1 Overview 85
+5.2 Analysis ofxVA 86
+5.2.1 Definition 86
+5.2.2 Components 86
+5.2.3 WhyValuation Adjustments? 87
+5.2.4 Mark-to-marketand xVAas a Cost(and Benefit) 88
+5.2.5 xVAs byTransaction Type 90
+5.2.6 Overlaps and PortfolioEffects 91
+5.2.7 CVAis theLeast Real Valuation Adjustment 92
+5.3 Valuation 93
+5.3.1 Priceand Value 93
+5.3.2 xVAMarkets 94
+5.3.3 AccountingStandards 95
+5.3.4 AccountingTrends 98
+5.3.5 Totem 99
+5.3.6 Contractual Terms and Value 100
+5.4 Pricing 100
+5.4.1 Realityor CreatingtheRight Incentive? 100
+5.4.2 Approach for Capital 101
+5.4.3 Approach to Regulatory Ratios 102
+5.4.4 Lack ofArbitrage 104
+5.4.5 Entryand Exit Pricing 105
+5.4.6 xVAQuantification 106
+5.4.7 SpecialCases 106
+Section 2 Risk Mitigation
+6 Netting, Close-Out, and Related Aspects 111
+6.1 Overview 111
+6.2 Cash Flow Netting 112
+6.2.1 PaymentNetting 112
+6.2.2 CurrencyNettingand CLS 113
+6.2.3 ClearingRings 114
+6.2.4 PortfolioCompression 115
+6.2.5 CompressionAlgorithm 118
+6.2.6 Benefitsof Cashflow Netting 120
+x Contents
+6.3 Value Netting 121
+6.3.1 Overview 121
+6.3.2 Close-outNetting 121
+6.3.3 PaymentUnder Close-out 122
+6.3.4 Close-outand xVA 124
+6.3.5 ISDADefinitions 125
+6.3.6 Set-off 129
+6.4 The Impact ofNetting 130
+6.4.1 Risk Reduction 130
+6.4.2 The Impact ofNetting 131
+6.4.3 Multilateral Nettingand Bifurcation 132
+6.4.4 NettingImpact on Other Creditors 135
+7 Margin (Collateral) and Settlement 137
+7.1 Termination and Reset Features 137
+7.1.1 Break Clauses 137
+7.1.2 Resettable Transactions 140
+7.2 Basics ofMargin/Collateral 141
+7.2.1 Terminology 141
+7.2.2 Rationale 142
+7.2.3 Variation Margin and Initial Margin 144
+7.2.4 MethodofTransfer and Remuneration 145
+7.2.5 Rehypothecation and Segregation 147
+7.2.6 Settleto Market 150
+7.2.7 Valuation Agent, Disputes, and Reconciliations 151
+7.3 Margin Terms 152
+7.3.1 The CreditSupportAnnex 152
+7.3.2 Types of CSA 153
+7.3.3 Margin Call Frequency 154
+7.3.4 Threshold, Initial Margin, and theMinimum Transfer
+Amount 155
+7.3.5 Margin Types and Haircuts 7.3.6 CreditSupportAmount Calculations 161
+7.3.7 Impact ofMargin on Exposure 157
+163
+7.3.8 Traditional Margin Practicesin Bilateral and Centrally-cleared
+Markets 165
+7.4 Bilateral Margin Requirements 166
+7.4.1 General Requirements 166
+7.4.2 Phase-inand Coverage 168
+7.4.3 Initial Margin and Haircut Calculations 169
+7.4.4 Eligible Assets and Haircuts 171
+7.4.5 Implementationand Impact of theRequirements 172
+7.5 Impact ofMargin 173
+7.5.1 Impact on OtherCreditors 173
+7.5.2 Market Risk and Margin Period ofRisk 174
+7.5.3 Liquidity, FX, and Wrong-way Risks 178
+7.5.4 Legal and Operational Risks 179
+Contents xi
+7.6 Margin and Funding 180
+7.6.1 Overview 180
+7.6.2 Margin and FundingLiquidity Risk 181
+8 Central Clearing 185
+8.1 Evolution ofCentral Clearing 185
+8.1.1 Exchange Trading 185
+8.1.2 Evolution ofCompleteClearing 186
+8.1.3 Whatis aCCP? 187
+8.2 Mechanics of Central Clearing 189
+8.2.1 Landscape 189
+8.2.2 Novation 191
+8.2.3 MultilateralOffsetand Compression 192
+8.2.4 Margin and DefaultFunds 194
+8.2.5 ClearingRelationships 195
+8.3 CCP Risk Management 197
+8.3.1 Overviewand Membership Requirements 197
+8.3.2 Margin 198
+8.3.3 DefaultScenarios and Margin Period ofRisk 199
+8.3.4 TheLoss Waterfall 202
+8.3.5 ComparingBilateral and Central Clearing 204
+8.4 Initial Margin and DefaultFunds 205
+8.4.1 Coverage of Initial Margin and DefaultFunds 205
+8.4.2 DefaultFund Versus Initial Margin 206
+8.4.3 DefaultFund Coverage 207
+8.5 Impact of Central Clearing 209
+8.5.1 Advantages and Disadvantages of Central Clearing 209
+8.5.2 WillMandatory ClearingKill CreditValue Adjustment? 210
+9 Initial Margin Methodologies 213
+9.1 Role of Initial Margin 213
+9.1.1 Purpose 213
+9.1.2 Margin Period ofRisk 215
+9.1.3 Coverage: Quantitative and Qualitative 217
+9.1.4 Haircuts 218
+9.1.5 Linkage to CreditQuality 218
+9.1.6 Cross-margining 220
+9.2 Initial Margin Approaches 222
+9.2.1 SimpleApproaches 222
+9.2.2 SPAN® 223
+9.2.3 Value-at-riskand Expected Shortfall 227
+9.3 Historical Simulation 229
+9.3.1 Overview 229
+9.3.2 Look-back Period 230
+9.3.3 Relativeand Absolute Returns 231
+9.3.4 VolatilityScaling 233
+9.3.5 Procyclicality 234
+xii Contents
+10 9.3.6 CurrentCCPMethodologies 239
+9.3.7 Computational Considerations 241
+9.4 Bilateral Margin and SIMM 242
+9.4.1 Overview 242
+9.4.2 Standard Schedules 244
+9.4.3 Variance-covariance Approaches 245
+9.4.4 The ISDASIMM 249
+9.4.5 Implementationof Bilateral Margin Requirements 252
+The Impact and Risk of Clearing and Margining 255
+10.1 Risks of Central Clearing 256
+10.1.1 Historical CCPProblems 256
+10.1.2 The 1987 Stock MarketCrash 258
+10.1.3 The 2018 Nasdaq Case 259
+10.1.4 Risks Faced byCCPs 260
+10.1.5 Risks Caused byCCPs 261
+10.2 Analysis ofa CCPLoss Structure 262
+10.2.1 Reviewof theLoss Waterfall 262
+10.2.2 Impact ofDefaultFund Exposure 264
+10.2.3 The Prisoner’s Dilemmaand AIPs 265
+10.2.4 Other Loss Allocation Methods 267
+10.3 Impact ofMargin 271
+10.3.1 Background and Historical Examples 271
+10.3.2 Variation Margin 273
+10.3.3 Initial Margin 275
+10.3.4 Costand xVA 276
+10.3.5 Seniority 277
+10.3.6 Bilateral and ClearedMarkets 277
+Section 3 Building Blocks
+11 Future Value and Exposure 283
+11.1 CreditExposure 283
+11.1.1 Positiveand NegativeExposure 283
+11.1.2 Definitionof Value 284
+11.1.3 Currentand PotentialFuture Exposure 285
+11.1.4 Natureof Exposure 286
+11.1.5 Metrics 288
+11.2 Driversof Exposure 292
+11.2.1 FutureUncertainty 292
+11.2.2 Cash Flow Frequency 293
+11.2.3 CurveShape 294
+11.2.4 Moneyness 297
+11.2.5 Combination ofProfiles 298
+11.2.6 Optionality 299
+11.2.7 CreditDerivatives 300
+Contents xiii
+11.3 Aggregation, PortfolioEffects,and theImpact of Collateralisation 302
+11.3.1 TheImpact of Aggregation on Exposure 302
+11.3.2 Off-marketPortfolios 304
+11.3.3 Impactof Margin 305
+11.4 Funding, Rehypothecation, and Segregation 308
+11.4.1 FundingCosts and Benefits 308
+11.4.2 DifferencesBetweenFunding and CreditExposure 309
+11.4.3 Impactof Segregation and Rehypothecation 310
+11.4.4 Impactof Margin on Exposure and Funding 312
+12 Credit Spreads, Default Probabilities, and LGDs 315
+12.1 Default Probability 315
+12.1.1 Real World and Risk Neutral 315
+12.1.2 CVAand Risk-neutral DefaultProbabilities 316
+12.1.3 DefiningRisk-neutral Default Probabilities 319
+12.1.4 Loss GivenDefault 321
+12.2 CreditCurve Mapping 323
+12.2.1 Overview 323
+12.2.2 TheCDS Market 324
+12.2.3 Loss GivenDefault 326
+12.2.4 General Approach 327
+12.3 Generic Curve Construction 330
+12.3.1 General Approach 330
+12.3.2 Intersection(Bucketing)Approach 332
+12.3.3 Cross-sectionMethodology 334
+12.3.4 CurveShape, Interpolation,and Indices 336
+12.3.5 Third-partyProviders 337
+12.3.6 Hedging 338
+13 Regulatory Methodologies 339
+13.1 Overview 339
+13.2 CreditRisk (DefaultRisk) Capital 341
+13.2.1 Standardised Approach 341
+13.2.2 Internal Ratings-based Approach 342
+13.2.3 Guarantees 343
+13.3 CVA(Market Risk) Capital 343
+13.3.1 TheCVACapital Charge 343
+13.3.2 Standardised CVARisk Capital Charge 344
+13.3.3 BA-CVA 345
+13.3.4 Advanced CVACapital Risk Charge 348
+13.3.5 SA-CVA 351
+13.3.6 CapitalRelief and EU Exemptions 355
+13.4 Exposure Calculation Methodologies 356
+13.4.1 Exposure at Default 356
+13.4.2 CurrentExposure Method 358
+13.4.3 Standardised Approach forCounterpartyCreditRisk 361
+13.4.4 Broader Impact ofSA-CCR 366
+xiv Contents
+13.4.5 The Internal ModelMethod 367
+13.4.6 The Leverage Ratio 372
+13.4.7 Wrong-way Risk 373
+13.5 Examples 374
+13.5.1 Comparison of EAD Methods 374
+13.5.2 Comparison of Capital Charges 377
+13.5.3 Impact ofHedges 379
+13.6 Central CounterpartyCapital Requirements 384
+13.6.1 Background 384
+13.6.2 Trade Exposure 385
+13.6.3 DefaultFund Exposure 385
+13.6.4 ClientClearing 386
+14 Funding, Margin, and Capital Costs 389
+14.1 Bank Financing 389
+14.2 Capital 391
+14.2.1 MinimumCapital Ratios and Capital Costs 391
+14.2.2 Leverage Ratio 393
+14.2.3 Costof Capital 394
+14.3 Funding 394
+14.3.1 Overview 394
+14.3.2 Costof Funding 398
+14.3.3 The Risk-freeRate,IBOR, and OIS 400
+14.3.4 IBOR Transition 402
+14.3.5 FundingSpreads 403
+14.3.6 NSFRand LCR 406
+14.3.7 Accounting 406
+15 Quantifying Exposure 409
+15.1 MethodsforQuantifying Exposure 409
+15.1.1 Overview 409
+15.1.2 Parametric Approaches 410
+15.1.3 Semianalytical Methods 411
+15.1.4 MonteCarlo Simulation 414
+15.2 Exposure Allocation 414
+15.2.1 Overview 414
+15.2.2 Incrementaland Marginal Exposure 414
+15.2.3 Impact ofDependency 417
+15.3 MonteCarlo Methodology 419
+15.3.1 Basic Framework 419
+15.3.2 Revaluation, Cash Flow Bucketing, and Scaling 421
+15.3.3 Risk-neutral or Physical Measure 423
+15.3.4 Aggregation Level 429
+15.4 Choiceof Models 430
+15.4.1 Overview 430
+15.4.2 InterestRates 432
+15.4.3 Foreign Exchange 435
+Contents xv
+15.4.4 OtherAsset Classes 437
+15.4.5 Correlations,Proxies, and Extrapolation 437
+15.5 Modelling Margin (Collateral) 439
+15.5.1 Overview 439
+15.5.2 Margin Period ofRisk 441
+15.5.3 ModellingApproach 442
+15.5.4 Initial Margin 445
+15.6 Examples 448
+15.6.1 InterestRate Swap Example 448
+15.6.2 Trade-levelExposures 450
+15.6.3 PortfolioExposures 452
+15.6.4 NotionalResets 456
+15.6.5 Impactof Variation Margin 457
+15.6.6 Impactof Initial Margin 460
+Section 4 The xVAs
+16 The Starting Point and Discounting 465
+16.1 The Starting Point 465
+16.1.1 Basic Valuation 465
+16.1.2 PerfectCollateralisation 466
+16.1.3 Collateral or OIS Discounting 467
+16.2 ColVAand Discounting 469
+16.2.1 DefinitionofColVA 469
+16.2.2 Asymmetry 470
+16.2.3 Cheapest-to-deliverOptionality 473
+16.2.4 Non-cash Margin 478
+16.2.5 TheEnd ofColVA 479
+16.3 Beyond PerfectCollateralisation –xVA 480
+16.3.1 Overview 480
+16.3.2 DefinitionofxVA Terms 482
+17 CVA 485
+17.1 Overview 485
+17.2 CreditValue Adjustment 486
+17.2.1 CVACompared to Traditional CreditPricing 486
+17.2.2 Directand Path-wiseCVAFormulas 487
+17.2.3 CVAas aSpread 492
+17.2.4 SpecialCases 493
+17.2.5 CreditSpread Effects 493
+17.2.6 Loss GivenDefault 495
+17.3 Debt Value Adjustment 498
+17.3.1 AccountingBackground 498
+17.3.2 DVA, Price,and Value 499
+xvi Contents
+17.3.3 Bilateral CVAFormula 500
+17.3.4 Close-outand DefaultCorrelation 502
+17.3.5 The Use ofDVA 503
+17.4 CVAAllocation 506
+17.4.1 IncrementalCVA 506
+17.4.2 Marginal CVA 509
+17.5 Impact ofMargin 510
+17.5.1 Overview 510
+17.5.2 Example 511
+17.5.3 Initial Margin 512
+17.5.4 CVAtoCCPs 513
+17.6 Wrong-way Risk 514
+17.6.1 Overview 514
+17.6.2 Quantification ofWWRin CVA 516
+17.6.3 Wrong-way Risk Models 518
+17.6.4 Jump Approaches 522
+17.6.5 CreditDerivatives 524
+17.6.6 Collateralisation and WWR 525
+17.6.7 Central Clearingand WWR 526
+18 FVA 529
+18.1 Overview 529
+18.2 FVAand Discounting 530
+18.2.1 Market Practice 530
+18.2.2 Sourceof FundingCosts and Benefits 531
+18.2.3 Definitionof FVA 534
+18.2.4 Symmetric FVAFormula 535
+18.2.5 CVA/DVA/FVA Framework 539
+18.2.6 The FVADebate 546
+18.2.7 FundingCosts and FVA Accounting 548
+18.3 Asymmetric FVA 551
+18.3.1 Overview 551
+18.3.2 Asymmetric FVA 552
+18.3.3 FVAAllocation 555
+18.3.4 NSFRInvariance 558
+18.3.5 FundingStrategies 560
+18.3.6 LCRCosts 561
+18.3.7 Fundingand Wrong-way Risk 563
+19 KVA 565
+19.1 Overview 565
+19.2 Capital Value Adjustment(KVA) 566
+19.2.1 Return on Capital 566
+19.2.2 KVAFormula 567
+19.2.3 Capital Profiles 568
+Contents xvii
+19.2.4 KVAExample 572
+19.2.5 ImplementationofKVA 573
+19.2.6 TheLeverage Ratio 575
+19.3 Management ofKVA 577
+19.3.1 CurrentTreatmentofKVAbyBanks 577
+19.3.2 Optimal KVAManagement 580
+19.3.3 Discounting 585
+19.3.4 KVAAccounting 585
+19.4 KVAOverlaps 587
+19.4.1 CVAand KVA 587
+19.4.2 FVAand KVA 589
+20 MVA 591
+20.1 Overview 591
+20.2 Initial Margin Funding Costs 594
+20.2.1 Introduction 594
+20.2.2 MVAFormula 594
+20.2.3 EIM Term 595
+20.2.4 ComputationChallenges 599
+20.2.5 Pricingand MVAExample 600
+20.3 MVA 602
+20.3.1 ANeedto Charge MVA? 602
+20.3.2 AccountingMVA 603
+20.3.3 ContingentMVA 603
+20.3.4 CCPBasis 604
+20.4 Link toKVA 606
+20.4.1 Overview 606
+20.4.2 Example 607
+21 Actively Managing xVA and the Role of an xVA Desk 609
+21.1 The Role of an xVADesk 609
+21.1.1 Motivation 609
+21.1.2 Charging Structureand Coverage 611
+21.1.3 TimeDecay 614
+21.1.4 ProfitCentreor Utility? 615
+21.1.5 Pricing 617
+21.2 Hedging 619
+21.2.1 Overview 619
+21.2.2 Sensitivities 621
+21.2.3 Gamma, Cross-gamma, Tail Risk, and Rebalancing 625
+21.2.4 MarketPractice 627
+21.2.5 Jump toDefaultRisk 629
+21.2.6 BetaHedging 630
+21.2.7 Risk Limits and P&LExplain 631
+21.2.8 Examples 633
+21.2.9 Impacton Capital 634
+21.2.10 PushingxVAintoBase Value 638
+xviii Contents
+21.3 Operation of an xVADesk 638
+21.3.1 Interaction withaTreasury 638
+21.3.2 Capital 640
+21.3.3 Systems and Quantification 641
+21.3.4 xVAOptimisation 645
+Glossary 649
+References 653
+Index 667

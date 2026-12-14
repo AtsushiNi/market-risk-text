@@ -1,0 +1,415 @@
+# Gregory, The xVA Challenge, 5th ed. (Wiley, 2026) — 目次（全文）
+# 出典: https://catalogimages.wiley.com/images/db/pdf/9781394354450.toc.pdf （出版社公開のPDF）。取得 2026-12-12
+# 注: PDFから機械的に抽出したため、ところどころ2行が1行につながっている
+
+Contents Contents
+List of Spreadsheets xix
+List of Appendices xxi
+Acknowledgements xxiii
+About the Author xxv
+Part I Background
+1 Introduction 3
+2 Derivatives 5
+2.1 Introduction 5
+2.2 The Derivatives Market 7
+2.2.1 Exchange-Traded and OTC Derivatives 7
+2.2.2 Market Overview 9
+2.2.3 Market Topology 12
+2.2.4 ISDA Documentation 16
+2.2.5 Financial Weapons of Mass Destruction 2.3 Derivative Risks 19
+2.3.1 Market Risk 20
+2.3.2 Credit Risk 20
+2.3.3 Operational and Legal Risk 2.3.4 Liquidity Risk 21
+2.3.5 Counterparty Risk 22
+2.3.6 Systemic Risk 22
+2.4 Central Clearing 24
+2.4.1 OTC Derivatives and the GFC COPYRIGHTED MATERIAL17
+20
+24
+2.4.2 OTC Derivatives Clearing 25
+2.4.3 The GFC and the Clearing Mandate 26
+2.4.4 Bilateral Margin Requirements 28
+2.4.5 Impact on xVA 28
+2.5 Derivatives Risk Modelling 29
+2.5.1 Black–Scholes and Valuation 29
+2.5.2 Risk Management and Value-at-Risk 30
+2.5.3 The Problem with Models 32
+2.5.4 Correlation, Dependency and Causality 33
+x Contents
+3 Counterparty Risk and xVA 35
+3.1 Counterparty Risk 35
+3.1.1 Counterparty Risk Versus Lending Risk 36
+3.1.2 Settlement, Pre-settlement and the Margin Period of Risk 36
+3.1.3 Mitigating Counterparty Risk 40
+3.1.4 Impact for Banks 41
+3.1.5 Credit Limits 42
+3.1.6 Credit Valuation Adjustment 46
+3.2 Beyond Counterparty Risk 48
+3.2.1 Overview 48
+3.2.2 Economic Costs of a Derivative 48
+3.2.3 xVA Terms 50
+3.3 Components of xVA 51
+3.3.1 Valuation 51
+3.3.2 Credit Exposure 53
+3.3.3 Credit Spreads and Recovery 53
+3.3.4 Funding, Collateral and Capital Costs 55
+4 Regulation 57
+4.1 Capital Requirements 58
+4.1.1 Capital Ratios 58
+4.1.2 Market, Credit and Operational Risk 61
+4.1.3 CVA Capital 63
+4.1.4 Prudent Valuation 64
+4.2 Backstops and Complementary Measures 65
+4.2.1 Overview 65
+4.2.2 Leverage Ratio and Capital Floors 65
+4.2.3 Large Exposure Framework and Stress Tests 67
+4.3 Liquidity 68
+4.3.1 Overview 68
+4.3.2 High-Quality Liquid Assets 69
+4.3.3 Liquidity Coverage Ratio 70
+4.3.4 Net Stable Funding Ratio 71
+4.4 Clearing and Margining 74
+4.4.1 Overview 74
+4.4.2 Central Clearing 74
+4.4.3 Bilateral Margin Requirements 76
+4.4.4 Exemptions 78
+4.4.5 Link to Capital Requirements 79
+5 What Is xVA? 81
+5.1 Overview 81
+5.2 Anatomy of xVA 82
+5.2.1 Definition 82
+5.2.2 Components 83
+5.2.3 The Price (and Value) Is Right 85
+5.2.4 xVAs by Transaction Type 87
+Contents xi
+5.2.5 Overlaps and Portfolio Effects 89
+5.2.6 CVA Is Special 90
+5.3 Valuation 91
+5.3.1 Price and Value 91
+5.3.2 Contractual Terms and Value 92
+5.3.3 Accounting Standards 93
+5.3.4 Implication of Exit Price 96
+5.3.5 Totem 98
+5.4 Pricing 100
+5.4.1 Purpose of xVA Pricing 100
+5.4.2 Approach for Capital 102
+5.4.3 Approach to Regulatory Ratios 103
+5.4.4 Entry and Exit Pricing 105
+5.4.5 xVA Quantification and Special Cases 106
+5.4.6 Hedging Counterparty Risk and xVA 108
+Part II Counterparty Risk Mitigation
+6 Netting, Close-Out and Related Aspects 113
+6.1 Overview 113
+6.2 Cash Flow Netting 114
+6.2.1 Payment Netting 114
+6.2.2 Currency Netting and CLS 115
+6.2.3 Portfolio Compression 116
+6.3 Netting in Default 123
+6.3.1 Close-Out Netting 123
+6.3.2 Close-Out and xVA 126
+6.3.3 ISDA Definitions 128
+6.3.4 Set-Off 130
+7 Collateral, Margin and Settlement 133
+7.1 Termination and Reset Features 133
+7.1.1 Break Clauses 133
+7.1.2 Resettable Transactions 136
+7.2 Basics of Collateralisation 137
+7.2.1 Overview 137
+7.2.2 Variation Margin and Initial Margin 139
+7.2.3 Types of Collateral and Remuneration 140
+7.2.4 Reuse, Rehypothecation and Segregation 141
+7.3 Collateral Terms 144
+7.3.1 The Credit Support Annex 144
+7.3.2 Frequency and Amounts 146
+7.3.3 Eligible Collateral and Dirty CSAs 148
+7.3.4 Haircuts 149
+7.3.5 Credit Support Amount Calculations 151
+7.3.6 Impact of Collateral on Exposure 153
+xii Contents
+7.4 Standard CSAs 154
+7.4.1 Bilateral Margin Requirements 154
+7.4.2 SwapAgent 158
+7.4.3 Settle-to-Market 158
+7.5 Impact of Collateral 159
+7.5.1 The Margin Period of Risk 159
+7.5.2 Impact on Other Creditors 161
+7.5.3 Risks of Collateralisation 162
+7.5.4 Collateral, Funding and xVA 164
+8 Central Clearing 167
+8.1 Evolution of Central Clearing 167
+8.1.1 Derivative Exchanges 167
+8.1.2 CCPs 169
+8.1.3 CCP Netting 172
+8.1.4 Collateral and Default Funds 174
+8.1.5 Direct and Client Clearing 176
+8.2 CCP Risk Management 178
+8.2.1 Overview 178
+8.2.2 Default Management Process 179
+8.2.3 The Loss Waterfall 181
+8.3 Impact of Central Clearing 185
+8.3.1 Advantages and Disadvantages 185
+8.3.2 The 2018 Nasdaq Case 187
+8.3.3 Clearing and xVA 188
+9 Initial Margin Methodologies 191
+9.1 Overview 191
+9.1.1 Purpose 191
+9.1.2 MPoR and Haircuts 194
+9.1.3 Cross-Margining 196
+9.1.4 Multipliers 198
+9.1.5 Anatomy of Approaches 199
+9.2 SPAN® 200
+9.2.1 Single Risk Factor Approach 200
+9.2.2 SPAN Approach 201
+9.3 Historical Simulation 206
+9.3.1 VAR and Expected Shortfall 206
+9.3.2 Basics of Historical Simulation 207
+9.3.3 Look-Back Period 209
+9.3.4 Relative and Absolute Returns 210
+9.3.5 Filtered Historical Simulation 212
+9.3.6 Procyclicality 214
+9.4 Bilateral Initial Margin and the ISDA-SIMM® 218
+9.4.1 Overview 218
+9.4.2 Standard Schedules 220
+9.4.3 Variance-Covariance Approaches 222
+Contents xiii
+9.4.4 The ISDA-SIMM 226
+9.4.5 ISDA-SIMM Example 229
+Part III Building Blocks
+10 Future Value and Exposure 235
+10.1 Credit Exposure 235
+10.1.1 Positive and Negative Exposure 235
+10.1.2 Definition of Value 237
+10.1.3 Current and Future Exposure 237
+10.1.4 Nature of Exposure 238
+10.1.5 Metrics 240
+10.2 Drivers of Exposure 243
+10.2.1 Profiles 243
+10.2.2 Future Uncertainty and Maturity Decay 243
+10.2.3 Curve Shape 246
+10.2.4 Moneyness 248
+10.2.5 Optionality 250
+10.2.6 Credit Derivatives 252
+10.3 Portfolio Effects and the Impact of Collateral 253
+10.3.1 Correlation 254
+10.3.2 Netting 255
+10.3.3 Asset- and Liability-Heavy Portfolios 257
+10.3.4 Impact of Collateral 258
+10.3.5 Exposure Allocation 260
+10.3.6 Directionality 263
+10.4 Funding, Rehypothecation and Segregation 265
+10.4.1 Funding Costs and Benefits 265
+10.4.2 Segregation and Rehypothecation 268
+10.4.3 Collateral Impact on Exposure and Funding 270
+11 Curves 273
+11.1 Default Probability 273
+11.1.1 Real World and Risk Neutral 273
+11.1.2 CVA and Default Probabilities 274
+11.1.3 Calibrating Risk-Neutral Default Probabilities 276
+11.2 Credit Curve Mapping 280
+11.2.1 Overview 280
+11.2.2 The CDS Market 281
+11.2.3 Loss Given Default 283
+11.2.4 Decision Tree 285
+11.2.5 Generic Proxies 288
+11.3 Funding and Capital 291
+11.3.1 Treasury Management 291
+11.3.2 Capital Costs 293
+11.3.3 IBOR Transition 295
+xiv Contents
+11.3.4 Derivative Funding 297
+11.3.5 Funding Costs 301
+11.3.6 Accounting 304
+12 Regulatory Methodologies 307
+12.1 Overview 307
+12.2 Credit Risk (Default Risk) Capital 310
+12.2.1 Overview 310
+12.2.2 Standardised and IRB Approaches 310
+12.3 CVA Risk 312
+12.3.1 CVA Capital Charge 312
+12.3.2 BA-CVA 313
+12.3.3 SA-CVA 316
+12.3.4 Capital Relief, Exemptions and FVA 320
+12.4 Exposure Calculation Methodologies 322
+12.4.1 Exposure at Default 322
+12.4.2 SA-CCR 324
+12.4.3 The Internal Model Method 329
+12.4.4 Wrong-Way Risk 335
+12.4.5 The Leverage Ratio 336
+12.5 Examples 337
+12.5.1 Exposure at Default 337
+12.5.2 BA-CVA and SA-CVA 340
+12.5.3 Impact of Hedges 341
+12.6 CCP Capital Requirements 348
+12.6.1 Background 348
+12.6.2 Trade Exposure 350
+12.6.3 Default Fund Exposure 351
+Part IV Valuation Adjustments
+13 Discounting and Collateral 355
+13.1 Overview 355
+13.2 The Starting Point 357
+13.2.1 Perfect Collateralisation 357
+13.2.2 Cross-Currency Effects 359
+13.3 ColVA and Discounting 360
+13.3.1 Symmetric ColVA 360
+13.3.2 Mandatory Breaks 363
+13.3.3 CTD Optionality 364
+13.3.4 Securities Collateral and Floors 369
+13.3.5 Asymmetry 370
+13.4 Beyond Perfect Collateralisation 374
+13.4.1 Base Discounting Choice 374
+13.4.2 Definition of xVA Terms 376
+Contents xv
+14 CVA and DVA 379
+14.1 Overview 379
+14.2 Credit Valuation Adjustment 380
+14.2.1 Comparison to Traditional Credit Risk 380
+14.2.2 CVA Formula 382
+14.2.3 Loss Given Default 384
+14.2.4 CVA as a Spread 387
+14.3 Debt Valuation Adjustment 388
+14.3.1 Accounting Background 388
+14.3.2 Bilateral CVA Formula 390
+14.3.3 CVA/DVA Example 392
+14.3.4 The Use of DVA 393
+14.4 Risk Mitigants 395
+14.4.1 Netting and CVA Pricing 395
+14.4.2 Collateral 398
+14.4.3 CVA to CCPs 400
+15 FVA 403
+15.1 Overview 403
+15.2 FVA Background 404
+15.2.1 Market Practice 404
+15.2.2 Source of Funding Costs and Benefits 405
+15.2.3 Symmetric FVA Formula 409
+15.2.4 Counterparty-Level FVA 414
+15.2.5 CVA/DVA/FVA Framework 415
+15.2.6 FVA Accounting 420
+15.3 Portfolio FVA 423
+15.3.1 Overview 423
+15.3.2 Asymmetric FVA 424
+15.3.3 Pricing and Allocation 428
+15.3.4 NSFR and LCR 432
+16 Capital and KVA 437
+16.1 Overview 437
+16.2 Capital Valuation Adjustment 438
+16.2.1 Return on Capital to KVA 438
+16.2.2 Capital Profiles 441
+16.2.3 Example 445
+16.2.4 Implementation of KVA 447
+16.2.5 The Leverage Ratio 448
+16.3 Management of KVA 451
+16.3.1 Current Treatment of KVA by Banks 451
+16.3.2 KVA Management 453
+16.3.3 KVA Accounting 457
+16.4 KVA Overlaps 459
+16.4.1 CVA and KVA 459
+16.4.2 FVA and KVA 462
+xvi Contents
+17 Initial Margin and MVA 463
+17.1 Overview 463
+17.2 Initial Margin Funding Costs 464
+17.2.1 Source of Funding Costs 464
+17.2.2 Contingent MVA 466
+17.2.3 MVA Formula 467
+17.2.4 Expected IM 468
+17.2.5 Pricing and MVA Example 472
+17.3 MVA Market Practice 474
+17.3.1 MVA Pricing and Accounting 474
+17.3.2 The CCP Basis 476
+17.4 MVA Overlaps 479
+17.4.1 ColVA, FVA and MVA 479
+17.4.2 KVA and MVA 479
+Part V Modelling and Management
+18 Credit Curve Quantification 485
+18.1 Proxy Curves 485
+18.1.1 Data and Outlier Removal 485
+18.1.2 Cross-Sectional Methodology 487
+18.1.3 Average Spreads and Indices 491
+18.1.4 Distressed Credits and Rating Granularity 493
+18.1.5 Curve Shape and Negative Hazard Rates 494
+18.1.6 Other Extensions 497
+18.1.7 Hedging and General Behaviour 498
+18.2 Loss Given Default 500
+18.2.1 Overview 500
+18.2.2 Default Losses 502
+18.2.3 Project Finance 504
+18.2.4 Super Senior 504
+19 Managing xVA 507
+19.1 The Role of An xVA Desk 507
+19.1.1 Motivation 507
+19.1.2 Mandate 509
+19.1.3 Pricing 511
+19.1.4 Time Decay and Hedging 514
+19.2 Hedging 515
+19.2.1 Overview 515
+19.2.2 Sensitivities 518
+19.2.3 Credit Hedging 521
+19.2.4 Jump-to-Default Risk 525
+19.2.5 Higher-Order Risks and Hedging Costs 526
+19.2.6 Risk Limits and P&L Explain 530
+19.2.7 Impact on Capital 532
+Contents xvii
+19.3 Operation of An xVA Desk 536
+19.3.1 Funding 536
+19.3.2 Collateral Optimisation 538
+19.3.3 Capital 539
+19.3.4 Systems and Quantification 540
+19.3.5 Optimisation 545
+20 Quantifying Exposure: First-Generation Approaches 549
+20.1 Overview 549
+20.2 Monte Carlo Methodology 552
+20.2.1 Basic Framework 553
+20.2.2 Risk-Neutral or Historical Calibration 555
+20.2.3 Portfolio Treatment 557
+20.2.4 Calibration 559
+20.3 Choice of Models 561
+20.3.1 Overview 561
+20.3.2 Interest Rates 563
+20.3.3 Foreign Exchange 567
+20.3.4 Other Asset Classes 569
+20.3.5 Correlations, Proxies and Extrapolation 570
+20.3.6 Validation and Model Risk 572
+20.4 Collateral Modelling 573
+20.4.1 Overview 573
+20.4.2 Margin Period of Risk 574
+20.4.3 Modelling Approach 575
+20.4.4 Initial Margin 579
+20.5 Examples 580
+20.5.1 FX Forward 580
+20.5.2 Interest Rate Products 582
+20.5.3 Interest Rate Swaption 586
+20.5.4 Impact of Correlation 586
+20.5.5 Portfolio Example 590
+20.5.6 Notional Resets and Collateral 594
+21 Quantifying Exposure: Second-Generation Approaches 599
+21.1 Wrong-Way Risk I 599
+21.1.1 Overview 599
+21.1.2 Conditional Exposure 601
+21.1.3 Reduced-Form WWR Models 603
+21.1.4 Copula Approaches 608
+21.1.5 Funding and Wrong-Way Risk 609
+21.2 Wrong-Way Risk II 610
+21.2.1 Overview 610
+21.2.2 FX Devaluation Approach 611
+21.2.3 Credit Derivatives 612
+21.2.4 Collateralisation and WWR 614
+xviii Contents
+21.2.5 Repurchase Agreements 616
+21.2.6 Archegos and Similar Events 618
+21.3 Speeding Up xVA Calculations 619
+21.3.1 Overview 619
+21.3.2 Integral Optimisation 621
+21.3.3 Valuation Acceleration 623
+21.3.4 American Monte Carlo 628
+21.3.5 Algorithmic Differentiation 630
+21.4 Second-Generation xVAs (MVA and KVA) 632
+21.4.1 Overview 632
+21.4.2 Impact of Initial Margin 634
+21.5 Modelling Future Sensitivities 635
+21.5.1 Overview 635
+21.5.2 Learning Methods 636
+21.5.3 American Monte Carlo 638
+Glossary 645
+General Terminology 649
+References 651
+Index 667

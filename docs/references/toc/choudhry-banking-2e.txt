@@ -1,0 +1,87 @@
+# Choudhry, The Principles of Banking, 2nd ed. (Wiley, 2022/23) — 目次（章のレベル）
+# 出典: https://catalogimages.wiley.com/images/db/pdf/9781119755647.toc.pdf 。取得 2026-12-12
+# 注: PDFから機械的に抽出したため、ページ番号の位置がずれている所がある
+
+Contents
+Forewords xix
+Neal Ardley
+Sharon Bowles
+Henrique Fragelli
+Oldrich Masek
+Jason Oakley
+Helen Sachdev
+Preface xxxix
+Acknowledgements xlv
+About the Author li
+BANKING, BANK CUSTOMER BUSINESS AND REGULATION 1
+CHAPTER 1
+Banking, bank business and financial statements 3
+CHAPTER 2
+Ethics, conduct and customer service COPYRIGHTED MATERIAL
+CHAPTER 3
+Bank regulatory capital and the “Basel Rules” PART I
+75
+97
+xv
+xvi Contents
+PART II
+BANK ASSET AND LIABILITY MANAGEMENT 159
+CHAPTER 4
+The yield curve 161
+CHAPTER 5
+Asset–­ liability management I 201
+CHAPTER 6
+Balance sheet management: money markets, FX, trading and
+hedging, and securitisation 251
+CHAPTER 7
+Managing interest-­ rate risk in the banking book (IRRBB) 303
+CHAPTER 8
+Bank Treasury operating model 333
+CHAPTER 9
+ALCO governance framework and terms of reference 351
+CHAPTER 10
+ALM sundries: asset encumbrance, hedge accounting, IFRS 9 and EIR 383
+PART III
+BANK LIQUIDITY RISK MANAGEMENT 401
+CHAPTER 11
+Principles of bank liquidity management 403
+CHAPTER 12
+Liquidity risk metrics 445
+CHAPTER 13
+Liquidity risk reporting 461
+Contents xvii
+CHAPTER 14
+Bank funds transfer pricing 469
+PART IV
+BANK STRATEGY AND GOVERNANCE 491
+CHAPTER 15
+Bank strategy I: inputs and setting CHAPTER 16
+Bank strategy II: capital and funding management CHAPTER 17
+493
+521
+Principles of corporate governance 541
+PART V
+PRINCIPLES OF RISK MANAGEMENT AND REGULATION 573
+CHAPTER 18
+The risk management framework 575
+CHAPTER 19
+Credit risk assessment and reporting principles CHAPTER 20
+Stress testing, ICAAP , ILAAP and reverse stress testing CHAPTER 21
+Recovery planning and resolution planning CHAPTER 22
+Sustainable banking and climate change risk management CHAPTER 23
+617
+647
+693
+703
+Case studies: analysis, problem solving and decision making 721
+xviii Contents
+CHAPTER 24
+Everything changes, and nothing changes: excerpts from a
+timeless work 753
+PART VI
+GUIDE TO THE COMPANION WEBSITE 761
+CHAPTER 25
+Applications software, policy templates and spreadsheet models 763
+Afterword 771
+List of Terms and their Abbreviations 775
+Index 781

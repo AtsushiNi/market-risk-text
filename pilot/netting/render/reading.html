@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ネッティング章：注の置き方の読み比べ</title>
+<meta name="claude:search" content="金融リスクの書籍のパイロット章（ネッティングと担保）を、注の置き方だけ変えた二つの版で読み比べる読書用ページ。上部のタブで版を切り替え、本文中の注番号を押すと注がその場に開く。白地に青い見出し帯の、落ち着いた教科書風の組版。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#14161c,#e6e9f2);--mute:light-dark(#5a6070,#9aa2b8);--blue:light-dark(#1240e0,#7d9bff);--zone:light-dark(#eef2ff,#141a30);--line:light-dark(#d9def0,#27304d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+header{background:#1240e0;color:#fff;padding:28px 16px 0}
+header .in,main{max-width:760px;margin:0 auto}
+header h1{font:600 clamp(24px,4vw,36px)/1.2 "Space Grotesk","Noto Sans JP",sans-serif;margin:0 0 6px}
+header p{margin:0 0 18px;color:#dfe6ff;font-size:15px;line-height:1.6}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px 8px 0 0;font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a[aria-current]{background:var(--bg);color:var(--blue)}
+nav a:focus-visible{outline:3px solid #ffd84a}
+main{padding:8px 16px 80px}
+h1,h2,h3{line-height:1.35}
+article h1{display:none}
+h2{font-size:24px;margin:2.4em 0 .6em;padding-top:.6em;border-top:2px solid var(--blue)}
+h3{font-size:19px;margin:2em 0 .4em;color:var(--blue)}
+p{margin:0 0 1.1em}
+strong{font-weight:700}
+.scroll{overflow-x:auto;margin:1.2em 0}
+table{border-collapse:collapse;font-size:15px;line-height:1.6;min-width:100%}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--zone);white-space:nowrap}
+td:not(:first-child){font-variant-numeric:tabular-nums}
+blockquote{margin:1.6em 0;padding:14px 18px;background:var(--zone);border-radius:10px;font-size:15px;line-height:1.75;color:var(--ink)}
+blockquote p:last-child{margin:0}
+code{font-size:.9em;background:var(--zone);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+sup.footnote-ref a{color:var(--blue);text-decoration:none;font-size:12px;padding:0 2px;font-weight:700}
+sup.footnote-ref a:focus-visible{outline:2px solid var(--blue)}
+.footnotes{font-size:14px;line-height:1.7;color:var(--mute);border-top:1px solid var(--line);margin-top:3em}
+.footnotes-sep{display:none}
+.pop{position:absolute;z-index:5;max-width:min(420px,calc(100vw - 24px));background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:0 8px 28px rgb(0 0 0/.18);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.7}
+.pop p{margin:0}
+.note{font-size:14px;color:var(--mute);margin:18px 0 0}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1>ネッティング章：注の置き方の読み比べ</h1>
+<p>同じ内容を、注の置き方だけ変えた2つの版です。上のタブで切り替えてください。まず両方の「3.5」節だけを読み比べれば十分です。</p>
+<nav><a href="#v0" data-v="v0">脚注版</a><a href="#v1" data-v="v1">節末まとめ版</a></nav>
+</div></header>
+<main>
+<p class="note">脚注版では、本文中の青い番号を押すと注がその場に開きます。</p>
+<article id="v0" class="ver" hidden><h1>ネッティングと担保は、エクスポージャ・規制資本・与信枠にどう効くか</h1>
+<h2>この章の前提</h2>
+<p><strong>時点と法域。</strong> バーゼル規制は、国際基準である Basel Framework の2023年1月1日適用版による。扱うのは、SA-CCR と、レバレッジ比率のエクスポージャの規定である<sup class="footnote-ref"><a href="#v0-fn1" id="v0-fnref1">[1]</a></sup>。日本の銀行に直接かかるのは金融庁の告示だが、告示そのものは本章の資料に含まれない<sup class="footnote-ref"><a href="#v0-fn2" id="v0-fnref2">[2]</a></sup>。日本法は、e-Gov 版の一括清算法（2025年5月1日施行の改正まで反映）と、預金保険法137条の3（2026年8月12日施行の改正まで反映）による。破綻処理の国際原則は、FSB の Key Attributes の2014年版（以下 KA）による。2024年4月に改訂版が公表されているが、その内容は確認していない<sup class="footnote-ref"><a href="#v0-fn3" id="v0-fnref3">[3]</a></sup>。</p>
+<p><strong>主な資料。</strong> SA-CCR の設計の考え方は、バーゼル委員会の Working Paper 26（2014年8月、2017年6月改訂。以下「解説論文」）による。一括清算の法的な背景は、日本銀行金融研究所の山本慶子「デリバティブ取引等の一括清算ネッティングを巡る最近の議論」（2013年。以下「金融研究所論文」）による<sup class="footnote-ref"><a href="#v0-fn4" id="v0-fnref4">[4]</a></sup>。</p>
+<p><strong>書き方。</strong> 出典は脚注に示す。筆者の解釈は、本文に「（筆者の解釈）」と記す。資料で確認できない点は、知らないと誤解するものは本文に、それ以外は脚注に書く。</p>
+<hr />
+<h2>1. 出発点：同じ相手との4つの取引</h2>
+<p>銀行Aが、相手方Bと次の4つのデリバティブ取引をしているとする（単位は百万円、以下同じ）。本章の数値は、すべてこの4取引から計算した<sup class="footnote-ref"><a href="#v0-fn5" id="v0-fnref5">[5]</a></sup>。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>取引</th>
+<th>内容</th>
+<th>想定元本</th>
+<th>残存期間</th>
+<th>時価（Aから見て）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>円金利スワップ（固定受け）</td>
+<td>10,000</td>
+<td>7年</td>
+<td>+250</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>円金利スワップ（固定払い）</td>
+<td>8,000</td>
+<td>3年</td>
+<td>−180</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>ドル円為替予約（ドル買い）</td>
+<td>5,000（円換算）</td>
+<td>1年</td>
+<td>+90</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>ドル円為替予約（ドル売り）</td>
+<td>3,000（円換算）</td>
+<td>0.5年</td>
+<td>−40</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bが今日倒産したら、Aはいくら損をするか。答えは、4つの取引を倒産手続の中でどう扱えるかで変わる。</p>
+<ul>
+<li><strong>最も不利な場合。</strong> 取引ごとにばらばらに扱われ、差し引きもできないとする。Aは、勝っている T1 と T3 の 340 を倒産債権として届け出る。配当はわずかしか受けられない。一方、負けている T2 と T4 の 220 は全額支払う<sup class="footnote-ref"><a href="#v0-fn6" id="v0-fnref6">[6]</a></sup>。</li>
+<li><strong>差し引きできる場合。</strong> 4つを差し引きして1本の債権にできるなら、AのBに対する債権は 250 − 180 + 90 − 40 = <strong>120</strong> で済む。</li>
+</ul>
+<p>この 340 と 120 の差を生むのが、**一括清算（close-out netting）**である。相手方が倒産したときに、取引の束を1本の正味の債権債務にする仕組みである。以下、この4取引を使って、ネッティングと担保がどこでどう効くかをたどる。</p>
+<hr />
+<h2>2. 法的な基盤</h2>
+<h3>2.1 一括清算で何が起きるのか</h3>
+<p>一括清算の要点は、差し引き計算を許すことではない。<strong>債権そのものが1本になる</strong>ことである。この点は第4節で効いてくる。</p>
+<p>一括清算法の定義は次のとおりである<sup class="footnote-ref"><a href="#v0-fn7" id="v0-fnref7">[7]</a></sup>。当事者は、基本契約書に基づいて取引をしている。その一方に一括清算事由が生じると、双方の意思にかかわらず、その時点の全取引の評価額を合算する。この純合計額が、当事者間の「一の債権又は一の債務」となる。</p>
+<p>一括清算事由は、破産・再生・更生手続開始の<strong>申立て</strong>である<sup class="footnote-ref"><a href="#v0-fn8" id="v0-fnref8">[8]</a></sup>。開始決定ではない。つまり、申立ての時点で、取引の束が1本の債権に置き換わる。その後に開始決定がされると、全取引の財産・債権は、この約定によって生じた1本の債権として扱われる<sup class="footnote-ref"><a href="#v0-fn9" id="v0-fnref9">[9]</a></sup>。</p>
+<p>担保については、更生手続に限った特則がある<sup class="footnote-ref"><a href="#v0-fn10" id="v0-fnref10">[10]</a></sup>。申立て前の担保契約に、「申立てがあれば目的物を担保権者に帰属させる」約定があるとする。その場合、目的物は申立て時に相手方に帰属する。その評価額を一括清算後の債権から差し引き、超過分は返す。</p>
+<h3>2.2 なぜ法律で守る必要があったのか</h3>
+<p>一括清算は、倒産法の原則とぶつかる。一括清算には、2つのことが必要である。1つは、倒産申立て等で全取引を自動的に解約する条項（<strong>倒産解除条項</strong>）。もう1つは、担保の返還債務も含めた全債権債務を、時価で1本にすることである。米国の倒産法の原則に従うと、これらは認められない。その原則とは、債権回収行為の自動停止、倒産解除条項の無効、偏頗行為の否認である。そこで米国は、デリバティブ等をこれらの原則の適用から外している<sup class="footnote-ref"><a href="#v0-fn11" id="v0-fnref11">[11]</a></sup>。</p>
+<p>もう一つの論点が、<strong>チェリーピッキング</strong>である。倒産した側の管財人が、取引ごとに履行か解除かを選べるとする。すると管財人は、債務者に有利な取引だけを履行し、不利な取引は解除できる。相手方には著しく不公平になる<sup class="footnote-ref"><a href="#v0-fn12" id="v0-fnref12">[12]</a></sup>。冒頭の例なら、Bの管財人は、自分が勝っている T2 と T4 だけ履行を求めうる。</p>
+<p>日本では、1998年の一括清算法と2004年の倒産法改正で、一括清算の有効性が確保されている<sup class="footnote-ref"><a href="#v0-fn13" id="v0-fnref13">[13]</a></sup>。それ以前は、旧倒産法の下で有効かどうか、見解が分かれていた<sup class="footnote-ref"><a href="#v0-fn14" id="v0-fnref14">[14]</a></sup>。</p>
+<p>なぜ確実性が必要だったのか。きっかけは規制である。1994年、バーゼル委員会は次の方針を示した。「各国法制下において法的に有効な一括清算ネッティング契約の下にあるオフ・バランス取引については、自己資本比率の算定上、信用リスクの削減効果を認める」。これを受けて、各国で立法が行われた<sup class="footnote-ref"><a href="#v0-fn15" id="v0-fnref15">[15]</a></sup>。一括清算法は、目的に「一括清算についての破産手続等における取扱いを確定すること」を掲げる。これは、この流れに沿うものと考えられる<sup class="footnote-ref"><a href="#v0-fn16" id="v0-fnref16">[16]</a></sup>。</p>
+<h3>2.3 なぜ規制は「法的に有効であること」を前提にするのか</h3>
+<p>規制は、ネッティングの契約があるだけでは、資本計算での効果を認めない。倒産時に法的に有効だという、法的見解まで求める。</p>
+<p><strong>（筆者の解釈）</strong> なぜ契約書に書いてあるだけではだめなのか。SA-CCR の再構築コスト（RC）は、「相手方が破綻して取引が清算されたときの損失」を測る<sup class="footnote-ref"><a href="#v0-fn17" id="v0-fnref17">[17]</a></sup>。その損失が 340 か 120 かを決めるのは、契約書の文言ではない。倒産時に、裁判所がその契約をどう扱うかである。だから規制は、相手方の倒産を裁く法域、つまり設立地の法まで含めて法的見解を求める、と考えられる。</p>
+<p>具体的には、次の3つが条件である<sup class="footnote-ref"><a href="#v0-fn18" id="v0-fnref18">[18]</a></sup>。</p>
+<ol>
+<li><strong>契約。</strong> 相手方の不履行や倒産の際に、銀行の請求権と支払義務が、個々の取引の時価の<strong>正味額だけ</strong>になること。そういう単一の法的義務を作る契約であること。</li>
+<li><strong>法的見解。</strong> 裁判所と行政当局がそう判断する、という理由付きの書面の法的見解があること。関係する法域のそれぞれについて必要である<sup class="footnote-ref"><a href="#v0-fn19" id="v0-fnref19">[19]</a></sup>。</li>
+<li><strong>見直し。</strong> 法改正に応じて見直す手続があること。</li>
+</ol>
+<p>さらに、関係する監督当局のうち1つでも自国法での執行可能性に納得しなければ、どちらの当事者もネッティングの恩恵を受けられない<sup class="footnote-ref"><a href="#v0-fn20" id="v0-fnref20">[20]</a></sup>。<strong>ウォークアウェイ条項</strong>を含む契約も認められない。これは、破綻していない側が、破綻した側の財産への支払いを制限・免除できる条項である。破綻した側が正味で債権者であっても、支払いを免れる<sup class="footnote-ref"><a href="#v0-fn21" id="v0-fnref21">[21]</a></sup>。</p>
+<p>条件を満たさない取引は、1取引ずつが独立した<strong>ネッティングセット</strong>になる<sup class="footnote-ref"><a href="#v0-fn22" id="v0-fnref22">[22]</a></sup>。ネッティングセットとは、ネッティングを認めてまとめて計算する取引の単位である。</p>
+<p>担保も、この前提に乗っている。担保は、一括清算が有効であることを前提に、全取引のエクスポージャの合計に対して設定されている<sup class="footnote-ref"><a href="#v0-fn23" id="v0-fnref23">[23]</a></sup>。Aが正味額に見合う担保 120 を受け取っていても、ネッティングが否定されれば、損失の基準は 340 になる。担保は足りない。</p>
+<hr />
+<h2>3. SA-CCR での計算</h2>
+<h3>3.1 EAD の形</h3>
+<p>SA-CCR では、ネッティングセットごとに、デフォルト時のエクスポージャ（EAD）を次の式で計算する<sup class="footnote-ref"><a href="#v0-fn24" id="v0-fnref24">[24]</a></sup>。</p>
+<blockquote>
+<p>EAD = α ×（RC + PFE）、α = 1.4</p>
+</blockquote>
+<p>この式は、内部モデル方式（IMM）の EAD を近似するためのものである。IMM の EAD は α × 実効EPE であり、α = 1.4 は IMM の既定値である。α は、概念的には、実効EPEを貸出相当のエクスポージャに換算する係数である。同じ信用リスクを持つ貸出の額、と考えればよい<sup class="footnote-ref"><a href="#v0-fn25" id="v0-fnref25">[25]</a></sup>。SA-CCR では、RC + PFE が実効EPEの近似という位置づけになる。</p>
+<p>ここで使う用語を定義する。</p>
+<ul>
+<li><strong>期待エクスポージャ（EE）</strong>：将来のある時点でのエクスポージャ max(時価, 0) の期待値<sup class="footnote-ref"><a href="#v0-fn26" id="v0-fnref26">[26]</a></sup>。</li>
+<li><strong>実効EPE</strong>：おおまかに言えば、今日から1年間の EE の時間平均<sup class="footnote-ref"><a href="#v0-fn27" id="v0-fnref27">[27]</a></sup>。</li>
+<li><strong>RC（再構築コスト）</strong>：担保なしなら、相手方が今すぐ破綻し、即座に取引を清算したときの損失<sup class="footnote-ref"><a href="#v0-fn28" id="v0-fnref28">[28]</a></sup>。</li>
+<li><strong>PFE（潜在的将来エクスポージャ）</strong>：担保なしなら、今日から1年間のエクスポージャの保守的な増加<sup class="footnote-ref"><a href="#v0-fn29" id="v0-fnref29">[29]</a></sup>。担保ありなら、最後の担保授受から取引を再構築するまでの期間の価値変化。この期間を**マージン・ピリオド・オブ・リスク（MPOR）**と呼ぶ<sup class="footnote-ref"><a href="#v0-fn30" id="v0-fnref30">[30]</a></sup>。</li>
+</ul>
+<p>RC は、ネッティングセット単位で計算する。PFE のアドオンは、ネッティングセットの中で資産クラスごとに計算して合算する<sup class="footnote-ref"><a href="#v0-fn31" id="v0-fnref31">[31]</a></sup>。</p>
+<h3>3.2 ネッティングは RC と PFE にどう効くか</h3>
+<p>ネッティングは、RC と PFE の両方を減らす。RC への効き方は単純である。PFE への効き方は、もう一段の仕組みを通る。</p>
+<p><strong>RC への効き方。</strong> RC は「時価から担保を引いたものと0の大きい方」である<sup class="footnote-ref"><a href="#v0-fn32" id="v0-fnref32">[32]</a></sup>。ネッティングがなければ、取引ごとに max(時価, 0) を足す。ネッティングがあれば、合計の時価に max を1回だけ掛ける。例では 340 が 120 になる。</p>
+<p><strong>PFE への効き方。</strong> SA-CCR は、ネッティングセットの中を、さらに<strong>ヘッジング・セット</strong>に分ける。ヘッジング・セットとは、「PFE アドオンでネッティング効果を認める、資産クラス内の最大の取引のまとまり」である。ヘッジング・セットの間では、ネッティングを認めない。これは、ヘッジング・セット同士の時価が完全に正の相関を持つ、と仮定するのと同じである<sup class="footnote-ref"><a href="#v0-fn33" id="v0-fnref33">[33]</a></sup>。資産クラス間の分散効果も認めない<sup class="footnote-ref"><a href="#v0-fn34" id="v0-fnref34">[34]</a></sup>。区切り方は次のとおりである<sup class="footnote-ref"><a href="#v0-fn35" id="v0-fnref35">[35]</a></sup>。</p>
+<ul>
+<li>金利：通貨ごと</li>
+<li>為替：通貨ペアごと</li>
+<li>クレジット、株式：それぞれ1つ</li>
+<li>コモディティ：4つ</li>
+</ul>
+<p>つまり、ネッティングセットは<strong>法律</strong>で決まり、ヘッジング・セットは<strong>リスクの近似</strong>で決まる。法的にまとまっていなければ、PFE の相殺はない。まとまっていても、円金利と為替は PFE では相殺しない。</p>
+<p>アドオンの計算は、取引ごとの実効想定元本 D から始まる。D = d × δ × MF である<sup class="footnote-ref"><a href="#v0-fn36" id="v0-fnref36">[36]</a></sup>。</p>
+<ul>
+<li><strong>d</strong>：金利では、想定元本 × 監督上のデュレーション SD。SD = (e^(−0.05S) − e^(−0.05E)) ／ 0.05 で、S と E は取引の参照期間の開始と終了までの年数である<sup class="footnote-ref"><a href="#v0-fn37" id="v0-fnref37">[37]</a></sup>。開始済みのスワップは S = 0。為替では、外貨建て脚の円換算額<sup class="footnote-ref"><a href="#v0-fn38" id="v0-fnref38">[38]</a></sup>。</li>
+<li><strong>δ（方向）</strong>：金利が上がると価値が上がる取引は +1。固定払いのスワップがこれに当たる。固定受けは −1<sup class="footnote-ref"><a href="#v0-fn39" id="v0-fnref39">[39]</a></sup>。</li>
+<li><strong>MF（満期係数）</strong>：担保なしでは、残存期間の平方根。残存期間は1年が上限<sup class="footnote-ref"><a href="#v0-fn40" id="v0-fnref40">[40]</a></sup>。</li>
+</ul>
+<p>ヘッジング・セットの実効想定元本に<strong>監督上の係数 SF</strong> を掛けたものが、アドオンになる。SF は金利 0.5%、為替 4% である<sup class="footnote-ref"><a href="#v0-fn41" id="v0-fnref41">[41]</a></sup>。</p>
+<p>例の4取引では、次のようになる<sup class="footnote-ref"><a href="#v0-fn42" id="v0-fnref42">[42]</a></sup>。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>取引</th>
+<th>d</th>
+<th>MF</th>
+<th>D</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>10,000 × SD(7年)5.9062 = 59,062.4</td>
+<td>1.0000</td>
+<td>−59,062.4</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>8,000 × SD(3年)2.7858 = 22,286.7</td>
+<td>1.0000</td>
+<td>+22,286.7</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>5,000</td>
+<td>1.0000</td>
+<td>+5,000.0</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>3,000</td>
+<td>0.7071</td>
+<td>−2,121.3</td>
+</tr>
+</tbody>
+</table></div>
+<p>金利では、取引を終了日 E で3つの満期バケットに分ける（1年未満、1〜5年、5年超）。バケット内は完全に相殺する。バケット間は、部分的にしか相殺しない。バケットごとの実効想定元本を D1、D2、D3 とすると、ヘッジング・セットの実効想定元本は次の式になる<sup class="footnote-ref"><a href="#v0-fn43" id="v0-fnref43">[43]</a></sup>。</p>
+<blockquote>
+<p>√(D1² + D2² + D3² + 1.4·D1·D2 + 1.4·D2·D3 + 0.6·D1·D3)</p>
+</blockquote>
+<p>隣り合うバケットは相関70%で、1年未満と5年超は30%でしか相殺しない。</p>
+<p>例に当てはめる。T1 は D3、T2 は D2 に入る。円金利のヘッジング・セットは √(59,062.4² + 22,286.7² − 1.4 × 59,062.4 × 22,286.7) = 46,284.3 である。0.5% を掛けて、アドオンは 231.4 になる。為替（ドル円）は、ヘッジング・セット内で完全に相殺する<sup class="footnote-ref"><a href="#v0-fn44" id="v0-fnref44">[44]</a></sup>。5,000 − 2,121.3 = 2,878.7 で、アドオンは 115.1。合計アドオンは <strong>346.6</strong> である。</p>
+<p>ネッティングがない場合は、各取引が別々のネッティングセットになる。だから、取引ごとのアドオンを単純に足す。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>RC</th>
+<th>アドオン</th>
+<th>乗数</th>
+<th>PFE</th>
+<th>EAD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1 単独</td>
+<td>250.0</td>
+<td>295.3</td>
+<td>1.000</td>
+<td>295.3</td>
+<td>763.4</td>
+</tr>
+<tr>
+<td>T2 単独</td>
+<td>0.0</td>
+<td>111.4</td>
+<td>0.456</td>
+<td>50.8</td>
+<td>71.1</td>
+</tr>
+<tr>
+<td>T3 単独</td>
+<td>90.0</td>
+<td>200.0</td>
+<td>1.000</td>
+<td>200.0</td>
+<td>406.0</td>
+</tr>
+<tr>
+<td>T4 単独</td>
+<td>0.0</td>
+<td>84.9</td>
+<td>0.791</td>
+<td>67.1</td>
+<td>94.0</td>
+</tr>
+<tr>
+<td><strong>ネッティングなし計</strong></td>
+<td><strong>340.0</strong></td>
+<td>691.6</td>
+<td>—</td>
+<td><strong>613.3</strong></td>
+<td><strong>1,334.6</strong></td>
+</tr>
+<tr>
+<td><strong>ネッティングあり</strong></td>
+<td><strong>120.0</strong></td>
+<td>346.6</td>
+<td>1.000</td>
+<td><strong>346.6</strong></td>
+<td><strong>653.2</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>ネッティングで、EAD は 1,334.6 から 653.2 へ、48.9% になる。RC の減少（340 → 120）と、PFE の減少（613.3 → 346.6）の両方が効いている。T2 と T4 の単独の乗数は1未満である。時価が負の取引には、PFE を減らす乗数が働くためだ（3.4節）。</p>
+<h3>3.3 担保：担保なしの式と担保ありの式</h3>
+<p>担保は、RC と PFE の両方を変える。RC からは受け取った担保を引く。PFE は、見る期間が1年から MPOR に縮む。一方で、担保ありの RC には、将来に備えた保守的な項が加わる。</p>
+<p>SA-CCR は、ネッティングセットを**担保あり（margined）<strong>と</strong>担保なし（unmargined）**に分ける。担保ありとは、<strong>相手方が変動証拠金（VM）を差し入れる</strong>担保契約があることである。VM は、時価の変動に合わせて授受する担保である。双方が VM を差し入れる双方向の契約も、担保ありに含まれる。銀行だけが VM を差し入れる片方向の契約は、担保なしとして扱う<sup class="footnote-ref"><a href="#v0-fn45" id="v0-fnref45">[45]</a></sup>。当初証拠金（IM）の有無は、この区別に関係しない<sup class="footnote-ref"><a href="#v0-fn46" id="v0-fnref46">[46]</a></sup>。IM は、時価の変動とは別に、前もって差し入れる担保である。</p>
+<p><strong>担保なしの RC</strong> は max(V − C, 0) である<sup class="footnote-ref"><a href="#v0-fn47" id="v0-fnref47">[47]</a></sup>。V はネッティングセットの時価、C はヘアカット後の正味の担保である。ヘアカットとは、担保の評価額に掛ける調整である。非現金の担保は、受け取った分はヘアカットで減らし、差し入れた分は増やす<sup class="footnote-ref"><a href="#v0-fn48" id="v0-fnref48">[48]</a></sup>。</p>
+<p><strong>担保ありの RC</strong> は、次の式である<sup class="footnote-ref"><a href="#v0-fn49" id="v0-fnref49">[49]</a></sup>。</p>
+<blockquote>
+<p>RC = max(V − C, TH + MTA − NICA, 0)</p>
+</blockquote>
+<ul>
+<li><strong>C</strong>：VM を含む。受け取った分は正、銀行が差し入れた分は負の符号で入る。</li>
+<li><strong>TH（閾値）</strong>：相手方が担保を差し入れ始める水準。</li>
+<li><strong>MTA</strong>：最低受渡額。</li>
+<li><strong>NICA（正味の独立担保額）</strong>：相手方が差し入れた担保（分別の有無を問わない）から、銀行が差し入れた担保のうち分別されていないものを引いたもの<sup class="footnote-ref"><a href="#v0-fn50" id="v0-fnref50">[50]</a></sup>。</li>
+</ul>
+<p>第2項の TH + MTA − NICA は、「VM の請求が発生しない最大のエクスポージャ」である<sup class="footnote-ref"><a href="#v0-fn51" id="v0-fnref51">[51]</a></sup>。この項は、将来の RC を保守的に見積もるためにある。担保ありの RC は、現在の RC と、<strong>将来の RC の保守的な見積り</strong>の大きい方である。相手方が1年のうちいつ破綻し、そのとき時価がいくらかは分からない。そこで、破綻時の時価は、ちょうど追加担保の請求が起きる水準（TH + MTA）にあると保守的に仮定する。IM があれば、その分を引く<sup class="footnote-ref"><a href="#v0-fn52" id="v0-fnref52">[52]</a></sup>。</p>
+<p><strong>担保ありの PFE</strong> は、MPOR だけを見る。MF は 1.5 × √(MPOR／1年) である<sup class="footnote-ref"><a href="#v0-fn53" id="v0-fnref53">[53]</a></sup>。中央清算されない取引で日次に担保を授受するなら、MPOR の下限は10営業日である<sup class="footnote-ref"><a href="#v0-fn54" id="v0-fnref54">[54]</a></sup>。したがって MF = 1.5 × √(10/250) = <strong>0.3</strong> になる。取引の数や担保の流動性などによっては、下限はもっと長くなる<sup class="footnote-ref"><a href="#v0-fn55" id="v0-fnref55">[55]</a></sup>。</p>
+<p>なぜ 1.5 が掛かるのか。違いは、何を平均するかにある<sup class="footnote-ref"><a href="#v0-fn56" id="v0-fnref56">[56]</a></sup>。</p>
+<ul>
+<li>担保なしのアドオンは、1年間の EE の平均（実効EPE）である。時価の変動は √t に比例して広がるので、EE も √t に比例する。その0〜1年の平均は ∫₀¹√t dt = 2/3 なので、係数 2/3 が付く。</li>
+<li>担保ありのアドオンは、MPOR という1時点の EE そのものである。だから、この 2/3 が付かない。</li>
+</ul>
+<p>両者を同じ形の式で書くと、差は MF に集まる。その結果、担保ありの MF に 3/2 が残る。</p>
+<p>例の4取引に、担保契約を付けて計算した。条件は TH = 0、MTA = 10、日次の VM である<sup class="footnote-ref"><a href="#v0-fn57" id="v0-fnref57">[57]</a></sup>。担保ありの MF はすべて 0.3 になるので、アドオンは <strong>93.4</strong> である。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ケース</th>
+<th>RC</th>
+<th>乗数</th>
+<th>PFE</th>
+<th>EAD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3a：現金 VM 120 を受領</td>
+<td>10.0</td>
+<td>1.000</td>
+<td>93.4</td>
+<td><strong>144.8</strong></td>
+</tr>
+<tr>
+<td>3b：3a ＋ 現金の IM 200 を受領</td>
+<td>0.0</td>
+<td>0.358</td>
+<td>33.4</td>
+<td><strong>46.8</strong></td>
+</tr>
+<tr>
+<td>3c：VM を国債で 120 受領（ヘアカット2%と仮定）</td>
+<td>10.0</td>
+<td>1.000</td>
+<td>93.4</td>
+<td><strong>144.8</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>3a では V − C = 0 なのに、RC は 10 になる。MTA 未満の時価変化では、担保が動かないからである。3c のヘアカット2%は、説明用の仮定である<sup class="footnote-ref"><a href="#v0-fn58" id="v0-fnref58">[58]</a></sup>。RC が MTA の 10 で決まるので、ヘアカットは結果に効かない。MPOR の下限が20営業日になると、MF は 0.4243、アドオンは 132.1 になり、3a の EAD は 199.0 に増える<sup class="footnote-ref"><a href="#v0-fn59" id="v0-fnref59">[59]</a></sup>。</p>
+<h3>3.4 PFE 乗数：超過担保と負の時価</h3>
+<p>RC はゼロ未満にならない。そのため、超過担保や負の時価の効果は、RC ではなく PFE を減らす形で反映する<sup class="footnote-ref"><a href="#v0-fn60" id="v0-fnref60">[60]</a></sup>。その仕組みが<strong>PFE 乗数</strong>である。</p>
+<p>乗数が要るのは、アドオンの前提が現実と違うからである。集計アドオンは、各取引の時価がゼロ（ATM）で担保もない、という仮定の下での実効EPEの見積りである<sup class="footnote-ref"><a href="#v0-fn61" id="v0-fnref61">[61]</a></sup>。実際には、時価も担保もゼロではない。</p>
+<p>乗数は、次の式で計算する<sup class="footnote-ref"><a href="#v0-fn62" id="v0-fnref62">[62]</a></sup>。</p>
+<blockquote>
+<p>乗数 = min{1, F + (1 − F) × exp[(V − C) ／ (2 × (1 − F) × アドオン)]}、F = 5%</p>
+</blockquote>
+<ul>
+<li>担保が時価に足りない（V &gt; C）なら、乗数は1である。</li>
+<li>超過担保なら、1未満になる。超過が大きいほど下がるが、5% より下にはならない<sup class="footnote-ref"><a href="#v0-fn63" id="v0-fnref63">[63]</a></sup>。</li>
+<li>時価が負のときも、乗数が効く。負けている取引は、今エクスポージャがない。プラスに転じる可能性も低いからである<sup class="footnote-ref"><a href="#v0-fn64" id="v0-fnref64">[64]</a></sup>。</li>
+</ul>
+<p>式の形は、保守的に選ばれている。正規分布を仮定した理論上の乗数より、裾の厚さに備えて保守的な指数関数の形を選んだ。乗数がゼロに近づかないよう、下限 F を付けた。時価が正のときに PFE の減少を認めない点も、保守的である<sup class="footnote-ref"><a href="#v0-fn65" id="v0-fnref65">[65]</a></sup>。</p>
+<p>例の 3b では、IM 200 で V − C = −200 となり、乗数が 0.358 に下がった。</p>
+<h3>3.5 なぜ担保ありの EAD は、担保なしの EAD で頭打ちになるのか</h3>
+<p>規則は、「担保ありのネッティングセットの EAD は、同じネッティングセットを担保なしとして計算した EAD を上限とする」と定める<sup class="footnote-ref"><a href="#v0-fn66" id="v0-fnref66">[66]</a></sup>。担保があるほうが安全なはずなのに、なぜ上限が要るのか。</p>
+<p>原因は、担保ありの RC の第2項 TH + MTA − NICA にある。この項は、破綻時の時価が閾値の水準にある、と保守的に仮定していた（3.3節）。閾値が小さければ、問題はない。しかし閾値が大きいと、RC が閾値の大きさで決まってしまう。ポートフォリオの実際の時価や、変動の大きさとは関係がない。</p>
+<p>解説論文の説明も、これに沿う。閾値が非常に高く設定されると、RC と実効EPEが不合理に大きくなる。そこで、担保なしの同等のネッティングセットの実効EPEで上限を設けた<sup class="footnote-ref"><a href="#v0-fn67" id="v0-fnref67">[67]</a></sup>。規則の FAQ も、上限の目的を「小さな（あるいは存在しない）取引では現実には到達しない、大きな閾値からのエクスポージャを無視すること」と書いている<sup class="footnote-ref"><a href="#v0-fn68" id="v0-fnref68">[68]</a></sup>。</p>
+<p>例で確かめる。閾値 TH を変えると、担保ありの EAD は次のように動く<sup class="footnote-ref"><a href="#v0-fn69" id="v0-fnref69">[69]</a></sup>。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>TH</th>
+<th>受け取る VM</th>
+<th>RC</th>
+<th>上限を適用する前の EAD</th>
+<th>担保なしの EAD（上限）</th>
+<th>EAD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>120</td>
+<td>10</td>
+<td>144.8</td>
+<td>485.2</td>
+<td>144.8</td>
+</tr>
+<tr>
+<td>100</td>
+<td>20</td>
+<td>110</td>
+<td>284.8</td>
+<td>625.2</td>
+<td>284.8</td>
+</tr>
+<tr>
+<td>200</td>
+<td>0</td>
+<td>210</td>
+<td>424.8</td>
+<td>653.2</td>
+<td>424.8</td>
+</tr>
+<tr>
+<td>300</td>
+<td>0</td>
+<td>310</td>
+<td>564.8</td>
+<td>653.2</td>
+<td>564.8</td>
+</tr>
+<tr>
+<td>500</td>
+<td>0</td>
+<td>510</td>
+<td>844.8</td>
+<td>653.2</td>
+<td><strong>653.2</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>時価が 120 しかないのに、TH = 500 だと RC は 510 になる。上限がなければ、EAD は 844.8 である。これは、担保契約がない場合の 653.2 より大きい。VM が授受されない領域では、TH が約 363 を超えると上限が効き始める。</p>
+<p><strong>注意。</strong> 「担保なしとして計算した EAD」に、受け取った VM を含めるかどうかは、規則の文言からは明確でない。表の TH = 0、100 の上限欄は、含める解釈で計算した。上限が実際に効く TH = 500 の行は、VM の授受がないので、この解釈に左右されない。</p>
+<p><strong>（筆者の解釈）なぜ基準が「担保なしの EAD」なのか。</strong> 資料で確認できる上限の理由は、上の解説論文と FAQ の説明までである。そのうえで考えると、相手方から<strong>受け取る</strong>担保だけを見る限り、担保契約は、契約がない場合よりエクスポージャを増やさない。これが理由の一つとして挙げられる。</p>
+<p>この理由は、常に成り立つわけではない。担保ありには双方向の契約も含まれ、銀行が VM を差し入れることもある<sup class="footnote-ref"><a href="#v0-fn70" id="v0-fnref70">[70]</a></sup>。分別されずに差し入れた担保は、相手方の破綻で失われうる<sup class="footnote-ref"><a href="#v0-fn71" id="v0-fnref71">[71]</a></sup>。だから、担保契約がない場合が常にエクスポージャの上界になる、とまでは言えない。上限は、経済的な上界を証明したものではない。閾値の項が非現実的な値を出す場合の歯止めとして置かれた、と読むのが資料に沿う。</p>
+<hr />
+<h2>4. レバレッジ比率では何が違うのか</h2>
+<p>レバレッジ比率は、ネッティングは認めるが、担保によるエクスポージャの削減は原則として認めない。そのため、同じネッティングや担保が、自己資本比率とは違う効き方をする。</p>
+<h3>4.1 レバレッジ比率の計算方法</h3>
+<p>レバレッジ比率のエクスポージャは、一般に会計上の総額に従う。別段の定めがない限り、担保や保証などの信用リスク削減手法で減らしてはならない。資産と負債を相殺してもいけない<sup class="footnote-ref"><a href="#v0-fn72" id="v0-fnref72">[72]</a></sup>。デリバティブについては、SA-CCR と同じ 1.4 ×（RC + PFE）の形を使う。しかし、中身が違う<sup class="footnote-ref"><a href="#v0-fn73" id="v0-fnref73">[73]</a></sup>。</p>
+<ul>
+<li><strong>ネッティングは認める。</strong> 条件は、自己資本比率と同じである（2.3節）<sup class="footnote-ref"><a href="#v0-fn74" id="v0-fnref74">[74]</a></sup>。</li>
+<li><strong>RC = max(V − CVMr + CVMp, 0)。</strong> CVMr は受け取った現金 VM、CVMp は差し入れた現金 VM である。どちらも、一定の条件（4.2節）を満たすものに限る<sup class="footnote-ref"><a href="#v0-fn75" id="v0-fnref75">[75]</a></sup>。TH + MTA − NICA の項はない。</li>
+<li><strong>PFE の乗数は1に固定する。</strong> アドオンは SA-CCR の規則で計算する。担保ありの取引には、担保ありの MF を使ってよい<sup class="footnote-ref"><a href="#v0-fn76" id="v0-fnref76">[76]</a></sup>。</li>
+<li><strong>差し入れた担保は足し戻す。</strong> 担保の差入れが会計上の資産を減らしている場合は、その額をエクスポージャに加える<sup class="footnote-ref"><a href="#v0-fn77" id="v0-fnref77">[77]</a></sup>。</li>
+<li><strong>売りオプションも含める。</strong> 自己資本比率で EAD ゼロが認められるものでも、同じである<sup class="footnote-ref"><a href="#v0-fn78" id="v0-fnref78">[78]</a></sup>。</li>
+</ul>
+<h3>4.2 なぜネッティングは認めて、担保は認めないのか</h3>
+<p>担保を認めない理由は、規則が直接説明している<sup class="footnote-ref"><a href="#v0-fn79" id="v0-fnref79">[79]</a></sup>。受け入れた担保には、2つの逆向きの効果がある。</p>
+<ul>
+<li>相手方へのエクスポージャを減らす。</li>
+<li>一方で、銀行はその担保を使って、さらにレバレッジをかけられる。つまり、銀行が使える経済的資源を増やす。</li>
+</ul>
+<p>元の契約から生じる決済上のエクスポージャが減らないなら、担保は、デリバティブのレバレッジを一般に減らさない。だから受け入れた担保は、会計上やリスクベースの枠組みでの扱いに関係なく、デリバティブのエクスポージャと相殺できない。RC は担保で減らせず、乗数は1に固定される<sup class="footnote-ref"><a href="#v0-fn80" id="v0-fnref80">[80]</a></sup>。</p>
+<p>一方、ネッティングを認める理由は、規則には書かれていない<sup class="footnote-ref"><a href="#v0-fn81" id="v0-fnref81">[81]</a></sup>。以下は筆者の解釈である。</p>
+<p><strong>（筆者の解釈）</strong> 自己資本比率は、「相手方が倒産したらいくら失うか」を測る。レバレッジ比率は、「銀行がどれだけの大きさのポジションを抱えているか」を測る。一括清算は、デリバティブの債権債務そのものを、1本の正味額に変える（2.1節）。だから、ポジションの大きさも正味で測ってよい。</p>
+<p>担保も、一括清算の時点では、正味額に組み込まれうる。金融研究所論文は、一括清算を「すべての取引および担保」を時価で1本の債権債務関係にすること、と説明している<sup class="footnote-ref"><a href="#v0-fn82" id="v0-fnref82">[82]</a></sup>。一括清算法も、更生手続での担保の充当を定めている（2.1節）。しかし平時には、受け取った担保は、デリバティブの債権とは別の資産として銀行の手元にある。再利用もできる。債権は残ったまま、別の資産が増える。損失を測るなら、担保は差し引ける。大きさを測るなら、担保は資産の増加である。</p>
+<p><strong>現金 VM の例外。</strong> 現金 VM は、「決済前の支払い（pre-settlement payment）」とみなせる条件を満たせば、RC から差し引ける。主な条件は次のとおりである<sup class="footnote-ref"><a href="#v0-fn83" id="v0-fnref83">[83]</a></sup>。</p>
+<ul>
+<li>受け取った側で分別されず、自分の現金として使えること（適格中央清算機関（QCCP）で清算されない取引の場合）</li>
+<li>日次に授受すること</li>
+<li>TH と MTA を除いて、全額を授受すること</li>
+<li>単一のマスター・ネッティング契約で、正味決済することが明記されていること</li>
+</ul>
+<p>差し引けるのは RC だけで、PFE は減らせない<sup class="footnote-ref"><a href="#v0-fn84" id="v0-fnref84">[84]</a></sup>。</p>
+<p>ここに、一見逆に見える点がある。「自由に使える」ことが、担保では差し引かない理由になる。ところが現金 VM では、差し引ける条件になっている。</p>
+<p><strong>（筆者の解釈）</strong> これは、意味が違う。現金 VM を自由に使えるということは、その現金が、相手方に返す前提の預かり物ではないということだ。銀行自身の現金、つまり、デリバティブの時価の一部を受け取った決済金になったということである。決済されたなら、債権そのものがその分減っている。だから RC から引いても、受け取った現金と債権を二重に数えることにはならない。</p>
+<h3>4.3 数値で比べる</h3>
+<p>同じ4取引で、自己資本比率の EAD とレバレッジ比率のエクスポージャを並べる<sup class="footnote-ref"><a href="#v0-fn85" id="v0-fnref85">[85]</a></sup>。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ケース</th>
+<th>自己資本比率の EAD</th>
+<th>レバレッジ比率のエクスポージャ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ネッティングなし</td>
+<td>1,334.6</td>
+<td>1,444.2</td>
+</tr>
+<tr>
+<td>ネッティングあり・担保なし</td>
+<td>653.2</td>
+<td>653.2</td>
+</tr>
+<tr>
+<td>3a：現金 VM 120</td>
+<td>144.8</td>
+<td>130.8</td>
+</tr>
+<tr>
+<td>3b：現金 VM 120 ＋ 現金 IM 200</td>
+<td>46.8</td>
+<td>130.8</td>
+</tr>
+<tr>
+<td>3c：国債 VM 120</td>
+<td>144.8</td>
+<td>298.8</td>
+</tr>
+<tr>
+<td>3d：TH = 500、VM なし</td>
+<td>653.2</td>
+<td>298.8</td>
+</tr>
+</tbody>
+</table></div>
+<p>読み取れることは、4つある。</p>
+<ol>
+<li><strong>この例では、ネッティングだけなら両者は一致する。</strong> ネットの時価が正（V = 120）で、自己資本比率の乗数も1だからである。ネットの時価が負のネッティングセットなら、一致しない。自己資本比率だけ、乗数で PFE が減るからである。</li>
+<li><strong>ネッティングなしでは、レバレッジ比率のほうが大きい。</strong> 1の裏返しである。負の時価の T2 と T4 の EAD は、自己資本比率では乗数で減る（71.1、94.0）。レバレッジ比率では乗数が1なので、減らない（156.0、118.8）。</li>
+<li><strong>IM と非現金の VM は、レバレッジ比率では効かない。</strong> IM 200 は、自己資本比率の EAD を 144.8 から 46.8 に下げる。しかしレバレッジ比率は 130.8 のままである。国債の VM は、レバレッジ比率では RC を減らせず、298.8 になる。</li>
+<li><strong>レバレッジ比率がいつも保守的とは限らない。</strong> 3a では、レバレッジ比率（130.8）が自己資本比率（144.8）を下回る。レバレッジ比率の RC には TH + MTA − NICA の項がなく、MTA の 10 が RC に残らないからである。閾値の高い 3d では、差がさらに開く（298.8 対 653.2）<sup class="footnote-ref"><a href="#v0-fn86" id="v0-fnref86">[86]</a></sup>。</li>
+</ol>
+<p><strong>（筆者の解釈）</strong> レバレッジ比率の規定を確認した範囲では、「担保なしの EAD を上限とする」規定は見当たらない<sup class="footnote-ref"><a href="#v0-fn87" id="v0-fnref87">[87]</a></sup>。4番目の点のとおり、レバレッジ比率の RC には閾値の項がない。上限が必要になった問題が、そもそも生じないからだと推測できる。</p>
+<hr />
+<h2>5. 破綻処理のステイ：守られた一括清算を、なぜ止めるのか</h2>
+<h3>5.1 何が問題になるのか</h3>
+<p>一括清算は、相手方が倒産したときに、生き残った側の損失を正味額にとどめる仕組みだった。では、倒れかけているのが、相手方を何千社も持つ大手の金融機関ならどうか。</p>
+<p>KA によれば、標準的な契約では、早期解約権（解約・清算を含む）は、破綻処理への移行や権限の行使で発動しうる。システム上重要な金融機関で大量の契約が一斉に解約されると、「出口への殺到」が起きる。これが市場をさらに不安定にし、事業の継続をめざす破綻処理を挫折させる<sup class="footnote-ref"><a href="#v0-fn88" id="v0-fnref88">[88]</a></sup>。金融研究所論文も、批判的な見解として次の指摘を紹介している。主要な参加者が倒産したときの一括清算は、担保証券の売却圧力を高め、連鎖破綻や市場の混乱を招くおそれがある<sup class="footnote-ref"><a href="#v0-fn89" id="v0-fnref89">[89]</a></sup>。</p>
+<p>そこで出てくるのが<strong>ステイ</strong>である。ステイとは、破綻処理の際に、相手方の解約権の行使を一時的に止めることである。</p>
+<h3>5.2 ステイはどこまで止めるのか</h3>
+<p>KA の答えは、二段構えである。</p>
+<p>まず、十分な保護措置の下で、契約上の実質的な義務（支払い、引渡し、担保の提供）が履行され続ける限り、破綻処理に入ったこと自体を早期解約の事由にすべきでない<sup class="footnote-ref"><a href="#v0-fn90" id="v0-fnref90">[90]</a></sup>。</p>
+<p>次に、それでも解約権が発動しうる場合は、当局が一時的に止める権限を持つべきである<sup class="footnote-ref"><a href="#v0-fn91" id="v0-fnref91">[91]</a></sup>。止め方には、次の条件が付く<sup class="footnote-ref"><a href="#v0-fn92" id="v0-fnref92">[92]</a></sup>。</p>
+<ul>
+<li>止めるのは、<strong>破綻処理への移行や権限の行使だけ</strong>を理由とする解約権に限る。支払いや担保の不履行など、無関係な不履行による解約権は妨げない。</li>
+<li>期間は厳格に限る（例として2営業日以内）。</li>
+<li>ある相手方との適格な契約は、<strong>全部まとめて</strong>しか移転できない（チェリーピッキングの禁止）。移転先は、権利義務をすべて引き継ぐ。</li>
+<li>期間が満了するか、移転しないと通知されたら、相手方は直ちに一括清算できる。</li>
+</ul>
+<p>日本では、預金保険法137条の3がこれに当たる。内閣総理大臣は、同法の定める認定を行う場合に、会議の議を経て、契約の解除等の条項の効力を止める決定ができる<sup class="footnote-ref"><a href="#v0-fn93" id="v0-fnref93">[93]</a></sup>。中身は次のとおりである。</p>
+<ul>
+<li><strong>対象。</strong> 関連措置等が講じられたことを理由とする、契約の解除等の条項。解除等には、一括清算法の一括清算が含まれる<sup class="footnote-ref"><a href="#v0-fn94" id="v0-fnref94">[94]</a></sup>。</li>
+<li><strong>範囲と期間。</strong> 金融システムの著しい混乱を避けるために必要な範囲で、「措置実施期間」中は効力を有しないとする。</li>
+<li><strong>効果。</strong> 決定された契約には、措置実施期間中、倒産法の一括清算に関する規定を適用しない。一括清算法の上では、一括清算事由は生じなかったものとみなす<sup class="footnote-ref"><a href="#v0-fn95" id="v0-fnref95">[95]</a></sup>。</li>
+<li><strong>公告。</strong> 決定は、直ちに官報で公告される<sup class="footnote-ref"><a href="#v0-fn96" id="v0-fnref96">[96]</a></sup>。</li>
+</ul>
+<p>対象が「関連措置等が講じられたことを理由とする」解除等に限られている点は、KA の「破綻処理に入ったことだけを理由とする」という限定に対応していると読める（筆者の解釈）。</p>
+<p>一方、<strong>KA が求める保護のうち2つは、137条の3の条文には書かれていない。</strong> 期間の上限（例示は2営業日以内）と、全部まとめての移転（チェリーピッキングの禁止）である。措置実施期間は、内閣総理大臣が定める。これらの保護が下位法令や他の条文で定められているかは、本章では確認していない。</p>
+<p>米国については、金融研究所論文の時点（2013年）で、次の仕組みがあるとされている<sup class="footnote-ref"><a href="#v0-fn97" id="v0-fnref97">[97]</a></sup>。預金取扱金融機関の破綻処理では、1989年から、レシーバー選任日の翌営業日17時まで一括清算を止める。その間に、ブリッジバンク等への承継を決める。承継は、すべての対象契約を1つの金融機関に対して行う。ドッド・フランク法の制度も同様である。</p>
+<h3>5.3 矛盾ではない理由</h3>
+<p><strong>（筆者の解釈）</strong> 一括清算を守る理由と、破綻処理でそれを止める理由は、同じ目的から出ている。市場をシステミックな混乱から守ることである。</p>
+<p>1999年の米国下院の公聴会で、連邦準備制度理事会の代表者は、一括清算の権利は市場を「連鎖倒産（domino failure）」によるシステミックな影響から守るものだ、と述べた<sup class="footnote-ref"><a href="#v0-fn98" id="v0-fnref98">[98]</a></sup>。ステイも、一斉解約と担保処分による市場の混乱を防ぐためにある。</p>
+<p>違いは、守る対象である。</p>
+<ul>
+<li>一括清算は、<strong>生き残った相手方</strong>が、倒産した側に巻き込まれないようにする。</li>
+<li>ステイは、<strong>破綻した会社の続けられる機能</strong>を、解約の殺到から守る。そして、移転先に移す時間をつくる。</li>
+</ul>
+<p>KA の条件（5.2節）に従えば、相手方は、正味額で清算する地位を失わない。起きるのは、次のどちらかである。清算の時期が短期間遅れるか、<strong>正味の取引の束ごと健全な相手に移る</strong>かである。移転は一括なので、ネッティングセットは分割されない。だから、規制上のネッティング承認（倒産時に請求権が正味額になること。2.3節）とも両立すると考えられる。</p>
+<p>ただし、これは KA の国際原則を前提にした議論である。日本の137条の3の条文だけからは、期間の上限や一括移転の要件を確認できない（5.2節）。実際の法的見解がステイをどう評価しているかも、確認できない（第7節）。</p>
+<hr />
+<h2>6. 与信枠とシステムへの含意</h2>
+<h3>6.1 与信枠の使用量</h3>
+<p>ネッティングと担保で、現在のエクスポージャは大きく変わる。例の4取引では、正の時価の単純合計で 340、ネッティング後で 120、現金 VM 120 を受けた後で 0 である<sup class="footnote-ref"><a href="#v0-fn99" id="v0-fnref99">[99]</a></sup>。</p>
+<p>しかし、与信枠をどの尺度で管理すべきかは、SA-CCR の規則にもレバレッジ比率の規則にも書かれていない。日本の銀行が与信枠に規制上の EAD、内部モデルの PFE、その他のどれを使っているかは、本章の資料からは分からない。</p>
+<p>担保に頼ることには、批判もある。金融研究所論文は、米国の倒産法学者の議論として、次の指摘を紹介している<sup class="footnote-ref"><a href="#v0-fn100" id="v0-fnref100">[100]</a></sup>。</p>
+<ul>
+<li>一括清算の優遇によって、担保に過度に依存したリスク管理が行われる。与信枠など、担保以外の管理が緩みやすい。</li>
+<li>問題の兆候が出ると、追加担保の要求と担保処分が連鎖する。</li>
+</ul>
+<p>これは、「担保ありの EAD が小さいことだけを理由に、与信枠を大きく取ってよいのか」という問いにつながる。ただし、日本の銀行の実務を評価したものではない。</p>
+<h3>6.2 ネッティングセットを判定するのに必要なデータ</h3>
+<p>規制の条文から言えるのは、次のことである。<strong>相手方の法人の識別と、契約・担保契約・取引の対応関係が正しくなければ、RC も PFE も正しく計算できない。</strong> 例で、T3 が別の基本契約書の下にあると記録されていれば、T3 は独立のネッティングセットになる。EAD は大きく変わる。</p>
+<p>条文から逆算すると、ネッティングセットの判定と EAD の計算には、少なくとも次のデータが要る（筆者の解釈：条文の要件から導いたもので、実際の銀行のデータ設計を確認したものではない）。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>目的</th>
+<th>必要なデータ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>どの取引が1つのネッティングセットか<sup class="footnote-ref"><a href="#v0-fn101" id="v0-fnref101">[101]</a></sup></td>
+<td>取引ごとの相手方の法人と関わる支店、基本契約書の識別子と対象取引の範囲、相手方の設立地・取引の準拠法・ネッティング契約の準拠法、法域ごとの法的見解の有無と結論、監督当局の承認状況、ウォークアウェイ条項の有無</td>
+</tr>
+<tr>
+<td>日本法の保護の確認<sup class="footnote-ref"><a href="#v0-fn102" id="v0-fnref102">[102]</a></sup></td>
+<td>当事者の一方が「金融機関等」か、取引が「特定金融取引」か、一括清算の約定を含む基本契約書に基づくか</td>
+</tr>
+<tr>
+<td>担保の扱い<sup class="footnote-ref"><a href="#v0-fn103" id="v0-fnref103">[103]</a></sup></td>
+<td>担保契約とネッティングセットの対応（1対多・多対1）、契約が双方向か片方向か、TH・MTA・IA、VM と IM の残高と分別管理の状況、担保の種類（ヘアカット）、ネッティングセット外の担保の充当範囲</td>
+</tr>
+<tr>
+<td>MPOR の下限<sup class="footnote-ref"><a href="#v0-fn104" id="v0-fnref104">[104]</a></sup></td>
+<td>中央清算の有無、取引件数（5,000件超か）、担保の流動性、取引の再構築の難しさ、過去2四半期の担保紛争の履歴</td>
+</tr>
+<tr>
+<td>PFE<sup class="footnote-ref"><a href="#v0-fn105" id="v0-fnref105">[105]</a></sup></td>
+<td>資産クラス、ヘッジング・セット（通貨・通貨ペア、ベーシス・ボラティリティ取引か）、M・S・E・T、デルタ、想定元本</td>
+</tr>
+<tr>
+<td>レバレッジ比率<sup class="footnote-ref"><a href="#v0-fn106" id="v0-fnref106">[106]</a></sup></td>
+<td>VM が現金か、決済前の支払いとみなせる条件（4.2節）を満たすか、差し入れた担保が会計上資産を減らしたか</td>
+</tr>
+</tbody>
+</table></div>
+<p>これらのデータが、銀行内のどのシステムにどう分かれているかは、公開資料からは分からない。</p>
+<hr />
+<h2>7. 公開資料で分かることの限界</h2>
+<ul>
+<li><strong>法的見解の中身。</strong> 規制が求める法的見解の結論や、ステイの評価は、資料にない。外国法準拠の契約でもステイを効かせる、ISDA の破綻処理ステイ・プロトコル（2014年以降）がある。これは筆者の知識で、資料では確認していない。</li>
+<li><strong>日本の告示。</strong> バーゼル基準が日本でいつから、どの裁量の選択で適用されているかは、確認していない。</li>
+<li><strong>下位法令。</strong> 一括清算法の「特定金融取引」と「評価額」、預金保険法137条の3の対象取引と「特定解除等」の細目は、内閣府令・財務省令などに委ねられている。これらは確認していない。</li>
+<li><strong>銀行内部の実務。</strong> どの相手方とのネッティングが有効と判定されているか、与信枠にどの尺度を使っているか、データをどう管理しているかは、分からない。</li>
+<li><strong>運用実績と改訂。</strong> 日本で137条の3の決定が行われた例があるか、KA の2024年改訂版で何が変わったかは、確認していない。</li>
+</ul>
+<hr />
+<h2>まとめ</h2>
+<p>例の4取引の EAD は、ネッティングなし 1,334.6、ネッティングあり 653.2、担保あり 144.8、IM 追加で 46.8 と動いた。レバレッジ比率では、IM と非現金担保が効かなかった。読者の3つの問いへの答えは、それぞれ 3.5節（上限）、4.2節（自己資本比率とレバレッジ比率）、5.3節（ステイ）にある。</p>
+<hr />
+<hr class="footnotes-sep" />
+<section class="footnotes">
+<ol class="footnotes-list">
+<li id="v0-fn1" class="footnote-item"><p>SA-CCR は CRE52、レバレッジ比率のエクスポージャは LEV30 である。 <a href="#v0-fnref1" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn2" class="footnote-item"><p>告示が日本の銀行に直接かかるという点は、資料外の一般的な知識である。第7節も参照。 <a href="#v0-fnref2" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn3" class="footnote-item"><p>第7節を参照。 <a href="#v0-fnref3" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn4" class="footnote-item"><p>脚注では、解説論文を「WP26」、金融研究所論文を「IMES DP」と略す。ページは PDF のページ番号で、印刷された番号はどちらもこれから4を引いた数である。どちらも執筆者の見解で、発行機関の公式見解ではない（WP26 p.2、IMES DP p.3）。「CRE52.18」は Basel Framework の段落番号、「一括清算法2条6項」は条文を指す。 <a href="#v0-fnref4" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn5" class="footnote-item"><p>計算には examples.py を使った。 <a href="#v0-fnref5" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn6" class="footnote-item"><p>どこまで相殺できるかは、倒産手続の種類による。例えば破産では、期限未到来の債権も現在化され、相殺できる（IMES DP p.19 注62）。 <a href="#v0-fnref6" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn7" class="footnote-item"><p>一括清算法2条6項。 <a href="#v0-fnref7" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn8" class="footnote-item"><p>一括清算法2条4項。 <a href="#v0-fnref8" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn9" class="footnote-item"><p>一括清算法3条。 <a href="#v0-fnref9" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn10" class="footnote-item"><p>一括清算法4条1項〜3項。目的物は、有価証券など内閣府令で定めるもの。処分型の約定は同条4項が定める。 <a href="#v0-fnref10" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn11" class="footnote-item"><p>IMES DP p.7–8。 <a href="#v0-fnref11" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn12" class="footnote-item"><p>IMES DP p.22。 <a href="#v0-fnref12" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn13" class="footnote-item"><p>倒産法改正の該当条文は、破産法58条、民事再生法51条、会社更生法63条（IMES DP p.17–18）。 <a href="#v0-fnref13" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn14" class="footnote-item"><p>新堂意見書を受けて、監督当局や ISDA は有効性を確認した。しかし外資系の格付機関は疑義を示した。この対立が立法に影響した可能性があるとされる（IMES DP p.18–19、注63）。 <a href="#v0-fnref14" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn15" class="footnote-item"><p>IMES DP p.7。 <a href="#v0-fnref15" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn16" class="footnote-item"><p>目的規定は一括清算法1条。1994年のバーゼル委員会の方針とのつながりは、筆者の解釈である。 <a href="#v0-fnref16" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn17" class="footnote-item"><p>CRE52.3。 <a href="#v0-fnref17" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn18" class="footnote-item"><p>CRE52.7。 <a href="#v0-fnref18" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn19" class="footnote-item"><p>必要なのは、相手方の設立地の法、外国支店が関わるなら支店所在地の法、取引の準拠法、ネッティング契約の準拠法についての見解である（CRE52.7）。 <a href="#v0-fnref19" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn20" class="footnote-item"><p>CRE52.8。 <a href="#v0-fnref20" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn21" class="footnote-item"><p>CRE52.7 脚注1。 <a href="#v0-fnref21" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn22" class="footnote-item"><p>CRE52.1。 <a href="#v0-fnref22" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn23" class="footnote-item"><p>IMES DP p.7。 <a href="#v0-fnref23" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn24" class="footnote-item"><p>CRE52.1。 <a href="#v0-fnref24" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn25" class="footnote-item"><p>WP26 p.5。「同じ信用リスクを持つ貸出の額」は、説明のための筆者の言い換えである。 <a href="#v0-fnref25" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn26" class="footnote-item"><p>WP26 p.8 式(11)。 <a href="#v0-fnref26" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn27" class="footnote-item"><p>WP26 p.8 式(12)。正確には、途中で EE が減らないように調整した値の平均である。この調整の定義は IMM の規定にあり、本章の資料には含まれない。 <a href="#v0-fnref27" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn28" class="footnote-item"><p>CRE52.3。 <a href="#v0-fnref28" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn29" class="footnote-item"><p>CRE52.3。 <a href="#v0-fnref29" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn30" class="footnote-item"><p>CRE52.4。 <a href="#v0-fnref30" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn31" class="footnote-item"><p>CRE52.6。 <a href="#v0-fnref31" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn32" class="footnote-item"><p>CRE52.10。 <a href="#v0-fnref32" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn33" class="footnote-item"><p>WP26 p.11。 <a href="#v0-fnref33" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn34" class="footnote-item"><p>CRE52.25。 <a href="#v0-fnref34" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn35" class="footnote-item"><p>CRE52.45。 <a href="#v0-fnref35" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn36" class="footnote-item"><p>CRE52.57。 <a href="#v0-fnref36" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn37" class="footnote-item"><p>CRE52.34、WP26 p.12 式(28)。 <a href="#v0-fnref37" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn38" class="footnote-item"><p>CRE52.35。 <a href="#v0-fnref38" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn39" class="footnote-item"><p>CRE52.39。 <a href="#v0-fnref39" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn40" class="footnote-item"><p>CRE52.48。 <a href="#v0-fnref40" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn41" class="footnote-item"><p>CRE52.72。 <a href="#v0-fnref41" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn42" class="footnote-item"><p>examples.py の出力 0。 <a href="#v0-fnref42" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn43" class="footnote-item"><p>CRE52.57、WP26 p.12 式(29)。 <a href="#v0-fnref43" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn44" class="footnote-item"><p>CRE52.58。 <a href="#v0-fnref44" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn45" class="footnote-item"><p>CRE52.2。 <a href="#v0-fnref45" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn46" class="footnote-item"><p>CRE52.74 FAQ1。 <a href="#v0-fnref46" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn47" class="footnote-item"><p>CRE52.10。 <a href="#v0-fnref47" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn48" class="footnote-item"><p>CRE52.11。 <a href="#v0-fnref48" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn49" class="footnote-item"><p>CRE52.18。 <a href="#v0-fnref49" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn50" class="footnote-item"><p>銀行が倒産隔離された口座に差し入れた担保は、引かない。相手方が倒産しても戻ってくるはずだからである（CRE52.17）。 <a href="#v0-fnref50" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn51" class="footnote-item"><p>CRE52.19。 <a href="#v0-fnref51" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn52" class="footnote-item"><p>WP26 p.6–7。 <a href="#v0-fnref52" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn53" class="footnote-item"><p>CRE52.52。 <a href="#v0-fnref53" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn54" class="footnote-item"><p>CRE52.50。 <a href="#v0-fnref54" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn55" class="footnote-item"><p>取引が5,000件を超える場合や、流動性の低い担保を含む場合は、下限が20営業日になる。担保紛争が多ければ、下限が2倍になる（CRE52.51）。 <a href="#v0-fnref55" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn56" class="footnote-item"><p>WP26 p.8–10、式(12)(17)(19)(20)。 <a href="#v0-fnref56" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn57" class="footnote-item"><p>examples.py の出力 3。 <a href="#v0-fnref57" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn58" class="footnote-item"><p>監督上のヘアカットの値は確認していない。 <a href="#v0-fnref58" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn59" class="footnote-item"><p>examples.py の出力 5。 <a href="#v0-fnref59" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn60" class="footnote-item"><p>CRE52.12。 <a href="#v0-fnref60" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn61" class="footnote-item"><p>WP26 p.7、CRE52.29 脚注6。 <a href="#v0-fnref61" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn62" class="footnote-item"><p>CRE52.23。 <a href="#v0-fnref62" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn63" class="footnote-item"><p>CRE52.22。 <a href="#v0-fnref63" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn64" class="footnote-item"><p>CRE52.23。 <a href="#v0-fnref64" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn65" class="footnote-item"><p>WP26 p.15–17。 <a href="#v0-fnref65" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn66" class="footnote-item"><p>CRE52.2。 <a href="#v0-fnref66" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn67" class="footnote-item"><p>WP26 p.7。 <a href="#v0-fnref67" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn68" class="footnote-item"><p>CRE52.2 の FAQ。 <a href="#v0-fnref68" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn69" class="footnote-item"><p>examples.py の出力 4。VM は max(V − TH, 0) を受け取るものとし、MTA の端数は無視した。 <a href="#v0-fnref69" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn70" class="footnote-item"><p>CRE52.18。 <a href="#v0-fnref70" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn71" class="footnote-item"><p>CRE52.17。 <a href="#v0-fnref71" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn72" class="footnote-item"><p>LEV30.1、30.2。 <a href="#v0-fnref72" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn73" class="footnote-item"><p>LEV30.14–30.16。 <a href="#v0-fnref73" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn74" class="footnote-item"><p>LEV30.17–30.20。単一の法的義務を作る契約、法的見解、見直しの手続、監督当局の納得が必要で、ウォークアウェイ条項は認められない。 <a href="#v0-fnref74" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn75" class="footnote-item"><p>LEV30.16。条件は LEV30.24 が定める。 <a href="#v0-fnref75" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn76" class="footnote-item"><p>LEV30.16。 <a href="#v0-fnref76" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn77" class="footnote-item"><p>LEV30.23。 <a href="#v0-fnref77" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn78" class="footnote-item"><p>LEV30.16。 <a href="#v0-fnref78" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn79" class="footnote-item"><p>LEV30.21。 <a href="#v0-fnref79" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn80" class="footnote-item"><p>LEV30.22。 <a href="#v0-fnref80" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn81" class="footnote-item"><p>LEV30.17–30.20 は、ネッティングの条件を定めるだけである。 <a href="#v0-fnref81" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn82" class="footnote-item"><p>IMES DP p.6。一括清算法の担保の規定は同法4条。 <a href="#v0-fnref82" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn83" class="footnote-item"><p>LEV30.24。ここに挙げたのは主な条件で、ほかにも条件がある。 <a href="#v0-fnref83" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn84" class="footnote-item"><p>LEV30.25。 <a href="#v0-fnref84" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn85" class="footnote-item"><p>examples.py の出力 6。 <a href="#v0-fnref85" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn86" class="footnote-item"><p>3d のレバレッジ比率は、筆者の読み方で計算した。VM が実際には授受されていなくても、担保契約があれば、規則の文言上は担保ありの MF を使える、という読み方である（LEV30.16）。 <a href="#v0-fnref86" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn87" class="footnote-item"><p>確認したのは LEV30.13–30.16。CRE52.2 に当たる規定は見当たらない。 <a href="#v0-fnref87" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn88" class="footnote-item"><p>KA I-Annex 5 1.1。 <a href="#v0-fnref88" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn89" class="footnote-item"><p>IMES DP p.12。 <a href="#v0-fnref89" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn90" class="footnote-item"><p>KA 4.2、I-Annex 5 1.2。 <a href="#v0-fnref90" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn91" class="footnote-item"><p>KA 4.3。 <a href="#v0-fnref91" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn92" class="footnote-item"><p>KA 4.3、I-Annex 5 2.1。 <a href="#v0-fnref92" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn93" class="footnote-item"><p>預金保険法137条の3第1項。「認定」は、同法102条1項の認定または特定認定である。特定認定は、金融機関等の資産と負債の秩序ある処理に関する措置の必要性の認定で、137条の3とともに2013年の改正で設けられた（IMES DP p.10 注21）。「会議」は金融危機対応会議を指す。これは資料外の知識で、102条などの本体は本章の資料にない。 <a href="#v0-fnref93" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn94" class="footnote-item"><p>同条第2項。 <a href="#v0-fnref94" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn95" class="footnote-item"><p>同条第5項、第6項。適用しないのは破産法58条で、民事再生法・会社更生法で準用する場合を含む。本文の「一括清算法の上では」は、正確には「一括清算法3条の適用上」である。 <a href="#v0-fnref95" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn96" class="footnote-item"><p>同条第4項。 <a href="#v0-fnref96" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn97" class="footnote-item"><p>IMES DP p.9–10 注19・20、p.23 注75。その後の改正の有無は確認していない。 <a href="#v0-fnref97" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn98" class="footnote-item"><p>IMES DP p.9 注17。 <a href="#v0-fnref98" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn99" class="footnote-item"><p>examples.py の出力 7。 <a href="#v0-fnref99" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn100" class="footnote-item"><p>IMES DP p.11–12。 <a href="#v0-fnref100" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn101" class="footnote-item"><p>CRE52.7、52.8。 <a href="#v0-fnref101" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn102" class="footnote-item"><p>一括清算法2条、3条。 <a href="#v0-fnref102" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn103" class="footnote-item"><p>CRE52.2、52.11、52.17、52.74–52.77。 <a href="#v0-fnref103" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn104" class="footnote-item"><p>CRE52.50、52.51。 <a href="#v0-fnref104" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn105" class="footnote-item"><p>CRE52.31–52.47。 <a href="#v0-fnref105" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="v0-fn106" class="footnote-item"><p>LEV30.23–30.25。 <a href="#v0-fnref106" class="footnote-backref">↩︎</a></p>
+</li>
+</ol>
+</section>
+</article><article id="v1" class="ver" hidden><h1>ネッティングと担保は、エクスポージャ・規制資本・与信枠にどう効くか</h1>
+<h2>この章の前提</h2>
+<p><strong>時点と法域。</strong> 本章が読むのは次の版である。</p>
+<ul>
+<li>バーゼル規制（国際基準）：SA-CCR とレバレッジ比率の、2023年1月1日適用版。日本の銀行に直接かかる金融庁の告示は扱わない。</li>
+<li>日本法：一括清算法（2025年5月1日施行の改正まで反映）と預金保険法137条の3（2026年8月12日施行の改正まで反映）。</li>
+<li>破綻処理の国際原則：FSB の Key Attributes 2014年版（以下 KA）。2024年4月の改訂版の内容は確認していない。</li>
+</ul>
+<p><strong>読み方。</strong> 設計の理由の一部は、バーゼル委員会のワーキングペーパー（以下「解説論文」）による。これは執筆者の見解で、委員会の公式見解ではない。筆者の解釈は本文にその旨を短く書き、出典と細かい但し書きは各節末の枠にまとめる。</p>
+<blockquote>
+<p><strong>この節の根拠と注意点</strong></p>
+<ul>
+<li><strong>出典</strong>：バーゼル規制は Basel Framework の CRE52（SA-CCR）と LEV30。日本法は e-Gov 版。解説論文は BCBS Working Paper 26（2014年8月、2017年6月改訂。以下 WP26）。もう一つの主な資料は日本銀行金融研究所の山本慶子「デリバティブ取引等の一括清算ネッティングを巡る最近の議論」（2013年。以下 IMES DP）。</li>
+<li><strong>出典の書き方</strong>：「CRE52.18」は段落番号、「2条6項」は条文。WP26 と IMES DP のページは PDF のページ番号（印刷された番号はどちらもこれから4を引いた数）。</li>
+<li><strong>但し書き</strong>：IMES DP も執筆者の見解で、日本銀行の公式見解ではない（WP26 p.2、IMES DP p.3）。数値はすべて筆者が examples.py で計算した。</li>
+<li><strong>資料で確認できない点</strong>：日本の銀行に直接かかるのが金融庁の告示であることは資料外の一般的な知識で、告示そのものは資料にない（第7節）。</li>
+</ul>
+</blockquote>
+<hr />
+<h2>1. 出発点：同じ相手との4つの取引</h2>
+<p>銀行Aが、相手方Bと次の4つのデリバティブ取引をしているとする（単位は百万円、以下同じ）。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>取引</th>
+<th>内容</th>
+<th>想定元本</th>
+<th>残存期間</th>
+<th>時価（Aから見て）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>円金利スワップ（固定受け）</td>
+<td>10,000</td>
+<td>7年</td>
+<td>+250</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>円金利スワップ（固定払い）</td>
+<td>8,000</td>
+<td>3年</td>
+<td>−180</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>ドル円為替予約（ドル買い）</td>
+<td>5,000（円換算）</td>
+<td>1年</td>
+<td>+90</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>ドル円為替予約（ドル売り）</td>
+<td>3,000（円換算）</td>
+<td>0.5年</td>
+<td>−40</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bが今日倒産したら、Aはいくら損をするか。答えは、倒産手続が4つの取引をどう扱うかで変わる。</p>
+<ul>
+<li><strong>差し引きできない場合</strong>（最も不利な場合）：Aは勝っている T1、T3 の 340 を倒産債権として届け出て、わずかな配当しか受けられない。負けている T2、T4 の 220 は全額支払う。</li>
+<li><strong>差し引きできる場合</strong>：4つを1本の債権にまとめれば、AのBに対する債権は 250 − 180 + 90 − 40 = <strong>120</strong> で済む。</li>
+</ul>
+<p>この 340 と 120 の差を生むのが、一括清算（close-out netting）である。以下、この4取引で、ネッティングと担保がどこでどう効くかをたどる。</p>
+<blockquote>
+<p><strong>この節の根拠と注意点</strong></p>
+<ul>
+<li><strong>但し書き</strong>：どこまで相殺できるかは倒産手続の種類による。例えば破産では、期限未到来の債権も現在化されて相殺できる（IMES DP p.19 注62）。</li>
+<li><strong>筆者の解釈</strong>：「差し引きできない場合」は、筆者が最も不利な場合として単純化したもの。</li>
+</ul>
+</blockquote>
+<hr />
+<h2>2. 法的な基盤</h2>
+<h3>2.1 一括清算で何が起きるのか</h3>
+<p>一括清算の核心は、差し引き計算の許可ではない。<strong>取引の束が、1本の債権そのものに置き換わる</strong>ことである。この点は第4節で効いてくる。</p>
+<p>一括清算法の定義では、基本契約書に基づく取引の当事者の一方に一括清算事由が生じると、双方の意思にかかわらず、全取引の評価額を合算した純合計額が「一の債権又は一の債務」になる。一括清算事由は、破産・再生・更生手続開始の<strong>申立て</strong>である。開始決定ではなく、申立ての時点で置き換わる。開始決定がされると、全取引の財産・債権は、この約定で生じた1本の債権として扱われる。</p>
+<p>担保には、更生手続に限った特則がある。申立て前の担保契約に「申立てがあれば目的物を担保権者に帰属させる」約定があれば、目的物は申立て時に相手方に帰属する。その評価額を一括清算後の債権から差し引き、超過分は返す。</p>
+<h3>2.2 なぜ法律で守る必要があったのか</h3>
+<p>一括清算は倒産法の原則とぶつかる。だから法律で守る必要があった。</p>
+<p>一括清算には、倒産申立て等で全取引を自動的に解約する条項（倒産解除条項）と、担保の返還債務も含めた全債権債務を時価で1本にすることが必要である。しかし米国の倒産法の原則（債権回収行為の自動停止、倒産解除条項の無効、偏頗行為の否認）に従うと、これは認められない。そこで米国は、デリバティブ等をこれらの原則の適用から外している。</p>
+<p>もう一つの問題がチェリーピッキングである。倒産した側の管財人が取引ごとに履行か解除かを選べるなら、債務者に有利な取引だけ履行し、不利な取引は解除できる。冒頭の例なら、Bの管財人は自分が勝っている T2 と T4 だけ履行を求めうる。相手方には著しく不公平である。</p>
+<p>日本では、1998年の一括清算法と2004年の倒産法改正（破産法58条、民事再生法51条、会社更生法63条）で、一括清算の有効性が確保されている。それ以前は、旧倒産法の下で有効かについて見解が分かれていた。新堂意見書を受けて監督当局や ISDA は有効性を確認したが、外資系の格付機関は疑義を示した。この対立が立法に影響した可能性がある、とされる。</p>
+<p>立法のきっかけは規制の側にあった。1994年にバーゼル委員会は、「各国法制下において法的に有効な一括清算ネッティング契約の下にあるオフ・バランス取引については、自己資本比率の算定上、信用リスクの削減効果を認める」とした。これを受けて各国で立法が行われた。一括清算法が目的に「一括清算についての破産手続等における取扱いを確定すること」を掲げるのも、この流れに沿うと筆者は考える。</p>
+<h3>2.3 なぜ規制は「法的に有効であること」を前提にするのか</h3>
+<p>規制は、ネッティングを資本計算で使う条件として、次の3つを求める。</p>
+<ol>
+<li>相手方の不履行・倒産などの際に、銀行の請求権・支払義務が、個々の取引の時価の<strong>正味額だけ</strong>になる単一の法的義務を作る契約。</li>
+<li>裁判所と行政当局がそう判断する、という書面の理由付きの法的見解。相手方の設立地の法（外国支店が関わるなら支店所在地の法も）、取引の準拠法、ネッティング契約の準拠法について要る。</li>
+<li>法改正に応じた見直しの手続。</li>
+</ol>
+<p>関係する監督当局のどれか1つでも自国法での執行可能性に納得しなければ、どちらの当事者もネッティングの恩恵を受けられない。「ウォークアウェイ条項」を含む契約も認められない。破綻していない側が、破綻した側が正味で債権者であっても、その財産への支払いを制限・免除できる条項である。</p>
+<p>法的に有効なネッティング契約の下にない取引は、1取引ずつが独立した<strong>ネッティングセット</strong>（正味額で計算してよい取引のまとまり）になる。</p>
+<p><strong>筆者の解釈：なぜ契約書に書いてあるだけではだめなのか。</strong> SA-CCR の再構築コスト（RC）は「相手方が破綻して取引が清算されたときの損失」を測る。その損失が 340 か 120 かを決めるのは、契約書の文言ではなく、倒産時に裁判所がその契約をどう扱うかである。だから規制は、相手方の倒産を裁く法域（設立地）の法まで含めて法的見解を求める、と考えられる。</p>
+<p>担保もこの前提に乗っている。担保は一括清算の有効性を前提に、全取引のエクスポージャの合計に対して設定されている。Aが正味額に見合う担保 120 を受け取っていても、ネッティングが否定されれば損失の基準は 340 になり、担保は足りない。</p>
+<blockquote>
+<p><strong>この節の根拠と注意点</strong></p>
+<ul>
+<li><strong>出典</strong>：2.1は一括清算法2条6項・4項、3条、4条1項〜3項。2.2は IMES DP p.7–8（米国）、p.22（チェリーピッキング）、p.17–18、p.18–19 注63（日本の立法）、p.7（1994年）、一括清算法1条。2.3は CRE52.7、52.8、52.7 脚注1（ウォークアウェイ）、52.1、52.3、IMES DP p.7（担保）。</li>
+<li><strong>但し書き</strong>：担保の特則の目的物は、有価証券など内閣府令で定めるもの。処分型の約定は4条4項。</li>
+<li><strong>筆者の解釈</strong>：目的規定を1994年以降の立法の流れに結びつける点と、「なぜ契約書だけではだめなのか」。</li>
+</ul>
+</blockquote>
+<hr />
+<h2>3. SA-CCR での計算</h2>
+<h3>3.1 EAD の形</h3>
+<p>SA-CCR は、ネッティングセットごとにデフォルト時のエクスポージャ（EAD）を計算する。</p>
+<blockquote>
+<p>EAD = α ×（RC + PFE）、α = 1.4</p>
+</blockquote>
+<ul>
+<li><strong>RC（再構築コスト）</strong>：担保なしなら、相手方が今すぐ破綻し、即座に取引を清算したときの損失。</li>
+<li><strong>PFE（潜在的将来エクスポージャ）</strong>：担保なしなら、今日から1年間のエクスポージャの保守的な増加。担保ありなら、最後の担保授受から取引を再構築するまでの期間（<strong>マージン・ピリオド・オブ・リスク、MPOR</strong>）の価値変化。</li>
+</ul>
+<p>RC はネッティングセット単位で、PFE のアドオンはネッティングセットの中で資産クラスごとに計算して合算する。</p>
+<p>この式が目標にしているのは、内部モデル方式（IMM）の EAD、つまり α × 実効EPE である。α = 1.4 は IMM の既定値で、概念的には実効EPEを貸出相当のエクスポージャ（同じ信用リスクを持つ貸出の額と考えればよい）に換算する係数である。</p>
+<ul>
+<li><strong>期待エクスポージャ（EE）</strong>：将来のある時点でのエクスポージャ max(時価, 0) の期待値。</li>
+<li><strong>実効EPE</strong>：おおまかには、今日から1年間の EE の時間平均。</li>
+</ul>
+<p>RC + PFE は、この実効EPEの近似という位置づけになる。</p>
+<h3>3.2 ネッティングは RC と PFE にどう効くか</h3>
+<p>ネッティングは RC と PFE の両方を減らすが、効き方が違う。RC には正味の時価を通して直接効く。PFE には、ヘッジング・セットという区切りの中でだけ効く。</p>
+<p><strong>RC。</strong> RC は「時価から担保を引いたものと0の大きい方」である。ネッティングがなければ取引ごとに max(時価, 0) を足し、あれば合計の時価に max を1回だけ掛ける。例では 340 が 120 になる。</p>
+<p><strong>PFE。</strong> SA-CCR はネッティングセットの中を、さらに<strong>ヘッジング・セット</strong>に分ける。ヘッジング・セットとは、PFE アドオンでネッティング効果を認める、資産クラス内の最大の取引のまとまりである。ヘッジング・セットの間ではネッティングを認めない。これは、ヘッジング・セット同士の時価が完全に正の相関を持つと仮定するのと同じである。金利は通貨ごと、為替は通貨ペアごと、クレジットと株式は1つ、コモディティは4つのヘッジング・セットになる。資産クラス間の分散効果も認めない。</p>
+<p>つまり、ネッティングセットは<strong>法律</strong>で、ヘッジング・セットは<strong>リスクの近似</strong>で決まる。法的にまとまっていなければ PFE の相殺はない。まとまっていても、円金利と為替は PFE では相殺しない。</p>
+<p><strong>アドオンの計算。</strong> 出発点は、取引ごとの実効想定元本 D = d × δ × MF である。</p>
+<ul>
+<li><strong>d</strong>：金利は想定元本 × 監督上のデュレーション SD。SD = (e^(−0.05S) − e^(−0.05E)) ／ 0.05 で、S と E は参照期間の開始と終了までの年数（開始済みのスワップは S = 0）。為替は外貨建て脚の円換算額。</li>
+<li><strong>δ（方向）</strong>：固定払いのスワップのように、金利が上がると価値が上がる取引は +1、固定受けは −1。</li>
+<li><strong>MF（満期係数）</strong>：担保なしでは、残存期間（1年が上限）の平方根。</li>
+<li><strong>SF（監督上の係数）</strong>：金利 0.5%、為替 4%。</li>
+</ul>
+<p>例の4取引では次のようになる。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>取引</th>
+<th>d</th>
+<th>MF</th>
+<th>D</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>10,000 × SD(7年)5.9062 = 59,062.4</td>
+<td>1.0000</td>
+<td>−59,062.4</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>8,000 × SD(3年)2.7858 = 22,286.7</td>
+<td>1.0000</td>
+<td>+22,286.7</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>5,000</td>
+<td>1.0000</td>
+<td>+5,000.0</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>3,000</td>
+<td>0.7071</td>
+<td>−2,121.3</td>
+</tr>
+</tbody>
+</table></div>
+<p>金利は、終了日 E で満期バケット（1年未満、1〜5年、5年超）に分け、バケット内は完全に相殺する。バケットごとの実効想定元本を D1、D2、D3 とすると、ヘッジング・セットの実効想定元本は</p>
+<blockquote>
+<p>√(D1² + D2² + D3² + 1.4·D1·D2 + 1.4·D2·D3 + 0.6·D1·D3)</p>
+</blockquote>
+<p>である。隣り合うバケットは相関70%、1年未満と5年超は30%でしか相殺しない。T1 は D3、T2 は D2 に入るので、円金利のヘッジング・セットは √(59,062.4² + 22,286.7² − 1.4 × 59,062.4 × 22,286.7) = 46,284.3、0.5% を掛けたアドオンは 231.4 になる。為替（ドル円）はヘッジング・セット内で完全に相殺するので、5,000 − 2,121.3 = 2,878.7、アドオンは 115.1。合計アドオンは <strong>346.6</strong> である。</p>
+<p>ネッティングがなければ、各取引が別々のネッティングセットになり、取引ごとのアドオンを単純に足す。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>RC</th>
+<th>アドオン</th>
+<th>乗数</th>
+<th>PFE</th>
+<th>EAD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1 単独</td>
+<td>250.0</td>
+<td>295.3</td>
+<td>1.000</td>
+<td>295.3</td>
+<td>763.4</td>
+</tr>
+<tr>
+<td>T2 単独</td>
+<td>0.0</td>
+<td>111.4</td>
+<td>0.456</td>
+<td>50.8</td>
+<td>71.1</td>
+</tr>
+<tr>
+<td>T3 単独</td>
+<td>90.0</td>
+<td>200.0</td>
+<td>1.000</td>
+<td>200.0</td>
+<td>406.0</td>
+</tr>
+<tr>
+<td>T4 単独</td>
+<td>0.0</td>
+<td>84.9</td>
+<td>0.791</td>
+<td>67.1</td>
+<td>94.0</td>
+</tr>
+<tr>
+<td><strong>ネッティングなし計</strong></td>
+<td><strong>340.0</strong></td>
+<td>691.6</td>
+<td>—</td>
+<td><strong>613.3</strong></td>
+<td><strong>1,334.6</strong></td>
+</tr>
+<tr>
+<td><strong>ネッティングあり</strong></td>
+<td><strong>120.0</strong></td>
+<td>346.6</td>
+<td>1.000</td>
+<td><strong>346.6</strong></td>
+<td><strong>653.2</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>ネッティングで EAD は 1,334.6 から 653.2 へ、48.9% になる。RC の減少（340 → 120）と PFE の減少（613.3 → 346.6）の両方が効いている。T2 と T4 の単独の乗数が1未満なのは、時価が負の取引には PFE を減らす乗数が働くためである（3.4節）。</p>
+<h3>3.3 担保：担保なしの式と担保ありの式</h3>
+<p>担保ありの RC には、将来の破綻に備える保守的な項が加わる。担保ありの PFE は、1年ではなく MPOR という短い期間だけを見る。</p>
+<p><strong>型の区別。</strong> 「担保あり（margined）」とは、<strong>相手方が変動証拠金（VM。時価の変動に応じて授受する担保）を差し入れる</strong>担保契約があることである。双方が差し入れる双方向の契約も含む。銀行だけが VM を差し入れる片方向の契約は「担保なし（unmargined）」として扱う。当初証拠金（IM）の有無は、この区別に関係しない。</p>
+<p><strong>担保なしの RC</strong> は max(V − C, 0) である。V はネッティングセットの時価、C はヘアカット後の正味の担保である。非現金の担保は、受け取った分はヘアカットで減らし、差し入れた分は増やす。</p>
+<p><strong>担保ありの RC</strong> は次の式である。</p>
+<blockquote>
+<p>RC = max(V − C, TH + MTA − NICA, 0)</p>
+</blockquote>
+<ul>
+<li>C には VM が含まれ、受け取った分は正、銀行が差し入れた分は負の符号で入る。</li>
+<li>TH は相手方が担保を差し入れ始める閾値、MTA は最低受渡額。</li>
+<li>NICA は正味の独立担保額。相手方が差し入れた担保（分別の有無を問わない）から、銀行が差し入れた担保のうち分別されていないものを引く。倒産隔離された口座に差し入れた担保は、相手方が倒産しても戻ってくるはずなので引かない。</li>
+</ul>
+<p>第2項 TH + MTA − NICA は、「VM の請求が発生しない最大のエクスポージャ」である。解説論文によれば、担保ありの RC は、現在の RC と<strong>将来の RC の保守的な見積り</strong>の大きい方である。相手方が1年のうちいつ破綻し、そのとき時価がいくらかは分からない。そこで破綻時の時価は、ちょうど追加担保の請求が起きる水準（TH + MTA）にあると保守的に仮定し、IM があればその分を引く。</p>
+<p><strong>担保ありの PFE</strong> は MPOR だけを見る。MF は 1.5 × √(MPOR／1年) である。中央清算されない取引で日次に担保を授受するなら、MPOR の下限は10営業日なので、MF = 1.5 × √(10/250) = <strong>0.3</strong> になる。取引が5,000件を超える場合や流動性の低い担保を含む場合は下限が20営業日、担保紛争が多ければ下限が2倍になる。</p>
+<p><strong>なぜ 1.5 が掛かるのか。</strong> 担保なしのアドオンは、1年間の EE の平均（実効EPE）である。時価の変動は √t に比例して広がるので EE も √t に比例し、その0〜1年の平均は ∫₀¹√t dt = 2/3 となって、係数 2/3 が付く。担保ありのアドオンは MPOR という1時点の EE そのものなので、この 2/3 が付かない。両者を同じ形の式で書くと差は MF に集まり、担保ありの MF に 3/2 が残る。</p>
+<p>例の4取引に、TH = 0、MTA = 10、日次の VM を付けて計算した。担保ありのアドオンは、MF がすべて 0.3 になるので <strong>93.4</strong> である。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ケース</th>
+<th>RC</th>
+<th>乗数</th>
+<th>PFE</th>
+<th>EAD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3a：現金 VM 120 を受領</td>
+<td>10.0</td>
+<td>1.000</td>
+<td>93.4</td>
+<td><strong>144.8</strong></td>
+</tr>
+<tr>
+<td>3b：3a ＋ 現金の IM 200 を受領</td>
+<td>0.0</td>
+<td>0.358</td>
+<td>33.4</td>
+<td><strong>46.8</strong></td>
+</tr>
+<tr>
+<td>3c：VM を国債で 120 受領（ヘアカット2%と仮定）</td>
+<td>10.0</td>
+<td>1.000</td>
+<td>93.4</td>
+<td><strong>144.8</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>3a で V − C = 0 なのに RC が 10 になるのは、MTA 未満の時価変化では担保が動かないからである。3c のヘアカット2%は説明用の仮定だが、RC が MTA の 10 で決まるので結果に効かない。MPOR の下限が20営業日になると、MF は 0.4243、アドオンは 132.1、3a の EAD は 199.0 に増える。</p>
+<h3>3.4 PFE 乗数：超過担保と負の時価</h3>
+<p>集計アドオンは、各取引の時価がゼロ（ATM）で担保もない、という仮定の下での実効EPEの見積りである。実際には時価も担保もゼロではない。一方で RC はゼロ未満にならないので、超過担保や負の時価は RC ではなく PFE を減らす。そのための仕組みが乗数である。</p>
+<blockquote>
+<p>乗数 = min{1, F + (1 − F) × exp[(V − C) ／ (2 × (1 − F) × アドオン)]}、F = 5%</p>
+</blockquote>
+<p>担保が時価に足りない（V &gt; C）なら乗数は1である。超過担保なら1未満になり、超過が大きいほど下がるが、5% より下にはならない。時価が負のときも乗数が効く。負けている取引は今エクスポージャがなく、プラスに転じる可能性も低いからである。</p>
+<p>解説論文によれば、この形は保守的に作られている。正規分布を仮定した理論上の乗数より、裾の厚さに備えて保守的な指数関数の形を選び、乗数がゼロに近づかないよう下限 F を付けた。時価が正のときに PFE の減少を認めない点も保守的である。3b では IM 200 で V − C = −200 となり、乗数が 0.358 に下がった。</p>
+<h3>3.5 なぜ担保ありの EAD は、担保なしの EAD で頭打ちになるのか</h3>
+<p>規制は「担保ありのネッティングセットの EAD は、同じネッティングセットを担保なしとして計算した EAD を上限とする」と定める。担保があるほうが安全なはずなのに、なぜ上限が要るのか。</p>
+<p>原因は、担保ありの RC の第2項 TH + MTA − NICA の保守的な仮定にある。閾値が小さければ問題はない。しかし閾値が大きいと、ポートフォリオの実際の時価や変動の大きさと関係なく、RC が閾値の大きさで決まってしまう。解説論文は、閾値が非常に高く設定されると RC と実効EPEが不合理に大きくなるので、担保なしの同等のネッティングセットの実効EPEで上限を設けた、と説明する。基準の FAQ も、上限の目的を「小さな（あるいは存在しない）取引では現実には到達しない、大きな閾値からのエクスポージャを無視すること」としている。</p>
+<p>例で確かめる。閾値 TH を変えると、担保ありの EAD は次のように動く（VM は max(V − TH, 0) を受け取るものとし、MTA の端数は無視した）。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>TH</th>
+<th>受け取る VM</th>
+<th>RC</th>
+<th>上限を適用する前の EAD</th>
+<th>担保なしの EAD（上限）</th>
+<th>EAD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>120</td>
+<td>10</td>
+<td>144.8</td>
+<td>485.2</td>
+<td>144.8</td>
+</tr>
+<tr>
+<td>100</td>
+<td>20</td>
+<td>110</td>
+<td>284.8</td>
+<td>625.2</td>
+<td>284.8</td>
+</tr>
+<tr>
+<td>200</td>
+<td>0</td>
+<td>210</td>
+<td>424.8</td>
+<td>653.2</td>
+<td>424.8</td>
+</tr>
+<tr>
+<td>300</td>
+<td>0</td>
+<td>310</td>
+<td>564.8</td>
+<td>653.2</td>
+<td>564.8</td>
+</tr>
+<tr>
+<td>500</td>
+<td>0</td>
+<td>510</td>
+<td>844.8</td>
+<td>653.2</td>
+<td><strong>653.2</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>時価が 120 しかないのに、TH = 500 だと RC は 510 になる。上限がなければ EAD は 844.8 で、担保契約がない場合の 653.2 より大きい。VM が授受されない領域では、TH が約 363 を超えると上限が効き始める。</p>
+<p>なお、上限欄の TH = 0、100 は、受け取った VM を含めて計算した。含めるかは規定の文言からは明確でないが、上限が効く TH = 500 の行は VM の授受がないので、この点に左右されない。</p>
+<p><strong>筆者の解釈：なぜ基準が「担保なしの EAD」なのか。</strong> 相手方から<strong>受け取る</strong>担保だけを見れば、担保契約は、契約がない場合よりエクスポージャを増やさない。しかし担保ありには双方向の契約も含まれ、銀行が VM を差し入れることもある。分別されずに差し入れた担保は相手方の破綻で失われうるので、担保契約がない場合が常に上界になるとまでは言えない。上限は経済的な上界を証明したものというより、閾値の項が非現実的な値を出す場合の歯止め、と読むのが資料に沿う。</p>
+<blockquote>
+<p><strong>この節の根拠と注意点</strong></p>
+<ul>
+<li><strong>出典（3.1）</strong>：CRE52.1、52.3、52.4、52.6。IMM を目標とする点と α は WP26 p.5、EE と実効EPE は WP26 p.8 式(11)(12)。</li>
+<li><strong>出典（3.2）</strong>：RC は CRE52.10。ヘッジング・セットの定義は WP26 p.11、区分は CRE52.45、資産クラス間は CRE52.25。D は CRE52.57、SD は CRE52.34 と WP26 p.12 式(28)、為替の d は CRE52.35、δ は CRE52.39、MF は CRE52.48、SF は CRE52.72、バケット間の式は CRE52.57 と WP26 p.12 式(29)、為替の相殺は CRE52.58。D の表は examples.py の出力0。</li>
+<li><strong>出典（3.3）</strong>：区別は CRE52.2、IM は CRE52.74 FAQ1。RC は CRE52.10、52.11、52.18、NICA は 52.17、第2項は 52.19、その理由は WP26 p.6–7。MF は CRE52.52、MPOR は 52.50、52.51。3/2 は WP26 p.8–10 式(12)(17)(19)(20)。数値は出力3、出力5。</li>
+<li><strong>出典（3.4）</strong>：WP26 p.7、CRE52.29 脚注6、52.12、52.22、52.23、WP26 p.15–17。</li>
+<li><strong>出典（3.5）</strong>：CRE52.2 とその FAQ、WP26 p.7、CRE52.18、52.17。数値は出力4。</li>
+<li><strong>資料で確認できない点</strong>：実効EPEは正確には、途中で EE が減らないよう調整した値の平均である。この調整の定義は IMM の規定にあり、資料にない。α の「同じ信用リスクを持つ貸出の額」という言い換えも資料外の知識による。3c のヘアカットの監督上の値は確認していない。</li>
+<li><strong>筆者の解釈</strong>：上限の理由として資料で確認できるのは WP26 と FAQ の説明まで。「担保なしの EAD」を基準にする理由の考察と、上限欄に VM を含める計算は筆者による。</li>
+</ul>
+</blockquote>
+<hr />
+<h2>4. レバレッジ比率では何が違うのか</h2>
+<h3>4.1 計算方法</h3>
+<p>レバレッジ比率のエクスポージャは、一般に会計上の総額に従う。別段の定めがない限り、担保や保証などの信用リスク削減手法で減らしてはならず、資産と負債を相殺してもいけない。デリバティブには SA-CCR と同じ 1.4 ×（RC + PFE）の形を使うが、中身が違う。</p>
+<ul>
+<li><strong>ネッティングは認める。</strong> 条件は SA-CCR と同じで、単一の法的義務を作る契約、法的見解、見直しの手続、監督当局の納得が要る。ウォークアウェイ条項は不可。</li>
+<li><strong>RC = max(V − CVMr + CVMp, 0)。</strong> CVMr は受け取った現金 VM、CVMp は差し入れた現金 VM で、どちらも4.2節の条件を満たすものに限る。TH + MTA − NICA の項はない。</li>
+<li><strong>PFE の乗数は1に固定する。</strong> アドオンは SA-CCR で計算し、担保ありの取引には担保ありの MF を使ってよい。</li>
+<li><strong>差し入れた担保は足し戻す。</strong> 担保の差入れが会計上の資産を減らしている場合は、その額をエクスポージャに加える。</li>
+<li>売りオプションは、自己資本比率で EAD ゼロが認められるものでも含める。</li>
+</ul>
+<h3>4.2 なぜネッティングは認めて、担保は認めないのか</h3>
+<p>担保を認めない理由は、規定自身が説明している。受け入れた担保には逆向きの2つの効果がある。相手方へのエクスポージャを減らす一方で、銀行がその担保を使ってさらにレバレッジをかけられるので、銀行が使える経済的資源を増やす。元の契約から生じる決済上のエクスポージャが減らないなら、担保はデリバティブのレバレッジを一般に減らさない。だから受け入れた担保は、会計上やリスクベースの枠組みでの扱いに関係なくデリバティブのエクスポージャと相殺できず、RC は担保で減らせず、乗数は1に固定される。</p>
+<p>一方、ネッティングを認める理由は規定に書かれていない（条件を定めるだけである）。</p>
+<p><strong>筆者の解釈：測るものが違う。</strong> 自己資本比率は「相手方が倒産したらいくら失うか」を測り、レバレッジ比率は「銀行がどれだけの大きさのポジションを抱えているか」を測る。一括清算はデリバティブの債権債務そのものを1本の正味額に変える（2.1節）ので、ポジションの大きさも正味で測ってよい。担保も、一括清算の時点では正味額に組み込まれうる。一括清算は「すべての取引および担保」を時価で1本の債権債務関係にすることだと説明されており、一括清算法も更生手続での担保の充当を定めている。しかし平時には、受け取った担保はデリバティブの債権とは別の資産として銀行の手元にあり、再利用もできる。債権は残ったまま、別の資産が増える。損失を測るなら担保は差し引けるが、大きさを測るなら担保は資産の増加である。</p>
+<p><strong>現金 VM の例外。</strong> 規定は、現金 VM を「決済前の支払い（pre-settlement payment）」とみなせる条件として、次のようなものを挙げる。</p>
+<ul>
+<li>適格な中央清算機関（QCCP）で清算されない取引では、受け取った側で分別されず、自分の現金として使えること</li>
+<li>日次の授受</li>
+<li>TH と MTA を除く全額の授受</li>
+<li>単一のマスター・ネッティング契約での正味決済の明記</li>
+</ul>
+<p>「自由に使える」ことが、担保では差し引かない理由になり、現金 VM では差し引ける条件になる。一見逆だが、筆者は意味が違うと考える。ここで自由に使えるとは、その現金が相手方に返す前提の預かり物ではなく、銀行自身の現金、つまりデリバティブの時価の一部を受け取った決済金になったということである。決済されたなら債権そのものがその分減っているので、RC から引いても、受け取った現金と債権を二重に数えることにはならない。ただし PFE は減らせない（これは規定である）。</p>
+<h3>4.3 数値で比べる</h3>
+<p>同じ4取引で、自己資本比率の EAD とレバレッジ比率のエクスポージャを並べる。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ケース</th>
+<th>自己資本比率の EAD</th>
+<th>レバレッジ比率のエクスポージャ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ネッティングなし</td>
+<td>1,334.6</td>
+<td>1,444.2</td>
+</tr>
+<tr>
+<td>ネッティングあり・担保なし</td>
+<td>653.2</td>
+<td>653.2</td>
+</tr>
+<tr>
+<td>3a：現金 VM 120</td>
+<td>144.8</td>
+<td>130.8</td>
+</tr>
+<tr>
+<td>3b：現金 VM 120 ＋ 現金 IM 200</td>
+<td>46.8</td>
+<td>130.8</td>
+</tr>
+<tr>
+<td>3c：国債 VM 120</td>
+<td>144.8</td>
+<td>298.8</td>
+</tr>
+<tr>
+<td>3d：TH = 500、VM なし</td>
+<td>653.2</td>
+<td>298.8</td>
+</tr>
+</tbody>
+</table></div>
+<p>読み取れることは4つある。</p>
+<ol>
+<li><strong>この例では、ネッティングだけなら両者は一致する。</strong> ネットの時価が正（V = 120）で、自己資本比率の乗数も1だからである。ネットの時価が負なら、自己資本比率だけ乗数で PFE が減るので一致しない。</li>
+<li><strong>ネッティングなしでは、レバレッジ比率のほうが大きい。</strong> 1の裏返しで、負の時価の T2 と T4 の EAD は、自己資本比率では乗数で減る（71.1、94.0）が、レバレッジ比率では減らない（156.0、118.8）。</li>
+<li><strong>IM と非現金の VM は、レバレッジ比率では効かない。</strong> IM 200 は自己資本比率の EAD を 144.8 から 46.8 に下げるが、レバレッジ比率は 130.8 のまま。国債の VM はレバレッジ比率では RC を減らせず、298.8 になる。</li>
+<li><strong>レバレッジ比率がいつも保守的とは限らない。</strong> 3a ではレバレッジ比率（130.8）が自己資本比率（144.8）を下回る。レバレッジ比率の RC には TH + MTA − NICA の項がなく、MTA の 10 が RC に残らないからである。閾値の高い 3d では差がさらに開く（298.8 対 653.2）。なお 3d のレバレッジ比率は、VM が実際には授受されていなくても、担保契約があれば文言上は担保ありの MF を使える、という読み方で計算した。</li>
+</ol>
+<p><strong>筆者の推測。</strong> レバレッジ比率の規定を確認した範囲では、「担保なしの EAD を上限とする」規定は見当たらない。4番目の点のとおり、レバレッジ比率の RC には閾値の項がないので、上限が必要になった問題がそもそも生じないからだと推測できる。</p>
+<blockquote>
+<p><strong>この節の根拠と注意点</strong></p>
+<ul>
+<li><strong>出典</strong>：4.1は LEV30.1、30.2、30.14–30.16、30.17–30.20、30.23。4.2は LEV30.21、30.22（担保）、30.24（現金 VM の条件）、30.25（PFE）、IMES DP p.6（一括清算の説明）、一括清算法4条。4.3は examples.py の出力6。3d の読み方は LEV30.16 の文言による。上限規定の有無は LEV30.13–30.16 で確認した。</li>
+<li><strong>筆者の解釈</strong>：ネッティングを認める理由、現金 VM の例外の説明、3d の文言の読み方、上限規定がない理由の推測。</li>
+</ul>
+</blockquote>
+<hr />
+<h2>5. 破綻処理のステイ：守られた一括清算を、なぜ止めるのか</h2>
+<h3>5.1 何が問題になるのか</h3>
+<p>一括清算は、相手方が倒産したとき生き残った側の損失を正味額にとどめる仕組みだった。では、倒れかけているのが相手方を何千社も持つ大手の金融機関ならどうか。</p>
+<p>標準的な契約では、早期解約権（解約・清算を含む）は破綻処理への移行や権限の行使で発動しうる。システム上重要な金融機関で大量の契約が一斉に解約されると、「出口への殺到」が市場をさらに不安定にし、事業の継続をめざす破綻処理を挫折させる。批判的な見解として、主要な参加者が倒産したときの一括清算が担保証券の売却圧力を高め、連鎖破綻や市場の混乱を招くおそれがある、という指摘もある。</p>
+<h3>5.2 ステイはどこまで止めるのか</h3>
+<p>KA の答えは二段構えである。第一に、十分な保護措置の下で、契約上の実質的な義務（支払い、引渡し、担保の提供）が履行され続ける限り、破綻処理に入ったこと自体は早期解約の事由になるべきでない。第二に、それでも解約権が発動しうる場合は、当局が一時的に止める権限（<strong>ステイ</strong>）を持つべきである。止め方には次の条件が付く。</p>
+<ul>
+<li>止めるのは、<strong>破綻処理への移行や権限の行使だけ</strong>を理由とする解約権に限る。支払いや担保の不履行など無関係な不履行による解約権は妨げない。</li>
+<li>期間は厳格に限る（例として2営業日以内）。</li>
+<li>ある相手方との適格な契約は<strong>全部まとめて</strong>しか移転できない（チェリーピッキングの禁止）。移転先は権利義務をすべて引き継ぐ。</li>
+<li>期間が満了するか、移転しないと通知されたら、相手方は直ちに一括清算できる。</li>
+</ul>
+<p>日本では、預金保険法137条の3がこれに当たる。</p>
+<ul>
+<li>内閣総理大臣は、同法102条1項の認定または特定認定を行う場合、会議の議を経て、関連措置等が講じられたことを理由とする契約の解除等の条項を、「措置実施期間」中は効力を有しないとする決定ができる。金融システムの著しい混乱を避けるために必要な範囲に限る。</li>
+<li>解除等には、一括清算法の一括清算が含まれる。</li>
+<li>決定された契約には、措置実施期間中、破産法58条（民事再生法・会社更生法で準用する場合を含む）を適用せず、一括清算法上も一括清算事由は生じなかったものとみなす。</li>
+<li>決定は直ちに官報で公告される。</li>
+</ul>
+<p>特定認定は、金融機関等の資産と負債の秩序ある処理に関する措置の必要性の認定で、137条の3とともに2013年の改正で設けられた。対象が「関連措置等が講じられたことを理由とする」解除等に限られる点は、KA の「破綻処理に入ったことだけを理由とする」限定に対応していると読める（筆者の解釈）。</p>
+<p>ただし、<strong>KA が求める期間の上限（例示は2営業日以内）と、全部まとめての移転（チェリーピッキングの禁止）は、137条の3の条文には書かれていない。</strong> 措置実施期間は内閣総理大臣が定める。</p>
+<p>米国では、2013年時点で、預金取扱金融機関の破綻処理に1989年から次の仕組みがあった。レシーバー選任日の翌営業日17時まで一括清算を止め、その間にブリッジバンク等への承継を決める（ドッド・フランク法の制度も同様）。承継は、すべての対象契約を1つの金融機関に対して行う。</p>
+<h3>5.3 矛盾ではない理由（筆者の解釈）</h3>
+<p>一括清算を守る理由と、破綻処理でそれを止める理由は、同じ目的から出ている。1999年の米国下院の公聴会で、連邦準備制度理事会の代表者は、一括清算の権利は市場を「連鎖倒産（domino failure）」によるシステミックな影響から守るものだと述べた。ステイも、一斉解約と担保処分による市場の混乱を防ぐためにある。違いは守る対象である。一括清算は、<strong>生き残った相手方</strong>が倒産した側に巻き込まれないようにする。ステイは、<strong>破綻した会社の続けられる機能</strong>を解約の殺到から守り、移転先に移す時間をつくる。</p>
+<p>KA の条件に従えば、相手方は正味額で清算する地位を失わない。<strong>清算の時期が短期間遅れる</strong>か、<strong>正味の取引の束ごと健全な相手に移る</strong>かのどちらかになる。移転は一括なのでネッティングセットは分割されず、2.3節の規制上のネッティング承認（倒産時に請求権が正味額になること）とも両立すると考えられる。</p>
+<p>ただしこれは KA の国際原則を前提にした議論である。日本の137条の3の条文だけからは期間の上限や一括移転の要件を確認できず（5.2節）、実際の法的見解がステイをどう評価しているかも確認できない（第7節）。</p>
+<blockquote>
+<p><strong>この節の根拠と注意点</strong></p>
+<ul>
+<li><strong>出典</strong>：5.1は KA I-Annex 5 1.1、IMES DP p.12。5.2は KA 4.2、4.3、I-Annex 5 1.2、2.1。日本は預金保険法137条の3第1項、第2項、第4項〜第6項、特定認定と2013年改正は IMES DP p.10 注21。米国は IMES DP p.9–10 注19・20、p.23 注75。5.3の公聴会は IMES DP p.9 注17。</li>
+<li><strong>資料で確認できない点</strong>：「会議」は金融危機対応会議を指すが、これは資料外の知識（102条などの本体は資料にない）。期間の上限や一括移転が下位法令や他の条文で定められているかは確認していない。米国の仕組みは IMES DP（2013年）時点のもので、その後の改正の有無は確認していない。</li>
+<li><strong>筆者の解釈</strong>：137条の3の対象の限定を KA 4.3 に対応させる読み方と、5.3の全体。</li>
+</ul>
+</blockquote>
+<hr />
+<h2>6. 与信枠とシステムへの含意</h2>
+<h3>6.1 与信枠の使用量</h3>
+<p>例の4取引の現在のエクスポージャは、正の時価の単純合計で 340、ネッティング後 120、現金 VM 120 を受けた後 0 と大きく変わる。しかし、与信枠をどの尺度で管理すべきかは、SA-CCR にもレバレッジ比率の規定にも書かれていない。日本の銀行が与信枠に規制上の EAD、内部モデルの PFE、その他のどれを使っているかは、本章の資料からは分からない。</p>
+<p>米国の倒産法学者の議論として、一括清算の優遇で担保に過度に依存したリスク管理が行われ、与信枠など担保以外の管理が緩みやすいこと、問題の兆候が出ると追加担保の要求と担保処分が連鎖することが紹介されている。担保ありの EAD が小さいことだけを理由に与信枠を大きく取ってよいのか、という問いにつながる。ただし、日本の銀行の実務を評価したものではない。</p>
+<h3>6.2 ネッティングセットを判定するのに必要なデータ</h3>
+<p>相手方の法人の識別と、契約・担保契約・取引の対応関係が正しくなければ、RC も PFE も正しく計算できない。例で T3 が別の基本契約書の下にあると記録されていれば、T3 は独立のネッティングセットになり、EAD は大きく変わる。</p>
+<p>規制の条文から逆算すると、ネッティングセットの判定と EAD の計算には、少なくとも次のデータが要る（<strong>筆者の解釈</strong>：条文の要件から導いたもので、実際の銀行のデータ設計を確認したものではない）。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>目的</th>
+<th>必要なデータ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>どの取引が1つのネッティングセットか</td>
+<td>取引ごとの相手方の法人と関わる支店、基本契約書の識別子と対象取引の範囲、相手方の設立地・取引の準拠法・ネッティング契約の準拠法、法域ごとの法的見解の有無と結論、監督当局の承認状況、ウォークアウェイ条項の有無</td>
+</tr>
+<tr>
+<td>日本法の保護の確認</td>
+<td>当事者の一方が「金融機関等」か、取引が「特定金融取引」か、一括清算の約定を含む基本契約書に基づくか</td>
+</tr>
+<tr>
+<td>担保の扱い</td>
+<td>担保契約とネッティングセットの対応（1対多・多対1）、契約が双方向か片方向か、TH・MTA・IA、VM と IM の残高と分別管理の状況、担保の種類（ヘアカット）、ネッティングセット外の担保の充当範囲</td>
+</tr>
+<tr>
+<td>MPOR の下限</td>
+<td>中央清算の有無、取引件数（5,000件超か）、担保の流動性、取引の再構築の難しさ、過去2四半期の担保紛争の履歴</td>
+</tr>
+<tr>
+<td>PFE</td>
+<td>資産クラス、ヘッジング・セット（通貨・通貨ペア、ベーシス・ボラティリティ取引か）、M・S・E・T、デルタ、想定元本</td>
+</tr>
+<tr>
+<td>レバレッジ比率</td>
+<td>VM が現金か、現金 VM の条件（4.2節）を満たすか、差し入れた担保が会計上資産を減らしたか</td>
+</tr>
+</tbody>
+</table></div>
+<p>これらのデータが銀行内のどのシステムにどう分かれているかは、公開資料からは分からない。</p>
+<blockquote>
+<p><strong>この節の根拠と注意点</strong></p>
+<ul>
+<li><strong>出典</strong>：6.1の数値は examples.py の出力7、学者の議論は IMES DP p.11–12。6.2の表は行の順に CRE52.7、52.8／一括清算法2条、3条／CRE52.2、52.11、52.17、52.74–52.77／CRE52.50、52.51／CRE52.31–52.47／LEV30.23–30.25。</li>
+<li><strong>筆者の解釈</strong>：与信枠の尺度が規定にないという判断（資料の範囲の確認による）と、6.2の表全体。</li>
+</ul>
+</blockquote>
+<hr />
+<h2>7. 公開資料で分かることの限界</h2>
+<ul>
+<li><strong>法的見解の中身。</strong> 規制が求める意見書の結論や、ステイの評価は資料にない。外国法準拠の契約でもステイを効かせる ISDA の破綻処理ステイ・プロトコル（2014年以降）があることは筆者の知識で、資料では確認していない。</li>
+<li><strong>日本の告示。</strong> バーゼル基準が日本でいつから、どの裁量の選択で適用されているかは確認していない。</li>
+<li><strong>下位法令。</strong> 一括清算法の「特定金融取引」と「評価額」、預金保険法137条の3の対象取引と「特定解除等」の細目は内閣府令・財務省令などに委ねられており、確認していない。</li>
+<li><strong>銀行内部の実務。</strong> どの相手方とのネッティングが有効と判定されているか、与信枠にどの尺度を使っているか、データをどう管理しているかは分からない。</li>
+<li><strong>運用実績と改訂。</strong> 日本で137条の3の決定が行われた例があるか、KA の2024年改訂版で何が変わったかは確認していない。</li>
+</ul>
+<blockquote>
+<p><strong>この節の根拠と注意点</strong></p>
+<ul>
+<li><strong>出典</strong>：意見書の要件は CRE52.7。委任は一括清算法2条、預金保険法137条の3。KA の改訂版の存在は KA の PDF 1ページの注記による。</li>
+</ul>
+</blockquote>
+<hr />
+<h2>まとめ</h2>
+<p>例の4取引の EAD は、ネッティングなし 1,334.6、ネッティングあり 653.2、担保あり 144.8、IM 追加で 46.8 と動き、レバレッジ比率では IM と非現金担保が効かなかった。読者の3つの問いへの答えは、それぞれ 3.5節（上限）、4.2節（自己資本比率とレバレッジ比率）、5.3節（ステイ）にある。</p>
+</article>
+</main>
+<script>
+{
+const tabs=[...document.querySelectorAll('nav a')], vers=[...document.querySelectorAll('.ver')];
+const show=()=>{const id=(location.hash||'').slice(1); const cur=vers.find(v=>v.id===id)||vers[0];
+  vers.forEach(v=>v.hidden=v!==cur); tabs.forEach(t=>t.dataset.v===cur.id?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current')); closePop();};
+let pop=null;
+function closePop(){if(pop){pop.remove();pop=null}}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('sup.footnote-ref a');
+  if(a){e.preventDefault(); closePop();
+    const li=document.getElementById(a.getAttribute('href').slice(1)); if(!li)return;
+    const c=li.cloneNode(true); c.querySelectorAll('.footnote-backref').forEach(x=>x.remove());
+    pop=document.createElement('div'); pop.className='pop'; pop.innerHTML=c.innerHTML; document.body.appendChild(pop);
+    const r=a.getBoundingClientRect(), w=pop.offsetWidth;
+    pop.style.top=(window.scrollY+r.bottom+6)+'px';
+    pop.style.left=Math.max(12,Math.min(window.scrollX+r.left-w/2,window.scrollX+document.documentElement.clientWidth-w-12))+'px';
+    return;}
+  if(pop&&!e.target.closest('.pop'))closePop();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+window.addEventListener('hashchange',()=>{if(vers.some(v=>v.id===location.hash.slice(1))){show();window.scrollTo(0,0)}});
+show();
+}
+</script>
+</body>
+</html>

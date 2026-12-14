@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="claude:search" content="金融リスクの書籍のパイロット章（ネッティングと担保）を、注の置き方だけ変えた二つの版で読み比べる読書用ページ。上部のタブで版を切り替え、本文中の注番号を押すと注がその場に開く。白地に青い見出し帯の、落ち着いた教科書風の組版。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#14161c,#e6e9f2);--mute:light-dark(#5a6070,#9aa2b8);--blue:light-dark(#1240e0,#7d9bff);--zone:light-dark(#eef2ff,#141a30);--line:light-dark(#d9def0,#27304d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+header{background:#1240e0;color:#fff;padding:28px 16px 0}
+header .in,main{max-width:760px;margin:0 auto}
+header h1{font:600 clamp(24px,4vw,36px)/1.2 "Space Grotesk","Noto Sans JP",sans-serif;margin:0 0 6px}
+header p{margin:0 0 18px;color:#dfe6ff;font-size:15px;line-height:1.6}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px 8px 0 0;font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a[aria-current]{background:var(--bg);color:var(--blue)}
+nav a:focus-visible{outline:3px solid #ffd84a}
+main{padding:8px 16px 80px}
+h1,h2,h3{line-height:1.35}
+article h1{display:none}
+h2{font-size:24px;margin:2.4em 0 .6em;padding-top:.6em;border-top:2px solid var(--blue)}
+h3{font-size:19px;margin:2em 0 .4em;color:var(--blue)}
+p{margin:0 0 1.1em}
+strong{font-weight:700}
+.scroll{overflow-x:auto;margin:1.2em 0}
+table{border-collapse:collapse;font-size:15px;line-height:1.6;min-width:100%}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--zone);word-break:auto-phrase}
+th,td{min-width:4.2em}
+td:not(:first-child){font-variant-numeric:tabular-nums}
+blockquote{margin:1.6em 0;padding:14px 18px;background:var(--zone);border-radius:10px;font-size:15px;line-height:1.75;color:var(--ink)}
+blockquote p:last-child{margin:0}
+code{font-size:.9em;background:var(--zone);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+sup.footnote-ref a{color:var(--blue);text-decoration:none;font-size:12px;padding:0 2px;font-weight:700}
+sup.footnote-ref a:focus-visible{outline:2px solid var(--blue)}
+.footnotes{font-size:14px;line-height:1.7;color:var(--mute);border-top:1px solid var(--line);margin-top:3em}
+.footnotes-sep{display:none}
+.pop{position:absolute;z-index:5;max-width:min(420px,calc(100vw - 24px));background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:0 8px 28px rgb(0 0 0/.18);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.7}
+.pop p{margin:0}
+figure{margin:1.8em 0}figcaption{font-size:14px;line-height:1.7;color:var(--mute);margin-top:8px}
+.note{font-size:14px;color:var(--mute);margin:18px 0 0}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1>{{TITLE}}</h1>
+<p>同じ内容を、注の置き方だけ変えた2つの版です。上のタブで切り替えてください。まず両方の「3.5」節だけを読み比べれば十分です。</p>
+<nav>{{TABS}}</nav>
+</div></header>
+<main>
+<p class="note">脚注版では、本文中の青い番号を押すと注がその場に開きます。</p>
+{{BODIES}}
+</main>
+<script>
+{
+const tabs=[...document.querySelectorAll('nav a')], vers=[...document.querySelectorAll('.ver')];
+const show=()=>{const id=(location.hash||'').slice(1); const cur=vers.find(v=>v.id===id)||vers[0];
+  vers.forEach(v=>v.hidden=v!==cur); tabs.forEach(t=>t.dataset.v===cur.id?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current')); closePop();};
+let pop=null;
+function closePop(){if(pop){pop.remove();pop=null}}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('sup.footnote-ref a');
+  if(a){e.preventDefault(); closePop();
+    const li=document.getElementById(a.getAttribute('href').slice(1)); if(!li)return;
+    const c=li.cloneNode(true); c.querySelectorAll('.footnote-backref').forEach(x=>x.remove());
+    pop=document.createElement('div'); pop.className='pop'; pop.innerHTML=c.innerHTML; document.body.appendChild(pop);
+    const r=a.getBoundingClientRect(), w=pop.offsetWidth;
+    pop.style.top=(window.scrollY+r.bottom+6)+'px';
+    pop.style.left=Math.max(12,Math.min(window.scrollX+r.left-w/2,window.scrollX+document.documentElement.clientWidth-w-12))+'px';
+    return;}
+  if(pop&&!e.target.closest('.pop'))closePop();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+window.addEventListener('hashchange',()=>{if(vers.some(v=>v.id===location.hash.slice(1))){show();window.scrollTo(0,0)}});
+show();
+}
+</script>
+</body>
+</html>
