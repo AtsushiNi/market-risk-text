@@ -46,6 +46,7 @@ def ex1():
     change = swap_change(t["sign"], t["notional"], t["years"], move)
     print(f"利ざや（仮定 {spread:.2%}）: 年 {per_year:.1f}、{t['years']:.0f}年の合計 {total:.1f}")
     print(f"利ざやの合計 / 想定元本: {total / t['notional']:.2%}")
+    print(f"市場の金利が +{move:.1%} 動いたとき、1年あたり少なく受け取る額: {t['notional'] * move:.1f}")
     print(f"市場の金利が +{move:.1%} 動いたときの時価の変化: {change:+.1f}")
     print(f"時価の変化の大きさ / 利ざやの合計: {abs(change) / total:.1f} 倍")
     be = total / (t["notional"] * t["years"])
