@@ -26,12 +26,49 @@ def main():
                   lambda m: (folder / "figs" / f"{m.group(1)}.html").read_text(encoding="utf-8"), body)
     if "[[FIG" in body:
         sys.exit("置き換わらない [[FIG:…]] が残っている。独立した段落になっているか確かめる")
+    body, nav = decorate(body)
+    text = (folder / "chapter.md").read_text(encoding="utf-8").split("\n## 演習")[0]
+    chars = len(re.sub(r"[\s|#*>\-]|\[\[FIG:[\w-]+\]\]", "", text))
     tpl = pathlib.Path(__file__).with_name("page_template.html").read_text(encoding="utf-8")
-    values = {"TITLE": html.escape(title), "DESC": html.escape(desc), "BODY": body}
-    page = re.sub(r"\{\{(TITLE|DESC|BODY)\}\}", lambda m: values[m.group(1)], tpl)
+    values = {"TITLE": html.escape(title), "DESC": html.escape(desc), "BODY": body, "NAV": nav,
+              "META": f"本文 約{round(chars, -3):,}字・読む時間の目安 約{round(chars / 500, -1):.0f}分"}
+    page = re.sub(r"\{\{(TITLE|DESC|BODY|NAV|META)\}\}", lambda m: values[m.group(1)], tpl)
     out = folder / "page.html"
     out.write_text(page, encoding="utf-8")
     print("作成:", out, len(page), "文字")
+
+
+def decorate(body):
+    """見た目のための印を付ける。文字は変えない。"""
+    links = []
+
+    def h2(m):  # 目次用の id と、見出しの番号
+        i, text = len(links) + 1, m.group(1)
+        num = re.match(r"(\d+)\.\s*(.*)", text, re.S)
+        inner = f'<span class="no">{num.group(1)}</span>{num.group(2)}' if num else text
+        links.append(f'<a href="#s{i}">{inner}</a>')
+        return f'<h2 id="s{i}">{inner}</h2>'
+
+    body = re.sub(r"<h2>(.*?)</h2>", h2, body, flags=re.S)
+
+    def steps(m):  # 「A → B → C」だけの引用は、順番の図にする
+        parts = [s.strip() for s in m.group(1).split("→")]
+        if len(parts) < 3:
+            return m.group(0)
+        return '<ol class="steps">' + "".join(f"<li>{s}</li>" for s in parts) + "</ol>"
+
+    body = re.sub(r"<blockquote>\s*<p>([^<]*)</p>\s*</blockquote>", steps, body)
+
+    def table(m):  # 4列以上で文が中心の表は、スマホでは行ごとの縦並びにする。数字を比べる表は、表のまま残す
+        cols = m.group(0).split("</tr>")[0].count("<th")
+        cells = re.findall(r"<td>(.*?)</td>", m.group(0), re.S)
+        nums = sum(bool(re.fullmatch(r"[+\-−]?[\d,.]+%?", c.strip())) for c in cells)
+        stack = cols >= 4 and nums * 2 < len(cells)
+        return m.group(0).replace("<table>", '<table class="stack">') if stack else m.group(0)
+
+    body = re.sub(r"<table>.*?</table>", table, body, flags=re.S)
+    body = body.replace("<p>原典を読むなら", '<p class="src">原典を読むなら')
+    return body, "".join(links)
 
 
 main()

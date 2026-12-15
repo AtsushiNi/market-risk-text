@@ -2,54 +2,122 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>① 銀行がデリバティブを扱う理由</title>
 <meta name="claude:search" content="金融リスクの本の第1章。銀行がデリバティブの取引をする理由、利ざやと残るリスク、マーケットメイク、自己勘定取引との線引き、デスク、フロント・ミドル・バックの分離を、4つの取引の数値例で説明する読み物。図と表、演習と解答例、Python の付録がある。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Caslon+Text&family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#14161c,#e6e9f2);--mute:light-dark(#5a6070,#9aa2b8);--blue:light-dark(#1240e0,#7d9bff);--zone:light-dark(#eef2ff,#141a30);--line:light-dark(#d9def0,#27304d)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e3e9ea);--mute:light-dark(#5b6266,#98a6a8);--acc:light-dark(#0b5d63,#6cc3c8);--blue:var(--acc);--rule:light-dark(#dcdfe1,#26393c);--zone:light-dark(#f1f5f5,#132023);--hero:light-dark(#0b5d63,#0f3b3f);
+--sans:"Inter","Noto Sans JP","Hiragino Sans",system-ui,sans-serif;--serif:"Libre Caslon Text","Noto Serif JP","Hiragino Mincho ProN",serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
-header{background:#1240e0;color:#fff;padding:28px 16px 22px}
-header .in,main{max-width:760px;margin:0 auto}
-header h1{font:600 clamp(24px,4vw,36px)/1.2 "Space Grotesk","Noto Sans JP",sans-serif;margin:0}
-main{padding:8px 16px 80px}
-h1,h2,h3{line-height:1.35}
-article h1{display:none}
-h2{font-size:24px;margin:2.4em 0 .6em;padding-top:.6em;border-top:2px solid var(--blue)}
-h3{font-size:19px;margin:2em 0 .4em;color:var(--blue)}
-p{margin:0 0 1.1em}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 var(--sans);overflow-x:clip;font-feature-settings:"palt" 0}
+a{color:var(--acc)}
+.pad{padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
+.in{max-width:720px;margin:0 auto}
+
+header{background:var(--hero);color:#fff;padding-top:clamp(40px,8vw,88px);padding-bottom:clamp(28px,5vw,48px)}
+header h1{font:600 clamp(30px,6.2vw,50px)/1.2 var(--serif);margin:0 0 .5em;letter-spacing:.01em}
+header p{margin:0;max-width:40em;font-size:16px;line-height:1.8;color:#d7ebec}
+header .meta{margin-top:1.4em;font-size:14px;color:#a9d3d6}
+
+nav{position:sticky;top:0;z-index:4;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:10px;max-width:1080px;margin:0 auto}
+nav .row::-webkit-scrollbar{display:none}
+nav a{flex:none;max-width:15em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;line-height:1;padding:10px 13px;border-radius:999px;color:var(--mute);text-decoration:none;border:1px solid var(--rule)}
+nav a .no{color:var(--acc);font-weight:600;margin-right:.35em}
+nav a.on{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+nav a.on .no{color:inherit}
+nav a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--acc);transform-origin:left;transform:scaleX(0)}
+
+main{padding-top:8px;padding-bottom:96px}
+h1,h2,h3{text-wrap:balance;word-break:auto-phrase}
+article>h1{display:none}
+h2{font:600 clamp(24px,3.6vw,31px)/1.35 var(--serif);margin:2.6em 0 .7em}
+h2 .no{display:block;font:400 clamp(40px,6vw,56px)/1 var(--serif);color:var(--acc);margin-bottom:.2em}
+h3{font-size:19px;line-height:1.5;margin:2.2em 0 .5em}
+p{margin:0 0 1.15em}
+ul,ol{padding-left:1.4em;margin:0 0 1.2em}
+li{margin:.25em 0}
 strong{font-weight:700}
-.scroll{overflow-x:auto;margin:1.2em 0}
-table{border-collapse:collapse;font-size:15px;line-height:1.6;min-width:100%}
-th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-th{background:var(--zone);word-break:auto-phrase}
+p.src{font-size:14px;line-height:1.75;color:var(--mute);border-top:1px solid var(--rule);padding-top:.9em;margin-top:1.6em}
+
+.steps{list-style:none;padding:0;margin:1.6em 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;counter-reset:s}
+.steps li{counter-increment:s;margin:0;background:var(--zone);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.6}
+.steps li::before{content:counter(s);display:block;font:400 22px/1 var(--serif);color:var(--acc);margin-bottom:6px}
+
+.scroll{overflow-x:auto;margin:1.5em 0}
+table{border-collapse:collapse;font-size:15px;line-height:1.6;width:100%}
+th,td{border-bottom:1px solid var(--rule);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-weight:700;font-size:13.5px;color:var(--mute);border-bottom:2px solid var(--ink);word-break:auto-phrase}
 th,td{min-width:4.2em}
 td:not(:first-child){font-variant-numeric:tabular-nums}
-blockquote{margin:1.6em 0;padding:14px 18px;background:var(--zone);border-radius:10px;font-size:15px;line-height:1.75;color:var(--ink)}
-blockquote p:last-child{margin:0}
+
 code{font-size:.9em;background:var(--zone);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
-pre{overflow-x:auto;margin:1.2em 0;padding:14px 16px;background:var(--zone);border-radius:10px;font-size:14px;line-height:1.6}
+.code{margin:1.5em 0;border-radius:12px;background:var(--zone)}
+.code button{display:block;margin-left:auto;font:600 13px var(--sans);color:var(--acc);background:none;border:0;min-height:44px;padding:0 16px;cursor:pointer}
+pre{overflow-x:auto;margin:0;padding:0 18px 18px;font-size:13.5px;line-height:1.65}
 pre code{font-size:inherit;background:none;padding:0;overflow-wrap:normal}
-sup.footnote-ref a{color:var(--blue);text-decoration:none;font-size:12px;padding:0 2px;font-weight:700}
-sup.footnote-ref a:focus-visible{outline:2px solid var(--blue)}
-.footnotes{font-size:14px;line-height:1.7;color:var(--mute);border-top:1px solid var(--line);margin-top:3em}
+
+figure{margin:2em 0}
+figcaption{font-size:14px;line-height:1.75;color:var(--mute);margin-top:12px}
+.figsum{text-align:center;font-weight:700;margin:16px 0 0}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);align-items:center}
+.flow .box{border:1.5px solid var(--ink);border-radius:12px;padding:26px 6px;text-align:center;font-weight:700;line-height:1.5}
+.ar{display:grid;gap:22px;padding:0 6px}
+.ar span{position:relative;display:block;text-align:center;font-size:14px;line-height:1.4;padding-bottom:7px;border-bottom:2px solid}
+.ar .fx{color:var(--acc)}
+.ar .fl{color:var(--mute);border-bottom-style:dashed}
+.ar span::after{content:"";position:absolute;bottom:-7px;border:6px solid transparent}
+.ar .fx::after{right:-3px;border-left:10px solid currentColor;border-right:0}
+.ar .fl::after{left:-3px;border-right:10px solid currentColor;border-left:0}
+@media(max-width:600px){
+ .flow{grid-template-columns:minmax(0,1fr);justify-items:center}
+ .flow .box{width:min(100%,240px);padding:14px 6px}
+ .ar{grid-template-columns:auto auto;gap:28px;padding:10px 0}
+ .ar span{text-align:left;border:0;padding:14px 0 14px 14px;border-left:2px solid}
+ .ar .fl{border-left-style:dashed}
+ .ar span::after{left:-7px;right:auto}
+ .ar .fx::after{bottom:-3px;top:auto;border:6px solid transparent;border-top:10px solid currentColor;border-bottom:0}
+ .ar .fl::after{top:-3px;bottom:auto;border:6px solid transparent;border-bottom:10px solid currentColor;border-top:0}
+}
+.tl{list-style:none;padding:0;margin:0}
+.tl li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:0 18px;margin:0}
+.tl .d{text-align:right;font-size:14px;color:var(--mute);padding:9px 0;font-variant-numeric:tabular-nums}
+.tl .e{position:relative;padding:9px 0 9px 20px;border-left:2px solid var(--rule);font-size:15px;line-height:1.6}
+.tl .e::before{content:"";position:absolute;left:-7px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.tl .hit .e{color:var(--acc);font-weight:700}
+.tl .hit .e::before{background:var(--acc)}
+.tl .bar{display:block;height:8px;min-width:3px;margin-top:6px;border-radius:2px;background:var(--acc)}
+@media(max-width:600px){
+ body{font-size:16px;line-height:1.85}
+ table{font-size:13.5px}
+ table:not(.stack) :is(th,td){padding:8px 6px;min-width:3.4em}
+ .tl li{grid-template-columns:5.6em minmax(0,1fr);gap:0 12px}
+ .tl .d{font-size:13px}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;min-width:0}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-size:12.5px;color:var(--mute)}.stack td:empty{display:none}
+}
+sup.footnote-ref a{color:var(--acc);text-decoration:none;font-size:12px;padding:0 2px;font-weight:700}
+.footnotes{font-size:14px;line-height:1.7;color:var(--mute);border-top:1px solid var(--rule);margin-top:3em}
 .footnotes-sep{display:none}
-.pop{position:absolute;z-index:5;max-width:min(420px,calc(100vw - 24px));background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:0 8px 28px rgb(0 0 0/.18);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.7}
+.pop{position:absolute;z-index:5;max-width:min(420px,calc(100vw - 24px));background:var(--bg);color:var(--ink);border:1px solid var(--rule);box-shadow:0 8px 28px rgb(0 0 0/.18);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.7}
 .pop p{margin:0}
-figure{margin:1.8em 0}figcaption{font-size:14px;line-height:1.7;color:var(--mute);margin-top:8px}
-.note{font-size:14px;color:var(--mute);margin:18px 0 0}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header><div class="in">
+<header class="pad"><div class="in">
 <h1>① 銀行がデリバティブを扱う理由</h1>
+<p>金融リスクの本の第1章。銀行がデリバティブの取引をする理由、利ざやと残るリスク、マーケットメイク、自己勘定取引との線引き、デスク、フロント・ミドル・バックの分離を、4つの取引の数値例で説明する読み物。図と表、演習と解答例、Python の付録がある。</p>
+<p class="meta">本文 約15,000字・読む時間の目安 約30分</p>
 </div></header>
-<main>
-<article><h1>① 銀行がデリバティブを扱う理由</h1>
-<h2>この章の位置</h2>
+<nav class="pad" aria-label="この章の節"><div class="row"><a href="#s1">この章の位置</a><a href="#s2"><span class="no">1</span>顧客はなぜ取引し、銀行はなぜ応じるか</a><a href="#s3"><span class="no">2</span>利ざやは小さく、残るリスクは大きい</a><a href="#s4"><span class="no">3</span>マーケットメイク：値段を出し続ける仕事</a><a href="#s5"><span class="no">4</span>銀行自身のためのヘッジ</a><a href="#s6"><span class="no">5</span>自己勘定取引との線引き：ボルカー・ルール</a><a href="#s7"><span class="no">6</span>デスク：リスクを持つ単位</a><a href="#s8"><span class="no">7</span>フロント・ミドル・バック</a><a href="#s9"><span class="no">8</span>システムに求められること</a><a href="#s10"><span class="no">9</span>公開資料では分からないこと</a><a href="#s11">まとめ</a><a href="#s12">演習</a><a href="#s13">解答例</a><a href="#s14">付録：この章の計算</a></div><div class="prog"></div></nav>
+<main class="pad"><article class="in"><h1>① 銀行がデリバティブを扱う理由</h1>
+<h2 id="s1">この章の位置</h2>
 <p>銀行は顧客と、金利や為替などの値によって価値が変わる契約、つまりデリバティブの取引をする。銀行に有利な差がいくらあるかは、取引の条件を決めた時点で計算できる。それなのに銀行は、専門の部署を置き、毎日リスクを計算し続ける。この章では、その理由を3つの問いに分けて答える。</p>
 <ol>
 <li>取引した時点で差が決まっているのに、なぜ銀行にリスクが残り、毎日の管理が要るのか（2節、3節）。</li>
@@ -57,14 +125,12 @@ figure{margin:1.8em 0}figcaption{font-size:14px;line-height:1.7;color:var(--mute
 <li>なぜ取引する部署、リスクを測る部署、事務をする部署を分けるのか。そのためにシステムには何が要るのか（7節、8節）。</li>
 </ol>
 <p>この本は、取引のデータが処理されていく順番を地図として使う。</p>
-<blockquote>
-<p>取引を登録する → 市場の金利や為替のデータを集める → 今の価値（時価）を計算する → 市場が少し動いたら時価がいくら変わるかを計算する → 起こりうる損失の大きさを見積もる → 決めた上限と比べる → 規制で求められる資本を計算する → 集計して報告する</p>
-</blockquote>
+<ol class="steps"><li>取引を登録する</li><li>市場の金利や為替のデータを集める</li><li>今の価値（時価）を計算する</li><li>市場が少し動いたら時価がいくら変わるかを計算する</li><li>起こりうる損失の大きさを見積もる</li><li>決めた上限と比べる</li><li>規制で求められる資本を計算する</li><li>集計して報告する</li></ol>
 <p>この章は地図の手前にあり、なぜこれだけの処理が必要になるのかを扱う。</p>
 <p><strong>時点と法域。</strong> 米国の規則は2026年12月1日時点、バーゼル規制は2023年1月1日適用版、日本の法令と監督指針は2026年12月14日時点の現行版による。</p>
 <h3>例に使う取引</h3>
 <p>銀行Aが、顧客B社と次の4つの取引をしているとする。単位は百万円で、時価は銀行Aから見た値である。この本では、同じ4つの取引を全章で使う。</p>
-<div class="scroll"><table>
+<div class="scroll"><table class="stack">
 <thead>
 <tr>
 <th>取引</th>
@@ -108,7 +174,7 @@ figure{margin:1.8em 0}figcaption{font-size:14px;line-height:1.7;color:var(--mute
 <p>金利スワップは、同じ通貨の金利を定期的に交換する契約である。この例では、一方が固定の金利を、もう一方が市場に応じて変わる金利を払う。「固定受け」は、銀行が固定の金利を受け取る側にいることを表す。為替予約は、将来の決めた日に、今決めた比率で2つの通貨を交換する約束である。「ドル買い」は、銀行がドルを受け取る側にいることを表す。</p>
 <p>想定元本は、受け渡しする金額を計算する基準になる額である。T1 では、この額に金利を掛けて交換する利息を計算するだけで、100億円そのものは動かない。この例の為替予約では、この額に当たる通貨を実際に交換する。</p>
 <p>固定金利などの細かい条件と、商品の詳しい仕組みは②で扱う。この章では、金利や為替が「どれだけ動いたか」だけを使って計算する。</p>
-<h2>1. 顧客はなぜ取引し、銀行はなぜ応じるか</h2>
+<h2 id="s2"><span class="no">1</span>顧客はなぜ取引し、銀行はなぜ応じるか</h2>
 <p>企業の損益は、自分では動かせない金利や為替に左右される。銀行は、その値動きの影響を引き受ける契約を結び、代わりに自分に少し有利な条件を付ける。このとき銀行は紹介者ではなく、契約の相手方になる。顧客が手放した値動きの影響は、消えるのではなく、銀行に移る。</p>
 <h3>1.1 顧客が手放すもの</h3>
 <p>変動金利でお金を借りている企業を考える。市場の金利が上がれば、利息の支払いが増える。この企業が、固定の金利を払って変動の金利を受け取るスワップを銀行と結ぶと、受け取る変動金利が借入の利息を埋め合わせる。手元に残る支払いは、固定に近づく。</p>
@@ -121,8 +187,8 @@ figure{margin:1.8em 0}figcaption{font-size:14px;line-height:1.7;color:var(--mute
 <p>日本の銀行法は、預金、貸付け、為替取引に付随する業務の一つとして、内閣府令で定めるデリバティブ取引を挙げる（有価証券に関するものは別に扱う）。仲介や代理は、別の号に書かれている。</p>
 <p>顧客への説明については、金融庁の監督指針が、銀行を検証するときの着眼点を示している。最悪の場合を想定して合理的な前提で計算した損失額と、前提が外れれば損がさらに増えうることを、顧客が理解できるように説明しているか。途中で解約できるか、解約するとお金を払うことになる場合には、最悪の場合を想定した試算額と、それを超えうることも説明しているか。ヘッジのための取引なら、契約の終わりまで役に立つと見込めることを確認しているか、などである。</p>
 <p>ヘッジは失敗することもある。指針は、顧客の事業の規模が縮むと、ヘッジが最後まで役に立たないことがあると注意している。</p>
-<p>原典を読むなら：顧客への説明の着眼点は、金融庁「主要行等向けの総合的な監督指針」のⅢ－３－３－１（与信取引等に関する顧客への説明態勢）にある。業務の根拠は、銀行法10条2項12号と13号。</p>
-<h2>2. 利ざやは小さく、残るリスクは大きい</h2>
+<p class="src">原典を読むなら：顧客への説明の着眼点は、金融庁「主要行等向けの総合的な監督指針」のⅢ－３－３－１（与信取引等に関する顧客への説明態勢）にある。業務の根拠は、銀行法10条2項12号と13号。</p>
+<h2 id="s3"><span class="no">2</span>利ざやは小さく、残るリスクは大きい</h2>
 <p>取引した時点で決まるのは、顧客に示した条件と、その時の市場の条件との差だけである。この差は、値動きの影響を打ち消すまで固まらない。打ち消すのが遅れれば、利益でなく損が固まることもある。打ち消した後も、相手が最後まで約束を守らなければ手に入らない。しかも、差の大きさに比べて、途中で起こりうる損失はずっと大きい。</p>
 <h3>2.1 差は、打ち消して初めて固まる</h3>
 <p>表の T1 は、結んでから時間がたち、時価が+250になっている。ここではそれとは別に、T1 と同じ額と期間の取引を、<strong>今新しく結ぶ</strong>場合を考える。顧客に示す固定金利は、同じ時に市場で逆向きの取引をした場合の固定金利より、0.02%だけ銀行に有利だと<strong>仮定</strong>する。以下ではこの差を<strong>利ざや</strong>と呼ぶ。計算を簡単にするため、将来のお金を今の価値に直す「割引」はしない（割引は③で扱う）。</p>
@@ -136,7 +202,7 @@ figure{margin:1.8em 0}figcaption{font-size:14px;line-height:1.7;color:var(--mute
 </ul>
 <p>利ざやの合計の5倍である。金利が0.02%上がるだけで、7年分の利ざやは消える。どちらも「想定元本 × 率 × 年数」で計算しているので、利ざやの率は、打ち消すまでの間に許される金利の動きの幅でもある。金利が下がれば得をするが、それは金利の動きに当たっただけである。</p>
 <p>そこで銀行は、市場で逆向きの取引、ここでは固定を払うスワップを結ぶ。変動金利の受け取りと支払いが釣り合い、<strong>打ち消した時点での</strong>固定金利の差だけが残る。顧客と取引してすぐに打ち消せば、残るのは14.0の利益である。金利が0.1%上がった後に打ち消せば、14.0 − 70.0 = −56.0の損が残る。銀行の損益が金利の動きから切り離されるのは、顧客と取引した瞬間ではなく、打ち消す取引が済んだ瞬間である。</p>
-<figure><svg viewBox="0 0 560 212" role="img" aria-label="顧客B社は銀行Aに固定金利を払い、銀行Aは市場の相手に固定金利を払う。B社の固定金利のほうが0.02%高い。変動金利は市場の相手から銀行Aへ、銀行AからB社へ、逆向きに同じ額が流れる。銀行Aには固定金利の差が残る。" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;color:var(--ink)"><rect x="8" y="30" width="90" height="130" rx="8" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="53" y="90" font-size="16" text-anchor="middle" font-weight="700" fill="currentColor" opacity="1">顧客</text><text x="53" y="112" font-size="16" text-anchor="middle" font-weight="700" fill="currentColor" opacity="1">B社</text><rect x="235" y="30" width="90" height="130" rx="8" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="280" y="101" font-size="16" text-anchor="middle" font-weight="700" fill="currentColor" opacity="1">銀行A</text><rect x="462" y="30" width="90" height="130" rx="8" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="507" y="90" font-size="16" text-anchor="middle" font-weight="700" fill="currentColor" opacity="1">市場の</text><text x="507" y="112" font-size="16" text-anchor="middle" font-weight="700" fill="currentColor" opacity="1">相手</text><line x1="102" y1="68" x2="223" y2="68" stroke="var(--blue, #1240e0)" stroke-width="2.2"/><path d="M231 68 l-11 -6 v12 z" fill="var(--blue, #1240e0)"/><text x="166.5" y="55" font-size="14" text-anchor="middle" fill="var(--blue, #1240e0)" opacity="1">固定（0.02%高い）</text><line x1="329" y1="68" x2="450" y2="68" stroke="var(--blue, #1240e0)" stroke-width="2.2"/><path d="M458 68 l-11 -6 v12 z" fill="var(--blue, #1240e0)"/><text x="393.5" y="55" font-size="14" text-anchor="middle" fill="var(--blue, #1240e0)" opacity="1">固定（市場の水準）</text><line x1="231" y1="125" x2="110" y2="125" stroke="currentColor" stroke-width="2.2" stroke-dasharray="6 5"/><path d="M102 125 l11 -6 v12 z" fill="currentColor"/><text x="166.5" y="148" font-size="14" text-anchor="middle" fill="currentColor" opacity="1">変動</text><line x1="458" y1="125" x2="337" y2="125" stroke="currentColor" stroke-width="2.2" stroke-dasharray="6 5"/><path d="M329 125 l11 -6 v12 z" fill="currentColor"/><text x="393.5" y="148" font-size="14" text-anchor="middle" fill="currentColor" opacity="1">変動</text><text x="280" y="196" font-size="15" text-anchor="middle" font-weight="700" fill="currentColor" opacity="1">変動は同じ額が通り抜け、固定の差 0.02%（年 2.0）が残る</text></svg><figcaption>図　T1 と同じ額と期間の取引を結び、すぐに市場で打ち消した場合の、利息の流れ。利ざや 0.02% は仮定。7年の合計は 14.0（百万円、割引なし）。打ち消すのが遅れると、右側の固定金利が動き、残る差も変わる。</figcaption></figure>
+<figure><div class="flow" role="img" aria-label="顧客B社は銀行Aに固定金利を払い、銀行Aは市場の相手に固定金利を払う。B社の固定金利のほうが0.02%高い。変動金利は市場の相手から銀行Aへ、銀行AからB社へ、逆向きに同じ額が流れる。銀行Aには固定金利の差が残る。"><div class="box">顧客B社</div><div class="ar"><span class="fx">固定（0.02%高い）</span><span class="fl">変動</span></div><div class="box">銀行A</div><div class="ar"><span class="fx">固定（市場の水準）</span><span class="fl">変動</span></div><div class="box">市場の相手</div></div><p class="figsum">変動は同じ額が通り抜け、固定の差 0.02%（年 2.0）が残る</p><figcaption>図　T1 と同じ額と期間の取引を結び、すぐに市場で打ち消した場合の、利息の流れ。利ざや 0.02% は仮定。7年の合計は 14.0（百万円、割引なし）。打ち消すのが遅れると、右側の固定金利が動き、残る差も変わる。</figcaption></figure>
 <p>米国の大手銀行 JPモルガン・チェースも、2025年の年次報告書で、顧客とのデリバティブから生じるリスクを、別のデリバティブなどを使って「部分的に、または完全に」打ち消すと書いている。どこまで打ち消し、どこまで持ち続けているかは、公開資料からは分からない。</p>
 <h3>2.2 打ち消しても残るもの</h3>
 <p>打ち消す取引は、値動きの影響を消す代わりに、別のリスクを持ち込む。</p>
@@ -146,8 +212,8 @@ figure{margin:1.8em 0}figcaption{font-size:14px;line-height:1.7;color:var(--mute
 <p>これらに対して、値動きで損をするリスクを<strong>市場リスク</strong>と呼ぶ。</p>
 <h3>2.3 問い1への答え</h3>
 <p>利ざやは、値動きの影響を打ち消すまで固まらない。打ち消した後も、7年の間、信用、資金、記録の問題が残り、失う額は利ざやよりずっと大きくなりうる。しかも T1 の時価は市場とともに変わるので、失いうる額も変わり続ける。1994年の指針も、業者は、信用リスクにさらされている額、手元に残っている取引、市場の動きを、少なくとも毎日把握できるべきだとしている。</p>
-<p>原典を読むなら：バーゼル銀行監督委員会「デリバティブのリスク管理指針」（1994年）は17ページで、信用、市場、流動性（取引を解消しにくくなることと、資金が足りなくなること）、事務、法務のリスクを順に説明している。</p>
-<h2>3. マーケットメイク：値段を出し続ける仕事</h2>
+<p class="src">原典を読むなら：バーゼル銀行監督委員会「デリバティブのリスク管理指針」（1994年）は17ページで、信用、市場、流動性（取引を解消しにくくなることと、資金が足りなくなること）、事務、法務のリスクを順に説明している。</p>
+<h2 id="s4"><span class="no">3</span>マーケットメイク：値段を出し続ける仕事</h2>
 <p>顧客は次々に来る。1件ごとに市場で打ち消すと、そのたびに費用がかかる。そこで銀行は顧客の取引をまとめ、残った差だけを打ち消す。売りと買いがちょうど釣り合わない限り、手元には何かが残る。この残りの管理が、仕事の中心になる。</p>
 <h3>3.1 売値と買値を示し続ける</h3>
 <p>ある商品について、銀行が「買うなら99.95、売るなら100.05」と示したとする。売る顧客と買う顧客が同じ量だけ来れば、銀行は1単位につき0.10を稼ぎ、手元には何も残らない。このように、売値と買値の両方を示し続け、求めに応じて自分が相手になる仕事を<strong>マーケットメイク</strong>と呼ぶ。売値と買値の差は<strong>スプレッド</strong>と呼ばれる。</p>
@@ -313,16 +379,16 @@ figure{margin:1.8em 0}figcaption{font-size:14px;line-height:1.7;color:var(--mute
 <p>第二に、1件の顧客の取引が、何件もの取引を生む。銀行Aが市場で打ち消せば、値動きの影響は相手の業者に移り、その業者も打ち消そうとする。これは筆者の説明で、何件になるかを示す統計は、この章の資料にはない。</p>
 <p>第三に、値動きの影響を新しく市場に出さない取引も数えられている。顧客との取引に続いて自動的に拠点の間でリスクを移す取引や、差し引きのリスクを変えずに古い契約を置き換える取引で、取引高の24%を占める。</p>
 <p>したがって、2.3%という数字だけから「顧客のための取引はほとんどない」とは言えない。反対に、金融機関との取引がすべて顧客のためだとも言えない。この統計は相手の種類を示すもので、取引の目的までは示していない。</p>
-<p>原典を読むなら：国際決済銀行 CGFS Papers No 52（2014年）の2章が、マーケットメイクの損益の分け方を説明している。取引高は、同じ国際決済銀行の2025年の中央銀行サーベイにある。日本分は、日本銀行が公表した同じ調査の集計結果にある。</p>
-<h2>4. 銀行自身のためのヘッジ</h2>
+<p class="src">原典を読むなら：国際決済銀行 CGFS Papers No 52（2014年）の2章が、マーケットメイクの損益の分け方を説明している。取引高は、同じ国際決済銀行の2025年の中央銀行サーベイにある。日本分は、日本銀行が公表した同じ調査の集計結果にある。</p>
+<h2 id="s5"><span class="no">4</span>銀行自身のためのヘッジ</h2>
 <p>銀行は、顧客に値段を示していなくても、金利の動きの影響を受ける。貸出や預金そのものの損益が、金利で変わるからである。この影響を減らすためにもデリバティブを使う。3節と同じスワップでも、出発点と目的が違うので、分けて記録する必要がある。</p>
 <p>銀行が固定金利で1,000を貸し、そのお金を、金利が短い間隔で変わる資金で賄っているとする。市場の金利が0.1%上がると、払う利息だけが増え、年1.0の損になる。ここで想定元本1,000の固定払いスワップを結ぶ。資金の金利とスワップの変動金利が同じだけ動くと仮定すれば、受け取る変動金利が年1.0増え、損を打ち消す。</p>
 <p>値付けのためのスワップと、貸出を守るためのスワップが同じ箱に入っていると、3.3節の分け方が使えない。スワップに損が出たとき、それが値付けの失敗なのか、貸出の得と釣り合う当然の損なのかを、区別できないからである。</p>
 <p>日本の規則も、箱を分けるよう求めている。銀行法施行規則は、銀行が自己の計算で（自分の損益として）行う取引のうち、短期の値動きや市場の間の価格差で利益を得る目的のものと、その損失を減らす目的のもので、一定の種類に当たるものを「特定取引」とする。特定取引を行い、かつ売買用の有価証券などの残高が規則の基準以上の銀行は、特定取引を区分して記録するため、専用の<strong>勘定</strong>（取引をまとめて記録する区分）を設けなければならない。設けた後は、原則として、この勘定とほかの勘定の間で取引を移してはならない。</p>
 <p>移してはならない理由は、条文には書かれていない。三菱UFJフィナンシャル・グループは、2026年3月期の有価証券報告書で、特定取引の勘定にある取引を時価で評価し、評価の損益も収益や費用に計上すると説明している。ここから筆者は次のように読む。損の出た取引を、時価の変化がすぐには損益に出ない勘定へ後から移せるなら、損を見えなくできてしまう。</p>
 <p>勘定の境界は⑧で、ヘッジの会計は⑨で扱う。</p>
-<p>原典を読むなら：銀行法施行規則13条の6の3（特定取引勘定）。</p>
-<h2>5. 自己勘定取引との線引き：ボルカー・ルール</h2>
+<p class="src">原典を読むなら：銀行法施行規則13条の6の3（特定取引勘定）。</p>
+<h2 id="s6"><span class="no">5</span>自己勘定取引との線引き：ボルカー・ルール</h2>
 <p>3.3節のデスク(b)は、顧客の注文に応じながら、在庫の値動きで大きな損益を出した。これはマーケットメイクなのか、それとも銀行が自分のために相場を張っているのか。どちらも銀行が自分の名義で売買しているので、取引を1件ずつ見ても答えは出ない。</p>
 <p>顧客のためでなく、短期の値動きから自分の利益を得るための売買を、一般に<strong>自己勘定取引</strong>と呼ぶ。米国の規則（ボルカー・ルール）は、これを原則として禁じた。禁止の対象は、個々の売買である。しかし、ある売買が顧客のためのものとして許されるかは、1件の記録だけでは決まらない。そこで規則は、デスクの行動と、あらかじめ決めた上限を見て判断する。</p>
 <h3>5.1 広く禁じて、例外を認める</h3>
@@ -376,22 +442,22 @@ figure{margin:1.8em 0}figcaption{font-size:14px;line-height:1.7;color:var(--mute
 <p>これは米国の規則だが、米国に支店などを持つ日本の銀行にも関係する。ただし、米国の銀行などに直接にも間接にも支配されていない外国の銀行が、米国の外で行う売買は、条件を満たせば例外になる。売買の主体と、売買を決める人が米国におらず、関連するヘッジも含めて米国の支店や関連会社で計上されないことなどが条件である。</p>
 <p>金融庁と日本銀行は、規則の2019年の改正より前の2018年のレターで、米国に支店などがあるだけで、米国の外にある IT の関連会社まで対象になり、規則を守る体制を作る義務を負う、と指摘した。今の規則でも、対象の定義には関連会社や子会社が含まれる。指摘された負担がその後に減ったかは、この章の資料からは分からない。</p>
 <p>日本に、自己勘定取引そのものを禁じる規則があるか。この章の資料の範囲では見当たらない。日本にあるのは、考え方の違う仕組みである。金融商品取引法は、銀行が有価証券の売買などを業として行うことを、原則として禁じる。ただし、ほかの法律に従って投資の目的で行う売買や、国債についての一定の業務などは例外になる。これは扱ってよい業務の範囲を限るもので、短期の売買で利益を狙うこと自体を問題にした規則ではない。短期の売買については、4節で見た規則が、条件に当たる銀行に、一定の取引を分けて記録させる。禁止ではなく、区分である。</p>
-<p>原典を読むなら：米国連邦規則 12 CFR Part 248 の §248.3（禁止）、§248.4（マーケットメイク）、§248.5（ヘッジ）、§248.6(e)（米国外の取引）。毎日の数字は Appendix A にある。</p>
-<h2>6. デスク：リスクを持つ単位</h2>
+<p class="src">原典を読むなら：米国連邦規則 12 CFR Part 248 の §248.3（禁止）、§248.4（マーケットメイク）、§248.5（ヘッジ）、§248.6(e)（米国外の取引）。毎日の数字は Appendix A にある。</p>
+<h2 id="s7"><span class="no">6</span>デスク：リスクを持つ単位</h2>
 <p>上限と毎日の数字は、何を単位に決めるか。銀行全体では大きすぎて、損益の理由が分からない。取引1件では小さすぎて、まとめて打ち消した効果が見えない。そこで、一つの戦略の下で売買する人たちを単位にする。これを<strong>デスク</strong>と呼ぶ。</p>
 <p>バーゼル規制は、市場リスクの資本を計算するうえで、デスクを、明確なリスク管理の体制の中で、はっきり定めた戦略を実行するトレーダー（売買の担当者）または取引勘定の集まりと定義する。規制の上での扱いは⑧で説明する。</p>
 <p>戦略、上限、損益を同じ単位にそろえると、「やるはずだった仕事」と「実際の結果」を比べられる。顧客に金利スワップの値段を示すのが仕事のデスクなら、稼ぎは主に顧客からの利ざやから来て、在庫は上限に収まるはずである。在庫の値動きで大きく稼いでいたら、たとえ利益でも、理由を確かめなければならない。これは、定義の要素から筆者が読み取った理由である。</p>
 <p>上限は、損失を防ぐ壁というより、上の人の判断を呼び出す仕組みと考えたほうがよい。1994年の指針は、上限を超えたら上級の管理者に知らせ、権限のある人だけが承認すべきだとしている。</p>
 <p>デスクは万能の単位ではない。T1 と T2 を金利のデスクが、T3 と T4 を為替のデスクが担当していると仮定する。時価の合計は、金利が+70、為替が+50である。B社が倒れたら、両方のデスクに影響が出る。だから信用リスクは、デスクをまたいで、B社という単位で見なければならない。指針も、銀行全体の取引から生じる、同じ相手への信用リスクを合わせて把握するよう求めている。ただし、+70と+50を足した+120が、そのまま信用リスクの額になるわけではない。プラスの取引とマイナスの取引をどこまで差し引けるかは、契約と法律で決まる（⑩）。ここで言えるのは、同じ4件を、市場リスクはデスクの単位で、信用リスクは相手の単位で集める必要があることである。片方の切り方だけでデータを持つと、もう片方が作れない。</p>
-<p>原典を読むなら：バーゼル規制の MAR12 の最初の4段落が、デスクの定義と条件を示している。</p>
-<h2>7. フロント・ミドル・バック</h2>
+<p class="src">原典を読むなら：バーゼル規制の MAR12 の最初の4段落が、デスクの定義と条件を示している。</p>
+<h2 id="s8"><span class="no">7</span>フロント・ミドル・バック</h2>
 <p>取引をする人は、自分の損を隠したくなることがある。その人が記録も担当していれば、隠せてしまう。ところが、上限も損益の内訳も、取引の記録が正しいことを前提にしている。だから、記録する人と測る人を、取引する人から分ける。分けなかった銀行が倒れた例から考える。</p>
 <h3>7.1 ベアリングスで起きたこと</h3>
 <p>1995年2月、英国の銀行ベアリングスが破綻した。以下は、英国の銀行監督理事会が同じ年の7月に出した調査報告書による。この報告書には限界がある。調査団は、シンガポールの資料や関係者の多くに触れられず、損失を取引所の記録と照合できていない。当事者のニック・リーソンの弁護士は、事前に示された暫定の結論について、いくつかの点で誤りがあると反論した。</p>
 <p>リーソンは、シンガポールの子会社で、取引と事務の両方の責任者だった。1992年7月、「88888」という口座が開かれた。社内のシステムでは、誤りを処理する口座とされていた。報告書は、彼がこの口座に損失を移し、許可のない大きなポジションを取っていたとする。</p>
 <p>ロンドンの本部には、毎日、取引、価格、証拠金（取引のために預ける担保）、ポジションの4つの報告が送られていた。システムのコンサルタントは、口座が開かれて間もなくリーソンの指示を受け、証拠金以外の3つからこの口座を外すようプログラムを変えた、と調査団に話した。証拠金の報告には残っていたが、ロンドンでは気づかれなかったとされる。</p>
 <p>累積の損失は、次の図のように膨らんだ。約74%は、最後の2か月足らずで生じた。</p>
-<figure><svg viewBox="0 0 560 358" role="img" aria-label="1992年7月に口座が開かれ、累積の損失は1992年末395、1993年末4,032、1994年末33,502、1995年2月27日129,870百万円。1994年夏に社内監査があり、10月の報告書が分離を勧告した。1995年2月に食い違いが見つかり、2月26日に破綻した。" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;color:var(--ink)"><line x1="128" y1="30" x2="128" y2="334" stroke="currentColor" stroke-width="2" opacity="0.35"/><circle cx="128" cy="30" r="6" fill="currentColor"/><text x="112" y="35" font-size="14" text-anchor="end" fill="currentColor" opacity="1">1992年 7月</text><text x="146" y="35" font-size="15" text-anchor="start" fill="currentColor" opacity="1">88888口座が開かれる</text><circle cx="128" cy="68" r="6" fill="var(--blue, #1240e0)"/><text x="112" y="73" font-size="14" text-anchor="end" fill="currentColor" opacity="1">12月末</text><text x="146" y="73" font-size="15" text-anchor="start" font-weight="700" fill="var(--blue, #1240e0)" opacity="1">累積の損失　395</text><circle cx="128" cy="106" r="6" fill="var(--blue, #1240e0)"/><text x="112" y="111" font-size="14" text-anchor="end" fill="currentColor" opacity="1">1993年12月末</text><text x="146" y="111" font-size="15" text-anchor="start" font-weight="700" fill="var(--blue, #1240e0)" opacity="1">累積の損失　4,032</text><circle cx="128" cy="144" r="6" fill="currentColor"/><text x="112" y="149" font-size="14" text-anchor="end" fill="currentColor" opacity="1">1994年 夏</text><text x="146" y="149" font-size="15" text-anchor="start" fill="currentColor" opacity="1">社内監査が現地を調べる</text><circle cx="128" cy="182" r="6" fill="currentColor"/><text x="112" y="187" font-size="14" text-anchor="end" fill="currentColor" opacity="1">10月</text><text x="146" y="187" font-size="15" text-anchor="start" fill="currentColor" opacity="1">監査の報告書がまとまる：取引と事務を分けるよう勧告</text><circle cx="128" cy="220" r="6" fill="var(--blue, #1240e0)"/><text x="112" y="225" font-size="14" text-anchor="end" fill="currentColor" opacity="1">12月末</text><text x="146" y="225" font-size="15" text-anchor="start" font-weight="700" fill="var(--blue, #1240e0)" opacity="1">累積の損失　33,502</text><circle cx="128" cy="258" r="6" fill="currentColor"/><text x="112" y="263" font-size="14" text-anchor="end" fill="currentColor" opacity="1">1995年 2月</text><text x="146" y="263" font-size="15" text-anchor="start" fill="currentColor" opacity="1">本部の担当者が現地へ。食い違いが見つかる</text><circle cx="128" cy="296" r="6" fill="currentColor"/><text x="112" y="301" font-size="14" text-anchor="end" fill="currentColor" opacity="1">2月26日</text><text x="146" y="301" font-size="15" text-anchor="start" fill="currentColor" opacity="1">破綻（裁判所が管理人を任命）</text><circle cx="128" cy="334" r="6" fill="var(--blue, #1240e0)"/><text x="112" y="339" font-size="14" text-anchor="end" fill="currentColor" opacity="1">2月27日</text><text x="146" y="339" font-size="15" text-anchor="start" font-weight="700" fill="var(--blue, #1240e0)" opacity="1">累積の損失　129,870</text></svg><figcaption>図　ベアリングスの出来事と、88888口座の累積の損失（青、単位は百万円）。間隔は実際の時間の長さに比例しない。損失は、調査団が主に口座の明細の写しから計算したもので、取引所が持つ記録とは照合できていない。</figcaption></figure>
+<figure><ol class="tl"><li><span class="d">1992年 7月</span><span class="e">88888口座が開かれる</span></li><li class="hit"><span class="d">12月末</span><span class="e">累積の損失　395<i class="bar" style="width:0.30%"></i></span></li><li class="hit"><span class="d">1993年12月末</span><span class="e">累積の損失　4,032<i class="bar" style="width:3.10%"></i></span></li><li><span class="d">1994年 夏</span><span class="e">社内監査が現地を調べる</span></li><li><span class="d">10月</span><span class="e">監査の報告書がまとまる：取引と事務を分けるよう勧告</span></li><li class="hit"><span class="d">12月末</span><span class="e">累積の損失　33,502<i class="bar" style="width:25.80%"></i></span></li><li><span class="d">1995年 2月</span><span class="e">本部の担当者が現地へ。食い違いが見つかる</span></li><li><span class="d">2月26日</span><span class="e">破綻（裁判所が管理人を任命）</span></li><li class="hit"><span class="d">2月27日</span><span class="e">累積の損失　129,870<i class="bar" style="width:100.00%"></i></span></li></ol><figcaption>図　ベアリングスの出来事と、88888口座の累積の損失（色の付いた行と棒、単位は百万円）。棒の長さは損失の大きさに比例するが、行の間隔は実際の時間の長さに比例しない。損失は、調査団が主に口座の明細の写しから計算したもので、取引所が持つ記録とは照合できていない。</figcaption></figure>
 <p>見つける機会はあった。1994年の夏に現地を調べた社内監査は、10月にまとめた報告書で、取引と事務の責任が分かれていないことを指摘した。だが、分ける勧告は翌年2月になっても実施されていなかった。その2月に本部の決済（お金や証券の受け渡し）の担当者が現地に送られると、比較的短い間に食い違いが見つかった。また、リスクがほとんどないはずの取引から大きな利益が報告されていたのに、十分に調べられなかった。</p>
 <h3>7.2 失敗から逆算する</h3>
 <p>何があれば見つかったか。第一に、取引の記録、相手との確認、決済、照合を、取引する人とは別の人が行う。報告書は、この分離を怠る危険を、おそらく最も明確な教訓としている。</p>
@@ -402,7 +468,7 @@ figure{margin:1.8em 0}figcaption{font-size:14px;line-height:1.7;color:var(--mute
 <p>分離だけでは足りない。報告書は、ベアリングスの失敗を、監督の欠如と、ほかのいくつもの統制の失敗が重なった結果だとしている。監査の指摘は、実施されなければ役に立たなかった。証拠金の報告は、届いても気づかれなければ役に立たなかった。</p>
 <p>IT の担当者にとって大事な落とし穴は、もう一つある。<strong>部署を分けても、全員が同じ人の作った同じデータを見ていれば、分けたことにならない。</strong> 7.1節で報告から口座を外したのは、プログラムの変更だったとされる。</p>
 <p>仮の例で確かめる。為替の取引の記録に、2つの誤りがあるとする。フロントが T4 を登録するとき、ドル売りをドル買いと取り違えた。また、B社との間に、銀行の記録にない取引 X1 がある。</p>
-<div class="scroll"><table>
+<div class="scroll"><table class="stack">
 <thead>
 <tr>
 <th>取引</th>
@@ -442,10 +508,10 @@ figure{margin:1.8em 0}figcaption{font-size:14px;line-height:1.7;color:var(--mute
 <p>見逃せば、ドルが1%動いたときの影響は、正しくは60.0なのに80.0と計算される。しかも、この例では2つの誤りが一部打ち消し合い、差し引きのずれは2,000しかない。だから合計だけでなく、1件ごとに照合する。</p>
 <p>照合は、出どころの違うデータの間で行って初めて意味がある。1994年の指針は、独立した部署がフロントとバックのデータベースを定期的に照合し、ポジション、損益、取引1件ごとの内容を確かめるよう求める。相手と合意した条件と、後で確認した条件が一致しているかも監視する。</p>
 <p>問い3への答えは、こうなる。分けるのは、記録と測定を、それによって評価される人の手から離すためである。そのためにシステムには、誰が何を入力し変更したかを残し、出どころの違うデータを突き合わせ、報告から何を除いたかを見えるようにすることが求められる。</p>
-<p>原典を読むなら：英国の銀行監督理事会によるベアリングスの調査報告書（1995年）は、13章が結論、14章が教訓で、ここだけでも読める。</p>
-<h2>8. システムに求められること</h2>
+<p class="src">原典を読むなら：英国の銀行監督理事会によるベアリングスの調査報告書（1995年）は、13章が結論、14章が教訓で、ここだけでも読める。</p>
+<h2 id="s9"><span class="no">8</span>システムに求められること</h2>
 <p>次の表は、<strong>筆者が1〜7節から導いたもの</strong>である。規則の要件の一覧でも、実際の銀行のシステムの説明でもない。</p>
-<div class="scroll"><table>
+<div class="scroll"><table class="stack">
 <thead>
 <tr>
 <th>理由</th>
@@ -505,7 +571,7 @@ figure{margin:1.8em 0}figcaption{font-size:14px;line-height:1.7;color:var(--mute
 </tr>
 </tbody>
 </table></div>
-<h2>9. 公開資料では分からないこと</h2>
+<h2 id="s10"><span class="no">9</span>公開資料では分からないこと</h2>
 <p>この章で使った資料からは、次のことは分からない。</p>
 <ul>
 <li>個々の銀行が、顧客に示す値段にいくら上乗せしているか。2節の0.02%は仮定である。</li>
@@ -515,7 +581,7 @@ figure{margin:1.8em 0}figcaption{font-size:14px;line-height:1.7;color:var(--mute
 <li>自己勘定取引を禁じる規則が、日本に「ない」と言い切れるか。言えるのは、この章の資料に見当たらないことだけである。</li>
 </ul>
 <p>マーケットメイクの説明の多くは、債券の市場についての2014年の報告書によっている。銀行の開示は、米国と日本の1社ずつを例にしただけで、ほかの銀行も同じとは言えない。</p>
-<h2>まとめ</h2>
+<h2 id="s11">まとめ</h2>
 <ul>
 <li>顧客は、自分では動かせない金利や為替の影響を手放す。銀行は相手方になり、それを引き受ける。</li>
 <li>利ざやは、値動きの影響を打ち消すまで固まらない。打ち消した後も、信用、資金、記録のリスクが残る。</li>
@@ -524,19 +590,19 @@ figure{margin:1.8em 0}figcaption{font-size:14px;line-height:1.7;color:var(--mute
 <li>記録と測定を、取引する人から離す。もとが同じデータを見ていては、離したことにならない。</li>
 </ul>
 <p>次の②では、T1〜T4 の条件を決め、契約の仕組みと、取引が成立してから終わるまでの流れを追う。</p>
-<h2>演習</h2>
+<h2 id="s12">演習</h2>
 <p><strong>問1.</strong> T2（固定払い、想定元本8,000、残り3年）でも、銀行に有利な差が0.02%あると仮定する。(1) 3年分の利ざやの合計はいくらか。(2) 打ち消す前に市場の金利が動いて損をするのは、上がったときか、下がったときか。0.1%動いた場合の損の大きさも計算せよ。割引はしない。</p>
 <p><strong>問2.</strong> 次の要件が届いた。「為替のヘッジに必要な額は、全取引の想定元本を、ドル買いはプラス、ドル売りはマイナスで合計して求める。計算は月末に行う。」T3 と T4 を使って、この要件の問題を2つ以上挙げ、リスク部門への質問の形にせよ。</p>
 <p><strong>問3.</strong> 顧客に値段を示す2つのデスクが、今月どちらも35の利益を上げた。デスクPは新しい取引から30、ポジションの値動きから5である。デスクQは新しい取引から6、ポジションの値動きから29である。(1) 2つの利益の違いを説明せよ。(2) デスクQは自己勘定取引をしていると言えるか。言えないなら、次に何を確かめるか。</p>
 <p><strong>問4.</strong> 次の要件が届いた。「注文の誤りを処理する口座は、一時的なものなので、リスク部門への日次の報告から除く。」どんな危険があるか。除くとしたら、どんな条件を付けるべきか。</p>
 <p><strong>問5.</strong> 前日と比べて、デスクの損益が大きくマイナスになった。この章の内容だけを使って、原因を切り分ける順番を書け。</p>
-<h2>解答例</h2>
+<h2 id="s13">解答例</h2>
 <p><strong>問1.</strong> (1) 8,000 × 0.02% × 3 = 4.8。(2) 固定払いなので、金利が下がると損をする。市場ではもっと低い固定金利を払えば済むのに、高い固定金利を払い続けることになるからである。0.1%下がったときの損は、8,000 × 0.1% × 3 = 24.0で、利ざやの5倍になる。T1 と向きは逆だが、利ざやとの比は同じ5倍である。</p>
 <p><strong>問2.</strong> 今日の合計は5,000 − 3,000 = 2,000で、計算は正しい。しかし次の問題がある。第一に、取引が終わる時期の違いが消えている。T4 は半年で終わるので、ドルを市場で買って渡すなら、1年後に終わる2,000のドル売りを加えておいても、半年後には3,000のドル買いが残る。質問の例は「受け渡し日ごとのポジションは、どこで見ますか」。第二に、月末だけでは、月の途中の取引や値動きの影響が見えない。質問の例は「月の途中で大きな取引があったとき、次の計算までのポジションは誰が見ますか」。第三に、売り買いの向きを1件間違えると、合計が大きくずれる（T4 なら8,000になる）。質問の例は「向きは、相手の確認書と照合した後のデータを使いますか」。</p>
 <p><strong>問3.</strong> (1) Pの利益は86%が新しい取引から、Qは17%だけが新しい取引からである。Qの利益の大半は、持っていたポジションが値上がりしたことによる。相場が逆に動けば、値動きの29が、逆に29の損になっていたかもしれない。新しい取引からの利益にも、その日の値動きの分が混ざりうるので、すべてが利ざやだとは限らない。(2) 言えない。顧客の需要を見込んだ在庫だった可能性がある。確かめるのは、在庫が上限の中か、上限を最近引き上げていないか、その在庫に見合う顧客の需要をどう見込んだか、取引の相手に顧客がどれだけいるか、リスクを減らす取引をしていたか、などである。Pについても、利益が出ているから問題ないとは言えない。</p>
 <p><strong>問4.</strong> 損失や許可のないポジションを、その口座に移せば、報告から消える。ベアリングスの88888口座は、社内のシステムでは誤りを処理する口座とされ、日次の報告の大半から外されていたとされる。「一時的」かどうかは、報告に載っていなければ確かめられない。報告に含めるのが原則である。どうしても分けるなら、取引する人以外が除外を承認すること、口座の残高と件数を別の欄に出すこと、決めた日数を超えて残ったものを知らせること、外部の記録と照合すること、などの条件を付ける。</p>
 <p><strong>問5.</strong> 一例を示す。(1) 記録を疑う。新しく登録、変更された取引に、金額や向きの誤りがないか。除外や追加をした口座がないか。(2) 市場データを疑う。前日と当日の金利や為替に、異常な値や取り込みの漏れがないか。(3) 損益を分ける。前日から持っているポジションの値動きと、新しい取引のどちらから来たか。(4) ポジションの値動きなら、どの期間の金利か、どの通貨かに分ける。差し引きのポジションが小さくても、期間ごとの動きの違いで損が出ることがある。(5) 期間が終わった取引で、打ち消しの組み合わせが崩れていないか。(6) それでも説明できない残りを、記録して上に報告する。</p>
-<h2>付録：この章の計算</h2>
+<h2 id="s14">付録：この章の計算</h2>
 <p>標準の Python だけで動く。単位は百万円である。</p>
 <pre><code class="language-python"># 1. 利ざやとリスク（T1：固定受け、10,000、残り7年）
 notional, years = 10_000, 7
@@ -577,10 +643,29 @@ for name, prices in [(&quot;下げ&quot;, down), (&quot;上げ&quot;, up)]:
         m, c, v, t = desk(prices, flatten)
         print(f&quot;{name}{label} 利ざや {m:.1f}、費用 {c:.1f}、在庫 {v:+.1f}、合計 {t:+.1f}&quot;)
 </code></pre>
-</article>
-</main>
+</article></main>
 <script>
 {
+const links=[...document.querySelectorAll('nav .row a')];
+const heads=links.map(a=>document.getElementById(a.hash.slice(1)));
+const bar=document.querySelector('.prog');
+let cur=null;
+function onScroll(){
+  const h=document.documentElement, max=h.scrollHeight-innerHeight;
+  bar.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';
+  let k=-1; heads.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<120)k=i});
+  const a=links[k]||null;
+  if(a!==cur){cur&&cur.classList.remove('on');cur=a;if(a){a.classList.add('on');const r=a.parentElement;r.scrollTo({left:a.offsetLeft-r.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}}
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+document.querySelectorAll('pre').forEach((pre,i)=>{
+  const w=document.createElement('div');w.className='code';pre.before(w);
+  const b=document.createElement('button');b.type='button';b.id='copy'+i;b.textContent='コピー';
+  b.onclick=()=>navigator.clipboard.writeText(pre.innerText).then(()=>{b.textContent='コピーしました';setTimeout(()=>b.textContent='コピー',1600)});
+  w.append(b,pre);
+});
+
 let pop=null;
 function closePop(){if(pop){pop.remove();pop=null}}
 document.addEventListener('click',e=>{
