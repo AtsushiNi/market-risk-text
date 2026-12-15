@@ -42,3 +42,23 @@ for d, e, loss in rows:
         li.append(f'<li><span class="d">{d}</span><span class="e">{e}</span></li>')
 save("barings_timeline", f'<ol class="tl">{"".join(li)}</ol>',
      "図　ベアリングスの出来事と、88888口座の累積の損失（色の付いた行と棒、単位は百万円）。棒の長さは損失の大きさに比例するが、行の間隔は実際の時間の長さに比例しない。損失は、調査団が主に口座の明細の写しから計算したもので、取引所が持つ記録とは照合できていない。")
+
+# ---- 図3：為替予約の差し引きは、時間がたつだけで変わる（examples.py の計算2）
+t3, t4 = ex.T["T3"], ex.T["T4"]
+hedge = t3["notional"] - t4["notional"]            # 今日の差し引きを打ち消すドル売り
+left = t3["notional"] - hedge                       # T4 が終わった後に残るドル買い
+pos = lambda y: f"{y / t3['years'] * 100:.0f}%"     # 1年を 100% とした位置
+bar = lambda cls, a, b, t: f'<span class="br {cls}" style="left:{pos(a)};width:{pos(b - a)}">{t}</span>'
+row = lambda lb, bars, cls="": f'<div class="lb {cls}">{lb}</div><div class="tk {cls}">{bars}</div>'
+label = (f"今日から半年後までは、T3 のドル買い{t3['notional']:,}を、T4 のドル売り{t4['notional']:,}と、加えたドル売り{hedge:,}で打ち消し、"
+         f"差し引きは0。半年後に T4 が終わると、1年後まで差し引きドル買い{left:,}が残る。")
+save("fx_gap",
+     f'<div class="gantt" role="img" aria-label="{label}">'
+     '<div class="lb sp"></div><div class="tk sc"><span>今日</span><span style="left:50%">半年後</span><span style="left:100%">1年後</span></div>'
+     + row("<b>T3</b>B社との取引", bar("buy", 0, t3["years"], f"ドル買い {t3['notional']:,}"))
+     + row("<b>T4</b>B社との取引", bar("sell", 0, t4["years"], f"ドル売り {t4['notional']:,}"))
+     + row("<b>加えた取引</b>市場の相手と", bar("sell", 0, t3["years"], f"ドル売り {hedge:,}"))
+     + row("<b>差し引き</b>", bar("zero", 0, t4["years"], "0") + bar("buy", t4["years"], t3["years"], f"ドル買い {left:,}"), "net")
+     + "</div>",
+     f"図　T3、T4 と、今日の差し引きを打ち消すために加えたドル売り（百万円、円換算）。縦の線は、T4 が終わる半年後。"
+     f"T4 で渡すドルは、その時に市場で買うと仮定する。T4 がなくなると、ドル買い {left:,} が残る。")

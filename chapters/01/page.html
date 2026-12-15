@@ -84,6 +84,16 @@ figcaption{font-size:14px;line-height:1.75;color:var(--mute);margin-top:12px}
  .ar .fx::after{bottom:-3px;top:auto;border:6px solid transparent;border-top:10px solid currentColor;border-bottom:0}
  .ar .fl::after{top:-3px;bottom:auto;border:6px solid transparent;border-bottom:10px solid currentColor;border-top:0}
 }
+.gantt{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:10px 14px;align-items:center}
+.gantt .lb{font-size:14px;line-height:1.45}.gantt .lb b{display:block}
+.gantt .tk{position:relative;height:36px;background:linear-gradient(var(--mute),var(--mute)) 50% 0/1px 100% no-repeat}
+.gantt .sc{height:22px;background:none;font-size:13px;color:var(--mute)}
+.gantt .sc span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}.gantt .sc span:first-child{transform:none}.gantt .sc span:last-child{transform:translateX(-100%)}
+.gantt .br{position:absolute;top:4px;bottom:4px;display:flex;align-items:center;padding:0 8px;border-radius:4px;font-size:14px;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
+.gantt .buy{background:var(--acc);color:var(--bg);font-weight:700}
+.gantt .sell{border:1.5px solid var(--ink);background:var(--bg)}
+.gantt .zero{border:1.5px dashed var(--mute);color:var(--mute);background:var(--bg)}
+.gantt .net{border-top:1px solid var(--rule);padding-top:10px}
 .tl{list-style:none;padding:0;margin:0}
 .tl li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:0 18px;margin:0}
 .tl .d{text-align:right;font-size:14px;color:var(--mute);padding:9px 0;font-variant-numeric:tabular-nums}
@@ -98,6 +108,7 @@ figcaption{font-size:14px;line-height:1.75;color:var(--mute);margin-top:12px}
  table:not(.stack) :is(th,td){padding:8px 6px;min-width:3.4em}
  .tl li{grid-template-columns:5.6em minmax(0,1fr);gap:0 12px}
  .tl .d{font-size:13px}
+ .gantt{grid-template-columns:minmax(0,1fr);gap:2px 0}.gantt .tk{margin-bottom:10px}.gantt .lb.sp{display:none}.gantt .lb b{display:inline;margin-right:.6em}.gantt .net{border-top:0;padding-top:0}.gantt .tk.net{border:0}
  .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;min-width:0}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-size:12.5px;color:var(--mute)}.stack td:empty{display:none}
 }
 sup.footnote-ref a{color:var(--acc);text-decoration:none;font-size:12px;padding:0 2px;font-weight:700}
@@ -255,7 +266,9 @@ sup.footnote-ref a{color:var(--acc);text-decoration:none;font-size:12px;padding:
 </tbody>
 </table></div>
 <p>別々に打ち消していれば、合計はどの場合も0だった。まとめると、取引の量が減る代わりに、期間によって動き方が違うというリスクが残る。だから金利の影響は、期間ごとに分けて見る必要がある（③、⑤）。</p>
-<p>為替予約の時価は、簡単に、円換算した額にドルの動いた割合を掛けた分だけ変わるとする。T3 はドル買い5,000、T4 はドル売り3,000なので、差はドルの買い2,000である。銀行が、T3 と同じ1年後に終わる2,000のドル売りを加えれば、今日のところは打ち消せる。しかし T4 は半年で終わり、T3 は1年続く。T4 で渡すドルを、その時に市場で買うとする。すると半年後に T4 が終わったとき、T4 のドル売り3,000はなくなる。残るのは、T3 のドル買い5,000と、加えたドル売り2,000で、差し引き3,000のドル買いになる。ドルが1%下がれば30.0の損である。時間がたつだけでポジションは変わるので、打ち消す作業は一度で終わらない。</p>
+<p>次は為替予約である。T3 はドル買い5,000で残り1年、T4 はドル売り3,000で残り半年なので、今日の差し引きはドル買い2,000である。銀行は、T3 と同じ1年後に終わるドル売り2,000を市場で結べば、今日のところは打ち消せる。</p>
+<figure><div class="gantt" role="img" aria-label="今日から半年後までは、T3 のドル買い5,000を、T4 のドル売り3,000と、加えたドル売り2,000で打ち消し、差し引きは0。半年後に T4 が終わると、1年後まで差し引きドル買い3,000が残る。"><div class="lb sp"></div><div class="tk sc"><span>今日</span><span style="left:50%">半年後</span><span style="left:100%">1年後</span></div><div class="lb "><b>T3</b>B社との取引</div><div class="tk "><span class="br buy" style="left:0%;width:100%">ドル買い 5,000</span></div><div class="lb "><b>T4</b>B社との取引</div><div class="tk "><span class="br sell" style="left:0%;width:50%">ドル売り 3,000</span></div><div class="lb "><b>加えた取引</b>市場の相手と</div><div class="tk "><span class="br sell" style="left:0%;width:100%">ドル売り 2,000</span></div><div class="lb net"><b>差し引き</b></div><div class="tk net"><span class="br zero" style="left:0%;width:50%">0</span><span class="br buy" style="left:50%;width:50%">ドル買い 3,000</span></div></div><figcaption>図　T3、T4 と、今日の差し引きを打ち消すために加えたドル売り（百万円、円換算）。縦の線は、T4 が終わる半年後。T4 で渡すドルは、その時に市場で買うと仮定する。T4 がなくなると、ドル買い 3,000 が残る。</figcaption></figure>
+<p>しかし、T4 は半年で終わる。ここでは、T4 で渡すドルは、その時に市場で買うと仮定する。すると半年後には、T3 のドル買い5,000と、加えたドル売り2,000だけが残り、差し引きはドル買い3,000になる。為替予約の時価は、簡単に、円換算した額にドルの動いた割合を掛けた分だけ変わるとする。このとき、ドルが1%下がれば、損は 3,000 × 1% = 30.0 である。取引を新しく結ばなくても、時間がたつだけでポジションは変わる。だから、打ち消す作業は一度で終わらない。</p>
 <h3>3.3 損益を二つに分ける</h3>
 <p>BISの2014年の報告書は、債券のマーケットメイクの損益を単純化し、スプレッドから取引の費用を引いたものと、ポジションから生じるものとに分けている。この分け方をデリバティブの仕事にも当てはめてみる。</p>
 <p>仮想の商品で、2つのデスクを比べる。デスクは、取引を担当するチームである（6節で説明する）。設定は次のとおりである。</p>
