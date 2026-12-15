@@ -66,11 +66,11 @@ def ex2():
     gross = t1["notional"] + t2["notional"]
     print(f"[金利] 全期間 +{up:.1%}: T1 {c1:+.1f}、T2 {c2:+.1f}、差し引き {net:+.1f}")
     print(f"別々に打ち消すときの想定元本の合計: {gross:,}")
-    print(f"差だけを7年の固定払い1本で打ち消すときの想定元本: {hedge:,.0f}（別々の場合の {hedge / gross:.1%}）")
+    print(f"残りだけを7年の固定払い1本で打ち消すときの想定元本: {hedge:,.0f}（別々の場合の {hedge / gross:.1%}）")
     print(f"想定元本の単純な差: {t1['notional'] - t2['notional']:,}")
     wrong = swap_change(-1, t1["notional"] - t2["notional"], t1["years"], up)
     print(f"  単純な差 2,000 を7年の固定払いで打ち消した場合、+{up:.1%} で残る損益: {net + wrong:+.1f}")
-    print("差だけ打ち消した後に残る損益:")
+    print("残りだけ打ち消した後に残る損益:")
     for label, d7, d3 in (
         ("7年も3年も +0.1%", up, up),
         ("7年だけ +0.1%", up, 0.0),
@@ -86,8 +86,8 @@ def ex2():
     f4 = fx_change(t4["sign"], t4["notional"], pct)
     netfx = t3["notional"] - t4["notional"]
     print(f"[為替] ドル +{pct:.0%}: T3 {f3:+.1f}、T4 {f4:+.1f}、差し引き {f3 + f4:+.1f}")
-    print(f"別々: 想定元本の合計 {t3['notional'] + t4['notional']:,}、差だけ: ドル売り {netfx:,}")
-    print(f"半年後に T4 が終わると残る持ち高: ドル買い {t3['notional'] - netfx:,}、"
+    print(f"別々: 想定元本の合計 {t3['notional'] + t4['notional']:,}、残りだけ: ドル売り {netfx:,}")
+    print(f"半年後に T4 が終わると残るポジション: ドル買い {t3['notional'] - netfx:,}、"
           f"ドル +{pct:.0%} で {fx_change(1, t3['notional'] - netfx, pct):+.1f}")
 
 
@@ -97,7 +97,7 @@ ORDERS = [+10, +10, -5, +10, -5, -10]   # デスクから見て +は買い（顧
 DOWN = [100.0, 99.9, 99.7, 99.6, 99.4, 99.3, 99.2]  # 各注文の時点の中値と、最後の評価の中値
 UP = [round(200.0 - p, 1) for p in DOWN]            # 上下を逆にした相場
 HALF = 0.05    # 顧客への値段と中値の差（片側）
-COST = 0.02    # 在庫をほかの業者に渡すときに払う、中値との差（片側）
+COST = 0.02    # ポジションをほかの業者との取引で打ち消すときに払う、中値との差（片側）
 
 
 def run(mids, flatten):
@@ -118,22 +118,22 @@ def run(mids, flatten):
 
 def ex3():
     title("3. 値段を出し続ける仕事の損益")
-    print(f"顧客への値段は中値 +-{HALF}、外の業者に渡す費用は中値から {COST}（いずれも仮定）")
+    print(f"顧客への値段は中値 +-{HALF}、打ち消す費用は中値から {COST}（いずれも仮定）")
     r = run(DOWN, False)
     for n, q, m, inv, pl in r["rows"]:
         print(f"  注文{n}: デスクの{'買い' if q > 0 else '売り'} {abs(q)}、下げ相場の中値 {m}、"
-              f"上げ相場の中値 {UP[n - 1]}、(b)の在庫 {inv}、"
-              f"次の時点までの(b)の在庫の値動き（下げ相場）{pl:+.1f}")
+              f"上げ相場の中値 {UP[n - 1]}、(b)のポジション {inv}、"
+              f"次の時点までの(b)のポジションの値動き（下げ相場）{pl:+.1f}")
     print(f"  最後の評価の中値: 下げ {DOWN[-1]}、上げ {UP[-1]}")
     for name, mids in (("下げ相場", DOWN), ("上げ相場", UP)):
-        for desk, fl in (("(a) すぐ減らす", True), ("(b) 持ち続ける", False)):
+        for desk, fl in (("(a) すぐ打ち消す", True), ("(b) 持ち続ける", False)):
             x = run(mids, fl)
-            print(f"{name} {desk}: 利ざや {x['spread']:+.1f}、渡す費用 {x['cost']:+.1f}、"
-                  f"在庫の値動き {x['inventory']:+.1f}、合計 {x['total']:+.1f}（最後の在庫 {x['end_inv']}）")
+            print(f"{name} {desk}: 利ざや {x['spread']:+.1f}、打ち消す費用 {x['cost']:+.1f}、"
+                  f"ポジションの値動き {x['inventory']:+.1f}、合計 {x['total']:+.1f}（最後のポジション {x['end_inv']}）")
     n = sum(abs(q) for q in ORDERS)
-    print(f"顧客との取引量: {n}、(a) で渡す費用が利ざやと同じになる片側の費用: {HALF}")
+    print(f"顧客との取引量: {n}、(a) で打ち消す費用が利ざやと同じになる片側の費用: {HALF}")
     wide = 0.06
-    print(f"渡す費用が片側 {wide} に広がった場合の (a) の合計: {n * HALF - n * wide:+.1f}")
+    print(f"打ち消す費用が片側 {wide} に広がった場合の (a) の合計: {n * HALF - n * wide:+.1f}")
 
 
 # ---------------------------------------------------------------- 4
@@ -215,7 +215,7 @@ def ex9():
               f"利ざやの {abs(swap_change(-1, n, y, dr)) / tot:.1f} 倍")
     # 演習3: 2つのデスクの損益の内訳（仮想）
     for d, s, i in (("P", 30, 5), ("Q", 6, 29)):
-        print(f"演習3 デスク{d}: 新しい取引 {s}、持ち高の値動き {i}、合計 {s + i}、新しい取引の割合 {s / (s + i):.0%}")
+        print(f"演習3 デスク{d}: 新しい取引 {s}、ポジションの値動き {i}、合計 {s + i}、新しい取引の割合 {s / (s + i):.0%}")
 
 
 if __name__ == "__main__":
