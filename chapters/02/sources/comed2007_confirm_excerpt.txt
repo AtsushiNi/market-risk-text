@@ -1,0 +1,113 @@
+# 同じ Exhibit 99.1 にある 2002 ISDA Master Agreement 本体の冒頭（元のテキストの 1960〜2000 行と 2690〜2760 行）。確認書（Confirmation）と基本契約の関係を示す部分。
+ | 
+ | 
+ | 
+
+ RE:
+
+ | 
+ | 
+ Financial Swap — Cash Settled | 
+
+ The purpose of this letter agreement is to confirm the terms and conditions of the transaction
+entered into between us on the Trade Date specified below (the “Transaction”). This letter
+agreement constitutes a “Confirmation” as referred to in the Master Agreement specified below.
+Commonwealth Edison Company (“ComEd”) and Exelon Generation Company, LLC (“Exelon”) shall each be
+referred to herein as a “Party” and collectively, the “Parties.”
+
+ This
+Confirmation constitutes a “Transaction” under, and supplements, forms a part of, and shall
+be subject to, the terms of the 2002 ISDA Master Agreement, including all Annexes and Schedules
+thereto, agreed between ComEd and Exelon, dated as of July 5, 2007 (the “Master Agreement”).
+
+ This Transaction, together with the Master Agreement, shall constitute a single agreement between
+the Parties. All provisions of the Master Agreement shall govern this Confirmation, except as
+expressly modified below. In the event of any inconsistency between this Confirmation and the
+Master Agreement, this Confirmation will govern for purposes of the Transaction. Capitalized terms
+used in this Confirmation shall have the respective meanings assigned in the Master Agreement. Each
+Party hereto agrees to make payment to the other Party hereto in accordance with the provisions of
+this Confirmation and of the Master Agreement.
+
+ It shall be a condition precedent to the effectiveness of this Transaction that the Illinois
+Legislature shall have passed, and the Governor of Illinois shall have signed into law, that
+certain legislation known as the Illinois Power Agency Act, and that such legislation contains a
+provision enabling ComEd to enter into a financial swap transaction on terms and conditions that
+are consistent with the terms and conditions of this Confirmation. This transaction is intended to
+provide price stability for residential and small commercial customers referenced in Section
+16-111.5(k) of the Act. If the Governor of Illinois has not, within days of the Trade Date, signed
+such legislation into law, this Confirmation and the Transaction it contemplates will be
+automatically terminated, and neither Exelon nor ComEd will have any further liability or
+obligation to the other.
+
+ The terms of the particular Transaction to which this Confirmation relates are as follows:
+ Page 4 
+
+ International Swaps and Derivatives Association, Inc.
+
+ 2002 MASTER AGREEMENT 
+
+ dated as of July 5, 2007
+
+ between
+
+ | 
+ | 
+ | 
+ | 
+ | 
+
+ EXELON GENERATION 
+
+COMPANY, LLC
+
+(“Party A”) 
+ | 
+ | 
+ and
+ | 
+ | 
+ COMMONWEALTH EDISON
+
+COMPANY
+
+(“Party B”) | 
+
+ have entered and/or anticipate entering into one or more transactions (each a “Transaction”)
+that are or will be governed by this 2002 Master Agreement, which includes the schedule (the
+“Schedule”), and the documents and other confirming evidence (each a “Confirmation”) exchanged
+between the parties or otherwise effective for the purpose of confirming or evidencing those
+Transactions. This 2002 Master Agreement and the Schedule are together referred to as this “Master
+Agreement”.
+
+ Accordingly, the parties agree as follows:—
+
+ 1. Interpretation 
+
+ (a) Definitions . The terms defined in Section 14 and elsewhere in this Master Agreement will have
+the meanings therein specified for the purpose of this Master Agreement.
+
+ (b) Inconsistency . In the event of any inconsistency between the provisions of the Schedule and the
+other provisions of this Master Agreement, the Schedule will prevail. In the event of any inconsistency
+between the provisions of any Confirmation and this Master Agreement, such Confirmation will prevail for the
+purpose of the relevant Transaction.
+
+ (c) Single Agreement. All Transactions are entered into in reliance on the fact that this Master
+Agreement and all Confirmations form a single agreement between the parties (collectively referred to as this
+“Agreement”), and the parties would not otherwise enter into any Transactions.
+
+ 2. Obligations 
+
+ (a) General Conditions. 
+
+ (i) Each party will make each payment or delivery specified in each Confirmation to be made
+by it, subject to the other provisions of this Agreement.
+
+ (ii) Payments under this Agreement will be made on the due date for value on that date in
+the place of the account specified in the relevant Confirmation or otherwise pursuant to
+this Agreement, in freely transferable funds and in the manner customary for payments in
+the required currency. Where settlement is by delivery (that is, other than by payment),
+such delivery will be made for receipt on the due date in the manner customary for the
+relevant obligation unless otherwise specified in the relevant Confirmation or elsewhere in
+this Agreement.
+
+ Copyright © 2002 by International Swaps and Derivatives Association, Inc.

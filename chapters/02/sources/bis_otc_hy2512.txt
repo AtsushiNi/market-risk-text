@@ -1,0 +1,775 @@
+===== page 1 =====
+ 
+ 
+ 
+ 
+1/5
+ 
+8 December 2025 
+OTC derivatives statistics at end-June 2025 
+• 
+The notional value of outstanding over-the-counter (OTC) derivatives rose to 
+$846 trillion at June 2025, up 16% from June 2024. This marks an acceleration 
+from the moderate 5% annual upward trend since end-2016. 
+• 
+The gross market value of OTC derivatives rose by $5 trillion (+29%) year-on-
+year (yoy) to $21.8 trillion. The main driver was euro-denominated interest rate 
+derivatives (IRD), which grew by $1.3 trillion (+24%) since June 2024. The “Other 
+currencies” segment was $2 trillion (+151%) larger than in June 2022.1 
+• 
+The foreign exchange (FX) risk category grew by $25 trillion (19%) yoy in notional 
+value to $155 trillion, of which $100 trillion are forwards and swaps that mature 
+within a year. 
+• 
+The regular OTC derivatives statistics are reported by 12 major countries, but 
+June 2025 numbers benefited from the broader reporting base of the BIS 
+Triennial Central Bank Survey. The additional reporting dealers accounted for 
+11% of notional amounts in June 2025, up from 9% in the 2022 Survey.  
+Role of Triennial Survey reporters in derivatives outstanding 
+The BIS statistics on OTC derivatives outstanding published on a semiannual basis 
+combine two collections. They are compiled as of June and December every year with 
+data received from 12 major reporting countries covering 65 large dealers. In 
+addition, every three years the BIS Triennial Survey covers a larger set of dealers from 
+the 12 major jurisdictions plus dealers from more than 30 additional jurisdictions. 
+Between Triennial Survey years, this segment is estimated by the BIS. The amounts 
+reported by additional (non-regular) reporters are interpolated to scale up the 
+amounts outstanding in the semiannual OTC derivatives statistics.  
+The 65 regular reporting dealers account for the bulk of the global totals. Their 
+relatively large market shares reflect the fact that amounts outstanding are collected 
+on a consolidated rather than on a residence basis. In June 2025, this group accounted 
+for 89% of total notional amounts outstanding and 67% of gross market value 
+(Graph 1). That said, the contribution of the non-regular dealers that report only every 
+three years was significant in some segments. For instance, they accounted for 13% 
+of FX derivatives notional amounts and for 18% of commodity derivatives notional 
+amounts. 
+ 
+1  
+Other currencies include all currencies other than the US dollar, euro, yen, pound sterling and Swiss 
+franc. The coverage of this segment is broader in the BIS Triennial Survey than in semiannual statistics. 
+
+===== page 2 =====
+ 
+ 
+ 
+ 
+2/5
+ 
+Semiannual reporters dominate 
+Graph 1
+A. Notional amounts outstanding 
+B. Gross market value 
+%
+% 
+FX = foreign exchange derivatives; IR = interest rate derivatives; EQ = equity derivatives; CO = commodity
+derivatives; CR = credit derivatives. 
+Source: BIS OTC derivatives statistics. 
+An exceptional period of growth in OTC derivatives 
+The expansion in notional amounts occurred against the backdrop of elevated 
+uncertainty over trade, monetary policy outlooks and geopolitical tensions. The 
+events in April in particular fuelled activity in derivatives markets.2 Partly as a result, 
+the notional amounts of OTC derivatives – comprising instruments in all risk 
+categories – rose to $846 trillion in June 2025, up 16% from June 2024 (Graph 2.A). 
+This 16% rise is the largest year-on-year increase observed since 2008, before the 
+onset of the Great Financial Crisis of 2008-09. Gross market values, which are orders 
+of magnitude smaller than notional amounts, rose by $5 trillion (29%) yoy, the largest 
+increase observed since 2022 (Graph 2.B).3 
+ 
+2  
+See the articles in the December BIS Quarterly Review, drawing on the 2025 BIS Triennial Central Bank 
+Survey of Foreign Exchange and Over-the-counter (OTC) Derivatives Markets conducted in April. 
+3  
+For an introduction to the BIS derivatives statistics and the underlying concepts, see S Avdjiev, 
+P McGuire and G von Peter (2025): “International finance through the lens of BIS statistics: derivatives 
+markets”, BIS Quarterly Review, December. 
+Total
+FX
+IR
+EQ
+CO
+CR
+0
+20
+40
+60
+80
+100
+Semiannual
+Triennial
+Total
+FX
+IR
+EQ
+CO
+CR
+0
+20
+40
+60
+80
+100
+
+===== page 3 =====
+ 
+ 
+ 
+ 
+3/5
+ 
+Outstanding OTC derivatives 
+Graph 2
+In trillions of US dollars 
+A. Notional amounts outstanding 
+B. Gross market value and credit exposure 
+Source: BIS OTC derivatives statistics (Tables D5.1 and D5.2). 
+The uncertain environment led market participants to hedge more risk, with each 
+of the risk categories exhibiting considerable growth (Graph 3). As interest rate 
+derivatives make up 79% of all OTC derivatives’ notional amounts, their 15% growth 
+rate drove the total.  
+Outstanding OTC derivatives, annual growth rates 
+Graph 3
+By risk category, in per cent 
+Source: BIS OTC derivatives statistics. 
+Growth of notional amounts in FX derivatives was at 20% yoy, partly attributed 
+to hedging.4 FX derivatives grew by $25 trillion (19%) yoy in notional value to $155 
+trillion, of which $100 trillion are forwards and swaps that mature within a year. In the 
+ 
+4  
+See W Huang, I Krohn and V Sushko (2025): “Global FX markets when hedging takes centre stage”, 
+BIS Quarterly Review, December. 
+2013 2015 2017 2019 2021 2023 2025
+0
+40
+80
+120
+160
+200
+400
+600
+800
+1,000
+Lhs:
+Total
+Interest
+rate
+Rhs:
+Foreign 
+exchange
+Equity
+ 
+Commodity
+Credit
+Other
+2013 2015 2017 2019 2021 2023 2025
+2
+3
+4
+5
+6
+5
+10
+15
+20
+25
+Gross market value (lhs)
+Gross credit exposure (rhs)
+2020
+2021
+2022
+2023
+2024
+2025
+−15
+−10
+−5
+0
+5
+10
+15
+20
+Foreign exchange
+Credit
+Interest rate
+Total
+
+===== page 4 =====
+ 
+ 
+ 
+ 
+4/5
+ 
+risk categories with smaller notional amounts, credit derivatives registered the fastest 
+growth, at 23% yoy. 
+Looking at OTC IRD by currency, the sharpest increases occurred in the euro 
+segment and in other, smaller currencies. Both the notional amounts outstanding and 
+the gross market value of IRD euro contracts rose by 24% yoy (Graph 4). Notional 
+amounts in euro-denominated IRD exceeded those of dollar-denominated contracts 
+since 2022 (Graph 4.A, blue line).5 In parallel, the gross market value of IRD in 
+currencies other than the dollar, yen, pound sterling or Swiss franc has reached that 
+of dollar-denominated IRD (Graph 4.B, black line). In June 2025, the Other currencies 
+segment was $1.4 trillion (77%) larger than what had been reported in June 2022.6  
+Interest rate derivatives 
+Graph 4
+By measure and currency, in trillions of US dollars 
+A. Notional amounts outstanding 
+B. Gross market value 
+Source: BIS OTC derivatives statistics. 
+Turning to gross market values of most commodity-based risk derivatives 
+categories, including energy commodities, they have come down off their high over 
+the past three years, in a context marked by a significant decline in commodity prices 
+following the outbreak of war in Ukraine in early 2022 (Graph 5, purple line). An 
+exception to this general trend is gold derivatives; in particular, the most recent 25% 
+increase in gold prices observed in the first half of 2025 has led to a parallel doubling 
+of gross market value of gold derivatives, to $0.08 trillion. 
+Commodity-based risk derivatives, including energy commodities, have reverted 
+from the levels reached following the outbreak of war in Ukraine (Graph 5). After 
+surging in early 2022, gross market values of commodity derivatives have fallen along 
+with the general decline in commodity prices. In contrast to this trend, gold 
+derivatives reflected the 25% increase in gold prices observed in the first half of 2025, 
+leading to a parallel doubling of gross market value to $0.08 trillion. 
+ 
+5  
+For an analysis of structural shifts in IRD markets, see T Ehlers and K Todorov (2025): “Goodbye Libor, 
+hello basis traders: unpacking the surge in global interest rate derivatives turnover”, BIS Quarterly 
+Review, December. 
+6  
+The Other currencies segment has broader coverage in the BIS Triennial years thanks to the inclusion 
+of non-regular reporting dealers. 
+2017
+2019
+2021
+2023
+2025
+0
+40
+80
+120
+160
+200
+240
+US dollar
+pound (sterling)
+euro
+2017
+2019
+2021
+2023
+2025
+0
+1
+2
+3
+4
+5
+6
+yen
+Other
+Swiss franc
+
+===== page 5 =====
+ 
+ 
+ 
+ 
+5/5
+ 
+Commodity derivatives 
+Graph 5
+Gross market values 
+USD trn 
+USD trn
+Source: BIS OTC derivatives statistics. 
+ 
+2013
+2014
+2015
+2016
+2017
+2018
+2019
+2020
+2021
+2022
+2023
+2024
+2025
+0.00
+0.04
+0.08
+0.12
+0.16
+0.0
+0.2
+0.4
+0.6
+0.8
+Lhs:
+Gold
+Other precious metals
+Rhs:
+Other commodities
+
+===== page 6 =====
+ 
+ 
+ 
+1/4 
+ 
+Annnex 
+Global OTC derivatives markets1 
+Graph A.1
+Notional principal 
+Gross market value 
+Gross credit exposure 
+USD trn 
+USD trn
+Per cent 
+USD trn
+Source: BIS OTC derivatives statistics. 
+1  At half-year end (end-June and end-December). Amounts denominated in currencies other than the US dollar are converted to US dollars
+at the exchange rate prevailing on the reference date. 
+ 
+OTC foreign exchange derivatives1 
+Graph A.2
+Notional principal 
+By currency 
+By maturity 
+By sector of counterparty 
+USD trn 
+Per cent
+Per cent 
+USD trn
+Source: BIS OTC derivatives statistics. 
+1  At half-year end (end-June and end-December). Amounts denominated in currencies other than the US dollar are converted to US dollars
+at the exchange rate prevailing on the reference date. 
+ 
+2019
+2021
+2023
+2025
+0
+200
+400
+600
+800
+Interest rate
+FX
+Equity
+2019
+2021
+2023
+2025
+0
+5
+10
+15
+20
+Commodities
+CDS
+2017
+2019
+2021
+2023
+2025
+0
+1
+2
+3
+4
+0
+5
+10
+15
+20
+Share of gross market value (lhs)
+Amounts (rhs)
+2019
+2021
+2023
+2025
+0
+25
+50
+75
+100
+125
+US dollar
+Euro
+Pound sterling
+Yen
+2019
+2021
+2023
+2025
+0
+20
+40
+60
+80
+100
+≤ 1 year
+> 1 year & ≤ 5 years
+> 5 years
+2017
+2019
+2021
+2023
+2025
+0
+30
+60
+90
+120
+150
+0
+2
+4
+6
+8
+10
+Share of CCPs (lhs)
+Rhs:
+Reporting dealers
+Other ﬁnancial institutions
+Non-ﬁnancial institutions
+
+===== page 7 =====
+ 
+ 
+ 
+2/4 
+ 
+OTC interest rate derivatives1 
+Graph A.3
+Notional principal 
+By currency 
+By maturity 
+By sector of counterparty 
+USD trn 
+Per cent
+Per cent 
+USD trn
+Source: BIS OTC derivatives statistics. 
+1  At half-year end (end-June and end-December). Amounts denominated in currencies other than the US dollar are converted to US dollars
+at the exchange rate prevailing on the reference date. 
+ 
+OTC equity-linked derivatives1 
+Graph A.4
+Notional principal 
+By equity market 
+By maturity 
+By sector of counterparty 
+USD trn 
+Per cent
+Per cent 
+USD trn
+Source: BIS OTC derivatives statistics. 
+1  At half-year end (end-June and end-December). Amounts denominated in currencies other than the US dollar are converted to US dollars
+at the exchange rate prevailing on the reference date. 
+ 
+2019
+2021
+2023
+2025
+0
+60
+120
+180
+240
+US dollar
+Euro
+Pound sterling
+Yen
+2019
+2021
+2023
+2025
+0
+25
+50
+75
+100
+≤ 1 year
+> 1 year & ≤ 5 years
+> 5 years
+2017
+2019
+2021
+2023
+2025
+0
+150
+300
+450
+600
+74
+76
+78
+80
+82
+Share of CCPs (lhs)
+Rhs:
+Reporting dealers
+Other ﬁnancial institutions
+Non-ﬁnancial institutions
+2019
+2021
+2023
+2025
+0
+1
+2
+3
+4
+5
+United States
+European countries
+Japan
+Other
+2019
+2021
+2023
+2025
+0
+20
+40
+60
+80
+100
+≤ 1 year
+> 1 year & ≤ 5 years
+> 5 years
+2017
+2019
+2021
+2023
+2025
+0
+2
+4
+6
+8
+10
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+Share of CCPs (lhs)
+Rhs:
+Reporting dealers
+Other ﬁnancial institutions
+Non-ﬁnancial institutions
+
+===== page 8 =====
+ 
+ 
+ 
+3/4 
+ 
+OTC commodity derivatives1 
+Graph A.5
+Notional principal, by instrument 
+Notional principal, by commodity 
+Gross market value, by commodity 
+Per cent 
+USD trn
+USD trn
+Source: BIS OTC derivatives statistics. 
+1  At half-year end (end-June and end-December). Amounts denominated in currencies other than the US dollar are converted to US dollars
+at the exchange rate prevailing on the reference date. 
+ 
+Credit default swaps1 
+Graph A.6
+Notional principal 
+ 
+Notional principal with central 
+counterparties (CCPs) 
+Impact of netting 
+ 
+Per cent 
+USD trn 
+Per cent 
+USD trn
+Per cent 
+USD trn
+Source: BIS OTC derivatives statistics. 
+1  At half-year end (end-June and end-December). Amounts denominated in currencies other than the US dollar are converted to US dollars
+at the exchange rate prevailing on the reference date. 
+ 
+ 
+ 
+2019
+2021
+2023
+2025
+0
+20
+40
+60
+80
+100
+Forwards and swaps
+Options
+2019
+2021
+2023
+2025
+0.0
+0.5
+1.0
+1.5
+2.0
+2.5
+Gold
+Other precious metals
+2019
+2021
+2023
+2025
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+Other commodities
+2020 2021 2022 2023 2024 2025
+0
+2
+4
+6
+8
+10
+0.0
+0.5
+1.0
+1.5
+2.0
+2.5
+Gross market value/notional (lhs)
+Rhs:
+Single-name notional
+Multi-name notional
+2020 2021 2022 2023 2024 2025
+0.0
+1.5
+3.0
+4.5
+6.0
+7.5
+50
+55
+60
+65
+70
+75
+CCPs/total (lhs)
+Rhs:
+Single-name notional
+Multi-name notional
+2020 2021 2022 2023 2024 2025
+0.00
+0.05
+0.10
+0.15
+0.20
+0.25
+5
+10
+15
+20
+25
+30
+Net/gross market values (lhs)
+Rhs:
+Gross market values
+Net market values
+
+===== page 9 =====
+ 
+ 
+ 
+4/4 
+ 
+Concentration in global OTC derivatives markets 
+Graph A.7 
+Herfindahl index1 
+Foreign exchange derivatives2 
+Interest rate swaps 
+Equity-linked options 
+Source: BIS OTC derivatives statistics. 
+CAD = Canadian dollar; CHF = Swiss franc; EUR = euro; GBP = pound sterling; JPY = Japanese yen; SEK = Swedish krona; USD = US dollar. 
+1  The index ranges from 0 to 10,000, where a lower number indicates that there are many dealers with similar market shares (as measured
+by notional principal) and a higher number indicates that the market is dominated by a few reporting dealers.    2  Foreign exchange forwards, 
+foreign exchange swaps and currency swaps. 
+ 
+Growth of central clearing 
+Graph A.8 
+Notional amounts outstanding by counterparty, in per cent 
+Interest rate derivatives 
+Credit default swaps 
+1  As a percentage of notional amounts outstanding against all counterparties.    2  Including central counterparties but excluding reporting 
+dealers.    3  For interest rate derivatives, data for CCPs prior to end-June 2016 are estimated by indexing the amounts reported at end-June
+2016 to the growth since 2008 of notional amounts outstanding cleared through LCH’s SwapClear service.    4  Proportion of trades that are 
+cleared, estimated as (CCP / 2) / (1 – (CCP / 2)), where CCP represents the share of notional amounts outstanding that dealers report against 
+CCPs. The CCP share is halved to adjust for the potential double-counting of inter-dealer trades novated to CCPs. 
+Sources: LCH.Clearnet Group Ltd; BIS OTC derivatives statistics; BIS calculations.  
+ 
+2019
+2021
+2023
+2025
+400
+500
+600
+700
+800
+USD
+EUR
+GBP
+JPY
+2019
+2021
+2023
+2025
+0
+500
+1,000
+1,500
+2,000
+SEK
+CHF
+CAD
+2019
+2021
+2023
+2025
+0
+1,000
+2,000
+3,000
+4,000
+United States
+Japan
+Europe
+Latin America
+Other Asia
+2007 2009 2011 2013 2015 2017 2019 2021 2023 2025
+0
+20
+40
+60
+80
+Reporting dealers 1 
+Other ﬁnancial institutions 1, 2 
+2007 2009 2011 2013 2015 2017 2019 2021 2023 2025
+0
+20
+40
+60
+80
+Central counterparties 1, 3 
+Estimated minimum clearing rate 4 
+

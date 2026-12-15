@@ -1,0 +1,546 @@
+===== page 1 =====
+ 
+ 1
+EXHIBIT I 
+to the 2005 Barrier Option Supplement to the 1998 FX and Currency Option Definitions 
+ 
+ 
+Provisions for a Letter Agreement Confirming  
+a Barrier Currency Option Transaction (Non-Binary) 
+that is subject to this Supplement 
+ 
+[This Exhibit I includes terms from Exhibits I and II-C of the Definitions applicable to a Deliverable Barrier Option 
+and from II-D of the Definitions applicable to a Non-Deliverable Barrier Option, as the case may be.   
+See Exhibit II-E of the Definitions for terms relating to Article 5.] 
+ 
+Heading for Letter 
+ 
+ 
+[Letterhead of Party A] 
+ 
+[Date] 
+Transaction 
+[Name and Address of Party B] 
+ 
+Dear [    ]: 
+ 
+ The purpose of this letter agreement (this “Confirmation”) is to confirm the terms and conditions of the 
+Transaction entered into between us on the Trade Date specified below (the “Transaction”).  [This Confirmation 
+constitutes a “Confirmation” as referred to in the Agreement specified below.]1 
+ 
+ The definitions and provisions contained in the 1998 FX and Currency Option Definitions, as amended by 
+the 2005 Barrier Option Supplement (as published by the International Swaps and Derivatives Association, Inc.; 
+EMTA, Inc.; and the Foreign Exchange Committee) are incorporated into this Confirmation.  In the event of any 
+inconsistency between those definitions and provisions and this Confirmation, this Confirmation will govern.2 
+ 
+ 1.    This Confirmation supplements, forms a part of, and is subject to, [describe master agreement] dated as 
+of [date], as amended and supplemented from time to time (the “Agreement”), between [Name of Party A] (“Party 
+A”) and [Name of Party B] (“Party B”).  All provisions contained in the Agreement govern this Confirmation except 
+as expressly modified below.3    
+                                                 
+1  This statement should be included, if applicable. 
+2  If the parties also wish to incorporate the 2000 ISDA Definitions, this paragraph should be replaced with 
+the following:  “The definitions and provisions contained in the 2000 ISDA Definitions as published by the 
+International Swaps and Derivatives Association, Inc. (the “Swap Definitions”) and in the 1998 FX and 
+Currency Option Definitions, as amended by the 2005 Barrier Option Supplement, as published by the 
+International Swaps and Derivatives Association, Inc.; EMTA, Inc.; and the Foreign Exchange Committee 
+(the “1998 Definitions”, and together with the Swap Definitions, the “Definitions”) are incorporated into 
+this Confirmation.  In the event of any inconsistency between the Swap Definitions and the 1998 
+Definitions, the 1998 Definitions will govern.  In the event of any inconsistency between either set of 
+Definitions and this Confirmation, this Confirmation will govern.” 
+3  If the parties have not yet executed, but intend to execute, an Agreement, include instead of the above 
+paragraph the following:  “This Confirmation evidences a complete and binding agreement between you 
+and us as to the terms of the Transaction to which this Confirmation relates.  In addition, you and we agree 
+to use all reasonable efforts promptly to negotiate, execute, and deliver an agreement in the form of 
+[specify master agreement] (the “Master Form”), with such modifications as you and we will in good faith 
+agree.  Upon the execution by you and us of such an agreement, this Confirmation will supplement, form 
+part of, and be subject to that agreement.  All provisions contained in or incorporated by reference in that 
+agreement upon its execution will govern this Confirmation except as expressly modified below.  Until we 
+execute and deliver that agreement, this Confirmation, together with all other documents referring to the 
+Master Form (each a “Confirmation”) confirming transactions (each a “Transaction”) entered into between 
+===== page 2 =====
+ 
+ 2
+ 2. The terms of the particular Transaction to which this Confirmation relates are as follows: 
+ 
+(a) General Terms: 
+ 
+ Trade Date: 
+ 
+ [Date of Annex A:]4  
+ 
+ [Commencement Date:]5  
+ 
+ Buyer: [Party A][Party B] 
+ 
+ Seller: [Party A][Party B] 
+ 
+ Currency Option Style: [European]6  
+ 
+ Currency Option Type: [[    ] Put/[    ] Call]7 
+ 
+ [Call Currency and Call Currency Amount:]8  
+ 
+ [Put Currency and Put Currency Amount:]8  
+ 
+ [Strike Price:]8 
+ 
+ [Reference Currency:]9 
+ 
+ [Settlement Currency:]9 
+ 
+ 
+ 
+                                                                                                                                                             
+us (notwithstanding anything to the contrary in a Confirmation), shall supplement, form a part of, and be 
+subject to an agreement in the form of the Master Form as if we had executed an agreement in such form 
+[(but without any Schedule except for the election of [English Law][the laws of the State of New York] as 
+the governing law and [specify currency] as the Termination Currency)] on the Trade Date of the first such 
+Transaction between us.   In the event of any inconsistency between the provisions of that agreement and 
+this Confirmation, this Confirmation will prevail for the purpose of this Transaction.” 
+4  Parties should include this date for a Non-Deliverable Barrier Option Type, as well as for a “discrete” 
+ Deliverable Barrier Option Type that uses a Settlement Rate Option from Annex A as a Barrier Event Rate 
+ Source, if they wish to modify the presumption set forth in Section 4.2 that Annex A is incorporated as 
+ amended through the Trade Date of the relevant Currency Option Transaction. 
+5    Parties should specify a Commencement Date if they wish to modify the presumption in Section 3.5(a) of 
+the Definitions that the Commencement Date will be the Trade Date.  
+6   “European” is the most common Option Style for a Barrier Option Type, but “American” and “Bermuda” 
+also may be specified, as applicable.  
+7   Parties should specify the appropriate currency, which will be the same currency as the Put Currency and 
+the Call Currency, respectively.   
+8    For a Deliverable Barrier Option Type, parties should specify either (i) a Call Currency Amount and a Put 
+Currency Amount or (ii) a Strike Price and either a Call Currency Amount or a Put Currency Amount.  For 
+a Non-Deliverable Barrier Option Type, parties should specify either a Call Currency Amount or a Put 
+Currency Amount and a Strike Price.  A currency pair should be specified for a Strike Price, if the Strike 
+Price is included. 
+9  Parties should include the Reference Currency and the Settlement Currency for a Non-Deliverable Barrier 
+ Option Type if they wish the In-the-Money Amount to be calculated in accordance with the provisions of 
+ Section 3.7(c)(i), and if they wish the provisions of Article 5 to apply to the relevant Currency Option 
+ Transaction. 
+===== page 3 =====
+ 
+ 3
+  
+ [Settlement Rate:][Settlement Rate Option:]10  
+ 
+ Expiration Date:  
+ 
+ Expiration Time: [  ] [a.m./p.m.] (local time in [     ]) 
+ 
+ [Latest Exercise Time: [  ] [a.m./p.m.] (local time in [     ])]11 
+ 
+ [Automatic Exercise: Inapplicable]12 
+ 
+ [Settlement: Non-Deliverable]13 
+ 
+ Settlement Date: [Date] / [ [ ] Business Days following the occurrence 
+of a Barrier Event]14 
+ 
+ [Valuation Date:]15 
+ 
+ [Exercise Period:]16  
+ 
+ [Specified Exercise Dates:]17  
+ 
+ Premium:  
+ 
+ Premium Payment Date:  
+  
+(b) Other terms and conditions: 
+ 
+ [Barrier Event: Applicable]18 
+ 
+ Event Type: [Knock-Out/Knock-In/Double Knock-Out/Double 
+Knock-In] 
+ 
+  
+ 
+ 
+ 
+                                                 
+10  For a Non-Deliverable Barrier Option Type, Parties should specify this information if they wish to modify 
+ the presumption in Section 1.16(e) of the Definitions that the Calculation Agent will determine the Spot 
+ Rate for the relevant Valuation Date. 
+11  Parties should specify the Latest Exercise Time if they wish to modify the presumption in Section 3.5(f) of 
+the Definitions that the Latest Exercise Time will be the Expiration Time.  
+12  Parties should specify that Automatic Exercise is Inapplicable if they wish to modify the presumption in 
+Section 3.6(c) of the Definitions that Automatic Exercise applies to a Currency Option Transaction.  
+13  Parties should specify that Settlement is Non-Deliverable if they wish to modify the presumption in  
+Section 1.7(b) of the Definitions that Deliverable Settlement applies to a Currency Option Transaction.   
+14  Parties should include a specific Settlement Date or a procedure for determining the Settlement Date.  If a 
+specific Settlement Date is included, parties should also specify an applicable Business Day Convention.  
+15  For a Non-Deliverable Barrier Option Type, Parties should include a Valuation Date if they wish to modify 
+ the presumption in Section 1.16(f) of the Definitions that the Valuation Date will be the Exercise Date. 
+16  Parties should specify an Exercise Period if the Currency Option Transaction is American style, and they 
+wish to modify the Exercise Period presumed for an American style Currency Option Transaction in 
+Section 3.2(a) of the Definitions.  
+17  Parties should include specified Exercise Dates for a Bermuda-style Currency Option Transaction.  
+18  Parties should exclude this bracketed term when a Barrier Event does not apply to the Transaction.  
+===== page 4 =====
+ 
+ 4
+ [Spot Exchange Rate Direction: [Greater than or equal to][Less than or equal to] the 
+Barrier Level]19 
+   
+ [Barrier Event Rate Source:]20 
+ 
+ [Initial Spot Price:]21 
+ 
+ [Barrier Level:]22  
+ 
+ [Event Period Start Date and Time: [         ] at [  ] [a.m./p.m.] (local time in [     ])]23 
+ 
+ [Event Period End Date and Time: [         ] at [  ] [a.m./p.m.] (local time in [     ])24]25 
+  
+ [Barrier Event Determination Date:]26 
+ 
+ [Barrier Determination Agent:]27 
+ 
+[3.] [For a Non-Deliverable Barrier Option Type, see Exhibit II-E of the Definitions for terms relating 
+ to Article 5.] 
+ 
+ [4.] [For a Non-Deliverable Barrier Option Type, see Exhibit II-E of the Definitions for terms relating  
+  to Article 5.] 
+ 
+ [3][5]. Calculation Agent: 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+                                                 
+19  Parties should exclude a Spot Exchange Rate Direction if a “Double”-level Barrier Event Type applies to 
+the Transaction.  
+20  Parties may specify as the Barrier Event Rate Source a Settlement Rate Option from Annex A of the 
+Definitions or another reference rate source, in particular for a “discrete” Barrier Option Type.  If the 
+Transaction is a “spot market” Barrier Option Type, a Barrier Event Rate Source should not be specified.  
+21  The Initial Spot Price is an optional provision.  Parties can include an Initial Spot Price for purposes of 
+determining the direction at which the Spot Exchange Rate has crossed the Barrier Level.  If specified, the 
+convention used to state the currency pair for the Initial Spot Price should be the same as that used to state 
+the currency pair applicable to the Barrier Level.  
+22  If a “Double”-level Barrier Event Type applies to the Transaction, change the term Barrier Level to Upper 
+Barrier Level and add a line to specify a Lower Barrier Level. 
+23  Because the Trade Date is the most common Event Period Start Date for a Barrier Option Type,  
+Section 3.9(i) of this Supplement contains a presumption that, unless otherwise specified, the Event Period 
+Start Date and Time is the Trade Date at the time the Transaction was entered into.  Parties should specify 
+the Event Period Start Date and Time if they wish to modify this presumption.  
+24  Parties should include Event Period End Date and Time if they wish to modify the presumption in  
+Section 3.9(h) of this Supplement that the Event Period End Date and Time are the Expiration Date at the 
+Expiration Time.  Nonetheless, for an at-expiration Currency Option Transaction, parties may wish to 
+specify that the Event Period End Date and Time are the Expiration Time on the Expiration Date. 
+25  Event Period Start Date and Time and Event Period End Date and Time may be specified for any Barrier 
+Option Type but are more commonly used to define “Window” Event Periods.  
+26  Parties should include this term to specify that only particular days during the Event Period can be a Barrier 
+Event Determination Date (e.g., every Wednesday during the Event Period).  
+27  Parties should specify a Barrier Determination Agent if they wish to modify the presumption in  
+Section 3.1(h) of this Supplement that the Barrier Determination Agent is the Calculation Agent.  
+===== page 5 =====
+ 
+ 5
+ [[4][6]. Account Details:] 
+ 
+   [Account for payments to Party A:] 
+ 
+   [Account for payments to Party B:]28 
+ 
+ [5][7]. Offices: 
+ 
+   (a)  The Office[s] of Party A for the Transaction is [are]           ; and 
+ 
+ (b)  The Office[s] of Party B for the Transaction is [are] 
+ 
+ [6][8]. [Broker/Arranger:] 
+ 
+ [[7][9]. Governing Law:   [English Law] [the laws of the State of New York (without reference to choice 
+of law doctrine)]29 
+ 
+ [8][10]. [Business Day:] 
+ 
+ [9][11]. [Business Day Convention:] 
+ 
+ 
+ 
+ This Confirmation supersedes and replaces any other confirmation (including a SWIFT MT300 or phone 
+confirmation), if any, sent in connection with this Transaction on or prior to the date hereof. 
+ 
+ Please confirm that the foregoing correctly sets forth the terms of our agreement by executing the copy of 
+this Confirmation enclosed for that purpose and returning it to us or by sending to us a letter substantially similar to 
+this letter, which letter sets forth the material terms of the Transaction to which this Confirmation relates and 
+indicates your agreement to those terms. 
+ 
+       Yours sincerely, 
+ 
+       [PARTY A] 
+ 
+       By:  _______________________________________ 
+               Name: 
+               Title: 
+Confirmed as of the date 
+first above written: 
+ 
+[PARTY B] 
+ 
+By:  ____________________________________ 
+        Name: 
+        Title:
+                                                 
+28  Account details are not required terms for cash-settled trades.  See ISDA Statement on Account Details in 
+ Confirmations.   
+29  This item should be deleted if this Confirmation is part of a master agreement. 
+===== page 6 =====
+ 
+ 6
+ 
+Exhibit II 
+to the 2005 Barrier Option Supplement to the 1998 FX and Currency Option Definitions 
+ 
+ 
+Provisions of a Letter Agreement Confirming 
+a Binary Currency Option Transaction 
+that is subject to this Supplement 
+ 
+[This Exhibit includes terms from Exhibits I and II-D of the Definitions.   See Exhibit II-E of the Definitions for 
+terms relating to Article 5.] 
+   
+Heading for Letter 
+ 
+ 
+[Letterhead of Party A] 
+ 
+[Date] 
+Transaction 
+[Name and Address of Party B] 
+ 
+ 
+Dear [    ]: 
+ 
+ The purpose of this letter agreement (this “Confirmation”) is to confirm the terms and conditions of the 
+Transaction entered into between us on the Trade Date specified below (the “Transaction”).  [This Confirmation 
+constitutes a “Confirmation” as referred to in the Agreement specified below.]1 
+ 
+ The definitions and provisions contained in the 1998 FX and Currency Option Definitions, as amended by 
+the 2005 Barrier Option Supplement (as published by the International Swaps and Derivatives Association, Inc.; 
+EMTA, Inc.; and the Foreign Exchange Committee) are incorporated into this Confirmation.  In the event of any 
+inconsistency between those definitions and provisions and this Confirmation, this Confirmation will govern.2 
+ 
+ 1.    This Confirmation supplements, forms a part of, and is subject to, [describe master agreement] dated as 
+of [date], as amended and supplemented from time to time (the “Agreement”), between [Name of Party A] (“Party 
+A”) and [Name of Party B] (“Party B”).  All provisions contained in the Agreement govern this Confirmation except 
+as expressly modified below.3    
+                                                 
+1  This statement should be included, if applicable. 
+2  If the parties also wish to incorporate the 2000 ISDA Definitions, this paragraph should be replaced with 
+the following:  “The definitions and provisions contained in the 2000 ISDA Definitions as published by the 
+International Swaps and Derivatives Association, Inc. (the “Swap Definitions”) and in the 1998 FX and 
+Currency Option Definitions, as amended by the 2005 Barrier Option Supplement, as published by the 
+International Swaps and Derivatives Association, Inc.; EMTA, Inc.; and the Foreign Exchange Committee 
+(the “1998 Definitions”, and together with the Swap Definitions, the “Definitions”) are incorporated into 
+this Confirmation.  In the event of any inconsistency between the Swap Definitions and the 1998 
+Definitions, the 1998 Definitions will govern.  In the event of any inconsistency between either set of 
+Definitions and this Confirmation, this Confirmation will govern.” 
+3  If the parties have not yet executed, but intend to execute, an Agreement, include instead of the above 
+paragraph the following:  “This Confirmation evidences a complete and binding agreement between you 
+and us as to the terms of the Transaction to which this Confirmation relates.  In addition, you and we agree 
+to use all reasonable efforts promptly to negotiate, execute, and deliver an agreement in the form of 
+[specify master agreement] (the “Master Form”), with such modifications as you and we will in good faith 
+agree.  Upon the execution by you and us of such an agreement, this Confirmation will supplement, form 
+part of, and be subject to that agreement.  All provisions contained in or incorporated by reference in that 
+agreement upon its execution will govern this Confirmation except as expressly modified below.  Until we 
+execute and deliver that agreement, this Confirmation, together with all other documents referring to the 
+===== page 7 =====
+ 
+ 7
+ 
+ 2. The terms of the particular Transaction to which this Confirmation relates are as follows: 
+ 
+(a) General Terms: 
+ 
+ Trade Date: 
+ 
+ [Date of Annex A:]4  
+ 
+ [Commencement Date:]5  
+ 
+ Buyer: [Party A][Party B] 
+ 
+ Seller: [Party A][Party B] 
+ 
+ Currency Option Type: Binary 
+ 
+ [Call Currency and Call Currency Amount:]6  
+ 
+ [Put Currency and Put Currency Amount:]6  
+ 
+ [Strike Price:]6 
+ 
+ Expiration Date:  
+ 
+ Expiration Time: [  ] [a.m./p.m.] (local time in [     ]) 
+ 
+ [Latest Exercise Time: [  ] [a.m./p.m.] (local time in [     ])]7 
+ 
+ [Automatic Exercise: Inapplicable]8 
+ 
+ 
+ 
+ 
+                                                                                                                                                             
+Master Form (each a “Confirmation”) confirming transactions (each a “Transaction”) entered into between 
+us (notwithstanding anything to the contrary in a Confirmation), shall supplement, form a part of, and be 
+subject to an agreement in the form of the Master Form as if we had executed an agreement in such form 
+[(but without any Schedule except for the election of [English Law][the laws of the State of New York] as 
+the governing law and [specify currency] as the Termination Currency)] on the Trade Date of the first such 
+Transaction between us.  In the event of any inconsistency between the provisions of that agreement and 
+this Confirmation, this Confirmation will prevail for the purpose of this Transaction.” 
+4  Parties should include this date for a “discrete” Binary Option Type that uses a Settlement Rate Option 
+ from Annex A as a Barrier Event Rate Source, if they wish to modify the presumption set forth in  
+Section  4.2 that Annex A is incorporated as amended through the Trade Date of the relevant Currency 
+Option Transaction. 
+5    Parties should specify a Commencement Date if they wish to modify the presumption in Section 3.5(a) of 
+the Definitions that the Commencement Date will be the Trade Date.  
+6  Parties generally should exclude a Call Currency and Call Currency Amount, a Put Currency and Put 
+Currency Amount, and a Strike Price for a Binary Option Type, although in certain cases (e.g., Binary 
+Double Knock-Out Currency Option Transaction), parties may decide to specify these terms.  A currency 
+pair should be specified for the Strike Price, if the Strike Price is included.  
+7  Parties should specify the Latest Exercise Time if they wish to modify the presumption in Section 3.5(f) of 
+the Definitions that the Latest Exercise Time will be the Expiration Time.  
+8  Parties should specify that Automatic Exercise is Inapplicable if they wish to modify the presumption in 
+Section 3.6(c) of the Definitions that Automatic Exercise applies to a Currency Option Transaction.  
+===== page 8 =====
+ 
+ 8
+ Settlement: Non-Deliverable 
+ 
+ Settlement Amount:9  
+ 
+ Settlement Date: [Date] / [ [ ] Business Days following the occurrence 
+of a Barrier Event]10 
+ 
+ Premium:  
+ 
+ Premium Payment Date:  
+  
+(b) Other terms and conditions: 
+ 
+ [Barrier Event: Applicable]11 
+ 
+ Event Type: [No-Touch Binary/One-Touch Binary/Double No-
+Touch Binary/Double One-Touch Binary] 
+ 
+ [Spot Exchange Rate Direction: [Greater than or equal to][Less than or equal to] the 
+Barrier Level]12 
+   
+ [Barrier Event Rate Source:]13 
+ 
+ [Initial Spot Price:]14 
+ 
+ [Barrier Level:]15 
+ 
+ [Event Period Start Date and Time: [         ] at [  ] [a.m./p.m.] (local time in [     ])]16 
+ 
+ 
+ 
+ 
+ 
+                                                 
+9  Parties should specify a Settlement Amount (and the Settlement Currency) for a Binary Option Type.  See 
+Section 3.9(m) of this Supplement.  
+10  Parties should include a specific Settlement Date (e.g., for an at-expiration Binary Option Type) or a 
+procedure for determining the Settlement Date.  If a specific Settlement Date is included, parties should 
+also specify an applicable Business Day Convention.  
+11  Parties should exclude this bracketed term when a Barrier Event does not apply to the Transaction.  
+12  Parties should exclude a Spot Exchange Rate Direction if a “Double”-level Barrier Event Type applies to 
+the Transaction.  
+13  Parties may specify as the Barrier Event Rate Source a Settlement Rate Option from Annex A of the 
+Definitions or another reference rate source, in particular for a “discrete” Binary Option Type.  If the 
+Transaction is a “spot market” Binary Option Type, a Barrier Event Rate Source should not be specified.  
+14  The Initial Spot Price is an optional provision.  Parties can include an Initial Spot Price for purposes of 
+determining the direction at which the Spot Exchange Rate has crossed the Barrier Level.  If specified, the 
+convention used to state the currency pair for the Initial Spot Price should be the same as that used to state 
+the currency pair applicable to the Barrier Level.  
+15  If a “Double”-level Barrier Event Type applies to the Transaction, change the term Barrier Level to Upper 
+Barrier Level and add a line to specify a Lower Barrier Level.  With respect to a Binary Option Type, the 
+currency pair specified as applicable to the Barrier Level (or Upper/Lower Barrier Levels) is the Currency 
+Pair.  See Section 1.6 of this Supplement. 
+16  Because the Trade Date is the most common Event Period Start Date for a Binary Option Type, 
+ Section 3.9(i) of this Supplement contains a presumption that, unless otherwise specified, the Event Period 
+Start Date and Time is the Trade Date at the time that the Transaction was entered into.  Parties should 
+specify the Event Period Start Date and Time if they wish to modify this presumption.  
+===== page 9 =====
+ 
+ 9
+ [Event Period End Date and Time: [         ] at [  ] [a.m./p.m.] (local time in [     ])17]18 
+  
+ [Barrier Event Determination Date:]19 
+ 
+ [Barrier Determination Agent:]20 
+ 
+ [3][5]. Calculation Agent: 
+ 
+ [[4][6]. Account Details:] 
+ 
+   [Account for payments to Party A:] 
+ 
+   [Account for payments to Party B:]21 
+ 
+ [5][7]. Offices: 
+ 
+   (a)  The Office[s] of Party A for the Transaction is [are]           ; and 
+ 
+ (b)  The Office[s] of Party B for the Transaction is [are] 
+ 
+ [6][8]. [Broker/Arranger:] 
+ 
+ [[7][9]. Governing Law:   [English Law] [the laws of the State of New York (without reference to choice 
+of law doctrine)]22 
+ 
+ [8][10]. [Business Day:] 
+ 
+ [9][11]. [Business Day Convention:] 
+ 
+                                                 
+17  Parties should include Event Period End Date and Time if they wish to modify the presumption in  
+Section 3.9(h) of this Supplement that the Event Period End Date and Time are the Expiration Date at the 
+Expiration Time.  Nonetheless, for an at-expiration Binary Option Type, parties may wish to specify that 
+the Event Period End Date and Time are the Expiration Time on the Expiration Date. 
+18  Event Period Start Date and Time and Event Period End Date and Time may be specified for any Binary 
+Option Type, but they are more commonly used to define “Window Event Periods.”  
+19  Parties should include this term to specify that only particular days during the Event Period can be a Barrier 
+Event Determination Date (e.g., every Wednesday during the Event Period).  
+20  Parties should specify a Barrier Determination Agent if they wish to modify the presumption in  
+Section 3.1(h) of this Supplement that the Barrier Determination Agent is the Calculation Agent.  
+21  Account details are not required terms in cash-settled trades.  See ISDA Statement on Account Details in 
+ Confirmations. 
+22  This item should be deleted if this Confirmation is part of a master agreement. 
+===== page 10 =====
+ 
+ 10
+ 
+ 
+ This Confirmation supersedes and replaces any other confirmation (including a SWIFT MT300 or phone 
+confirmation), if any, sent in connection with this Transaction on or prior to the date hereof. 
+ 
+ Please confirm that the foregoing correctly sets forth the terms of our agreement by executing the copy of 
+this Confirmation enclosed for that purpose and returning it to us or by sending to us a letter substantially similar to 
+this letter, which letter sets forth the material terms of the Transaction to which this Confirmation relates and 
+indicates your agreement to those terms. 
+      
+       Yours sincerely, 
+ 
+       [PARTY A] 
+ 
+       By:  _______________________________________ 
+               Name: 
+               Title: 
+ 
+Confirmed as of the date 
+first above written: 
+ 
+[PARTY B] 
+ 
+By:  ____________________________________ 
+        Name: 
+        Title: 
+ 
