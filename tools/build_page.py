@@ -4,6 +4,7 @@
   入力：章のフォルダ/chapter.md と 章のフォルダ/figs/*.html
   出力：章のフォルダ/page.html
 本文に [[FIG:名前]] とだけ書いた段落は、figs/名前.html に置き換わる。
+本文に [[TERM:名前 名前…]] とだけ書いた段落は、terms.md の項目の枠になり、すぐ前の段落の横に置かれる。
 必要なもの：markdown-it-py、mdit-py-plugins
 """
 import html
@@ -26,9 +27,10 @@ def main():
                   lambda m: (folder / "figs" / f"{m.group(1)}.html").read_text(encoding="utf-8"), body)
     if "[[FIG" in body:
         sys.exit("置き換わらない [[FIG:…]] が残っている。独立した段落になっているか確かめる")
+    body = add_terms(body, folder, md)
     body, nav = decorate(body)
     text = (folder / "chapter.md").read_text(encoding="utf-8").split("\n## 演習")[0]
-    chars = len(re.sub(r"[\s|#*>\-]|\[\[FIG:[\w-]+\]\]", "", text))
+    chars = len(re.sub(r"[\s|#*>\-]|\[\[(FIG|TERM):[\w -]+\]\]", "", text))
     tpl = pathlib.Path(__file__).with_name("page_template.html").read_text(encoding="utf-8")
     values = {"TITLE": html.escape(title), "DESC": html.escape(desc), "BODY": body, "NAV": nav,
               "META": f"本文 約{round(chars, -3):,}字・読む時間の目安 約{round(chars / 500, -1):.0f}分"}
@@ -36,6 +38,28 @@ def main():
     out = folder / "page.html"
     out.write_text(page, encoding="utf-8")
     print("作成:", out, len(page), "文字")
+
+
+def add_terms(body, folder, md):
+    """[[TERM:…]] の段落を、すぐ前の段落と組にして、横（狭い画面では下）に用語の枠を置く。"""
+    if "[[TERM" not in body:
+        return body
+    terms = {}
+    for block in re.split(r"^## ", (folder / "terms.md").read_text(encoding="utf-8"), flags=re.M)[1:]:
+        name, rest = block.split("\n", 1)
+        head = re.search(r"^見出し：(.+)$", rest, re.M).group(1).strip()
+        text = rest.split("\n\n", 1)[1]
+        terms[name.strip()] = (head, md.render(text))
+
+    def box(m):
+        items = "".join(f'<details class="term" open><summary>{terms[n][0]}</summary><div class="tb">{terms[n][1]}</div></details>'
+                        for n in m.group(2).split())
+        return f'<div class="tw">{m.group(1)}<div class="terms">{items}</div></div>'
+
+    body = re.sub(r"(<p>(?:(?!<p>).)*?</p>)\s*<p>\[\[TERM:([\w ]+)\]\]</p>", box, body, flags=re.S)
+    if "[[TERM" in body:
+        sys.exit("置き換わらない [[TERM:…]] が残っている。すぐ前が段落か確かめる")
+    return body
 
 
 def decorate(body):

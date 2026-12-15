@@ -116,6 +116,22 @@ sup.footnote-ref a{color:var(--acc);text-decoration:none;font-size:12px;padding:
 .footnotes-sep{display:none}
 .pop{position:absolute;z-index:5;max-width:min(420px,calc(100vw - 24px));background:var(--bg);color:var(--ink);border:1px solid var(--rule);box-shadow:0 8px 28px rgb(0 0 0/.18);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.7}
 .pop p{margin:0}
+.terms{margin:-.3em 0 1.5em}
+.term{background:var(--zone);border-radius:10px;font-size:14.5px;line-height:1.75;margin:0 0 8px}
+.term summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:.55em;min-height:44px;padding:8px 14px;font-weight:700;color:var(--acc)}
+.term summary::-webkit-details-marker{display:none}
+.term summary::before{content:"";flex:none;border:5px solid transparent;border-left:7px solid currentColor;border-right:0;transition:transform .15s}
+.term[open] summary::before{transform:rotate(90deg)}
+.term .tb{padding:0 14px 12px}
+.term .tb :is(p,ul){margin:0 0 .5em}.term .tb ul{padding-left:1.2em}.term .tb li{margin:.15em 0}.term .tb>:last-child{margin-bottom:0}
+@media(min-width:1240px){
+ header .in,article.in{margin-left:calc((100% - 1016px)/2)}
+ .tw{position:relative}
+ .terms{position:absolute;top:.35em;left:calc(100% + 36px);width:260px;margin:0}
+ .term{font-size:14px;line-height:1.7}
+ .term summary{cursor:default;min-height:0;padding:12px 14px 4px}
+ .term summary::before{display:none}
+}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -232,7 +248,13 @@ sup.footnote-ref a{color:var(--acc);text-decoration:none;font-size:12px;padding:
 <h2 id="s4"><span class="no">3</span>マーケットメイク：値段を出し続ける仕事</h2>
 <p>2節では、顧客との取引を1件だけ考えた。実際の銀行は、顧客に売値と買値を示し続け、次々に来る注文に応じる。この節では、そのとき何が起きるかを見る。売りと買いの注文は釣り合うとは限らないので、銀行の手元には取引が残る（3.1節）。残りをまとめて打ち消しても、期間の違いや時間の経過によるリスクが残る（3.2節）。損益は、利ざやとポジションの値動きに分けないと、何で稼いだかが分からない（3.3節）。最後に、この仕事が統計にどう表れるかを見る（3.4節）。</p>
 <h3>3.1 売値と買値を示し続ける</h3>
-<p>ここでは T1〜T4 から離れ、値段が1つの数字で決まる単純な商品で考える。ある商品について、銀行が「買うなら99.95、売るなら100.05」と示したとする。売る顧客と買う顧客が同じ量だけ来れば、銀行は1単位につき0.10を稼ぎ、手元には何も残らない。このように、売値と買値の両方を示し続け、求めに応じて自分が相手になる仕事を<strong>マーケットメイク</strong>と呼ぶ。売値と買値の差は<strong>スプレッド</strong>と呼ばれる。</p>
+<div class="tw"><p>ここでは T1〜T4 から離れ、値段が1つの数字で決まる単純な商品で考える。ある商品について、銀行が「買うなら99.95、売るなら100.05」と示したとする。売る顧客と買う顧客が同じ量だけ来れば、銀行は1単位につき0.10を稼ぎ、手元には何も残らない。このように、売値と買値の両方を示し続け、求めに応じて自分が相手になる仕事を<strong>マーケットメイク</strong>と呼ぶ。売値と買値の差は<strong>スプレッド</strong>と呼ばれる。</p><div class="terms"><details class="term" open><summary>マーケットメイクとは</summary><div class="tb"><p>売値と買値の両方を示し続け、顧客などの求めに応じて、自分が取引の相手になる仕事。売値と買値の差で稼ぐことを期待する。</p>
+<ul>
+<li>注文が片方に偏ると、値動きの影響を受ける取引（ポジション）が手元に残る。</li>
+<li>米国のボルカー・ルールの書き方では、いったん禁止の範囲に入り、条件を満たせば例外として認められる（5.1節）。</li>
+</ul>
+<p>詳しくは3節。</p>
+</div></details></div></div>
 <p>問題は、売る顧客と買う顧客が、同じ時に同じ量だけ来るとは限らないことである。売る顧客が続けば、銀行は買った分を抱える。このように、値動きの影響を受ける取引が差し引きで残っている状態を<strong>ポジション</strong>と呼ぶ。商品を仕入れた店の在庫に当たる。</p>
 <h3>3.2 まとめて、残りだけを打ち消す</h3>
 <p>注文のたびに市場で打ち消すと、そのたびに費用がかかる。そこで銀行は、顧客との取引をまとめ、向きが逆の取引どうしを差し引いて、残った分だけを打ち消す。こうすると、市場で結ぶ取引は減る。しかし、まとめたことで2つのリスクが残る。期間によって金利の動き方が違うことと、取引が終わる時期がずれることである。T1〜T4 で順に見る。</p>
@@ -280,7 +302,13 @@ sup.footnote-ref a{color:var(--acc);text-decoration:none;font-size:12px;padding:
 <p>しかし、T4 は半年で終わる。ここでは、T4 で渡すドルは、その時に市場で買うと仮定する。すると半年後には、T3 のドル買い5,000と、加えたドル売り2,000だけが残り、差し引きはドル買い3,000になる。為替予約の時価は、簡単に、円換算した額にドルの動いた割合を掛けた分だけ変わるとする。このとき、ドルが1%下がれば、損は 3,000 × 1% = 30.0 である。取引を新しく結ばなくても、時間がたつだけでポジションは変わる。だから、打ち消す作業は一度で終わらない。</p>
 <h3>3.3 損益を、利ざやと値動きに分ける</h3>
 <p>値段を示す仕事の損益は、2つの部分からできている。1つは、顧客と売買するたびに得る利ざやである。もう1つは、手元に残ったポジションの値動きである。合計の損益だけを見ると、どちらで稼いだかが分からない。この分け方は、BISの2014年の報告書が債券について示した図式を、単純にしたものである。簡単な例で確かめる。</p>
-<p>3.1節の商品を、そのまま使う。市場の売値と買値の真ん中の値段は、最初は100.0で、相場とともに動く。銀行のデスク（取引を担当するチーム。6節で説明する）は、3.1節と同じく、そのときの真ん中から0.05ずつ離して、買値と売値を示す。顧客と1単位を売買するたびに、デスクは真ん中の値段より0.05有利に売買できる。3.1節の0.10は、買いと売りを1回ずつした場合の合計で、1回の売買ではその半分の0.05になる。この節では、この0.05を利ざやと呼ぶ。2.1節の利ざやと違い、打ち消すための費用は含まない。費用は別に数える。</p>
+<div class="tw"><p>3.1節の商品を、そのまま使う。市場の売値と買値の真ん中の値段は、最初は100.0で、相場とともに動く。銀行のデスク（取引を担当するチーム。6節で説明する）は、3.1節と同じく、そのときの真ん中から0.05ずつ離して、買値と売値を示す。顧客と1単位を売買するたびに、デスクは真ん中の値段より0.05有利に売買できる。3.1節の0.10は、買いと売りを1回ずつした場合の合計で、1回の売買ではその半分の0.05になる。この節では、この0.05を利ざやと呼ぶ。2.1節の利ざやと違い、打ち消すための費用は含まない。費用は別に数える。</p><div class="terms"><details class="term" open><summary>デスクとは</summary><div class="tb"><p>一つの戦略の下で売買する人たちのまとまり。</p>
+<ul>
+<li>戦略、上限、損益を、デスクごとにそろえて決め、見る。</li>
+<li>バーゼル規制の市場リスクの資本計算と、米国のボルカー・ルールも、デスクを単位にしている。</li>
+</ul>
+<p>詳しくは6節。</p>
+</div></details></div></div>
 <p>顧客の注文は6件来る。デスクから見て、買い10、買い10、売り5、買い10、売り5、売り10である。量の合計は50なので、利ざやの合計は 50 × 0.05 = 2.5 になる。</p>
 <p>同じ注文を受ける2つのデスクを比べる。違うのは、注文を受けた後にすることだけである。</p>
 <ul>
@@ -414,7 +442,13 @@ sup.footnote-ref a{color:var(--acc);text-decoration:none;font-size:12px;padding:
 <p>銀行は、顧客に値段を示していなくても、金利の動きの影響を受ける。貸出や預金そのものの損益が、金利で変わるからである。この影響を減らすためにもデリバティブを使う。3節のスワップは、顧客の注文から始まり、利ざやを稼ぐためのものだった。ここでのスワップは、銀行自身の貸出や預金から始まり、その損を減らすためのものである。同じスワップでも、始まりと目的が違うので、分けて記録する必要がある。</p>
 <p>銀行が固定金利で1,000を貸し、そのお金を、金利が短い間隔で変わる資金で賄っているとする。市場の金利が0.1%上がると、払う利息だけが増え、年1.0の損になる。ここで想定元本1,000の固定払いスワップを結ぶ。資金の金利とスワップの変動金利が同じだけ動くと仮定すれば、スワップで受け取る利息が年1.0増え、損を打ち消す。</p>
 <p>顧客に値段を示すためのスワップ（3節）と、銀行自身のヘッジのためのスワップが、同じ記録の区分にまとめられていると、損益を、顧客からの利ざやとポジションの値動きに分ける見方（3.3節）が使えない。スワップに損が出たとき、それが顧客との仕事の失敗なのか、貸出の得と釣り合う当然の損なのかを、区別できないからである。</p>
-<p>日本の規則も、目的によって記録の区分を分けるよう求めている。銀行法施行規則は、銀行が自分の損益として行う取引のうち、次のどちらかの目的で行う一定の種類の取引を「特定取引」とする。</p>
+<div class="tw"><p>日本の規則も、目的によって記録の区分を分けるよう求めている。銀行法施行規則は、銀行が自分の損益として行う取引のうち、次のどちらかの目的で行う一定の種類の取引を「特定取引」とする。</p><div class="terms"><details class="term" open><summary>特定取引とは</summary><div class="tb"><p>日本の銀行法施行規則が定める取引の区分。次のどちらかの目的で、銀行が自分の損益として行う一定の種類の取引をいう。</p>
+<ul>
+<li>短期の値動きや、市場の間の価格差で利益を得る。</li>
+<li>上の目的の取引で生じうる損失を減らす。</li>
+</ul>
+<p>条件に当たる銀行は、専用の勘定で分けて記録しなければならない。貸出や預金のためのヘッジは入らないと読める（筆者の読み方）。顧客との取引がどちらに当たるかは、条文には書かれていない。詳しくは4節。</p>
+</div></details></div></div>
 <ul>
 <li>短期の値動きや、市場の間の価格差で利益を得る。</li>
 <li>上の目的の取引で生じうる損失を減らす。</li>
@@ -426,7 +460,19 @@ sup.footnote-ref a{color:var(--acc);text-decoration:none;font-size:12px;padding:
 <p class="src">原典を読むなら：銀行法施行規則13条の6の3（特定取引勘定）。</p>
 <h2 id="s6"><span class="no">5</span>自己勘定取引との線引き：ボルカー・ルール</h2>
 <p>3.3節のデスク(b)は、顧客の注文に応じながら、ポジションの値動きで大きな損益を出した。これはマーケットメイクなのか、それとも銀行が自分のために相場を張っているのか。どちらも銀行が自分の名義で売買しているので、取引を1件ずつ見ても答えは出ない。</p>
-<p>顧客のためでなく、短期の値動きから自分の利益を得るための売買を、一般に<strong>自己勘定取引</strong>と呼ぶ。米国の規則（ボルカー・ルール）は、これを原則として禁じた。禁止の対象は、個々の売買である。しかし、ある売買が顧客のためのものとして許されるかは、1件の記録だけでは決まらない。そこで規則は、デスクの行動と、あらかじめ決めた上限を見て判断する。</p>
+<div class="tw"><p>顧客のためでなく、短期の値動きから自分の利益を得るための売買を、一般に<strong>自己勘定取引</strong>と呼ぶ。米国の規則（ボルカー・ルール）は、これを原則として禁じた。禁止の対象は、個々の売買である。しかし、ある売買が顧客のためのものとして許されるかは、1件の記録だけでは決まらない。そこで規則は、デスクの行動と、あらかじめ決めた上限を見て判断する。</p><div class="terms"><details class="term" open><summary>自己勘定取引とは</summary><div class="tb"><p>一般に、顧客のためでなく、短期の値動きから自分の利益を得るための売買をいう。</p>
+<ul>
+<li>銀行が自分の名義で売買する点は、マーケットメイクと同じ。</li>
+<li>そのため、取引を1件ずつ見ても、どちらかは決まらない。</li>
+</ul>
+</div></details><details class="term" open><summary>ボルカー・ルールとは</summary><div class="tb"><p>米国の規則。銀行グループに、自己勘定取引を原則として禁じる。</p>
+<ul>
+<li>例外：マーケットメイク、ヘッジ、証券の引き受けなど。米国の銀行などに支配されていない外国の銀行が、米国の外で行う売買も、条件を満たせば例外になる。</li>
+<li>米国に支店などを持つ日本の銀行にも関係する（5.3節）。</li>
+<li>日本には、同じ禁止は、この章の資料の範囲では見当たらない（5.3節）。</li>
+</ul>
+</div></details></div></div>
+<p>禁止には例外がある。主なものは、マーケットメイク、ヘッジ、証券の引き受け、そして米国の銀行などに支配されていない外国の銀行が米国の外で行う売買である。5.1節でマーケットメイクとヘッジの条件を、5.3節で米国の外の売買と、日本の銀行への影響を見る。証券の引き受けの条件は、この章では扱わない。</p>
 <h3>5.1 広く禁じて、例外を認める</h3>
 <p>この規則では、対象の銀行グループは、例外に当たらない限り、短期の売買などのための勘定で、自分が本人となって金融商品を売買してはならない。この書き方だと、マーケットメイクもいったん禁止の範囲に入る。</p>
 <p><strong>マーケットメイクの例外</strong>の主な条件は、次のとおりである。</p>
@@ -724,6 +770,12 @@ document.addEventListener('click',e=>{
   if(pop&&!e.target.closest('.pop'))closePop();
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+
+const wide=matchMedia('(min-width:1240px)');
+const terms=[...document.querySelectorAll('details.term')];
+function syncTerms(){terms.forEach(d=>d.open=wide.matches)}
+syncTerms();wide.addEventListener('change',syncTerms);
+document.addEventListener('click',e=>{if(wide.matches&&e.target.closest('.term summary'))e.preventDefault()});
 }
 </script>
 </body>
