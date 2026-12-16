@@ -84,7 +84,7 @@ def decorate(body):
     body = re.sub(r"<blockquote>\s*<p>([^<]*)</p>\s*</blockquote>", steps, body)
 
     def table(m):  # 4列以上で文が中心の表は、スマホでは行ごとの縦並びにする。数字を比べる表は、表のまま残す
-        cols = m.group(0).split("</tr>")[0].count("<th")
+        cols = len(re.findall(r"<th[ >]", m.group(0).split("</tr>")[0]))
         cells = re.findall(r"<td>(.*?)</td>", m.group(0), re.S)
         nums = sum(bool(re.fullmatch(r"[+\-−]?[\d,.]+%?", c.strip())) for c in cells)
         stack = cols >= 4 and nums * 2 < len(cells)
