@@ -84,6 +84,19 @@ figcaption{font-size:14px;line-height:1.75;color:var(--mute);margin-top:12px}
  .ar .fx::after{bottom:-3px;top:auto;border:6px solid transparent;border-top:10px solid currentColor;border-bottom:0}
  .ar .fl::after{top:-3px;bottom:auto;border:6px solid transparent;border-bottom:10px solid currentColor;border-top:0}
 }
+.chart{display:block;width:100%;max-width:520px;margin:0 auto;overflow:visible}
+.chart text{fill:var(--mute);font:13px var(--sans)}.chart .em{fill:var(--acc);font-weight:700}
+.chart .ax{stroke:var(--rule);stroke-width:1}.chart .zr{stroke:var(--ink);stroke-width:1.2}
+.chart .ln{stroke:var(--acc);stroke-width:2.6;fill:none;stroke-linejoin:round}.chart .pt{fill:var(--acc)}.chart .gd{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 3}
+.doc{border:1.5px solid var(--ink);border-radius:14px;padding:14px;display:grid;gap:10px}
+.doc .hd{font-weight:700;text-align:center}
+.doc .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.doc .part{background:var(--zone);border-radius:10px;padding:10px 12px;font-size:14.5px;line-height:1.6}
+.doc .part b{display:block;color:var(--acc);margin-bottom:2px}
+.doc .pr{display:block;margin-top:4px;font-size:13px;color:var(--mute)}
+.doc .confs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:6px}
+.doc .confs span{border:1.5px solid var(--acc);border-radius:8px;text-align:center;padding:4px 0;font-weight:700;font-size:14px;background:var(--bg)}
+@media(max-width:600px){.doc .two{grid-template-columns:minmax(0,1fr)}}
 .gantt{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:10px 14px;align-items:center}
 .gantt .lb{font-size:14px;line-height:1.45}.gantt .lb b{display:block}
 .gantt .tk{position:relative;height:36px;background:linear-gradient(var(--mute),var(--mute)) 50% 0/1px 100% no-repeat}

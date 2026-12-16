@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>② 商品と契約、取引の一生</title>
+<meta name="claude:search" content="為替予約、金利スワップ、通貨スワップ、オプション、先物と店頭の取引、ISDA基本契約とCSA、約定から満期までの記録の変化">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Caslon+Text&family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e3e9ea);--mute:light-dark(#5b6266,#98a6a8);--acc:light-dark(#0b5d63,#6cc3c8);--blue:var(--acc);--rule:light-dark(#dcdfe1,#26393c);--zone:light-dark(#f1f5f5,#132023);--hero:light-dark(#0b5d63,#0f3b3f);
+--sans:"Inter","Noto Sans JP","Hiragino Sans",system-ui,sans-serif;--serif:"Libre Caslon Text","Noto Serif JP","Hiragino Mincho ProN",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 var(--sans);overflow-x:clip;font-feature-settings:"palt" 0}
+a{color:var(--acc)}
+.pad{padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
+.in{max-width:720px;margin:0 auto}
+
+header{background:var(--hero);color:#fff;padding-top:clamp(40px,8vw,88px);padding-bottom:clamp(28px,5vw,48px)}
+header h1{font:600 clamp(30px,6.2vw,50px)/1.2 var(--serif);margin:0 0 .5em;letter-spacing:.01em}
+header p{margin:0;max-width:40em;font-size:16px;line-height:1.8;color:#d7ebec}
+header .meta{margin-top:1.4em;font-size:14px;color:#a9d3d6}
+
+nav{position:sticky;top:0;z-index:4;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:10px;max-width:1080px;margin:0 auto}
+nav .row::-webkit-scrollbar{display:none}
+nav a{flex:none;max-width:15em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;line-height:1;padding:10px 13px;border-radius:999px;color:var(--mute);text-decoration:none;border:1px solid var(--rule)}
+nav a .no{color:var(--acc);font-weight:600;margin-right:.35em}
+nav a.on{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+nav a.on .no{color:inherit}
+nav a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--acc);transform-origin:left;transform:scaleX(0)}
+
+main{padding-top:8px;padding-bottom:96px}
+h1,h2,h3{text-wrap:balance;word-break:auto-phrase}
+article>h1{display:none}
+h2{font:600 clamp(24px,3.6vw,31px)/1.35 var(--serif);margin:2.6em 0 .7em}
+h2 .no{display:block;font:400 clamp(40px,6vw,56px)/1 var(--serif);color:var(--acc);margin-bottom:.2em}
+h3{font-size:19px;line-height:1.5;margin:2.2em 0 .5em}
+p{margin:0 0 1.15em}
+ul,ol{padding-left:1.4em;margin:0 0 1.2em}
+li{margin:.25em 0}
+strong{font-weight:700}
+p.src{font-size:14px;line-height:1.75;color:var(--mute);border-top:1px solid var(--rule);padding-top:.9em;margin-top:1.6em}
+
+.steps{list-style:none;padding:0;margin:1.6em 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;counter-reset:s}
+.steps li{counter-increment:s;margin:0;background:var(--zone);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.6}
+.steps li::before{content:counter(s);display:block;font:400 22px/1 var(--serif);color:var(--acc);margin-bottom:6px}
+
+.scroll{overflow-x:auto;margin:1.5em 0}
+table{border-collapse:collapse;font-size:15px;line-height:1.6;width:100%}
+th,td{border-bottom:1px solid var(--rule);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-weight:700;font-size:13.5px;color:var(--mute);border-bottom:2px solid var(--ink);word-break:auto-phrase}
+th,td{min-width:4.2em}
+td:not(:first-child){font-variant-numeric:tabular-nums}
+
+code{font-size:.9em;background:var(--zone);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.code{margin:1.5em 0;border-radius:12px;background:var(--zone)}
+.code button{display:block;margin-left:auto;font:600 13px var(--sans);color:var(--acc);background:none;border:0;min-height:44px;padding:0 16px;cursor:pointer}
+pre{overflow-x:auto;margin:0;padding:0 18px 18px;font-size:13.5px;line-height:1.65}
+pre code{font-size:inherit;background:none;padding:0;overflow-wrap:normal}
+
+figure{margin:2em 0}
+figcaption{font-size:14px;line-height:1.75;color:var(--mute);margin-top:12px}
+.figsum{text-align:center;font-weight:700;margin:16px 0 0}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);align-items:center}
+.flow .box{border:1.5px solid var(--ink);border-radius:12px;padding:26px 6px;text-align:center;font-weight:700;line-height:1.5}
+.ar{display:grid;gap:22px;padding:0 6px}
+.ar span{position:relative;display:block;text-align:center;font-size:14px;line-height:1.4;padding-bottom:7px;border-bottom:2px solid}
+.ar .fx{color:var(--acc)}
+.ar .fl{color:var(--mute);border-bottom-style:dashed}
+.ar span::after{content:"";position:absolute;bottom:-7px;border:6px solid transparent}
+.ar .fx::after{right:-3px;border-left:10px solid currentColor;border-right:0}
+.ar .fl::after{left:-3px;border-right:10px solid currentColor;border-left:0}
+@media(max-width:600px){
+ .flow{grid-template-columns:minmax(0,1fr);justify-items:center}
+ .flow .box{width:min(100%,240px);padding:14px 6px}
+ .ar{grid-template-columns:auto auto;gap:28px;padding:10px 0}
+ .ar span{text-align:left;border:0;padding:14px 0 14px 14px;border-left:2px solid}
+ .ar .fl{border-left-style:dashed}
+ .ar span::after{left:-7px;right:auto}
+ .ar .fx::after{bottom:-3px;top:auto;border:6px solid transparent;border-top:10px solid currentColor;border-bottom:0}
+ .ar .fl::after{top:-3px;bottom:auto;border:6px solid transparent;border-bottom:10px solid currentColor;border-top:0}
+}
+.chart{display:block;width:100%;max-width:520px;margin:0 auto;overflow:visible}
+.chart text{fill:var(--mute);font:13px var(--sans)}.chart .em{fill:var(--acc);font-weight:700}
+.chart .ax{stroke:var(--rule);stroke-width:1}.chart .zr{stroke:var(--ink);stroke-width:1.2}
+.chart .ln{stroke:var(--acc);stroke-width:2.6;fill:none;stroke-linejoin:round}.chart .pt{fill:var(--acc)}.chart .gd{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 3}
+.doc{border:1.5px solid var(--ink);border-radius:14px;padding:14px;display:grid;gap:10px}
+.doc .hd{font-weight:700;text-align:center}
+.doc .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.doc .part{background:var(--zone);border-radius:10px;padding:10px 12px;font-size:14.5px;line-height:1.6}
+.doc .part b{display:block;color:var(--acc);margin-bottom:2px}
+.doc .pr{display:block;margin-top:4px;font-size:13px;color:var(--mute)}
+.doc .confs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:6px}
+.doc .confs span{border:1.5px solid var(--acc);border-radius:8px;text-align:center;padding:4px 0;font-weight:700;font-size:14px;background:var(--bg)}
+@media(max-width:600px){.doc .two{grid-template-columns:minmax(0,1fr)}}
+.gantt{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:10px 14px;align-items:center}
+.gantt .lb{font-size:14px;line-height:1.45}.gantt .lb b{display:block}
+.gantt .tk{position:relative;height:36px;background:linear-gradient(var(--mute),var(--mute)) 50% 0/1px 100% no-repeat}
+.gantt .sc{height:22px;background:none;font-size:13px;color:var(--mute)}
+.gantt .sc span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}.gantt .sc span:first-child{transform:none}.gantt .sc span:last-child{transform:translateX(-100%)}
+.gantt .br{position:absolute;top:4px;bottom:4px;display:flex;align-items:center;padding:0 8px;border-radius:4px;font-size:14px;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
+.gantt .buy{background:var(--acc);color:var(--bg);font-weight:700}
+.gantt .sell{border:1.5px solid var(--ink);background:var(--bg)}
+.gantt .zero{border:1.5px dashed var(--mute);color:var(--mute);background:var(--bg)}
+.gantt .net{border-top:1px solid var(--rule);padding-top:10px}
+.tl{list-style:none;padding:0;margin:0}
+.tl li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:0 18px;margin:0}
+.tl .d{text-align:right;font-size:14px;color:var(--mute);padding:9px 0;font-variant-numeric:tabular-nums}
+.tl .e{position:relative;padding:9px 0 9px 20px;border-left:2px solid var(--rule);font-size:15px;line-height:1.6}
+.tl .e::before{content:"";position:absolute;left:-7px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.tl .hit .e{color:var(--acc);font-weight:700}
+.tl .hit .e::before{background:var(--acc)}
+.tl .bar{display:block;height:8px;min-width:3px;margin-top:6px;border-radius:2px;background:var(--acc)}
+@media(max-width:600px){
+ body{font-size:16px;line-height:1.85}
+ table{font-size:13.5px}
+ table:not(.stack) :is(th,td){padding:8px 6px;min-width:3.4em}
+ .tl li{grid-template-columns:5.6em minmax(0,1fr);gap:0 12px}
+ .tl .d{font-size:13px}
+ .gantt{grid-template-columns:minmax(0,1fr);gap:2px 0}.gantt .tk{margin-bottom:10px}.gantt .lb.sp{display:none}.gantt .lb b{display:inline;margin-right:.6em}.gantt .net{border-top:0;padding-top:0}.gantt .tk.net{border:0}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;min-width:0}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-size:12.5px;color:var(--mute)}.stack td:empty{display:none}
+}
+sup.footnote-ref a{color:var(--acc);text-decoration:none;font-size:12px;padding:0 2px;font-weight:700}
+.footnotes{font-size:14px;line-height:1.7;color:var(--mute);border-top:1px solid var(--rule);margin-top:3em}
+.footnotes-sep{display:none}
+.pop{position:absolute;z-index:5;max-width:min(420px,calc(100vw - 24px));background:var(--bg);color:var(--ink);border:1px solid var(--rule);box-shadow:0 8px 28px rgb(0 0 0/.18);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.7}
+.pop p{margin:0}
+.terms{margin:-.3em 0 1.5em}
+.term{background:var(--zone);border-radius:10px;font-size:14.5px;line-height:1.75;margin:0 0 8px}
+.term summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:.55em;min-height:44px;padding:8px 14px;font-weight:700;color:var(--acc)}
+.term summary::-webkit-details-marker{display:none}
+.term summary::before{content:"";flex:none;border:5px solid transparent;border-left:7px solid currentColor;border-right:0;transition:transform .15s}
+.term[open] summary::before{transform:rotate(90deg)}
+.term .tb{padding:0 14px 12px}
+.term .tb :is(p,ul){margin:0 0 .5em}.term .tb ul{padding-left:1.2em}.term .tb li{margin:.15em 0}.term .tb>:last-child{margin-bottom:0}
+@media(min-width:1240px){
+ header .in,article.in{margin-left:calc((100% - 1016px)/2)}
+ .tw{position:relative}
+ .terms{position:absolute;top:.35em;left:calc(100% + 36px);width:260px;margin:0}
+ .term{font-size:14px;line-height:1.7}
+ .term summary{cursor:default;min-height:0;padding:12px 14px 4px}
+ .term summary::before{display:none}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="pad"><div class="in">
+<h1>② 商品と契約、取引の一生</h1>
+<p>為替予約、金利スワップ、通貨スワップ、オプション、先物と店頭の取引、ISDA基本契約とCSA、約定から満期までの記録の変化</p>
+<p class="meta">本文 約18,000字・読む時間の目安 約40分</p>
+</div></header>
+<nav class="pad" aria-label="この章の節"><div class="row"><a href="#s1">この章の位置</a><a href="#s2"><span class="no">1</span>為替予約：将来の交換を今決める</a><a href="#s3"><span class="no">2</span>金利スワップ：利息だけを、何度も交換する</a><a href="#s4"><span class="no">3</span>通貨スワップと為替スワップ：元本も交換する</a><a href="#s5"><span class="no">4</span>オプション：権利を買い、代金を先に払う</a><a href="#s6"><span class="no">5</span>取引所の先物と、店頭の取引</a><a href="#s7"><span class="no">6</span>店頭の契約：ISDA 基本契約、確認書、CSA</a><a href="#s8"><span class="no">7</span>約定から満期まで：取引の一生</a><a href="#s9"><span class="no">8</span>公開資料では分からないこと</a><a href="#s10">まとめ</a><a href="#s11">演習</a><a href="#s12">解答例</a><a href="#s13">付録：この章の計算</a><a href="#s14">付録：全章で使う取引の条件</a></div><div class="prog"></div></nav>
+<main class="pad"><article class="in"><h1>② 商品と契約、取引の一生</h1>
+<h2 id="s1">この章の位置</h2>
+<p>この本は、取引のデータが処理されていく順番を地図として使う。</p>
+<ol class="steps"><li>取引を登録する</li><li>市場の金利や為替のデータを集める</li><li>今の価値（時価）を計算する</li><li>市場が少し動いたら時価がいくら変わるかを計算する</li><li>起こりうる損失の大きさを見積もる</li><li>決めた上限と比べる</li><li>規制で求められる資本を計算する</li><li>集計して報告する</li></ol>
+<p>この章は、地図の最初の「取引を登録する」の中身を扱う。登録するのは、誰が、いつ、何を受け渡すかという約束である。その約束を支える契約と、登録した後に記録がどう変わるかも見る。答える問いは3つである。</p>
+<ol>
+<li>為替予約、金利スワップ、通貨スワップ、オプションは、それぞれ誰が、いつ、何を受け渡すのか。約定の時に決まることと、後で決まることは何か。だから記録には何が要るのか（1〜4節）。</li>
+<li>取引所の先物があるのに、なぜ多くの取引は取引所を通さずに結ぶのか。そうすると、なぜ基本契約と担保の取り決めが要るのか（5節、6節）。</li>
+<li>約定から満期までに、記録はどう変わり、どこで食い違いが起きやすいのか（7節）。</li>
+</ol>
+<p><strong>使った資料の時点と、どこのものか。</strong> 日本の法令は2026年11月30日施行分、大阪取引所と日本証券クリアリング機構の規則は2026年12月16日にサイトにあった版による。国際的な指針は、為替の決済が2013年、取引の報告の項目が2018年のものである。契約書の例は、米国の SEC（証券取引委員会）に提出された個別の契約である。</p>
+<h3>例に使う取引</h3>
+<p>①の4つの取引に、T5 を足す。相手はすべて顧客B社で、単位は百万円（ドルは百万ドル）、時価は銀行Aから見た値である。全部の条件は付録の表にある。</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>取引</th>
+<th>内容</th>
+<th>主な条件</th>
+<th>時価</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>円金利スワップ（銀行が固定受け）</td>
+<td>10,000、固定 年1.826%、満期 2033-12-14（残り7年）</td>
+<td>+250</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>円金利スワップ（銀行が固定払い）</td>
+<td>8,000、固定 年1.866%、満期 2029-12-14（残り3年）</td>
+<td>−180</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>ドル円の為替予約（銀行がドル買い）</td>
+<td>3,200万ドル、149.34円、受渡日 2027-12-14</td>
+<td>+90</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>ドル円の為替予約（銀行がドル売り）</td>
+<td>1,920万ドル、152.05円、受渡日 2027-06-14</td>
+<td>−40</td>
+</tr>
+<tr>
+<td>T5</td>
+<td>ドル円の通貨オプション（B社が買い、銀行が売り）</td>
+<td>2,000万ドルを150.00円で買う権利、満期 2027-12-10</td>
+<td>④で計算</td>
+</tr>
+</tbody>
+</table></div>
+<p>評価日は2026年12月14日（月）である。この章で使う市場の金利と為替は、すべて仮想の値で、実際の市場の値ではない。今の為替は1ドル156.25円とした。この仮想の市場から計算すると、T1〜T4 の時価は①の値と合う（T1 は+250.2、T4 は−39.95 など）。計算の仕方は③で説明する。</p>
+<h2 id="s2"><span class="no">1</span>為替予約：将来の交換を今決める</h2>
+<p>T3（ドル買いの為替予約）では、約定の日にすべての条件が決まり、後から決まるものはない。その代わり、受渡日には2つの通貨の元本がそのまま動く。この節では、そのために、相手が倒れると時価よりずっと大きな額を失うおそれがあることを示す。</p>
+<h3>1.1 約定の日に、すべてが決まる</h3>
+<p>銀行Aは2026年6月12日に、B社と T3 を約定した。2027年12月14日に、銀行が B社から3,200万ドルを受け取り、代わりに4,778.88（百万円）を払う。円の額は、3,200万ドルに1ドル149.34円を掛けたものである。交換に使うこの比率を、<strong>約定レート</strong>と呼ぶ。受け渡しをする日は、<strong>受渡日</strong>と呼ぶ。</p>
+<p>約定から受渡日まで、決まっていない条件はない。変わるのは時価だけである。今の T3 の時価+90 は、約定レートと、今1年後の受け渡しを約束した場合の値段との差から来ている。</p>
+<p>BIS（国際決済銀行）の調査は、約定の日に決めた比率で2つの通貨を交換し、受け渡しが2営業日より先になる取引を「先渡し」と定義する。2営業日以内のものは「スポット」と呼ぶ。為替予約は先渡しに当たる。</p>
+<p>T3 の条件は約定の日から変わらないので、記録には約束をそのまま書く。通貨の組、向き（銀行がドルを受け取る）、2つの金額、約定レート、受渡日、約定日である。</p>
+<h3>1.2 予約の値段は、今の為替と2つの通貨の金利で決まる</h3>
+<p>今の為替は1ドル156.25円である。それでも、この仮想の市場で今1年後の受け渡しを約束すると、値段は152.18円になる。円の半年の金利を年0.85%とすると、半年後なら154.14円である。予約の値段が今の為替より円高になるのは、仮想の市場でドルの金利（年3.6%）が円の金利（1年で0.90%）より高いからである。</p>
+<p>次の2つを比べると分かる。今の156.25円を円のまま1年預けると、157.66円になる。同じ156.25円を今1ドルに替えて1年預けると、1.036ドルになる。どちらも1年後に手元にあるお金なので、1年後の1.036ドルと157.66円が釣り合う値段で予約できなければおかしい。1ドルあたりにすると、157.66 ÷ 1.036 = 152.18円である。これが成り立つのは、この例のように、どちらの通貨でも同じ金利で借りたり預けたりでき、交換の費用もないと仮定した場合である。値段がこれと違えば、円を借りてドルに替えて預け、予約で円に戻すだけで、確実に利益が出てしまう。この考え方は、この章の資料では確認していない一般的な説明で、詳しくは③で扱う。</p>
+<h3>1.3 受渡日に、元本が両方向に動く</h3>
+<p>T3 の受渡日には、銀行が4,778.88を払い、3,200万ドル（今の為替で5,000）を受け取る。2節の金利スワップと違い、元本そのものが動く。</p>
+<p>銀行が円を払ったのに、B社が倒れてドルが届かなければどうなるか。失うのは時価の+90ではなく、受け取るはずだった3,200万ドルの全額、今の為替で5,000である。バーゼル銀行監督委員会の2013年の指針は、このように売った通貨を払ったのに買った通貨を受け取れず、取引の全額を失うリスクを、<strong>元本のリスク</strong>と呼ぶ。指針によれば、このリスクは「ヘルシュタット・リスク」とも呼ばれる。指針は、1974年のヘルシュタット銀行の破綻が、為替の決済が金融の仕組み全体を揺るがしうることを示したとしている。</p>
+<p>このリスクは、受渡日の1日だけのものではない。指針によれば、銀行がさらされ始めるのは、売った通貨の支払いの指図を確実には取り消せなくなった時で、それは受渡日の1営業日以上前のことがある。終わるのは、買った通貨が届いたことを確かめ、照合が済んだ時である。</p>
+<p>そこで、一方の通貨の支払いが確定するのは、もう一方の支払いも確定する場合に限る、という決済の仕組みが作られた。これを<strong>PVP</strong>（payment versus payment）と呼ぶ。指針は、PVP を提供する決済の基盤を使って、元本のリスクをなくすよう求めている。金額で見れば、為替の決済の大部分は、すでに PVP で行われているとも書いている。ただし指針は、PVP でも決済そのものが保証されるわけではないとも書いている。</p>
+<p>決済のためには、記録にもう1つ要るものがある。払い込む先の口座である。SEC に提出された銀行と企業の契約の1例（2011年。6節で詳しく見る）は、為替の取引の支払いを、確認書で別に決めない限り、当事者が書面で渡しておく常設の指示に従って行うと定めている。指針も、標準の決済の指示を使い、人手を介さない処理を増やすよう求めている。</p>
+<p class="src">原典を読むなら：バーゼル銀行監督委員会「外国為替取引の決済に係るリスク管理のための監督上の指針」（2013年）の Guideline 2 が元本のリスクを扱う。先渡しとスポットの定義は、BIS の2025年の中央銀行サーベイ（外国為替）の用語の説明にある。</p>
+<h2 id="s3"><span class="no">2</span>金利スワップ：利息だけを、何度も交換する</h2>
+<p>T1 では、固定の側の支払いは約定の日にすべて決まるが、変動の側は各期間の終わりまで決まらない。だから記録には、金額ではなく「金額の決め方」を持たせる必要がある。この節では、その決め方に、金利の指標だけでなく、休日の扱いや計算する当事者まで含まれることを示す。</p>
+<h3>2.1 T1 の支払いの予定</h3>
+<p>T1 で、銀行Aは B社から固定金利 年1.826% の利息を受け取り、B社に変動金利の利息を払う。想定元本10,000は利息の計算に使うだけで、元本は動かない（①の冒頭）。支払いは毎年12月14日に1回で、すでに3回済み、2033年12月14日までに残り7回ある。</p>
+<p>残り7回の支払いは、次の表のとおりである。固定の受け取りは、10,000 × 1.826% = 182.6 で、7回とも約定の日に決まっている。変動の支払いはまだ決まっていない。表の値は、仮想の市場から見込んだものである（見込み方は③）。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>支払日</th>
+<th>固定の受け取り</th>
+<th>変動の支払い（見込み）</th>
+<th>差額（銀行から見て）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2027-12-14</td>
+<td>182.6</td>
+<td>90.0</td>
+<td>+92.6</td>
+</tr>
+<tr>
+<td>2028-12-14</td>
+<td>182.6</td>
+<td>110.1</td>
+<td>+72.5</td>
+</tr>
+<tr>
+<td>2029-12-14</td>
+<td>182.6</td>
+<td>130.4</td>
+<td>+52.2</td>
+</tr>
+<tr>
+<td>2030-12-14</td>
+<td>182.6</td>
+<td>150.8</td>
+<td>+31.8</td>
+</tr>
+<tr>
+<td>2031-12-14</td>
+<td>182.6</td>
+<td>171.5</td>
+<td>+11.1</td>
+</tr>
+<tr>
+<td>2032-12-14</td>
+<td>182.6</td>
+<td>180.0</td>
+<td>+2.6</td>
+</tr>
+<tr>
+<td>2033-12-14</td>
+<td>182.6</td>
+<td>189.5</td>
+<td>−6.9</td>
+</tr>
+</tbody>
+</table></div>
+<p>差額の見込みを割り引いて足すと+250.2になり、これが T1 の時価である。</p>
+<h3>2.2 変動の側は、期間の終わりまで決まらない</h3>
+<p>T1 の変動の側は、<strong>TONA</strong> という翌日物の金利をもとに決まる。TONA は、日本銀行が公表する、担保なしで翌日まで資金を貸し借りする金利の平均値である。ただし、この名前と説明は、この章の資料では確認していない。資料で確かめられるのは、日本証券クリアリング機構の規則に「日本銀行が公表する無担保コールオーバーナイト物レートの加重平均値」が出てくることである。</p>
+<p>1年の期間の変動金利は、期間中の毎日の TONA を複利でつないで決める。最後の日の TONA が出るまで、期間の金利は決まらない。このような決め方を、<strong>後決め複利</strong>と呼ぶ。名前と計算の形は資料では確認していないので、ここでは一般的な形を単純にして示す。</p>
+<p>金利が最後の日まで決まらないことと、休みの日の分の数え方を、仮定の7日間で見る。月曜から金曜（2027年1月4日〜8日）の TONA を、0.850%、0.852%、0.855%、0.860%、0.858% と仮定する。月曜から木曜までは、その日の金利を1日分使う。金曜の金利は、土日の分も含めて3日分使う。日ごとに「1 + 金利 × 日数 ÷ 365」を掛け合わせ、最後に1を引いて年率に直すと、この7日間の金利は年0.8559%になる。金曜の金利が出るまで、この値は決まらない。想定元本10,000なら、7日分の利息は1.64である。T1 では、これを約365日分行う。</p>
+<p>清算機関（5.2節）の日本証券クリアリング機構が引き受ける円のスワップの条件にも、変動金利の決め方の一つとして JPY-TONA-OIS Compound があり、もとにする金利の期間は1日と定められている。TIBOR という別の指標なら、1か月、3か月、6か月である。TONA が翌日物の金利だという説明と、この定めは合っている。</p>
+<p>金利が決まる時期は、指標によって違う。SEC に提出された金利スワップの確認書の1例（2005年、カナダの銀行と米国の企業）では、変動金利はドルの LIBOR で、各期間の最初の日が金利の更改日（Reset Date）とされている。T1 のように、期間中の毎日の金利を集める決め方とは違う。ただし、確認書を作った時点では最初の期間の金利がまだ出ておらず、「未定」と書かれている。</p>
+<p>同じ確認書には、変動金利の指標と期間、複利の有無、金額を計算する当事者が並んでいる。金額を計算する役の当事者を、<strong>計算代理人</strong>（Calculation Agent）と呼ぶ。この例では銀行がその役である。</p>
+<h3>2.3 同じ日の支払いは、差額だけを払う</h3>
+<p>表の2027年12月14日には、B社が固定の182.6を払う。銀行が払う変動の額はまだ決まっていないが、仮に見込みどおり90.0に決まれば、実際に受け渡すのは差額の92.6だけで、B社が払う。店頭の取引の基本契約の書式（ISDA の2002年版。6節）は、同じ日に、同じ通貨で、同じ取引について双方が払う額があるときは、差額だけを払うと定める。</p>
+<p>では、別の取引どうしはどうか。同じ日に T2（銀行が固定払い）では、固定の支払い149.3と、変動の受け取りの見込み72.0の差で、銀行が77.3を払う見込みである。取引ごとなら、T1 で92.6を受け取り、T2 で77.3を払う2回の支払いになる。取引をまたいで差し引けば、15.3を1回受け取るだけで済む。書式では、取引をまたいで差し引くのは、当事者がそれを選んだときだけである。SEC に提出された銀行と企業の契約の1例（2011年）は、為替や商品などのグループの中では、取引をまたいで差し引くと選んだ。金利スワップは、そのグループに入れていない。この契約なら、2本の金利スワップの支払いは別々に払うと読める（筆者の読み方）。だから記録には、取引がどの契約の、どの選択の下にあるかも要る。</p>
+<h3>2.4 休日と日数の数え方</h3>
+<p>T1 の支払日のうち、2030年12月14日は土曜日、2031年12月14日は日曜日である。休日に当たったときにどの日に払うかも、契約で決める。これを<strong>営業日の調整</strong>と呼ぶ。例えば、次の営業日にずらす決め方（Following と呼ぶ）なら、2030年は12月16日（月）に払う。決め方の意味は、この章の資料では確認していない。</p>
+<p>上の確認書の1例は、Modified Following という決め方を使い、休日を判断する都市にロンドンとニューヨークを指定している。日本証券クリアリング機構は、清算する円のスワップに、3つの決め方（Following、Modified Following、Preceding）のどれかと、休日を判断する都市としての東京の指定を求めている。同じ確認書は、利息の日数の数え方も、実際の日数を360で割る方法と決めている。この章の例では、期間を1年ちょうどとし、日付もずらさないと単純化している。</p>
+<p class="src">原典を読むなら：SEC に提出された金利スワップの確認書（Bank of Nova Scotia と Apria Healthcare、2005年）は数ページで、確認書の項目が一通り見られる。円の TONA の清算の条件は、日本証券クリアリング機構「金利スワップ取引清算業務に関する業務方法書の取扱い」第9条にある。</p>
+<h2 id="s4"><span class="no">3</span>通貨スワップと為替スワップ：元本も交換する</h2>
+<p>名前の似た2つの商品は、どちらも元本を行きと帰りの2回交換する形がある。違うのは、期間中に利息を交換するかと、期間の長さである（表）。この節では、通貨スワップでは最後の元本の交換があるために、為替が動くと大きな損得が残ることを示す。</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th></th>
+<th>元本の交換</th>
+<th>期間中の利息の交換</th>
+<th>主な期間</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>為替予約（1節）</td>
+<td>1回</td>
+<td>なし</td>
+<td>取引による</td>
+</tr>
+<tr>
+<td>為替スワップ</td>
+<td>2回（向きが逆）</td>
+<td>なし</td>
+<td>7日以内が中心</td>
+</tr>
+<tr>
+<td>通貨スワップ（この節の例）</td>
+<td>最初と最後</td>
+<td>あり</td>
+<td>長い</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.1 為替スワップ</h3>
+<div class="tw"><p>BIS の調査は、ある日に2つの通貨の元本を交換し、もっと先の日に同じ2つの通貨を逆向きに交換する取引を、<strong>為替スワップ</strong>と定義する。2回の交換の比率は、どちらも約定の時に決める。</p><div class="terms"><details class="term" open><summary>為替スワップとは</summary><div class="tb"><p>ある日に2つの通貨の元本を交換し、もっと先の日に同じ2つの通貨を逆向きに交換する取引。</p>
+<ul>
+<li>2回の交換の比率は、どちらも約定の時に決める。期間中の利息の受け払いはない。</li>
+<li>期間は7日以内が中心で、外貨の資金繰りや為替のヘッジに使われる。</li>
+<li>名前の似た通貨スワップとは別の商品（3.2節）。</li>
+</ul>
+<p>詳しくは3.1節。</p>
+</div></details></div></div>
+<p>2回の交換の額の差が、2つの通貨の金利の差に当たることを、仮定の例で見る。B社ではない企業Cが、銀行と結んでドルを半年使うとする（実際の為替スワップは7日以内が中心だが、差を見やすくするため半年にする）。今、企業Cは15,625（百万円）を払って1億ドルを受け取る。半年後、企業Cは1億ドルを返し、15,413.96を受け取る。半年後の比率は、1.2節の半年後の予約の値段（約154.14円。受け取る額は丸める前の値で計算した）である。途中で利息は受け払いしない。</p>
+<p>企業Cが受け取る円は、払った円より211.04少ない。これが、ドルを半年使う代わりに払う、2つの通貨の金利の差に当たる。円の元本の半年分の利息（15,625 × 0.85% × 0.5 = 66.41）と、ドルの元本の半年分の利息（1億ドル × 3.6% × 0.5 = 180万ドル。半年後の予約の値段で円にして277.45）の差が、ちょうど211.04である。</p>
+<p>為替スワップの多くは、スポットと先渡しを組み合わせたもので、期間は主に7日以内である。外貨の資金繰りや為替のヘッジに広く使われ、2025年4月の為替の取引高の42%を占める最大の商品である。</p>
+<h3>3.2 通貨スワップ</h3>
+<div class="tw"><p><strong>通貨スワップ</strong>は、BIS の調査の定義では、異なる通貨の利息を決めた期間にわたって交換するか、元本を交換するか、その両方を行う契約である。この節では、期間中に利息を交換し、最初と最後に元本も交換する形を扱う。主に長い期間の外貨の資金の手当てと為替のヘッジに使われ、取引高は為替の取引高の約2%である。</p><div class="terms"><details class="term" open><summary>通貨スワップとは</summary><div class="tb"><p>BIS の調査の定義では、異なる通貨の利息を決めた期間にわたって交換するか、元本を交換するか、その両方を行う取引。</p>
+<ul>
+<li>この章の例は、期間中に利息を交換し、最初と最後に元本も交換する形。</li>
+<li>主に長い期間の外貨の資金の手当てと為替のヘッジに使われる。</li>
+<li>最後に元本を交換する形では、為替の動きをそのまま受ける（3.3節）。</li>
+</ul>
+<p>詳しくは3.2節。</p>
+</div></details></div></div>
+<p>仮定の例で見る。企業Cが、銀行と結んで1億ドルを5年使うとする。最初に、企業Cは15,625を払って1億ドルを受け取る。毎年、企業Cはドルの利息360万ドル（3.6%と仮定）を払い、円の利息203.125（1.30%と仮定）を受け取る。5年後、企業Cは1億ドルを返し、最初と同じ15,625を受け取る。</p>
+<p>日本の金融商品取引法も、スワップの定義に、元本として決めた額のお金を受け渡す約束を含むものを入れている。ただし、元本を交換する通貨スワップがこの法律のスワップに当たるかは、ほかの項（「金融商品」などの定義）や内閣府令にもよるので、この章では確かめていない。</p>
+<h3>3.3 最後の元本の交換が、損得を大きくする</h3>
+<p>5年後の最後の交換の時に、ドルが10%高く、1ドル171.875円になっていたとする。銀行は、価値17,187.5の1億ドルを受け取り、15,625を払う。この最後の元本の交換だけで、銀行には1,562.5の得が生じる（逆に動けば同じ大きさの損）。利息の交換では、ドル10%高の影響は小さい。為替が156.25円のままだった場合に比べ、最後の利息360万ドルを円にした額は56.25増えるだけで、5回すべてでドル10%高だったとしても281.25にとどまる。割引はしていない。</p>
+<p>金利スワップの想定元本は計算に使うだけだったが（2.1節）、この形の通貨スワップでは元本が実際に動き、為替の動きをそのまま受ける。だから記録には、利息の予定表とは別に、最後に交換する2つの元本の額と比率を持たせる。為替スワップなら、2本の受け渡しとして記録できる。</p>
+<p class="src">原典を読むなら：為替スワップ、通貨スワップ、先渡しの定義は、BIS の2025年の中央銀行サーベイ（外国為替）の用語の説明に並んでいる。</p>
+<h2 id="s5"><span class="no">4</span>オプション：権利を買い、代金を先に払う</h2>
+<p>T5 では、B社が代金を先に払い、満期に得なときだけ権利を使う。そのため、売った銀行の損益は片寄る。銀行の得は代金の90が上限で、損には上限がない。この節では、それを数で示し、記録に「行使するかどうか」を判断するための項目が加わることを見る。</p>
+<h3>4.1 T5 の約束</h3>
+<p>2026年6月12日、B社は銀行Aから、2027年12月10日に1ドル150.00円で2,000万ドルを買う権利を買った。権利を使うことを、<strong>行使</strong>と呼ぶ。行使してドルを受け渡すのは、2027年12月14日である。行使するときの比率150.00円を、<strong>行使価格</strong>と呼ぶ。権利の対価を、<strong>代金</strong>（プレミアム）と呼ぶ。T5 の代金は1ドル4.50円 × 2,000万ドル = 90で、B社は2026年6月16日に払い済みである。T5 は、満期の日にだけ権利を使えるヨーロッパ型である。</p>
+<p>金融商品取引法は、こうした取引を、一方の意思表示で取引を成立させる権利を相手に与え、その対価を払う取引として定義している。</p>
+<h3>4.2 売った側の損益は片寄る</h3>
+<p>ここでいう満期の為替は、満期の日に、受渡日（12月14日）に受け渡すドルを買える値段とする。受渡日までの割引は無視し、代金も割り引かずに足す。満期の為替が150円以下なら、行使しても得をしないので、B社は行使しない。150円を上回れば、B社は行使する。例えば160円なら、銀行は2,000万ドルを渡し、B社から 2,000万ドル × 150円 = 3,000 を受け取る。渡すドルは、満期の為替で3,200の価値がある。交換による銀行の損は 3,200 − 3,000 = 200 で、代金90を足すと−110である。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>満期の為替</th>
+<th>B社</th>
+<th>交換による銀行の損益（円換算）</th>
+<th>代金を含めた銀行の損益</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>140円</td>
+<td>行使しない</td>
+<td>0</td>
+<td>+90</td>
+</tr>
+<tr>
+<td>145円</td>
+<td>行使しない</td>
+<td>0</td>
+<td>+90</td>
+</tr>
+<tr>
+<td>150円</td>
+<td>行使しない</td>
+<td>0</td>
+<td>+90</td>
+</tr>
+<tr>
+<td>155円</td>
+<td>行使する</td>
+<td>−100</td>
+<td>−10</td>
+</tr>
+<tr>
+<td>160円</td>
+<td>行使する</td>
+<td>−200</td>
+<td>−110</td>
+</tr>
+<tr>
+<td>165円</td>
+<td>行使する</td>
+<td>−300</td>
+<td>−210</td>
+</tr>
+</tbody>
+</table></div>
+<figure><svg class="chart" viewBox="0 0 360 226" role="img" aria-label="横軸は満期の為替（1ドルあたりの円）、縦軸は代金を含めた銀行の損益（百万円）。為替が行使価格150円以下なら、損益は代金の+90で一定。150円を超えると、1円ごとに20ずつ下がり、154.5円で0、165円で−210になる。下に限りはない。"><line class="ax" x1="50" x2="344" y1="31.0" y2="31.0"/><text x="2" y="35.0">+90</text><line class="ax" x1="50" x2="344" y1="126.0" y2="126.0"/><text x="2" y="130.0">−100</text><line class="ax" x1="50" x2="344" y1="176.0" y2="176.0"/><text x="2" y="180.0">−200</text><line class="zr" x1="50" x2="344" y1="76.0" y2="76.0"/><text x="2" y="80.0">0</text><line class="gd" x1="163.1" x2="163.1" y1="16" y2="196"/><text x="50.0" y="214" text-anchor="middle">140</text><text x="106.5" y="214" text-anchor="middle">145</text><text x="163.1" y="214" text-anchor="middle">150</text><text x="219.6" y="214" text-anchor="middle">155</text><text x="276.2" y="214" text-anchor="middle">160</text><text x="332.7" y="214" text-anchor="middle">165</text><polyline class="ln" points="50.0,31.0 163.1,31.0 344.0,191.0"/><circle class="pt" cx="214.0" cy="76.0" r="4"/><text class="em" x="56.0" y="50.0">得は +90 まで</text><text class="em" x="222.0" y="68.0">154.5円で 0</text><text class="em" x="180.0" y="151.0">1円ごとに −20</text><text x="167.1" y="190">行使価格</text></svg><figcaption>図　T5 の満期の為替（横軸、円）と、代金を含めた銀行の損益（縦軸、百万円）。満期の為替は、満期の日に受渡日のドルを買える値段とし、代金も損益も割り引いていない。破線は行使価格の 150円。右に行くほど損が増え、下に限りはない。</figcaption></figure>
+<p>満期の為替が150円を1円超えるごとに、銀行の損は20ずつ増え、上限はない。損益が0になるのは154.5円である。代金90をいくらにすべきかは、④で計算する。</p>
+<p>代金を受け取った後、権利が使われる前の T5 について、銀行が B社に求めるものはない。銀行には損の可能性だけが残るので、銀行から見た T5 の時価は0以下である。だから、この段階で B社が倒れても、銀行が失う時価のプラスはない。ただし、権利が使われた後は違う。銀行がドルを渡したのに、B社から3,000の円が届かなければ、1.3節の元本のリスクが生じる。B社が倒れたときに失う額が、T1〜T4 とどう違うかは⑩で扱う。</p>
+<h3>4.3 記録に加わる項目</h3>
+<p>通貨オプションの確認書のひな形には、買い手、売り手、行使の型、プットかコールか、2つの通貨とその額、行使価格、満期の日、満期の時刻、自動の行使、受渡日、代金、代金の支払日が並ぶ。満期の時刻には、どこの現地時刻かも書く。権利がいつ消えるかが、日付だけでは決まらないからである。</p>
+<p>ひな形に並ぶ<strong>自動の行使</strong>は、一般には、買い手が満期に通知しなくても、条件に当たれば行使したとみなす決まりを指す（この意味は、この章の資料では確認していない一般的な説明である）。ひな形の注は、特に書かなければ自動の行使が適用され、通貨を実際に受け渡して決済すると推定されると説明する。どんなときに行使したとみなすかの条件は、ISDA などが出す用語の定義集（確認書や付属書が取り込む文書）にあり、この章の資料にはない。2.3節の2011年の契約の付属書（6.1節）は、その条件の中の「行使価格の1%」という数を「0.5%」に書き換えている。この数がどう使われるかは、この章の資料では確かめられない。少なくとも、同じ条件のオプションでも、契約によって自動で行使される場合が変わりうる。だから記録には、満期の日時に加え、行使したかどうかと、それが通知によるのか自動なのかが要る。行使されれば、ドルを渡して円を受け取る2つの受け渡しを、為替予約と同じように記録する。</p>
+<p class="src">原典を読むなら：ニューヨーク連銀の外国為替委員会のサイトにある、通貨オプションの確認書のひな形（ISDA の2005年の補足の Exhibit I）は、項目と注が数ページにまとまっている。</p>
+<h2 id="s6"><span class="no">5</span>取引所の先物と、店頭の取引</h2>
+<p>取引所の先物は、条件を標準化し、清算機関が間に入り、値動きの分を毎日受け払いする。その代わり、顧客の日付や金額には合わせられない。この節では、毎日の受け払いを数で確かめ、なぜ多くの取引を取引所を通さずに結ぶのか（問い2の前半）に答える。</p>
+<h3>5.1 条件が決まっている</h3>
+<p>1994年のバーゼル銀行監督委員会の指針は、取引所の契約は満期、大きさ、受け渡しの条件が標準化されているのに対し、取引所を通さない契約は個々の必要に合わせて作られると対比している。</p>
+<p>取引所で、将来の決めた時期に、決めた値段で受け渡す約束を売買する取引を、<strong>先物</strong>と呼ぶ。期日の前に反対の売買をして、差額だけを受け払いして閉じることもできる。大阪取引所の長期国債の先物は、その例である。対象は、額面100円、利率6%、償還まで10年という架空の国債である。受け渡しの月は3、6、9、12月で、受け渡しの月が近い3つを同時に取引できる。1単位は額面1億円、値段の刻みは額面100円につき1銭である。最終の取引日までに反対の売買で閉じなかった分は、受け渡しに使える国債と代金を受け渡して決済する。</p>
+<h3>5.2 清算機関と、毎日の受け払い</h3>
+<div class="tw"><p>取引所での取引の決済を引き受ける機関を、<strong>清算機関</strong>と呼ぶ。大阪取引所は日本証券クリアリング機構を清算機関に指定しており、決済と証拠金（①の7.1節）の受け入れは、取引した者どうしではなく、同機構と参加者の間で行われる。</p><div class="terms"><details class="term" open><summary>清算機関とは</summary><div class="tb"><p>取引の決済を引き受け、取引した者どうしの間に入る機関。大阪取引所は、日本証券クリアリング機構を清算機関に指定している。</p>
+<ul>
+<li>取引所の先物では、決済と証拠金の受け入れを、同機構と参加者の間で行う。</li>
+<li>店頭の金利スワップでも、条件に合えば、同機構とそれぞれの当事者の間に取引が成立する。</li>
+<li>相手が倒れるリスクは、消えるのではなく清算機関に移る（詳しくは⑪）。</li>
+</ul>
+<p>詳しくは5.2節、5.3節。</p>
+</div></details></div></div>
+<p>同機構は、先物を毎日の清算の価格で評価し直し、前日からの差を毎日受け払いさせる。これを<strong>値洗い</strong>と呼ぶ。払う側の参加者は、差が生じた日の翌日の午前11時までに同機構に払い、受け取る側には同じ日の午後1時以降に支払われる。</p>
+<p>先渡しと比べて、損益は同じで、お金の動く時期だけが違うことを、仮定の5日間で確かめる。取引の参加者が、同機構との間で受け払いするとする。国債の先物を価格135.00で10枚（額面10億円）買ったとする。価格は額面100円あたりなので、価格が1動くと、額面10億円では1,000万円、つまり10（百万円）の差になる。価格は仮定である。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>日</th>
+<th>清算の価格</th>
+<th>その日に生じた差</th>
+<th>累計</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1日目</td>
+<td>135.30</td>
+<td>+3.0</td>
+<td>+3.0</td>
+</tr>
+<tr>
+<td>2日目</td>
+<td>134.80</td>
+<td>−5.0</td>
+<td>−2.0</td>
+</tr>
+<tr>
+<td>3日目</td>
+<td>134.60</td>
+<td>−2.0</td>
+<td>−4.0</td>
+</tr>
+<tr>
+<td>4日目</td>
+<td>135.10</td>
+<td>+5.0</td>
+<td>+1.0</td>
+</tr>
+<tr>
+<td>5日目</td>
+<td>135.40</td>
+<td>+3.0</td>
+<td>+4.0</td>
+</tr>
+</tbody>
+</table></div>
+<p>毎日の差の合計は+4.0である。同じ135.00で先渡しを結び、5日目に一度に決済した損益も、(135.40 − 135.00) × 10 = +4.0 で同じになる。違うのは、お金が動く時期である。先物の買い手は、その日に生じた差を、翌日に払うか受け取る。3日目の値洗いまでに、累計で4.0の払い超しになる。先渡しなら、5日目まで何も払わない。毎日値洗いすれば、未払いの損が長く積み上がることはない。ただし、未払いの差や、相手が倒れてから取引を解消するまでの値動きのリスクは残る（筆者の読み方。証拠金で備える仕組みは⑪）。</p>
+<h3>5.3 法律の定義と、店頭の取引の清算</h3>
+<p>金融商品取引法は、取引所の市場で、市場を開く者の基準と方法に従って行うデリバティブ取引を<strong>市場デリバティブ取引</strong>と定義する。国内と外国の取引所の市場によらずに行う、法律が列挙する取引を、一定の除外を設けたうえで<strong>店頭デリバティブ取引</strong>と定義する。外国の取引所の市場での取引は、また別の区分である。以下では、店頭デリバティブ取引を、店頭の取引と呼ぶ。</p>
+<p>店頭の取引も、清算機関を通すことがある。日本証券クリアリング機構の対象は、両当事者が同機構の清算参加者である、条件に合った金利スワップである。両者が申し込み、同機構が証拠金の預託などを確かめる。すると、同機構とそれぞれの当事者の間に、元の取引と同じポジションの取引が1本ずつ成立する。新しい取引には同機構の規則が適用され、元の当事者どうしの取り決めは適用されない。元の取引は、同時に将来に向かって消える。こうしても、相手が倒れるリスクは消えるのではなく、清算機関に移る。清算機関は証拠金を取ってこれに備える（⑪）。</p>
+<p><strong>問い2の前半</strong>への答えはこうなる。店頭で結ぶのは、顧客の日付や金額に合わせられるからである。先物では、受渡日が取引所の決めた日と違ったり、必要な額が取引の単位の整数倍にならなかったりすると、条件をぴったり合わせられない。T3 のように顧客の受渡日と額に合わせた約束は、店頭なら1本で作れる。その代わり、清算機関が間に入らない限り、相手が約束を守らないリスクを自分で管理しなければならない。そのための仕組みが、6節の契約と担保である。</p>
+<p class="src">原典を読むなら：大阪取引所「国債証券先物取引制度要綱」は表の形で数ページ。毎日の受け払いは、同取引所と日本証券クリアリング機構「先物・オプション取引に係る証拠金及び決済制度の概要」のⅡ（決済制度）にある。定義は金融商品取引法2条21項と22項。</p>
+<h2 id="s7"><span class="no">6</span>店頭の契約：ISDA 基本契約、確認書、CSA</h2>
+<p>店頭の取引では、相手と基本契約を結び、取引のたびに確認書を足していく形がある。この節では、その形をとり、さらに担保の取り決め（CSA）も結んだ場合を扱う。基本契約とすべての確認書が1つの契約になるので、相手が倒れたときに、すべての取引を終わらせて差額を1つにできる。時価の分の担保は、CSA で受け渡す。この節で使う契約書は、米国の当事者が SEC に提出した1件ずつの例で、「普通はこう」という見本ではない。日本の銀行が国内の企業と結ぶ契約の中身は、この章の資料では分からない。</p>
+<h3>6.1 基本契約と確認書は、1つの契約になる</h3>
+<div class="tw"><p><strong>ISDA 基本契約</strong>は、国際的な業界団体 ISDA が作った、店頭デリバティブの基本契約の書式である。2002年版は、印刷された本文と、当事者ごとの選択を書き込む付属書（Schedule）からなる。書式は、基本契約とすべての確認書が1つの契約になると定める。当事者は、それを前提に個々の取引を結ぶ。</p><div class="terms"><details class="term" open><summary>ISDA 基本契約とは</summary><div class="tb"><p>国際的な業界団体 ISDA が作った、店頭デリバティブの基本契約の書式。この章で見たのは2002年版。</p>
+<ul>
+<li>印刷された本文と、当事者ごとの選択を書く付属書（Schedule）からなる。</li>
+<li>取引ごとの確認書も合わせて、1つの契約になる。</li>
+<li>結ぶ前に取引する場合の文言も、確認書のひな形に用意されている。</li>
+<li>日本の銀行が国内の企業との取引で使うかは、この章の資料では分からない。</li>
+</ul>
+<p>詳しくは6.1〜6.3節。</p>
+</div></details></div></div>
+<p><strong>確認書</strong>は、個々の取引の条件を書き、基本契約の一部になる文書である。2.2節の確認書も、冒頭で、基本契約を補い、その一部になると書いている。食い違いがあれば、付属書は本文に優先し、確認書はその取引について基本契約に優先する。だから、記録した条件の正しさは、確認書と突き合わせて確かめる（①の7.3節）。</p>
+<figure><div class="doc" role="img" aria-label="外の枠が1つの契約。中に、印刷された基本契約の本文と、当事者ごとの選択を書いた付属書がある。付属書は本文に優先する。担保の取り決め CSA は、例の1件では付属書の一部とされている。取引ごとの確認書 T1 から T5 も同じ契約の一部で、その取引については基本契約に優先する。"><div class="hd">1つの契約（銀行A と B社。T1〜T5 がこの形の下にあると仮定）</div><div class="two"><div class="part"><b>基本契約の本文</b>印刷された書式。支払いと差し引き、不履行と終了の事由、期限前の終了など</div><div class="part"><b>付属書（Schedule）</b>当事者ごとの選択。取引をまたぐ差し引きの範囲、不履行とする額、準拠法など<span class="pr">食い違えば、本文より付属書が優先</span></div></div><div class="part"><b>CSA（担保の取り決め）</b>時価の分の担保の受け渡し。閾値、最低の受け渡し額、評価の頻度、渡せる担保<span class="pr">例の1件（2007年）では、付属書の一部とされている</span></div><div class="part"><b>確認書</b>取引ごとの条件。約定のたびに足していく<div class="confs"><span>T1</span><span>T2</span><span>T3</span><span>T4</span><span>T5</span></div><span class="pr">食い違えば、その取引については確認書が優先</span></div></div><figcaption>図　店頭の取引を、1つの基本契約の下にまとめる形（6.1節）。ISDA の2002年版の書式と、SEC に提出された個別の契約から組み立てた。日本の銀行が国内の企業と結ぶ契約がこの形かは、この章の資料では分からない。</figcaption></figure>
+<h3>6.2 相手が約束を守らないとき</h3>
+<p>書式は、支払いを怠り、通知の後の最初の営業日までに直さないことなどを、債務不履行の事由とする。この事由が起きて続いているとき、相手は通知によって、その基本契約の下に残るすべての取引の期限前の終了日を指定できる。終了する取引ごとの金額（以下、<strong>終了の金額</strong>と呼ぶ。5節の清算機関の「清算」とは別のもの）は、プラスもマイナスも足し合わせ、未払いの額と合わせて1つの金額にし、一方が払う。</p>
+<p>差し引きで、銀行の請求がどれだけ小さくなるかを見る。B社が倒れ、T1〜T4 を終了するとしよう。評価日の時価をそのまま終了の金額に使うと仮定すると、銀行の B社への請求は、+250 − 180 + 90 − 40 = +120 の1つになる。差し引かずに、プラスの取引だけを取り立て、マイナスの取引は払うとすれば、銀行が取り立てる額は340になる（未払いの額と結び直しの費用は無視）。どちらの場合も、倒れた B社から実際にいくら回収できるかは、別の問題である。この差し引きが倒産の手続きの中でも有効かは、法律による。2.3節の2011年の契約の付属書は、米国の倒産法の上の扱いを書いている。効果と日本の法律での裏付けは⑩で扱う。</p>
+<h3>6.3 付属書は、当事者ごとに違う</h3>
+<p>付属書の選択は、当事者ごとに違う。2.3節の2011年の契約（銀行と企業）では、ほかの借入れを返せなかったことを不履行の事由とする額を、企業の側は5,000万ドル、銀行の側は Bank of America Corporation の自己資本の3%と決めている。融資契約の不履行を、終了の事由に加えている。企業の側の債務は、融資のために作った担保の書類による担保で支えるとしている。準拠法はニューヨーク州法で、計算代理人は銀行である。</p>
+<p>付属書とは別に、書式そのものにも、記録に関わる定めがある。書式では、権利や義務を他人に移すには、原則として相手の事前の書面の同意が要り、契約の変更は書面で双方が署名するなどしたときだけ有効である。</p>
+<p>だから記録では、取引を、どの基本契約の下にあるかと、その付属書の選択（差し引きの範囲、担保など）につなぐ。</p>
+<h3>6.4 CSA：時価の分の担保を受け渡す</h3>
+<div class="tw"><p>時価がプラスの側の損を担保で減らすため、基本契約に、担保の取り決めを加えることがある。ISDA の書式では、これを <strong>CSA</strong>（Credit Support Annex）と呼ぶ。1994年版の CSA の計算を単純にすると、次のとおりである（当事者ごとに上乗せする独立の額は、ここでは0とする）。</p><div class="terms"><details class="term" open><summary>CSA とは</summary><div class="tb"><p>ISDA の書式で、基本契約に加える担保の受け渡しの取り決め（Credit Support Annex）。</p>
+<ul>
+<li>時価に応じて、必要な担保の額を計算し、受け渡す。</li>
+<li>閾値（担保なしで負ってよい額）、最低の受け渡し額、評価の頻度、渡せる担保の種類は、契約ごとに決める。</li>
+<li>額に争いがあるときの手順も定める。</li>
+</ul>
+<p>詳しくは6.4節。担保の詳しい計算は⑩⑪。</p>
+</div></details></div></div>
+<ul>
+<li>担保を受け取る側から見た時価（すべての取引を今終了したら受け取る額）を出す。CSA は、これを、同じ取引を別の相手と結び直すとしたときの値段の見積もりで計算する。見積もりには、売値と買値の真ん中（中値）を使う。</li>
+<li>そこから、渡す側に認めた、担保なしで負ってよい額を引く。この額を<strong>閾値</strong>（Threshold）と呼ぶ。結果がマイナスなら0とする。</li>
+<li>そこから、すでに受け取っている担保の価値を引く。残りが、決めた額以上のときだけ渡す。この額を<strong>最低の受け渡し額</strong>と呼ぶ。</li>
+<li>逆に、持っている担保が必要な額を超えたら、渡した側が求めれば、受け取った側が超えた分を返す。返すかどうかは、返す側の最低の受け渡し額で判断する。</li>
+</ul>
+<p>閾値の分は担保なしで残り、最低の受け渡し額に届かない小さな不足は持ち越されることを、例の時価で見る。閾値と最低の受け渡し額、時価の動きは仮定で、最低の受け渡し額は10とする。毎日評価し、その日のうちに受け渡しが済むと単純化する。実際の受け渡しの期限は契約で決まる。T5 は時価を④で計算するので含めないが、銀行から見て0以下なので、含めれば合計は減る。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>日</th>
+<th>T1〜T4 の時価の合計</th>
+<th>閾値0：B社が渡す</th>
+<th>閾値0：銀行が持つ担保</th>
+<th>閾値100：B社が渡す</th>
+<th>閾値100：銀行が持つ担保</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1日目</td>
+<td>120</td>
+<td>120</td>
+<td>120</td>
+<td>20</td>
+<td>20</td>
+</tr>
+<tr>
+<td>2日目</td>
+<td>128</td>
+<td>0（不足8 &lt; 10）</td>
+<td>120</td>
+<td>0（不足8 &lt; 10）</td>
+<td>20</td>
+</tr>
+<tr>
+<td>3日目</td>
+<td>135</td>
+<td>15</td>
+<td>135</td>
+<td>15</td>
+<td>35</td>
+</tr>
+</tbody>
+</table></div>
+<p>閾値100なら、銀行は時価の合計のうち100を担保なしで負う。最低の受け渡し額があると、小さな不足は翌日以降に持ち越される。</p>
+<p>実際の数値は、契約ごとに違う。米国の電力会社どうしの1件（2007年）では、閾値は両者とも0、最低の受け渡し額は25万ドル、評価は毎営業日である。担保は、一方の当事者はドルの現金か信用状を、もう一方は信用状だけを渡せる。別の1件（2025年）は片方向で、担保を受け取る銀行の側の閾値は無限大、企業の側は0、定例の評価は毎週である。額に争いがあるときは、争いのない部分を先に渡し、協議し、決まらなければ他社の値段を取って計算し直す。</p>
+<p><strong>問い2の後半</strong>への答えはこうなる。相手が倒れたときに、すべての取引をまとめて終わらせ、差額を1つにする根拠が要る。それが、基本契約と確認書を1つの契約にする仕組みである。残る差額を失わないために、時価の分を担保で受け渡す。それが CSA である。</p>
+<p class="src">原典を読むなら：2002年版の書式は、Section 1（1つの契約）、Section 2（支払いと差し引き）、Section 5（不履行と終了の事由）、Section 6（期限前の終了）を読めば骨組みが分かる。CSA は Paragraph 3（渡す額）と Paragraph 13（当事者ごとの数値）。</p>
+<h2 id="s8"><span class="no">7</span>約定から満期まで：取引の一生</h2>
+<p>T1 の記録は、約定の日に一度作って終わりではない。確認、報告、毎年の金利の決定と支払い、毎日の担保で書き足される。途中の出来事では、取引そのものが終わったり、別の取引に置き換わったりする。置き換わるときは、元の取引と新しい取引をつなぐ。この節では、T1 の時間軸に沿ってこれを示し、記録はどう変わり、どこで食い違うか（問い3）に答える。</p>
+<h3>7.1 T1 の時間軸</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>時期</th>
+<th>出来事</th>
+<th>記録に足すもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2023-12-12</td>
+<td>約定</td>
+<td>条件、約定の日時、取引の識別子</td>
+</tr>
+<tr>
+<td>約定の後すぐ</td>
+<td>確認</td>
+<td>確認書と突き合わせた結果、確認の状態</td>
+</tr>
+<tr>
+<td>約定の後</td>
+<td>報告（報告の対象なら）</td>
+<td>当局への報告に使う項目</td>
+</tr>
+<tr>
+<td>2023-12-14</td>
+<td>開始</td>
+<td>最初の期間の始まり</td>
+</tr>
+<tr>
+<td>毎年12月14日</td>
+<td>金利の決定と支払い</td>
+<td>確定した変動金利、差額、入金の照合</td>
+</tr>
+<tr>
+<td>担保の取り決めによる（例の1件では毎営業日）</td>
+<td>担保</td>
+<td>時価、必要な担保、受け渡した担保</td>
+</tr>
+<tr>
+<td>2033-12-14</td>
+<td>満期</td>
+<td>最後の支払い、取引の終了</td>
+</tr>
+</tbody>
+</table></div>
+<p>確認について、1994年の指針は、取引をできるだけ早く確認し、合意した条件と確認した条件が一致しているかを監視するよう求める。取引の入力、番号付け、日時の記録にも内部統制を求めている。2013年の為替の指針は、確認できない取引を上に上げる手順を持ち、確認を取引の部門から独立させるよう求める。</p>
+<p>報告について、日本には、店頭デリバティブの取引の情報を保存し、当局に報告する制度がある。金融庁は2022年8月5日に内閣府令を改め、報告の項目を国際的な項目に合わせて広げた。一部は2024年4月1日から施行された。国際的な項目の2018年の指針には、約定の日時、開始日、満期、期限前の終了日、清算したか、確認したか、時価、担保などがある。約定の日時は、取引の識別子が続く限り変わらない。日本の様式の項目の中身は、この章の資料では確かめていない。</p>
+<h3>7.2 途中の出来事と、識別子のつなぎ方</h3>
+<p>取引ごとに付ける固有の識別子を、<strong>UTI</strong>（固有取引識別子）と呼ぶ。2018年の指針は、満期の前に取引が終わる例として、合意による終了、ノベーション、反対の取引による相殺、オプションの行使、圧縮などを挙げる。新しい取引が元の取引から生まれたとき、1対1か1対多の関係なら、新しい取引に「前の取引の UTI」を記録する。圧縮のような多対1や多対多では、この欄は使わない。</p>
+<p>仮定の出来事で、記録がどう変わるかを示す。識別子は説明のための仮のものである。表の H1 は、①の3.2節で、銀行Aが T1 と T2 を差し引いて残った金利の影響（金利が0.1%上がると−46.0）を打ち消すために、業者Eと結んだ7年の固定払い（6,571）である。打ち消し合う取引を終わらせて、少ない取引に置き換えることを、<strong>圧縮</strong>と呼ぶ。</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>出来事</th>
+<th>前の記録</th>
+<th>後の記録</th>
+<th>つなぎ方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1 の一部の解約（4,000）</td>
+<td>T1 10,000（UTI-T1）</td>
+<td>T1 6,000。解約した分の金額を受け払い</td>
+<td>識別子を保つか新しく付けるかは未確認</td>
+</tr>
+<tr>
+<td>T2 を銀行Dに移す</td>
+<td>銀行Aと B社の T2 8,000（UTI-T2）</td>
+<td>銀行Aの T2 は終了。銀行Dと B社の新しい取引（UTI-N1）</td>
+<td>UTI-N1 の前の取引は UTI-T2（1対1）</td>
+</tr>
+<tr>
+<td>H1（業者Eとの7年の固定払い）を清算機関へ</td>
+<td>H1 6,571（UTI-H1）</td>
+<td>H1 は消える。清算機関と銀行A、清算機関と業者Eの2本</td>
+<td>2本とも前の取引は UTI-H1（1対多）</td>
+</tr>
+<tr>
+<td>清算した3本の圧縮</td>
+<td>固定払い6,571、固定受け2,000、固定払い1,500</td>
+<td>3本を終了し、固定払い6,071の1本にする</td>
+<td>多対1なので、前の取引の欄は使わない</td>
+</tr>
+</tbody>
+</table></div>
+<p>2行目のように、取引の一方の当事者を入れ替えることを、<strong>ノベーション</strong>と呼ぶ。2018年の指針は、ノベーションを、元の取引を終わらせて新しい取引を作ることとして扱う。基本契約の書式では、ノベーションにも、原則として相手の事前の書面の同意が要る（6.3節）。</p>
+<p>3行目は、H1 に5.3節の清算を当てはめたものである。1本の取引が、清算機関との2本に置き換わる。</p>
+<p>4行目の圧縮では、3本の固定金利、変動金利の指標、支払日、満期が同じで、向きと想定元本だけが違うと仮定している。そうでなければ、想定元本を差し引くだけでは置き換えられない。日本証券クリアリング機構の規則も、圧縮を、清算した取引を満期の前に終わらせ、新しい取引を成立させることと定義している。</p>
+<p>1行目で、元の識別子のまま想定元本を減らすか、新しい識別子を付けるかは、この章の資料では確かめていない。評価日に解約するなら、4,000の分の時価は仮想の市場で+100.1だが、実際に受け払う額は交渉と契約による。</p>
+<p>出来事は1件ずつとは限らない。日本証券クリアリング機構の規則は、円の LIBOR を変動金利とする清算済みの取引の決め方を、2021年12月6日付で JPY-TONA-OIS Compound に一括で変える定めを置いた。2021年12月31日までに最後の金利が決まる取引などは、対象から外している。対象の記録の指標が、同じ日に書き換わったことになる。</p>
+<h3>7.3 食い違いが起きやすい所</h3>
+<p>記録が変わる所は、相手の記録と食い違いやすい所でもある。この章の仕組みからは、次の6つが挙げられる（筆者のまとめ）。</p>
+<ul>
+<li><strong>確認</strong>：約定の時の条件が、確認書と違う。①の7.3節の向きの取り違えがその例である。</li>
+<li><strong>変動金利の決定</strong>：計算代理人の計算と相手の計算が違う。例えば、後決め複利の365日分の金利のうち、1日分の取り込みが漏れれば、支払額がずれる。</li>
+<li><strong>担保</strong>：時価の合計は、評価する側の見積もりである（6.4節）。相手の見積もりと違えば、争いになる。</li>
+<li><strong>途中の出来事</strong>：ノベーションや一部の解約を、片方だけが記録する。例えば銀行Aが T2 の終了を記録しなければ、B社への時価も担保の計算も間違う。</li>
+<li><strong>決済の口座</strong>：基本契約の書式（2002年版）では、受け取りの口座を変えるには、支払いの予定日の5営業日前までに通知する。古い口座のままなら、お金は届かない。</li>
+<li><strong>一括の変更</strong>：指標の切り替えのように、多くの取引が同じ日に変わる。自分か相手の一方が書き換えを漏らすと、多くの取引で同時に食い違う。</li>
+</ul>
+<p><strong>問い3</strong>への答えはこうなる。記録は、約定の後も書き足され、置き換えられていく。置き換わるときは、元の取引を消さずに終わらせ、新しい取引とつなぐ。報告の指針では、1対1と1対多なら前の取引の識別子を使う。多対1の圧縮などではこの欄を使えないので、履歴をたどるには別の対応づけが要る（筆者の読み方）。食い違いは記録が変わるたびに起こりうるので、変わる所ごとに、相手か外部の記録と突き合わせる。</p>
+<p class="src">原典を読むなら：CPMI-IOSCO「店頭デリバティブの重要データ項目の調和」（2018年）の2.3（期限前の終了日）と2.96（前の取引の UTI）は、それぞれ1ページほどである。</p>
+<h2 id="s9"><span class="no">8</span>公開資料では分からないこと</h2>
+<p>この章で使った資料からは、次のことは分からない。</p>
+<ul>
+<li>日本の銀行が国内の企業と結ぶ基本契約の中身（ISDA の書式を使うのか、銀行ごとの書式なのか）。</li>
+<li>個々の銀行が、取引の記録にどの項目を持ち、どのシステムで管理しているか。</li>
+<li>1つの取引が満期までに、何回、記録の変更を受けるか。</li>
+<li>個々の銀行と顧客の CSA の閾値や最低の受け渡し額。この章の例は、米国の個別の契約と仮定の数値である。</li>
+<li>日本の報告の様式の項目の中身と、一部の解約のときに識別子をどう扱うか。</li>
+<li>通貨オプションの自動の行使の条件の全文。</li>
+<li>為替予約や、元本を交換する通貨スワップが、金融商品取引法の店頭デリバティブ取引に当たるか（「金融商品」の定義と内閣府令による）。</li>
+</ul>
+<h2 id="s10">まとめ</h2>
+<ul>
+<li><strong>問い1</strong>：為替予約は約定の日にすべてが決まり、受渡日に元本が両方向に動く。T1 の変動の側（後決め複利）は、期間の終わりまで決まらない。通貨スワップは、元本を交換する形なら、最後にも元本が動く。T5（ヨーロッパ型のオプション）は、満期に使うかどうかが決まる。だから記録には、金額だけでなく、金額の決め方、口座、満期の日時が要る。</li>
+<li><strong>問い2</strong>：店頭なら顧客に合わせられる。その代わり、全部の取引をまとめて終わらせる基本契約と、時価の分を受け渡す CSA が要る。</li>
+<li><strong>問い3</strong>：記録は満期まで書き足され、置き換えられ、新しい取引は元の取引とつなぐ（報告では、1対1と1対多なら前の取引の識別子を使う）。食い違いは、記録が変わる所で起こりやすい。</li>
+</ul>
+<p>次の③では、この章で結果だけを使った時価を、割引の仕組みから計算する。</p>
+<h2 id="s11">演習</h2>
+<p><strong>練習1.</strong> T1 の確認書の、変動金利の指標の欄が空だった。この欄が空のままだと、次の支払日の2027年12月14日までに、どの計算と処理が止まるか。止まらずに進んでしまう処理はあるか。</p>
+<p><strong>練習2.</strong> 次の要件が届いた。「為替の決済のリスクは、為替予約の時価で管理する。時価は毎日計算しているので、受渡日の前後で特別な扱いは要らない。」T3 を使って、この要件の問題を挙げ、リスク部門への質問の形にせよ。</p>
+<p><strong>練習3.</strong> 6.4節の閾値0の例で、3日目の後、T1〜T4 の時価の合計が135から118に下がった。最低の受け渡し額は両者とも10とする。誰が、誰に、いくら担保を返すことになるか。合計が130に下がった場合はどうか。</p>
+<p><strong>練習4.</strong> 次の要件が届いた。「ノベーションで相手が変わった取引は、元の取引の記録の相手の欄を新しい相手に書き換える。」B社が T1 を、自分の子会社B2 に移す場合を考える（銀行Aは同意したとする）。この要件の問題を2つ以上挙げよ。</p>
+<p><strong>練習5.</strong> T5 の満期の日、為替は152円だった。(1) B社は行使するか。代金を含めた銀行の損益はいくらか（割引しない）。(2) 銀行の記録に満期の日付しかなく、時刻がなかった。何が困るか。</p>
+<h2 id="s12">解答例</h2>
+<p><strong>練習1.</strong> 止まるのは、変動の側の金額の計算である。指標が分からなければ、毎日のどの金利を集めて複利でつなぐかが決まらず、支払額も、差額の計算も、入金の照合もできない。時価の計算も、変動の側の見込みが立たないので止まる。担保の取り決めがあれば、担保の計算も影響を受ける。逆に、止まらずに進んでしまう危険があるのは、既定の値を補う処理である。例えば、空欄に別の指標を自動で入れると、確認書と違う条件で計算が進む。どちらにしても、確認書との突き合わせで欠けを見つけ、相手に確かめるのが先である（7.3節）。</p>
+<p><strong>練習2.</strong> T3 の時価は+90だが、受渡日に銀行が円の4,778.88を払った後、ドルが届かなければ、失いうるのは3,200万ドル（今の為替で5,000）である。時価では、元本のリスクの大きさが見えない。また、このリスクは受渡日の1日だけでなく、支払いの指図を取り消せなくなった時から、ドルの到着を照合するまで続く。質問の例：「受渡日の前後で、元本の額のリスクはどの数字で見ますか」「支払いの指図を取り消せなくなる期限は、通貨ごとにどこで管理していますか」「PVP で決済しない取引は、どれだけありますか」。</p>
+<p><strong>練習3.</strong> 必要な担保は118で、銀行は135を持っているので、17が多すぎる。17は10以上なので、B社が求めれば、銀行は17を B社に返す。130なら多すぎるのは5で、10に届かないので、返さない。6.4節のとおり、担保を受け取った側は、多すぎる分を返す。返すかどうかは、返す側（ここでは銀行）の最低の受け渡し額で判断する。</p>
+<p><strong>練習4.</strong> 第一に、履歴が消える。いつまで B社が相手で、いつから B2 なのかが分からず、過去の時価や担保の記録と合わなくなる。第二に、契約が変わる。B2 との取引には、B2 との基本契約や担保の取り決めがあれば、それが適用されるはずで、B社との差し引きや担保の計算から外す必要がある。相手の欄だけを書き換えると、どの契約の下にあるかがずれる。第三に、識別子のつなぎが失われる。2018年の報告の指針（7.2節）は、ノベーションを、元の取引を終わらせて新しい取引を作ることとして扱い、新しい取引に前の取引の UTI を記録する。書き換えではなく、元の取引を「ノベーションで終了」とし、新しい取引を作って前の取引の識別子でつなぐべきである。</p>
+<p><strong>練習5.</strong> (1) 152円は行使価格の150円を上回るので、B社は行使する。銀行は3,040の価値のドルを渡して3,000を受け取るので、交換による損は 2,000万ドル × 2円 = 40 で、代金90を含めた損益は+50である。損益が0になる154.5円より下なので、権利が使われても銀行の損益はプラスである。(2) 権利がいつ消えるかが分からない。満期の日の遅い時刻に届いた通知が有効か、自動の行使を判断する時点の為替をいつ取るかが決められない。確認書には、満期の時刻と、どこの現地時刻かが書かれる（4.3節）。</p>
+<h2 id="s13">付録：この章の計算</h2>
+<p>標準の Python だけで動く。単位は百万円（ドルは百万ドル）。市場の値は仮想である。利息の期間は1年ちょうどとし、日付はずらさない。</p>
+<pre><code class="language-python"># 仮想の市場（評価日 2026-12-14）
+par = [0.009, 0.010, 0.011, 0.012, 0.013, 0.0138, 0.0145, 0.0152, 0.0158, 0.0165]
+spot, usd = 156.25, 0.036
+
+df, ann = [], 0.0                       # 割引の係数（作り方は③）
+for s in par:
+    df.append((1 - s * ann) / (1 + s))
+    ann += df[-1]
+
+# 1. 時価
+t1 = 10_000 * (0.01826 - par[6]) * sum(df[:7])           # 固定受け
+t2 = -8_000 * (0.01866 - par[2]) * sum(df[:3])           # 固定払い
+f1 = spot * (1 + par[0]) / (1 + usd)                     # 1年後の予約の値段
+f05 = spot * (1 + 0.0085 * 0.5) / (1 + usd * 0.5)        # 半年後の予約の値段
+t3 = 32.0 * (f1 - 149.34) / (1 + par[0])                 # ドル買い
+t4 = -19.2 * (f05 - 152.05) / (1 + 0.0085 * 0.5)        # ドル売り
+print(f&quot;T1 {t1:+.1f}  T2 {t2:+.1f}  T3 {t3:+.1f}  T4 {t4:+.2f}&quot;)
+print(f&quot;予約の値段 1年 {f1:.2f}円、半年 {f05:.2f}円&quot;)
+
+# 2. T1 の支払いの予定（変動は仮想の市場からの見込み）
+prev = 1.0
+for i in range(7):
+    flt = 10_000 * (prev / df[i] - 1)
+    print(f&quot;{2027 + i}-12-14 固定 182.6、変動 {flt:.1f}、差額 {182.6 - flt:+.1f}&quot;)
+    prev = df[i]
+
+# 3. T5 の満期の損益（銀行が売り手、代金 90 は割り引かない）
+for s in [140, 145, 150, 155, 160, 165]:
+    print(f&quot;満期 {s}円: 銀行の損益 {90 - 20.0 * max(s - 150, 0):+.1f}&quot;)
+
+# 4. CSA（閾値と最低の受け渡し額は仮定）
+for th in (0, 100):
+    held = 0
+    for mtm in (120, 128, 135):
+        diff = max(mtm - th, 0) - held
+        move = diff if diff &gt;= 10 else 0
+        held += move
+        print(f&quot;閾値 {th}: 時価の合計 {mtm}、B社が渡す {move}、担保 {held}&quot;)
+</code></pre>
+<h2 id="s14">付録：全章で使う取引の条件</h2>
+<p>相手は5件とも顧客B社。単位は百万円（ドルは百万ドル）。時価は銀行Aから見た値。</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>取引</th>
+<th>内容</th>
+<th>約定日</th>
+<th>開始日</th>
+<th>満期・受渡日</th>
+<th>金額</th>
+<th>価格・金利</th>
+<th>支払い</th>
+<th>時価</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>円金利スワップ（銀行が固定受け）</td>
+<td>2023-12-12</td>
+<td>2023-12-14</td>
+<td>2033-12-14（当初10年、残り7年）</td>
+<td>想定元本 10,000</td>
+<td>固定 年1.826%、変動は TONA の後決め複利</td>
+<td>どちらも毎年12月14日に1回</td>
+<td>+250</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>円金利スワップ（銀行が固定払い）</td>
+<td>2024-12-12</td>
+<td>2024-12-14</td>
+<td>2029-12-14（当初5年、残り3年）</td>
+<td>想定元本 8,000</td>
+<td>固定 年1.866%、変動は T1 と同じ</td>
+<td>どちらも毎年12月14日に1回</td>
+<td>−180</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>ドル円の為替予約（銀行がドル買い）</td>
+<td>2026-06-12</td>
+<td>−</td>
+<td>受渡日 2027-12-14（残り1年）</td>
+<td>3,200万ドル（今の為替で 5,000）</td>
+<td>約定レート 149.34円</td>
+<td>受渡日に元本を交換</td>
+<td>+90</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>ドル円の為替予約（銀行がドル売り）</td>
+<td>2026-09-14</td>
+<td>−</td>
+<td>受渡日 2027-06-14（残り0.5年）</td>
+<td>1,920万ドル（今の為替で 3,000）</td>
+<td>約定レート 152.05円</td>
+<td>受渡日に元本を交換</td>
+<td>−40</td>
+</tr>
+<tr>
+<td>T5</td>
+<td>ドル円の通貨オプション（B社が買い、銀行が売り。ドルを買う権利）</td>
+<td>2026-06-12</td>
+<td>−</td>
+<td>満期 2027-12-10、受渡日 2027-12-14（残り約1年）。ヨーロッパ型</td>
+<td>2,000万ドル（今の為替で 3,125）</td>
+<td>行使価格 150.00円。代金 1ドル 4.50円（計 90）</td>
+<td>代金は B社が 2026-06-16 に払い済み</td>
+<td>④で計算</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>評価日と仮想の市場</strong>（実際の市場の値ではない）</p>
+<ul>
+<li>評価日：2026年12月14日（月）。</li>
+<li>円の金利スワップ（TONA）の仮想の金利（毎年1回払いの、期間ごとの釣り合う固定金利）：1年 0.90%、2年 1.00%、3年 1.10%、4年 1.20%、5年 1.30%、6年 1.38%、7年 1.45%、8年 1.52%、9年 1.58%、10年 1.65%。</li>
+<li>ドル円の今の為替：1ドル = 156.25円。ドルの金利は、期間によらず年3.6%（単利）と仮定。円の半年の金利は年0.85%と仮定。</li>
+</ul>
+<p><strong>計算の単純化</strong></p>
+<ul>
+<li>利息の期間は1年ちょうどとし、日数の数え方の違いを無視する。</li>
+<li>割引の係数は、上の金利から作る（作り方は③）。</li>
+<li>休日に当たる日も、日付をずらさない。実際の契約では営業日の調整で動く（2.4節）。例えば T2 の開始日 2024-12-14 は土曜日、T1 の 2030-12-14 と 2031-12-14 の支払日は土曜日と日曜日である。</li>
+<li>T1、T2 の約定日は、開始日の2営業日前とした（T2 は開始日が土曜日なので、その前の金曜日と木曜日を数えて 2024-12-12 とした）。</li>
+</ul>
+</article></main>
+<script>
+{
+const links=[...document.querySelectorAll('nav .row a')];
+const heads=links.map(a=>document.getElementById(a.hash.slice(1)));
+const bar=document.querySelector('.prog');
+let cur=null;
+function onScroll(){
+  const h=document.documentElement, max=h.scrollHeight-innerHeight;
+  bar.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';
+  let k=-1; heads.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<120)k=i});
+  const a=links[k]||null;
+  if(a!==cur){cur&&cur.classList.remove('on');cur=a;if(a){a.classList.add('on');const r=a.parentElement;r.scrollTo({left:a.offsetLeft-r.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}}
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+document.querySelectorAll('pre').forEach((pre,i)=>{
+  const w=document.createElement('div');w.className='code';pre.before(w);
+  const b=document.createElement('button');b.type='button';b.id='copy'+i;b.textContent='コピー';
+  b.onclick=()=>navigator.clipboard.writeText(pre.innerText).then(()=>{b.textContent='コピーしました';setTimeout(()=>b.textContent='コピー',1600)});
+  w.append(b,pre);
+});
+
+let pop=null;
+function closePop(){if(pop){pop.remove();pop=null}}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('sup.footnote-ref a');
+  if(a){e.preventDefault(); closePop();
+    const li=document.getElementById(a.getAttribute('href').slice(1)); if(!li)return;
+    const c=li.cloneNode(true); c.querySelectorAll('.footnote-backref').forEach(x=>x.remove());
+    pop=document.createElement('div'); pop.className='pop'; pop.innerHTML=c.innerHTML; document.body.appendChild(pop);
+    const r=a.getBoundingClientRect(), w=pop.offsetWidth;
+    pop.style.top=(window.scrollY+r.bottom+6)+'px';
+    pop.style.left=Math.max(12,Math.min(window.scrollX+r.left-w/2,window.scrollX+document.documentElement.clientWidth-w-12))+'px';
+    return;}
+  if(pop&&!e.target.closest('.pop'))closePop();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+
+const wide=matchMedia('(min-width:1240px)');
+const terms=[...document.querySelectorAll('details.term')];
+function syncTerms(){terms.forEach(d=>d.open=wide.matches)}
+syncTerms();wide.addEventListener('change',syncTerms);
+document.addEventListener('click',e=>{if(wide.matches&&e.target.closest('.term summary'))e.preventDefault()});
+}
+</script>
+</body>
+</html>
