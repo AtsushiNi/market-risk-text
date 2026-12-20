@@ -1,0 +1,577 @@
+===== page 1 =====
+1 
+ 
+DISCLAIMER:  This is the reference translation of the original Japanese document.  Japan Securities Clearing Corporation shall accept no responsibility or liability for damage or 
+loss caused by any error, inaccuracy, or misunderstanding with regard to this translation.  
+Conversion of LIBOR Referencing IRS to Standard OIS 
+ 
+October 8, 2021 
+Japan Securities Clearing Corporation 
+ 
+Item Description Remarks 
+1. Outline   
+(1). Conversion  Convert JSCC Cleared Contracts whose 
+Floating Rate Option is JPY-LIBOR to those 
+referencing TONA(OIS) with spread. 
+ 
+ All Cleared Contracts, including Client trades, 
+whose Floating Rate Option is JPY-LIBOR will 
+be subject to the conversion. However, LIBOR-
+referencing trades for which LIBOR-referencing 
+leg in the last Calculation Period is to be fixed 
+with LIBOR on or before December 31,2021 will 
+be out of scope of conversion.  
+ To be converted to standard TONA(OIS) trades, 
+with compounding (fixing in arrears) and 
+Delayed Payment (2 days). 
+ See 2. (5) for the spread calculation method. 
+ There will be no compounding of the spread 
+itself for each rate calculation period. 
+ None of Lookback method, Lockout method or 
+Observation Period Shift method, introduced to 
+*Underlined are updates from “Conversion of LIBOR Referencing IRS 
+to Standard OIS” on our website on March 26, 2021 
+===== page 2 =====
+2 
+ 
+DISCLAIMER:  This is the reference translation of the original Japanese document.  Japan Securities Clearing Corporation shall accept no responsibility or liability for damage or 
+loss caused by any error, inaccuracy, or misunderstanding with regard to this translation.  
+Item Description Remarks 
+ISDA Definitions as new convention will apply 
+to the converted trades. 
+ See Annex1 for illustration of OIS conversion. 
+ 
+(2). Conversion Timing  LIBOR referencing Cleared Contracts existing 
+as of the close of business on December 3, 2021 
+(Fri.) will be converted to TONA(OIS) 
+referencing trades. 
+ 
+ Actual conversion operation will be performed 
+during the weekend (Dec. 4 – 5).  
+ 
+(3). Handling of Present 
+Value Variation 
+Associated with 
+Conversion 
+ To cover NPV variation associated with the 
+conversion, the amount equivalent to present 
+value variation will be settled. 
+ The amount equal to the variation will be 
+added to Variation Margin (VM) and other cash 
+settlement amount and paid/received in cash at 
+11:00 a.m. on the 2nd business day following the 
+Conversion Base Date. 
+ 
+ NPV fluctuation amount is the difference 
+between “the NPV of the LIBOR transaction to 
+be converted, assuming that the transaction is 
+treated as a fallback” and “the NPV of the OIS 
+transaction after conversion based on the 
+measure in 1.(1) (including short-term LIBOR-
+OIS basis swaps as described in 2.(1) Notes)”.  
+ As a method for confirmation of the present 
+value variation equivalent, JSCC will provide a 
+report (such as Fee Trade report) on the next 
+business day following the Conversion Base 
+Date. 
+===== page 3 =====
+3 
+ 
+DISCLAIMER:  This is the reference translation of the original Japanese document.  Japan Securities Clearing Corporation shall accept no responsibility or liability for damage or 
+loss caused by any error, inaccuracy, or misunderstanding with regard to this translation.  
+Item Description Remarks 
+ See Annex2 for handling of compensation for 
+NPV fluctuation amount at OIS one-time 
+conversion. 
+ 
+2. Details of 
+Conversion Method 
+  
+(1). Handling of 
+Conversion 
+ Underlying index of the Cleared Contracts 
+containing LIBOR referencing leg will be 
+changed from LIBOR to the standard OIS. 
+ 
+ Under the rules, the process is as described on the 
+left. However, system-wise, Cleared Contracts 
+containing LIBOR referencing leg will be 
+terminated and new Cleared Contracts 
+replacing LIBOR with standard OIS will come 
+into existence. 
+ For the interest calculation period of the LIBOR 
+referencing leg that is fixed by LIBOR on or 
+before December 31,2021, in order to effectively 
+retain the result of the LIBOR Fixing (refer to 
+2.(4)), an additional short-term LIBOR-OIS 
+basis swap with a maturity date at the end of the 
+calculation period will be generated, which 
+offsets the OIS interest payment of the 
+converted OIS transaction. 
+===== page 4 =====
+4 
+ 
+DISCLAIMER:  This is the reference translation of the original Japanese document.  Japan Securities Clearing Corporation shall accept no responsibility or liability for damage or 
+loss caused by any error, inaccuracy, or misunderstanding with regard to this translation.  
+Item Description Remarks 
+ New CCP ID will be assigned. 
+ 
+(2). Roll Date / Coupon 
+Calculation Period 
+ Keep the same terms as Cleared Contracts 
+before conversion. 
+ 
+ To keep consistency of coupon calculation 
+period, OIS trades whose Business Convention 
+of Effective Date is None will be eligible for 
+clearing. 
+ 
+(3). Payment Date  Change original Payment Date on LIBOR leg of 
+the subject trades so that Payment Date will be 
+2 business days after calculation period end 
+date (Delayed Payment.)  
+ 
+ Payment Date of non-LIBOR leg will remain 
+unchanged. 
+(4). Handling of LIBOR 
+Fixing 
+ In LIBOR referencing leg, for interest rate 
+calculation period that is fixed by LIBOR on or 
+before December 31,2021, the results of the 
+LIBOR fixing will be retained in converted OIS 
+referencing transaction. (for details, refer to 
+2.(1) Remarks). 
+ 
+ 
+(5). Spread Calculation 
+Method 
+ As the spread to be added to OIS leg after the 
+OIS Conversion, the value prescribed as 
+ The spreads by Floating Rate Option and 
+Designated Maturity are as follows (unit: %, 
+===== page 5 =====
+5 
+ 
+DISCLAIMER:  This is the reference translation of the original Japanese document.  Japan Securities Clearing Corporation shall accept no responsibility or liability for damage or 
+loss caused by any error, inaccuracy, or misunderstanding with regard to this translation.  
+Item Description Remarks 
+“Spread Adjustment” in the ISDA Fallback 
+provisions (the value fixed on March 5, 2021) 
+for each Floating Rate Option and Designated 
+Maturity, adjusted to change the day count 
+basis from 360-day basis to 365-day basis and 
+rounded the resultant value to the nearest 3 
+decimal places in basis points, will be used. 
+before day count basis adjustment to 365-day 
+basis):  
+➢ JPY LIBOR 6M：0.05809 
+➢ JPY LIBOR 3M：0.00835 
+➢ JPY LIBOR 1M：-0.02923 
+ As to the spread for a stub period, regardless of 
+the Designated Maturity that has been 
+designated for the stub period before OIS 
+Conversion, the same spread as the Designated 
+Maturity for the ordinary calculation period of 
+the relevant trade shall apply. 
+ For Cleared Contracts of which LIBOR leg 
+before OIS Conversion contains a spread, the 
+final spread to be applied to such leg shall be the 
+sum of the original spread after adjustment to 
+change the day count basis from 360-day basis 
+to 365-day basis and rounding to 3 decimal 
+places in basis points, and the spread to apply at 
+the time of OIS Conversion (i.e., the spread after 
+adjustment to change day count basis from 360-
+day basis to 365-day basis and rounding to 3 
+===== page 6 =====
+6 
+ 
+DISCLAIMER:  This is the reference translation of the original Japanese document.  Japan Securities Clearing Corporation shall accept no responsibility or liability for damage or 
+loss caused by any error, inaccuracy, or misunderstanding with regard to this translation.  
+Item Description Remarks 
+decimal places in basis points).  
+ 
+(6). Handling of Fees  If there is a fee payable upon maturity under a 
+trade subject to conversion, such fee will be 
+transferred to the converted trade. 
+ 
+ 
+3. Other   
+(1). Handling of LIBOR 
+Referencing Basis 
+Swaps, etc.  
+ In case of LIBOR curve basis swaps (e.g., 
+LIBOR vs ZTIBOR), LIBOR leg is converted to 
+TONA (OIS) referencing leg. 
+ In case of LIBOR tenor basis swaps (e.g., 
+LIBOR6M vs LIBOR3M) and LIBOR vs OIS 
+basis swaps, they will be converted to OIS vs 
+OIS basis swaps. 
+ 
+ OIS vs ZTIBOR and OIS vs DTIBOR basis 
+swaps will become eligible for clearing. 
+ 
+ OIS vs OIS basis swaps will become eligible 
+trades for clearing.  
+ Spreads existed before conversion will be 
+changed in association with OIS conversion.  
+Moreover, in case of LIBOR tenor basis swaps 
+and LIBOR vs OIS basis swaps, (because, in 
+case of LIBOR vs OIS basis swaps, spread is 
+generally added on OIS leg) we assume that 
+spreads will exist on both legs as a result of 
+OIS conversion. 
+ In addition, amortizing OIS and OIS with stub 
+===== page 7 =====
+7 
+ 
+DISCLAIMER:  This is the reference translation of the original Japanese document.  Japan Securities Clearing Corporation shall accept no responsibility or liability for damage or 
+loss caused by any error, inaccuracy, or misunderstanding with regard to this translation.  
+Item Description Remarks 
+will also be eligible for clearing. 
+ 
+(2). Handling of LIBOR 
+Trades 
+ Will become ineligible for clearing on and after 
+the next business day following Conversion 
+Base Date. 
+ IRS with Floating Rate Option of Fallback Rate 
+(TONA) defined by ISDA will be ineligible for 
+clearing. 
+ Up to Dec. 30, 2021, JSCC clears swaps coming 
+into existence as a result of swaption exercise 
+(limited to IRS whose Floating Rate Option is 
+JPY-LIBOR-BBA) as eligible trades for clearing. 
+Then, JSCC will convert LIBOR referencing 
+Cleared Contracts existing as of the end of 
+business on Dec. 30 (Thurs.) into TONA(OIS).  
+Conversion method is the same as the method 
+described in 1. (1), (3) and 2. (1) to (6).  Actual 
+conversion operation will be performed during 
+the period from Jan. 2 (Sun.) to Jan. 3 (Mon.), 
+2022.  
+ For certain period of time after Jan. 4, 2022 
+(Tue.), any swap coming into existence as a 
+result of swaption exercise (referring to IRS 
+whose Floating Rate Option is Fallback Rate 
+===== page 8 =====
+8 
+ 
+DISCLAIMER:  This is the reference translation of the original Japanese document.  Japan Securities Clearing Corporation shall accept no responsibility or liability for damage or 
+loss caused by any error, inaccuracy, or misunderstanding with regard to this translation.  
+Item Description Remarks 
+(TONA) defined by ISDA) will be converted into 
+TONA(OIS) using the method described in 1. (1),   
+2. (1) to (3) and (5), (6) at each time such swap is 
+submitted to JSCC Clearing System, and then 
+converted TONA(OIS) will be cleared.  (Upon 
+conversion, there will be neither generation of 
+LIBOR-OIS basis swap (2.(1) Remarks and (4)) 
+nor settlement of cash related to the amount 
+equivalent to the present value variation 
+associated with the conversion (1.(3)).)  
+ 
+(3). Fee  Fee shall be as follows: 
+➢ Residual LIBOR Special Fee 
+Monthly fee of JPY500/ LIBOR referencing Cleared 
+Contract remaining as of the end of Oct. and Nov. 
+2021. 
+➢ Conversion Fee 
+JPY3,500 per LIBOR referencing Cleared Contracts 
+Cleared Contract subject to OIS Conversion. 
+ 
+ For example, the total cost for one LIBOR 
+Cleared Contract that existed before the end of 
+Oct. 2021 and was subject to OIS Conversion on 
+Dec. 3 2021 would be JPY4,500 (= JPY500 + 
+JPY500 + JPY3,500). 
+ Residual LIBOR Special Fee shall be set for 
+Clearing Members and Affiliates. Conversion 
+Fee shall be set for Clearing Members, Affiliates 
+and Clients. 
+ Conversion Fee is the fee for OIS conversions to 
+===== page 9 =====
+9 
+ 
+DISCLAIMER:  This is the reference translation of the original Japanese document.  Japan Securities Clearing Corporation shall accept no responsibility or liability for damage or 
+loss caused by any error, inaccuracy, or misunderstanding with regard to this translation.  
+Item Description Remarks 
+be implemented as of Dec. 3, 2021 and as of Dec. 
+30, 2021 (see 1.(2) and 3.(2) Remarks) and OIS 
+conversions to be implemented on and after Jan. 
+4, 2021 (see 3.(2) Remarks).  
+ 
+BLOOMBERG is a trademark and service mark of Bloomberg Finance L.P. ("BFLP"). ISDA is a trademark and service mark of the International Swaps and 
+Derivatives Association, Inc. ("ISDA"). Bloomberg Index Services Limited ("BISL" and, collectively with BFLP and their affiliates, "Bloomberg") maintains and 
+calculates the ‘fallback’ data comprising the 'all in' fallback rates and their component parts, the adjusted ‘risk-free’ reference rates and the spread adjustment 
+(collectively with any other data or information relating thereto or contained therein, the “Fallback Data") under an engagement between BISL and ISDA. 
+Neither Bloomberg nor ISDA guarantees the timeliness, accurateness, completeness of, or fitness for a particular purpose with respect to, the Fallback Data 
+and each shall have no liability in connection with the Fallback Data. Without limiting the foregoing, neither Bloomberg nor ISDA makes any representations 
+regarding whether the Fallback Data would be appropriate for derivative or non-derivative financial instruments, including derivatives transacted outside of 
+standard ISDA documentation and related protocols. Market participants are encouraged to consider and analyze the details of the Fallback Data and determine 
+independently whether they would be appropriate for any such use. 
+ 
+===== page 10 =====
+1. LIBOR vs Fixed to OIS vs Fixed
+【Before Conversion】 LIBOR6M vs Fixed
+【After Conversion】 OIS + Spread(L6-OIS) vs Fixed
+OIS + 
+Spread(L6-OIS)
+LIBOR6M Fixed
+Rate JPY-LIBOR-BBA X%
+Spread - -
+Payment Frequency SA SA
+Day Count Fraction Act/360 Act/365
+Payment Date
+Business Centers JPTO, (GBLO) JPTO, (GBLO)
+Fixing Date Business
+Centers GBLO, (JPTO) -
+Payment Offset Lag 0D 0D
+OIS Fixed
+Rate JPY-TONA-OIS- COMPOUND X%
+Spread Spread(L6-OIS) -
+Payment Frequency SA SA
+Day Count Fraction Act/365 Act/365
+Payment Date
+Business Centers JPTO, (GBLO) JPTO, (GBLO)
+Fixing Date Business
+Centers JPTO -
+Payment Offset Lag 2D 0D
+* Items with economic term change associated with OIS 
+conversion are shown in bold/underline
+Fixed Rate
+Settlement
+LIBOR6M
+Settlement
+OIS
+Settlement
+(Legend)
+Payment Date
+Calculation Start Date Calculation End Date
+Calculation Start Date Calculation End Date
+Reset
+Date
+-2D
+Fixing
+Date
+Payment Date
+[Fixed Leg]
+[LIBOR6M]
+Fixed Rate
+Payment Date
+Calculation Start Date Calculation End Date
+Calculation End Date
+Reset Date
+Payment Date
+Fixing Date
+[Fixed Leg]
+[OIS Leg]
+* Items in brackets are optional
+Annex1
+Examples of Conversion of LIBOR Trade to TONA-OIS
+Calculation Start Date
+* As for TONA rate to apply to rate calculation period, the first 
+one is fixed value as of Calculation Start Date for the relevant 
+calculation period and the last one is fixed value as of the 
+business day before Calculation End Date for the relevant 
+calculation period (same treatment as existing TONA-OIS)
+(Same applies hereinafter)
+1
+Fixed Rate
+LIBOR6M
+2D
+===== page 11 =====
+ZTIBOR6M
+Payment Date
+Calculation Start Date Calculation End Date
+Calculation Start Date Calculation End Date
+-2D
+Payment Date
+Reset
+Date
+Fixing
+Date
+[OIS Leg]
+2. LIBOR vs TIBOR to OIS vs TIBOR
+【Before Conversion】 LIBOR6M + Spread(origin) vs ZTIBOR6M
+【After Conversion】 OIS + Spread(origin) + Spread(L6-OIS) vs ZTIBOR6M
+OIS 
++spread(origin) 
++spread(L6-OIS)2D
+LIBOR6M ZTIBOR6M
+Rate JPY-LIBOR-BBA JPY-TIBOR-ZTIBOR
+Spread Spread(origin) -
+Payment Frequency SA SA
+Day Count Fraction Act/360 Act/360
+Payment Date
+Business Centers JPTO, (GBLO) JPTO, (GBLO)
+Fixing Date Business
+Centers GBLO, (JPTO) JPTO, (GBLO)
+Payment Offset Lag 0D 0D
+OIS ZTIBOR6M
+Rate JPY-TONA-OIS- COMPOUND JPY-TIBOR-ZTIBOR
+Spread Spread(origin) + Spread(L6-OIS) -
+Payment Frequency SA SA
+Day Count Fraction Act/365 Act/360
+Payment Date
+Business Centers JPTO, (GBLO) JPTO, (GBLO)
+Fixing Date Business
+Centers JPTO JPTO, (GBLO)
+Payment Offset Lag 2D 0D
+ZTIBOR6M
+Payment Date
+Calculation Start Date Calculation End Date
+Calculation Start Date Calculation End Date
+Reset
+Date
+-2D
+Fixing
+Date
+Payment Date
+Reset
+Date
+Fixing
+Date
+LIBOR6M
++Spread(origin)
+[LIBOR6M Leg]
+[ZTIBOR6M Leg]
+Reset Date
+Fixing Date
+ZTIBOR6M
+Settlement
+LIBOR6M
+Settlement
+OIS
+Settlement
+(Legend)
+* Items in brackets are optional
+2
+* Items with economic term change associated with OIS 
+conversion are shown in bold/underline
+[ZTIBOR6M Leg]
+===== page 12 =====
+Calculation Start Date
+Calculation End Date
+[OIS Leg] (Former LIBOR6M Leg)
+[OIS Leg] (Former LIBOR3M Leg)
+Reset Date
+Fixing Date
+Payment Date
+Calculation Start Date
+Calculation End Date
+Calculation End Date
+3. LIBOR vs LIBOR to OIS vs OIS
+【Before Conversion】 LIBOR6M vs LIBOR3M + Spread(origin)
+【After Conversion】 OIS + Spread(L6-OIS) vs OIS + Spread(origin) + Spread(L3-OIS)
+LIBOR6M LIBOR3M
+Rate JPY-LIBOR-BBA JPY-LIBOR-BBA
+Spread - Spread(origin)
+Payment Frequency SA QTR
+Day Count Fraction Act/360 Act/360
+Payment Date
+Business Centers JPTO, (GBLO) JPTO, (GBLO)
+Fixing Date
+Business Centers GBLO GBLO
+Payment Offset Lag 0D 0D
+OIS OIS
+Rate JPY-TONA-OIS- COMPOUND JPY-TONA-OIS- COMPOUND
+Spread Spread(L6-OIS) Spread(origin) + Spread(L3-OIS)
+Payment Frequency SA QTR
+Day Count Fraction Act/365 Act/365
+Payment Date
+Business Centers JPTO, (GBLO) JPTO, (GBLO)
+Fixing Date
+Business Centers JPTO JPTO
+Payment Offset Lag 2D 2D
+2D2D
+Payment Date
+Calculation Start Date
+Calculation End Date
+Reset
+Date
+-2D
+Fixing
+Date
+Payment Date
+Reset
+Date
+Fixing
+Date
+LIBOR6M
+[LIBOR6M Leg]
+[LIBOR3M Leg] LIBOR3M +Spread(origin) LIBOR3M +Spread(origin)
+-2D
+Reset Date
+Fixing
+Date
+Payment Date
+Calculation Start Date
+Calculation End Date
+Calculation End Date
+OIS
++Spread(L6-OIS)
+OIS 
++Spread(origin) 
++Spread(L3-OIS)
+Reset Date
+Fixing Date
+Payment Date
+Payment Date
+Reset Date
+Fixing Date
+Calculation Start Date
+OIS
++Spread(origin) 
++Spread(L3-OIS)
+Calculation Start Date
+LIBOR3M
+Settlement
+LIBOR6M
+Settlement
+OIS (6M)
+Settlement
+(Legend) OIS (3M)
+Settlement
+* Items in brackets are optional
+3
+* Items with economic term change associated with OIS 
+conversion are shown in bold/underline
+===== page 13 =====
+4
+Illustration: Handling of compensation for NPV fluctuation amount at OIS 
+one-time conversion
+D-1 D
+(Conversion base 
+date）
+Migration 
+procedures
+D+1 D+2
+Pre-conversion Original NPV 
+(Original LIBOR Trade)
+150 100
+Fallback LIBOR NPV 85
+Converted NPV
+(Converted OIS Trade)
+60 70
+Converted NPV
+(Libor Preservation Trade)
+10 10
+NPV fluctuation equivalent 
+amount
+(Cash Compensation amount)
+15（Participant Rec. ）
+（＝85-(60+10)）
+VM -50 (Participant Pay) 
+(＝100-150）
+-20 (Participant Pay)
+（＝(70 +10 )- 100）
+VM, etc. (Netted paid/received 
+amount)
+Participant -5（Pay）
+（＝15-20）
+Annex2 
+◼ For Cleared Contracts as of business closing of conversion base date(D), the equivalent 
+amount of compensation (15) would be the difference between “NPV of Fallback LIBOR (85)” 
+and “post-conversion NPV (60+10)”. This amount will be paid/received on the second 
+following Business Day (D+2) as NPV fluctuation equivalent amount <Red box area>
