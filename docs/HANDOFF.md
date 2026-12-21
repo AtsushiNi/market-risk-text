@@ -6,6 +6,7 @@
 専門家の良書に匹敵する金融リスクの本を、AIで**繰り返し作れる工程**を確立する（原文は [request.md](request.md)）。
 
 ## 今の位置
+- **読むページは GitHub Pages に移した**（2026-12-21）。入口は https://atsushini.github.io/market-risk-text/ 。下のアーティファクトの URL は古い版で、もう更新しない。
 - 本全体の構成（5部14章）、1章を作る工程、文章と図表の指示書は、決まっている。
 - **②「商品と契約、取引の一生」を書き終え、公開した**（2026-12-16）。読むページは https://claude.ai/artifact/T4BALu42QfbvnVY6ssjD4f （非公開）。原稿は chapters/02/chapter.md。進み具合は下の「②の進み具合」。
 - **③「金利カーブと割引」を書き終え、ページを作った**（2026-12-21、始めたのは 2026-12-20）。読むページは https://claude.ai/artifact/DzP7u1AtTcFyDqUM9spazC （非公開）。ユーザーが「次の章に執筆を進めよう」と言ったので、②は2.2節の感想を反映した状態で読み終わりとみなした。②の図2つへの評価はまだもらっていない（もらえたら方針4の表に書く）。原稿は chapters/03/。進み具合は下の「③の進み具合」。
@@ -69,5 +70,5 @@
 - 決まったことは、その場で decisions.md に書き、このメモの「次にやること」も直す。会話の中だけに残すと、次の会話が古い予定で動く（2026-12-14 に実際に起きた）。
 - 決まっていないことを、決まったように書かない。推測と確認した事実を分ける。
 - 章の完成時と次の章の開始前に、request.md と照合する。
-- 段階が1つ終わるごとに Git でコミットする。リモートには送らない。
+- 段階が1つ終わるごとに Git でコミットし、GitHub（https://github.com/AtsushiNi/market-risk-text 、公開）に push する。push は `git -c http.postBuffer=524288000 -c credential.helper= -c credential.helper='!gh auth git-credential' push`（git の認証は設定していないので gh の認証を使う。送る量の初期設定のままだと HTTP 400 で切れた）。
 - Pro プランなので、重いサブエージェントは同時に3つまで。
