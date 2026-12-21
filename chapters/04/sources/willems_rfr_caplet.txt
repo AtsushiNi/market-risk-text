@@ -1,0 +1,661 @@
+===== page 1 =====
+arXiv:2004.04501v3  [q-fin.PR]  30 Apr 2020
+SABR smiles for RFR caplets
+Sander Willems
+First version: April 3, 2020
+This version: April 26, 2020
+Abstract
+We present a natural extension of the SABR model to price both backward and forward-
+looking RFR caplets in a post-Libor world. Forward-looking RFR caplets can be priced using
+the market standard approximations of Hagan et al. (2002). We provide closed-form eﬀective
+SABR parameters for pricing backward-looking RFR caplets. These results are useful for
+smile interpolation and for analyzing backward and forward-looking smiles in normalized
+units.
+1 Introduction
+Following a speech by the Financial Conduct Authority in July 2017, it became apparent that
+Libor is expected to cease after end 2021. Regulators have actively pushed for the development
+of new interest rate benchmarks that are ﬁrmly anchored to actual transactions, rather than
+expert judgement of a handful of panel banks. These new benchmarks are generally referred
+to as RFRs, short for risk-free rates. We refer to them in this paper simply as overnight rates,
+since that is what they are based on. Libor is currently by far the most important interest rate
+benchmark. The transition away from Libor therefore has widespread consequences for ﬁnancial
+products, see for example Henrard (2019a) for a quantitative ﬁnance perspective. We focus in
+this paper in particular on the consequences for interest rate caps and ﬂoors.
+A standard Libor caplet pays the diﬀerence between a Libor rate and a strike rate with a ﬂoor
+at zero. The payment occurs at the end of the accrual period to which the Libor rate refers,
+while the Libor rate itself, and therefore the caplet’s payoﬀ, is already known at the start of
+the accrual period. In a post-Libor world, caplets will possibly exist in two diﬀerent formats.
+The ﬁrst one, which we refer to as the backward-looking caplet, replaces the Libor rate by the
+compounded overnight rate over the accrual period. This product is conceptually diﬀerent from
+a Libor caplet, since its payoﬀ is only known at the end of the accrual period. The second
+one, which we refer to as the forward-looking caplet, replaces the Libor rate by the par rate of
+a single-period Overnight Index Swap (OIS) over the accrual period. This one is conceptually
+similar to a Libor caplet, but it requires a reliable OIS rate benchmark to be developed.1
+A natural modelling approach when working with overnight rates is to specify dynamics for the
+short-rate. Henrard (2004, 2006, 2019b) and Turfus (2020) derive explicit formulas for pricing
+backward-looking caplets in a single factor Gaussian short-rate model. These type of models
+1In January 2020, the ICE Benchmark Administration launched a market consultation on the introduction of
+an ICE swap rate based on SONIA, see ICE Benchmark Administration (2020).
+1
+===== page 2 =====
+however fail to produce a smile and can therefore only be calibrated to at-the-money caplets.
+This limits their practical use for traders. Macrina and Skovmand (2020) work with a linear-
+rational framework, similar to the framework in Filipovi´c and Willems (2019), and rely on aﬃne
+transforms to obtain semi-closed form solutions for backward-looking caplet prices. In a seminal
+contribution, Lyashenko and Mercurio (2019) extend the Libor Market Model (LMM) for use
+with compounded overnight rates, which they refer to as the Forward Market Model (FMM).
+They provide explicit formulas for backward-looking caplets for the lognormal case with constant
+volatility, which again does not produce a smile. The FMM framework is however much more
+general and allows in particular for stochastic volatility dynamics as well, although calibration
+can prove diﬃcult if analytic solutions for backward-looking caplet prices are not available.
+In this paper we propose an extension of the SABR model introduced by Hagan et al. (2002).
+Similarly as in Lyashenko and Mercurio (2019), we specify dynamics for the forward value of the
+compounded overnight rate over a certain accrual period. Before entering the accrual period,
+this rate follows standard SABR dynamics. Forward-looking caplets, whose payoﬀ is known
+at the start of the accrual period, can therefore be priced using the market standard implied
+volatility approximation of Hagan et al. (2002). Once the rate enters the accrual period, it
+keeps evolving stochastically but its volatility is gradually scaled down to account for already
+realized overnight ﬁxings. We introduce a new parameter that controls how fast the volatility
+is reduced and show that it can be related to the mean-reversion speed of the overnight rate.
+We build on the results of Hagan et al. (2018b) to derive eﬀective constant SABR parameters
+that account for this time-dependent volatility scaling in the accrual period. Backward-looking
+caplets, which expire at the end of the accrual period, can therefore again be priced using
+the implied volatility approximation of Hagan et al. (2002), but with diﬀerent parameters than
+forward-looking caplets. Our results allow traders to think of backward and forward-looking
+smiles in the same units, since we can map forward-looking SABR parameters into backward-
+looking ones and vice versa. Piterbarg (2020) highlights the importance of such an exercise and
+derives himself a correction to the initial volatility parameter in the SABR model, leaving the
+smile parameters unchanged. We show that this is indeed an important parameter to make an
+adjustment for in order to price the at-the-money backward-looking caplet correctly. For strikes
+away from the money, we show that an adjustment to the volatility-of-volatility parameter is
+important as well, in particular if we are close to or already in the accrual period.
+The remaining of this paper is structured as follows. Section 2 describes the payoﬀ of backward
+and forward-looking caplets. Section 3 introduces the backward-looking SABR model. Section
+4 derives eﬀective SABR parameters, which is the main contribution of this paper. Section 5
+contains a numerical study of the new model. Section 6 concludes. All proofs and auxiliary
+results are collected in the Appendix.
+2 Caplets in a post-Libor world
+Consider two times τ0 <τ1 and deﬁne the continuously2 compounded overnight rate as
+R = 1 τ1 − τ0 ( e ∫ τ1 τ0 r(s) ds − 1 ) ,
+2In practice, overnight rates are compounded discretely on a daily basis, rather than continuously. For the
+purpose of this paper, however, this distinction is only of minor importance.
+2
+===== page 3 =====
+where r(t) denotes an instantaneous proxy of the overnight rate. We deﬁne for t ≤ τ1
+R(t) = Eτ1 t [R], (1)
+where Eτ1 t [·] denotes the Ft-conditional expectation with respect to the τ1-forward measure Qτ1.
+In other words, a swap exchanging a ﬂoating payment R at τ1 against a ﬁxed payment K will
+have zero value at time t if K = R(t). Note that R(τ1) = R, since the random variable R is
+Fτ1-measurable.
+In a post-Libor world, there will possibly be two types of caplets. The ﬁrst type, which we refer
+to as the backward-looking caplet, pays at time τ1
+V b cpl(τ1) = (R(τ1) − K)+,
+where K is the strike rate. This payoﬀ is only known at payment time τ1. The second type,
+which we refer to as the forward-looking caplet, pays at time τ1
+V f cpl(τ1) = (R(τ0) − K)+.
+The payoﬀ of the forward-looking caplet is already known at time τ0, but only paid at time τ1.
+The forward-looking caplet is therefore very similar to a traditional Libor caplet and equivalent
+to a single-period OIS swaption (see Remark 2.1). The value at time t ≤ τ1 of the backward
+and forward-looking caplets are respectively given by:
+V b cpl(t) = P (t,τ1)Eτ1 t [(R(τ1) − K)+],
+V f cpl(t) = P (t,τ1)Eτ1 t [(R(τ0) − K)+],
+where P (t,τ1) denotes the price at time t of a zero-coupon bond with maturity τ1.
+From Jensen’s inequality, we get for t ≤ τ0
+V f cpl(t) ≤ P (t,τ1)Eτ1 t [ Eτ1 τ0 [ (R(τ1) − K)+]] = V b cpl(t). (2)
+Therefore, the backward-looking caplet is always worth at least as much as the forward-looking
+caplet, provided we have not yet entered the accrual period. The above inequality has been
+highlighted by several authors, e.g., Lyashenko and Mercurio (2019), Dorn et al. (2019), and
+Piterbarg (2020). Note that we have equality in (2) if and only if interest rates are deterministic
+in the accrual period.
+Remark 2.1. By changing to the τ0-forward measure, we can express the value at time t ≤ τ0
+of the forward-looking caplet as
+V f cpl(t) = P (t,τ1)Eτ1 t [(R(τ0) − K)+]
+= P (t,τ0)Eτ0 t [P (τ0,τ1)(R(τ0) − K)+].
+Note that P (τ0,τ1)(R(τ0)−K) corresponds to the value at time τ0 of a spot starting single-period
+OIS exchanging at time τ1 a ﬂoating payment R = R(τ1) against a ﬁxed payment K. Therefore,
+the forward-looking caplet and the single-period OIS swaption have identical present values at
+time t ≤ τ0. Note that this is not true for the backward-looking caplet.
+3
+===== page 4 =====
+0.0 0.2 0.4 0.6 0.8 1.0
+t
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0psi(t)
+q = 0.5
+q = 1.0
+q = 1.5
+Figure 1: Function ψ(t) for diﬀerent values of q with τ0 = 0.5 and τ1 = 1.
+3 Backward-looking SABR model
+From its deﬁnition in (1), we require R(t) to be a Qτ1-martingale. Within the accrual period,
+i.e., for t ∈ [τ0,τ1], R(t) contains an increasing number of realized rates and this should be
+reﬂected in its volatility. With these considerations in mind, we propose the following dynamics
+for R(t):
+dR(t) = ψ(t)σ(t)R(t)β dB(t), ψ(t) = min
+(
+1, τ1 − t τ1 − τ0
+)q
+, (3)
+dσ(t) = νσ(t) dW (t), σ(0) = α, (4)
+with q > 0, β ∈ [0, 1], α,ν > 0, and B(t),W (t) two Qτ1-Brownian motions with dB(t) dW (t) =
+ρ dt, ρ ∈ [−1, 1].3 For t ≤ τ0, R(t) follows standard SABR dynamics. For t ≥ τ0, the stochastic
+volatility process is scaled down so that R(t) becomes increasingly deterministic for t → τ1. The
+newly introduced parameter q controls how fast the volatility is reduced. Larger values lead to
+a faster reduction, see Figure 1 for an illustration. We show in Appendix A that q − 1 can be
+related to the mean-reversion speed of the overnight rate.
+Pricing forward-looking caplets, i.e., options on R(τ0), can be done easily using the implied
+volatility approximations of Hagan et al. (2002):
+V f cpl(0) = P (0,τ1)B ( τ0,K,R(0),σf IV ) , (5)
+σf IV ≈ σhagan(τ0,K,R(0),α,β,ρ,ν), (6)
+3We assume a zero lower bound for R(t), however it is straightforward to accommodate an arbitrary lower
+bound through a displacement.
+4
+===== page 5 =====
+where B(··· ) denotes Black (1976)’s formula and σhagan(··· ) denotes the Black implied volatil-
+ity approximation of Hagan et al. (2002), see Appendix B for explicit expressions.4 Pricing
+backward-looking caplets, i.e., options on R(τ1), is more involved because of the time depen-
+dence through the function ψ(t). In the next section we derive eﬀective SABR parameters ˆα, ˆρ,
+ˆν such that
+V b cpl(0) = P (0,τ1)B ( τ1,K,R(0),σb IV ) , (7)
+σb IV ≈ σhagan(τ1,K,R(0), ˆα,β, ˆρ, ˆν). (8)
+We leave β unchanged, since the local volatility component in the backward-looking SABR
+model has not changed compared to the standard SABR model. Note the diﬀerence between
+(5)-(6) and (7)-(8) in the time-to-exercise parameter, which reﬂects the fact that the forward-
+looking rate ﬁxes at τ0 while the backward-looking rate ﬁxes at τ1. Also note that no additional
+treatment is required for pricing a backward-looking caplet with τ0 < 0, i.e., when some of the
+rate ﬁxings in the payoﬀ have already realized.
+We see two practical use cases for the backward-looking SABR model. Suppose ﬁrst that we
+observe liquid prices for both backward and forward-looking caplets at a range of strikes. One
+possibility is to ﬁx q to an exogenous value (e.g., based on historical data), and then use the
+model to separately mark two sets of parameters (α,ρ,ν) to backward and forward-looking caplet
+prices.5 The forward-looking parameter markings are just the standard SABR parameters.
+The backward-looking parameter markings represent the prices of the corresponding forward-
+looking caplets in the standard SABR model. The purpose of the backward-looking SABR
+model extension is in this case to make the two sets of marked parameters comparable, since
+it takes care of the additional volatility in the accrual period under the hood of the model.
+This allows a trader to easily compare how expensive or cheap the backward-looking caplet is
+versus the forward-looking one. Alternatively, we can opt to use a single set of parameters for
+both backward and forward-looking caplets. Suppose for example that prices of forward-looking
+caplets are more liquid. In this case, we could mark (α,ρ,ν) to forward-looking caplets, and
+mark q to hit the at-the-money backward-looking caplet.
+Remark 3.1. We choose to derive eﬀective SABR parameters with respect to a time-to-exercise
+parameter τ1, since this is the only choice that allows to price backward-looking caplets through-
+out the entire accrual period. We note however that it is straightforward to transform these
+parameters to correspond to a diﬀerent time-to-exercise parameter T > 0 using the relationship6
+B(τ1,K,R(0),σhagan(τ0, ˆα,β, ˆρ, ˆν)) = B
+(
+T,K,R(0),σhagan
+(
+T, ˆα
+√τ1
+T ,β, ˆρ, ˆν
+√τ1
+T
+))
+.
+For example, when τ0 > 0 we can express the eﬀective parameters in terms of a time-to-exercise
+parameter τ0 by simply multiplying ˆα and ˆν by
+√
+τ1
+τ0 .
+Remark 3.2. The dynamics in (3)-(4) are in fact a special case of the general FMM model
+introduced by Lyashenko and Mercurio (2019) for once speciﬁc tenor. Our results can therefore
+be used to construct a SABR style FMM model with analytic prices for both backward and
+forward-looking caplets.
+4Remark that (5)-(6) only makes sense for τ0 > 0. For τ0 ≤ 0, we have V f cpl(0) = P (0, τ1)(R(τ0) − K)+.
+5The parameter β is typically not calibrated to market prices, but rather to historical data or expert judgement.
+6This relationship follows from a simple time-change argument in the SABR model. One can directly verify
+that it also holds in the implied volatility approximation of Hagan et al. (2002).
+5
+===== page 6 =====
+4 Backward-looking eﬀective SABR parameters
+We apply the results of Hagan et al. (2018b) to ﬁnd eﬀective SABR parameters ˆα, ˆρ, ˆν for
+the model in (3)-(4). Their results, based on singular perturbation techniques and eﬀective
+medium theory, are not exact but have the same accuracy as the original SABR approximation
+of Hagan et al. (2002). We distinguish two cases, based on the sign of τ0.
+If τ0 ≤ 0, then part of the backward-looking caplet’s payoﬀ has realized already. In this case ψ(t)
+is strictly decreasing towards zero as time moves forward, which decreases the volatility of R(t).
+The following theorem presents eﬀective SABR parameters incorporating this time-dependent
+volatility scaling:
+Theorem 4.1. If τ0 ≤ 0, then the backward-looking eﬀective SABR parameters are
+ˆρ = 2ρ√ζ(3q + 2), ˆν2 = ν2ζ(2q + 1), ˆα2 = α2 2q + 1 ( τ1 τ1 − τ0 )2q e 1 2 ( ν2 q+1−ˆν2)τ1,
+where we have deﬁned
+ζ = 3 4q + 3 ( 1 2q + 1 + ρ2 2q (3q + 2)2 ) .
+Proof. See Appendix.
+Remark that the eﬀective smile parameters ˆρ and ˆν in Theorem 4.1 do not depend on τ0 and
+τ1, which is linked to a particular scaling property of the backward-looking SABR model when
+τ0 ≤ 0. To see this, deﬁne the processes R′(t) and σ′(t) as
+R′(t) = R(τ1t), σ′(t) = √τ1
+( τ1
+τ1 − τ0
+)q
+σ(τ1t).
+Using Itˆo’s lemma and time-scaling properties of the Brownian motion we get for τ0 ≤ 0
+dR′(t) = R′(t)β(1 − t)qσ′(t) dB(t), dσ′(t) = ν√τ1σ′(t) dW (t).
+Hence, pricing a backward-looking caplet with accrual period [τ0,τ1] is equivalent in this case to
+pricing one with canonical accrual period [0, 1] together with the following re-parameterization
+α → α√τ1
+( τ1
+τ1 − τ0
+)q
+, ν → ν√τ1. (9)
+In other words, starting from eﬀective parameters for the accrual period [0, 1], one can obtain
+the eﬀective parameters for any accrual period [τ0,τ1], τ0 ≤ 0, by ﬁrst making the substitutions
+(9) and then adjusting for the change in time-to-exercise from 1 to τ1 (see Remark 3.1). One can
+easily verify that this scaling property is indeed satisﬁed for the eﬀective parameters in Theorem
+4.1.7 In particular, since there is no dependence on α or ν in ˆρ, the eﬀective correlation does
+not depend on the accrual period. At ﬁrst sight, the eﬀective volatility-of-volatility may have a
+dependence on τ1 through the substitution (9), however this is oﬀset by the subsequent change
+in time-to-exercise from 1 to τ1.
+7Note that the scaling property is not guaranteed to hold a priori, since the eﬀective parameters in Theorem
+4.1 are only approximations. The fact that it does hold is comforting.
+6
+===== page 7 =====
+The only eﬀective parameter that depends on how far we are in and how much is remaining
+of the accrual period is therefore ˆα. The exponential factor in ˆα is a second order correction
+and does typically not contribute much. At the start of the accrual period, i.e., when τ0 = 0,
+ˆα2 is roughly (2q + 1) times smaller than α2. The fact that ˆα2 is smaller than α is intuitive.
+Indeed, by increasing the time-to-exercise from τ0 to τ1 we increase the option value, ceteris
+paribus. However, because of the volatility reduction in the accrual period we have increased
+the option value too much and need to bring it down again with a smaller eﬀective ˆα. When we
+price further in the accrual period, i.e., when we decrease τ0 and τ1, then ˆα gradually decreases
+towards zero, which reﬂects the fact that an increasing part of the compounded overnight rate
+has realized already.
+If τ0 ≥ 0, then none of the rates referenced in the backward-looking caplet’s payoﬀ have been
+realized yet. The rate R(t) follows standard SABR dynamics until time τ0, and only afterwards
+will the volatility process be scaled down towards zero as t → τ1. The following theorem provides
+the eﬀective SABR parameters in this case.
+Theorem 4.2. If τ0 ≥ 0, then the backward-looking eﬀective SABR parameters are
+ˆρ = ρ3τ 2 + 2qτ 2 0 + τ 2 1√γ(6q + 4) , ˆν2 = ν2γ 2q + 1 τ 3τ1 , ˆα2 = α2 2q + 1 τ τ1 e 1 2 Hτ1,
+where we have deﬁned
+τ = 2qτ0 + τ1, H = ν2 τ 2 + 2qτ 2 0 + τ 2 1 2τ1τ(q + 1) − ˆν2,
+γ = τ 2τ 3 + τ 3 1 + (4q2 − 2q)τ 3 0 + 6qτ 2 0 τ1
+(4q + 3)(2q + 1) + 3qρ2(τ1 − τ0)2 3τ 2 − τ 2 1 + 5qτ 2 0 + 4τ0τ1 (4q + 3)(3q + 2)2 .
+Proof. See Appendix.
+At the start of the accrual period, i.e., when τ0 = 0, the eﬀective parameters in Theorem 4.1
+and 4.2 agree. For τ1 = τ0 > 0, the backward-looking SABR model reduces to the standard
+SABR model and Theorem 4.2 indeed gives in this case ˆρ = ρ, ˆν = ν, and ˆα = α. In Figure
+2, we set τ1 − τ0 = 0.5, q = 1, ρ = −50%, ν = 50%, and plot the ratios ˆρ/ρ, ˆν/ν, and ˆα/α for
+τ0 ∈ [−0.5, 5]. We observe that the impact is strongest for small τ0 and becomes less noticeable
+for larger τ0. This makes sense intuitively, since for large τ0, the model behaves like the standard
+SABR model most of the time. We also observe that the eﬀective correlation does not change
+much, while the eﬀective volatility-of-volatility and the initial volatility are reduced substantially
+for small τ0.
+For q → ∞, the volatility of R(t) is reduced to zero immediately after the start of the accrual
+period. In this limit case, the backward looking and forward-looking caplet should have the
+same price. Taking the limit q → ∞ for the eﬀective parameters in Theorem 4.2 gives
+lim
+q→∞
+ˆρ = ρ, lim
+q→∞
+ˆν2 = ν2 τ0
+τ1
+, lim
+q→∞
+ˆα2 = α2 τ0
+τ1
+.
+Recall that the eﬀective parameters ˆα, ˆρ, ˆν correspond to a time-to-exercise parameter τ1, while
+α,ρ,ν correspond to a time-to-exercise parameter τ0. From the observation in Remark 3.1 we
+immediately see that the backward and forward-looking caplet indeed have equal price in this
+limit case. Taking the limit q → ∞ for the eﬀective parameters in Theorem 4.1 gives zero values
+7
+===== page 8 =====
+0 1 2 3 4 5
+tau_0
+1.000
+1.005
+1.010
+1.015
+1.020
+1.025rho_eff / rho
+(a) ˆρ/ρ
+0 1 2 3 4 5
+tau_0
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0alpha_eff / alpha
+(b) ˆα/α
+0 1 2 3 4 5
+tau_0
+0.70
+0.75
+0.80
+0.85
+0.90
+0.95
+1.00nu_eff / nu
+(c) ˆν/ν
+Figure 2: Ratio of eﬀective SABR parameters over original ones for τ0 ∈ [−0.5, 5]. Parameter
+choices: τ1 − τ0 = 0.5, q = 1, ρ = −50%, ν = 50%.
+for all eﬀective parameters, which is not surprising since there is no volatility left in the accrual
+period. For q → 0, the volatility decays very slow in the accrual period. Taking the limit q → 0
+for the eﬀective parameters in Theorem 4.1 and Theorem 4.2 gives
+lim
+q→0
+ˆρ = ρ, lim
+q→0
+ˆν2 = ν2, lim
+q→0
+ˆα2 = α2.
+The eﬀective parameters therefore coincide with the original ones. However, we note again that
+because of the diﬀerence in the corresponding time-to-exercise parameter, this does not mean
+that the backward and forward-looking caplet have the same price. In fact, in the limit case
+q → 0, the diﬀerence between the two is maximized.
+Remark 4.3. Piterbarg (2020) derives for τ0 > 0 an adjusted initial volatility
+˜α = α
+√
+1 + τ1 − τ0
+3τ0
+(10)
+such that
+V b cpl(0) = P (0,τ1)B(τ0,K,R(0), ˜σb IV ),
+˜σb IV ≈ σhagan(τ0,K,R(0), ˜α,β,ρ,ν).
+8
+===== page 9 =====
+Note that ˜α corresponds to a time-to-exercise τ0. In order to compare ˆα with ˜α, we need to scale
+it appropriately (see Remark 3.1):
+ˆα
+√τ1
+τ0
+= α
+√ τ
+(2q + 1)τ0
+e
+1
+4 Hτ1 = α
+√
+1 + τ1 − τ0
+(2q + 1)τ0
+e
+1
+4 Hτ1. (11)
+Ignoring the exponential factor, which is typically very close to one, and setting q = 1, we
+observe that (10) agrees with (11).
+5 Numerical study
+In order to evaluate the approximation quality of the eﬀective SABR parameters derived in
+the previous section, we perform a Monte-Carlo simulation of the model as a benchmark. We
+arbitrarily choose the following parameter values: β = 1, R(0) = 0.05, τ0 = 0.5, τ1 = 1,
+ρ = −0.50, ν = 0.50, α = 0.10, and q = 1. The eﬀective parameters, computed using Theorem
+4.2, become
+ˆα = 0.082, ˆρ = −0.503, ˆν = 0.411.
+We simulate (3)-(4) using a log-Euler discretization scheme with time step 1/512 and 106 sim-
+ulation trajectories. Figure 3 shows an example of three simulated trajectories of R(t). Notice
+how the volatility starts to decrease for t > τ0. We use the simulated trajectories to price
+backward-looking caplets and then compute Black implied volatility by inverting Black (1976)’s
+formula. Figure 4 shows that Hagan et al. (2002)’s implied volatility approximation with eﬀec-
+tive parameters ˆα, ˆρ, ˆν produces virtually identical results as the Monte-Carlo simulation. As
+a reference, we also plot implied volatilities computed using Hagan et al. (2002)’s approxima-
+tion with parameters α,ρ,ν and ˆα,ρ,ν. In the ﬁrst case, we do not apply any adjustments to
+the SABR parameters, and Figure 4 clearly shows we are substantially mispricing caplets at
+all strikes. In the second case, we only apply a correction to the initial volatility parameter.
+The at-the-money strike is priced correctly in this case, but strikes away from the money are
+not.
+6 Conclusion
+We have presented a natural extension of the SABR model to consistently price backward
+and forward-looking caplets. Forward-looking caplets can be priced using the market standard
+approximations of Hagan et al. (2002). Building on the results of Hagan et al. (2018b), we have
+derived closed-form eﬀective SABR parameters for pricing backward-looking caplets. We have
+shown the eﬀective SABR approximation to be highly accurate when compared to a Monte-Carlo
+simulation benchmark. The correction to the initial volatility and the volatility-of-volatility
+parameters are most pronounced, while the correction to the correlation parameter is of second
+order importance. Our results allow traders to think of backward and forward-looking caplets
+in normalized units, which helps to assess their relative values. A similar analysis can be done
+for the Heston (1993) model using, for example, the results from Hagan et al. (2018a). We leave
+such extensions for future research.
+9
+===== page 10 =====
+0.0 0.2 0.4 0.6 0.8 1.0
+t
+0.044
+0.046
+0.048
+0.050
+0.052
+0.054
+0.056
+0.058R_t
+Figure 3: Three simulated trajectories of R(t). The vertical black line indicates the start of the
+accrual period t = τ0.
+0.044 0.046 0.048 0.050 0.052 0.054 0.056 0.058
+Strike rate
+0.08
+0.09
+0.10
+0.11
+0.12Black implied vol
+MC price
+All effective
+Only alpha effective
+No effective
+Figure 4: Black implied volatility smiles. The blue line corresponds to the Monte-Carlo price,
+the orange line to the SABR price with (ˆα, ˆρ, ˆν), the green line to SABR price with (ˆα,ρ,ν),
+and the red line to the SABR price with (α,ρ,ν).
+10
+===== page 11 =====
+A Term rate implied by mean-reverting overnight rate
+In this section we investigate what dynamics are implied for R(t) from specifying dynamics for
+the overnight rate. The goal of this exercise is to gain insight in what happens to the volatility of
+R(t) inside the accrual period. Speciﬁcally, consider the following Qτ1-dynamics for r(t):
+dr(t) = κ(θ − r(t)) dt + ξ(t) dB(t),
+where ξ(t) is some stochastic volatility process, B(t) is a standard Qτ1-Brownian motion, κ ∈ R
+is the speed of mean-reversion, and θ ∈ R the long-term mean. Standard arguments show that
+for t ≤ T we have
+Eτ1 t [r(T )] = θ + e−κ(T −t)(r(t) − θ). (12)
+Using the ﬁrst order approximation
+R ≈ 1 τ1 − τ0
+∫ τ1
+τ0
+r(s) ds,
+we get together with (1) and (12) the following approximation8
+R(t) ≈
+
+
+
+θ + r(t)−θ κ(τ1−τ0)(e−κ(τ0−t) − e−κ(τ1−t)), t ≤ τ0, ∫ t
+τ0 r(s) ds
+τ1−τ0 + θ + r(t)−θ κ(τ1−τ0)(1 − e−κ(τ1−t)), τ0 <t ≤ τ1.
+Applying Itˆo’s lemma, we obtain the following approximate dynamics for R(t):
+dR(t) ≈ ˜ψ(t)˜σ(t) dB(t),
+where we deﬁned
+˜ψ(t) = min
+(
+1, e−κt − e−κτ1
+e−κτ0 − e−κτ1
+)
+, ˜σ(t) = e−κ(τ0−t) − e−κ(τ1−t)
+κ(τ1 − τ0) ξ(t).
+The function ˜ψ(t) is equal to one for t ∈ [0,τ0] and decays monotonically towards zero for
+t ∈ [τ0,τ1]. The speed of mean-reversion parameter κ controls how fast ˜ψ(t) decreases. The
+qualitative behaviour of the function ψ(t) deﬁned in (13) is very similar to ˜ψ(t), where q−1 plays
+the role of κ. Indeed, ψ(t) and ˜ψ(t) are both equal to one for t ∈ [0,τ0] and decay monotonically
+towards zero for t ∈ [τ0,τ1]. For κ> 0 and q > 1, the decay is convex, for κ< 0 and 0 <q < 1
+it is concave, and for κ = 0 and q = 1 it is linear. The reason we did not use ˜ψ(t) as a deﬁnition
+in the backward-looking SABR model is that the expressions for the eﬀective SABR parameters
+become much more complicated. However, this example shows that q plays a similar role to the
+speed of mean-reversion of the overnight rate.
+B Black (1976) and Hagan et al. (2002) formulas
+In the main text we have used Black (1976)’s formula and the Black implied volatility approx-
+imation for the SABR model by Hagan et al. (2002). Both are well known and standard tools
+8This result assumes κ ⁄= 0, however the case κ = 0 is straightforward to deal with.
+11
+===== page 12 =====
+in interest rate derivatives markets, however for the sake of completeness we write them out
+explicitly in this section.
+The Black (1976) formula is
+B(T,K,R,σ) = RΦ(d+) − KΦ(d−), d± = x ± σ2 2 T σ √ T ,
+with x = log
+( R
+K
+)
+, Φ(·) the standard normal cumulative distribution, and R,K,T,σ > 0.
+The Black implied volatility approximation for the SABR model by Hagan et al. (2002) is
+σhagan(T,K,R,α,β,ρ,ν) = α (RK)(1−β)/2
+(
+1 + (1 − β)2
+24 x2 + (1 − β)4 1920 )−1 z χ(z)(
+1 +
+[(1 − β)2
+24
+α2
+(RK)1−β + 1 4 ρβνα (RK)(1−β)/2 + 2 − 3ρ2 24 ν2 ] T ) ,
+with
+z = ν α(RK)(1−β)/2x, χ(z) = log
+(√
+1 − 2ρz + z2 + z − ρ
+1 − ρ
+)
+.
+C Proofs
+C.1 Proof of Theorem 4.1
+We start by summarizing a particular case of the results in Hagan et al. (2018b).
+Theorem C.1 (Hagan et al. (2018b)). Consider for ǫ> 0 the following dynamics
+dRǫ(t) = ǫφ(t)Rǫ(t)βσǫ(t) dB(t) (13)
+dσǫ(t) = ǫνσǫ(t) dW (t), σǫ(0) = 1. (14)
+For a given expiry T > 0, Hagan et al. (2018b) show that to within O(ǫ2), the implied volatility
+of European options under the model in (13)-(14) coincides with the implied volatility under the
+standard SABR model with constant parameters
+ˆα = ∆e
+1
+4 ǫ2∆2GT , ˆρ = b√c, ˆν = ∆√c,
+where the following constants are deﬁned
+∆2 = v(T ) T , b = 2ρν v2(T ) ∫ T 0 (v(T ) − v(s))φ(s) ds, G = 2ν2 v2(T ) ∫ T 0 v(T ) − v(s) ds − c,
+c = 3ν2
+v3(T )
+∫ T
+0
+(v(T ) − v(s))2 ds + 9 v3(T ) ∫ T 0 w2(s)φ2(s) ds − 3b2,
+with v : u ↦→
+∫ u
+0 φ2(s) ds, and w : u ↦→ ρν ∫ u 0 φ(s) ds.
+12
+===== page 13 =====
+Note that the accuracy of the original SABR approximation in Hagan et al. (2002) was also of
+the order O(ǫ2). The accuracy of the eﬀective parameter approximation is therefore of the same
+order as the original approximation.
+We can apply the above result to the backward-looking SABR model in (3)-(4) by setting ǫ = 1,
+φ(t) = αψ(t), and T = τ1. For τ0 < 0, we have therefore
+φ(t) = α
+( τ1 − t
+τ1 − τ0
+)q
+, t ≤ τ1.
+It remains to calculate the integrals appearing in Theorem C.1. We start with the functions v
+and w:
+v(u) = α2
+(τ1 − τ0)q
+∫ u
+0
+(τ1 − s)2q ds = α2 τ 2q+1 1 − (τ1 − u)2q+1 (2q + 1)(τ1 − τ0)2q ,
+w(u) = ρν τ1 − τ0
+∫ u
+0
+(τ1 − s) ds = ρνατ q+1 1 − (τ1 − u)q+1 (q + 1)(τ1 − τ0)q .
+In particular, we have v(τ1) = α2 τ 2q+1 1 (2q+1)(τ1−τ0)2q and v(τ1)−v(s) = α2 (τ1−s)2q+1 (2q+1)(τ1−τ0)2q . Elementary,
+but rather tedious, calculations give
+b = νρ(4q + 2) α(3q + 2) (τ1 − τ0 τ1 )q ,
+c = ν2
+α2
+(τ1 − τ0
+τ1
+)2q 2q + 1
+(3q + 2)2(4q + 3)
+(
+(3q + 2)2 + ρ2(4q2 + 2q) ) ,
+∆2 = α2
+2q + 1
+( τ1
+τ1 − τ0
+)2q
+, G = ν2
+∆2(q + 1) − c.
+Putting things together gives
+ˆν2 = ∆2c = ν2ζ(2q + 1),
+ˆρ = b√c = 2ρ√ζ(3q + 2),
+ˆα2 = ∆2e 1 2 ∆2Gτ1 = α2
+2q + 1
+( τ1
+τ1 − τ0
+)2q
+e
+1
+2 ( ν2 q+1 −ˆν2)τ1,
+with ζ as deﬁned in Theorem 4.1.
+C.2 Proof of Theorem 4.2
+Similarly as in the proof of Theorem 4.1, we again apply Theorem C.1 with ǫ = 1, φ(t) = αψ(t),
+and T = τ1. For the case τ0 ≥ 0 we get
+φ(t) =
+{
+α, 0 ≤ t ≤ τ0,
+α
+(
+τ1−t
+τ1−τ0
+)q
+, τ0 ≤ t ≤ τ1.
+The functions v and w become:
+v(u) =
+{
+α2u, 0 ≤ u ≤ τ0,
+α2
+2q+1
+(
+2qτ0 + τ1 − (τ1−u)2q+1 (τ1−τ0)2q ) , τ0 ≤ u ≤ τ1,
+13
+===== page 14 =====
+w(u) =
+{
+ρναu, 0 ≤ u ≤ τ0,
+ρνα
+q+1
+(
+qτ0 + τ1 − (τ1−u)q+1 (τ1−τ0)q ) , τ0 ≤ u ≤ τ1.
+Elementary, but rather tedious, calculations give
+b = νρ α (2q + 1)3τ 2 + 2qτ 2 0 + τ 2 1 2τ 2(3q + 2) , c = ν2 α2 γ(2q + 1)2 τ 4
+∆2 = α2τ τ1(2q + 1), G = ν2 ∆2 τ 2 + 2qτ 2 0 + τ 2 1 2τ1τ(q + 1) − c,
+with τ and γ as deﬁned in Theorem 4.2.
+Putting things together gives
+ˆα2 = ∆2e 1 2 ∆2Gτ1 = α2τ τ1(2q + 1)e 1 2 ∆2Gτ1,
+ˆν2 = ∆2c = ν2γ(2q + 1) τ 3τ1 ,
+ˆρ = b√c = ρ√γ 3τ 2 + 2qτ 2 0 + τ 2 1 2(3q + 2) .
+Substituting H = ∆2G concludes the proof.
+14
+===== page 15 =====
+References
+Black, F. (1976). The pricing of commodity contracts. Journal of Financial Economics 3 (1-2),
+167–179.
+Dorn, J., D. Filipovic, S. Pomberger, and S. Willems (2019). Back to a single curve? State of
+play of alternative risk-free rates. QuantMinds International presentation.
+Filipovi´c, D. and S. Willems (2019). A term structure model for dividends and interest rates.
+Swiss Finance Institute Research Paper (17-52).
+Hagan, P. S., D. Kumar, A. S. Lesniewski, and D. E. Woodward (2002). Managing smile risk.
+Wilmott Magazine, 84–108.
+Hagan, P. S., A. S. Lesniewski, and D. E. Woodward (2018a). Implied volatility formulas for
+Heston models. Wilmott Magazine (98), 44–57.
+Hagan, P. S., A. S. Lesniewski, and D. E. Woodward (2018b). Managing vol surfaces. Wilmott
+Magazine (93), 24–43.
+Henrard, M. (2004). Overnight indexed swaps and ﬂoored compounded instrument in HJM
+one-factor model. Working Paper.
+Henrard, M. (2006). Skewed Libor market model and Gaussian HJM explicit approaches to
+rolled deposit options. Available at SSRN 956849 .
+Henrard, M. (2019a). LIBOR fallback and quantitative ﬁnance. Risks 7 (3), 88.
+Henrard, M. (2019b). A quant perspective on ibor fallback consultation results-v2. 1. Market
+Infrastructure Analysis, muRisQ Advisory, January.
+Heston, S. L. (1993). A closed-form solution for options with stochastic volatility with applica-
+tions to bond and currency options. The Review of Financial Studies 6 (2), 327–343.
+ICE Benchmark Administration (2020). Consultation on introduction of ICE Swap Rate based
+on SONIA. https://www.theice.com/publicdocs/Consultation_on_introduction_of_ICE_Swap_Rate_based_on_SONIA.pdf.
+Lyashenko, A. and F. Mercurio (2019). Looking forward to backward-looking rates: A modeling
+framework for term rates replacing LIBOR. Available at SSRN 3330240 .
+Macrina, A. and D. Skovmand (2020). Rational savings account models for backward-looking
+interest rate benchmarks. Risks 8 (1), 23.
+Piterbarg, V. (2020). Interest rates benchmark reform and options markets. Available at SSRN
+3537925 .
+Turfus, C. (2020). Caplet pricing with backward-looking rates. Available at SSRN 3527091 .
+15

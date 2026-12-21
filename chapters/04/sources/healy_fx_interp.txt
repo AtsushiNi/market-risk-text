@@ -1,0 +1,502 @@
+===== page 1 =====
+Article
+Counterexamples for FX Options Interpolations - Part II
+Jherek Healy
+jherekhealy@protonmail.com
+Abstract: This follow-up article analyzes the impact of foreign exchange option interpolation on the vanilla
+option implied volatilities. In particular different exact interpolations of broker quotes may lead to different
+implied volatilities at the 10∆ and 25∆ Puts and Calls.
+Keywords: fx options; volatility; arbitrage; interpolation
+1. Introduction
+Market prices of Foreign exchange (FX) options are typically quoted as a sparse set volatilities per option
+maturity. Those correspond to the volatilities of an at-the-money (ATM) option, 25∆ and 10∆ risk-reversals
+and butterflies. Depending on the currency pair and the maturity, there is much variation in what ATM
+exactly means: is it at the money straddle? with or without premium? spot or forward ? There are also two
+conventions for the risk-reversal (RR) and butterfly (BF): the simple smile convention where
+σcall = σATM +σBF + 1 2 σRR , σput = σATM +σBF − 1 2 σRR , (1)
+and the more involved broker convention which requires a numerical solver. In this article, we focus on the
+latter.
+In the broker convention, the ATM quote stays simple. Latin America currency pairs use the ATM forward
+convention where the vanilla ATM strike K is such that K = F (0,T ) where F (0,T ) is the forward to maturity
+(e.g. USD/BRL, USD/MXN). For other currency pairs, pips or percent ∆ may be used. The choice depends on
+the general convention (also applicable to the other option quotes beside ATM) of the currency pair and is
+based on the strike of a delta neutral straddle. If the premium currency is the same as the primary currency,
+the convention is to use a percentage1 ∆ (e.g. EUR/CHF, EUR/TRY), and otherwise the pips ∆ (e.g. EUR/USD,
+AUD/USD). When the convention is different from the ATM forward convention, the percentage or pips spot
+∆ may2 be used for maturities up to and including one year when the currency pair only contains currencies
+from OECD economies (e.g. USD, EUR, JPY, GBP, AUD, NZD, CAD, CHF, NOK, SEK, DKK). For all other cases,
+the pips or percentage forward ∆ is used. Those read
+∆F ,pips = ηΦ(ηd1(K ,σ)), ∆F ,pct = K F (0,T ) ηΦ(ηd2(K ,σ)), (2)
+where d1(K , σ) = 1 σ p T ln F (0,T ) K + 1 2 σ p T , d2 = d1 −σ p T and η = ±1 for respectively a call and a put option. We
+refer the reader to Clark [2011], Reiswich and Wystup [2012] for exhaustive (but key) details on the various
+conventions.
+The delta neutral straddle strike is determined by the following equation:
+∆(1,K ,T ,σATM)+∆(−1,K ,T ,σATM) = 0. (3)
+1 Also known as ∆ with premium.
+2 This is not always true, since the 2008 crisis and the associated low levels of liquidity in short-term interest rate products, forward ∆
+tends to be also used.
+arXiv:2512.19625v1  [q-fin.PR]  22 Dec 2025
+===== page 2 =====
+2 of 11
+The strike is independent of the spot or forward delta convention as the discounting term will factor out.
+Equation 3 leads to explicit solutions for the ATM delta neutral strike price:
+KDNS,pips = F (0,T )e
+1
+2 σ2 ATMT , KDNS,pct = F (0,T )e− 1 2 σ2 ATMT , (4)
+where σATM is the given ATM market volatility.
+The 10- and 25- Put and Call ∆ are not directly given but implied from the quotes of markets strangles
+and risk-reversals. The price of a market strangle reads
+VMS,x∆ = V (−1,KMS,P,x∆,T ,σATM + ¯σBF,x∆)
++V (1,KMS,C,x∆,T ,σATM + ¯σBF,x∆), (5)
+where V (±1,K ,T ,σ) is the price of a vanilla European call (resp. put) option of strike K and maturity T and
+volatilty σ and x ∈ {10, 25}. The same volatility (our market quote ¯σBF,x∆)) is used for both call and put in the
+broker convention, at different strikes KMS,P,x∆ and KMS,C,x∆. Those strikes are defined such that the following
+holds:
+∆(−1,KMS,P,x∆,T ,σATM + ¯σBF,x∆) = −x%,
+∆(1,KMS,C,x∆,T ,σATM + ¯σBF,x∆) = +x%. (6)
+While Equation 6 gives the strikes of the market strangle, we do not know the European option volatilities for
+those strikes, we only know the overall strangle strategy price through σATM +σBF,x∆.
+The risk-reversal quotes are defined such that
+σRR,x∆ = σC,x∆ −σP,x∆ . (7)
+In particular, the quote is negative if σC,x∆ < σP,x∆. Finding the volatilities σC,x∆ and σP,x∆ (and the
+corresponding vanilla option strikes) necessitates a continuous representation of volatilities across strikes, as
+the vanilla option strikes do not correspond to the market strangle strikes. Let σ(K ) be such a representation,
+we have then the following system to solve:
+σ(KATM) = σATM , (8)
+∆(1,KC,x∆,T ,σ(KC,x∆)) = +x∆%, (9)
+∆(−1,KP,x∆,T ,σ(KP,x∆)) = −x∆%, (10)
+V (−1,KMS,P,x∆,T ,σ(KMS,P,x∆))+V (1,KMS,C,x∆,T ,σ(KMS,C,x∆)) = VMS,x∆ , (11)
+σ(KC,x∆)−σ(KP,x∆) = σRR,x∆ . (12)
+Due to the difference between KMS,P,x∆ and KP,x∆, there are nine different strikes involved, not just five. The
+strikes KC,x∆,KP,x∆ may be solved exactly using Equations 9 and 10 for given volatilities. We then have 5
+remaining equations to fit the volatility representation σ(K ). There are several ways to perform the fit.
+Clark [2011] describes how to solve the system assuming a single unknown, the smile butterfly volatility
+σBF,25∆, and does not try to fit to 10∆ quotes. We adapt the algorithm to handle 10∆ and 25∆ quotes together:
+1. Choose an initial guess for the smile butterfly volatilities {σBF,25∆, σBF,10∆}, typically the market butterfly
+quotes { ¯σBF,25∆, ¯σBF,10∆} (which corresponds to slightly different strikes).
+2. Use Equation 1 to obtain σC,25∆, σP,25∆, σC,10∆, σP,10∆ from the risk reversal quotes. Equation 1 is exact
+when the vanilla volatilities correspond to the smile implied ∆s, which is the case here.
+3. Calculate the vanilla option strikes by solving Equations 9 and 10.
+4. Find parameters of σ(K ) using a least-squares-optimizer on the volatilities
+σATM,σC,25∆,σP,25∆,σC,10∆,σP,10∆.
+===== page 3 =====
+3 of 11
+5. Price up the market strangle using σ(K ). The least-squares error in model price against the market
+price (Equation 11) defines the objective.
+A Gauss-Newton optimizer [Klare and Miller 2013] may be used to find the least-squares solution in option
+prices. The unknown σBF,25∆ may be negative, it is perfectly acceptable [Wystup 2022]. The bound constraint
+is for the vanilla volatilities given by Equation 1 to be positive.
+This presupposes that the representation σ(K ) fits well to the ATM, 10∆ and 25∆ strikes: the smile
+fitting procedure to vanillas is somewhat decoupled from the fitting to market strangles. For non-exact
+interpolations, it may be particularly relevant to add the error in ATM and RR volatilities, corresponding to
+Equations 8 and 12, to the objective in step (5). The output has then a dimension of five. The intent is to
+recouple the vanilla fit with the market strangle fit. There is however a caveat: the market strangle error is
+minimized in terms of price, while the ATM and RR errors are minimized in terms of volatility. In order to
+obtain a similar error scale, an inverse vega weight wMS,x∆ must be used in the market strangle model vs.
+market price error:
+wMS,x∆ = 1[ φ ( d1(KMS,P,σATM + ¯σBF,x∆) ) +φ ( d1(KMS,C,σATM + ¯σBF,x∆) )]p T F (0,T ) . (13)
+An additional subtlety is how and when to solve for the strikes of the ∆ based quotes. Indeed, the two
+risk-reversals define vanilla ∆-based quotes according to the currency pair and maturity convention. In Step
+3, Clark [2011] suggests that the smile parameterization should be used, and thus Step 4 should actually be
+merged with Step 3, such that we solve for the strike, using the smile. This makes a difference if the objective
+of dimension 2, and we will adopt this approach in our numerical examples, but it should not matter much if
+the objective is of dimension 5 with an error in RR volatilities computed according to the 10∆ and 25∆ vanilla
+options, as implied by the calibrated smile in Step 4.
+Finally, it is also possible to perform a single minimization, where the parameters of the representation
+σ(K ) are the unknown: the initial guess would be computed based on the smile convention, the objective
+would be the extended objective of dimension 5 based on the volatilities given by the parameters. It is in
+general less practical, since this direct algorithm does not allow for an easy reuse of an existing vanilla option
+smile calibration, while the above algorithm is identical regardless of the smile interpolation. The outcome of
+the calibration should be the same as the nested algorithm when the extended objective of dimension 5 is
+also used there.
+In this article, we examine a few counterexamples where the fitting procedure does not necessary lead
+to an adequate interpolation of vanilla option prices.
+2. At-the-money error
+We consider options of maturity 147 days on EUR/HKD as of January 25, 2024 (Table 1). With exact
+interpolations such as a spline in log-moneyness, a cubic spline in forward ∆ or a polynomial in ∆, the vanilla
+implied volatilities are almost exactly the same. The SABR approximation3 of Hagan et al. [2002] does not fit
+exactly, which leads to small differences in the vanilla implied volatilies.
+Table 1. Options on EUR/HKD expiring in 147 days as of January 25, 2024. F (T ) = 8.500504, BEUR(T ) =
+0.9848102, spot = 8.510111.
+ATM 25∆-RR 25∆-BF 10∆-RR 10∆-BF
+6.575 -0.647 0.202 -1.200 0.570
+There are two potential issues with the final objective of dimension 2, which consists only in the error in
+strangle prices:
+3 In the case of FX options it is usual to set the SABR parameter β = 1 to avoid any probability mass at zero.
+===== page 4 =====
+4 of 11
+• The ATM error may be larger than we wish. Figure1 shows an absolute ATM error in volatility of 0.09%,
+which dominates the other errors. A remedy is to match exactly the ATM volatility, thus reducing the
+number of parameters to fit, which is a common SABR calibration practice [West 2005].
+• The error in risk-reversals is not controlled.
+Table 2. Absolute error in weighted MS prices and RR, ATM vols %. Violet indicates errors not part of the final
+objective.
+Maturity Model Obj. dim. 25∆ MS 10∆ MS 25∆ RR 10∆ RR ATM
+1y XSSVI 2 0.0864 -0.0367 0.1629 -2.8797 0.0552
+5 0.0869 -0.3024 1.2725 -0.6790 0.0471
+2y 2 0.0000 0.0000 2.7042 1.7177 0.0422
+5 -0.2498 -0.2881 1.3137 -0.6915 0.1043
+Forward log-moneyness
+−0.05 0.00 0.05
+Volatility in %
+6.5
+7.0
+7.5
+8.0
+Implied Quotes
+Spline
+Spline Δ
+Polynomial Δ
+SABR ATM Objective
+Dimension 2
+Dimension 5
+SABR Objective
+Dimension 2
+Dimension 5
+Figure 1. Vanilla implied volatilities for EUR/HKD 147 days options with the SABR parameterization.
+Figure 1 displays the implied volatility smiles corresponding to the various calibration strategies. The RR
+calibration issue is clearer when calibrating the XSSVI parameterization of Corbetta et al. [2019] to EUR/TRY
+options of maturity 1 year as of 2022/11/29 (Figure 2). Using the extended objective of dimension 5 proves to
+be key here.
+===== page 5 =====
+5 of 11
+Forward log-moneyness
+−0.5 0.0 0.5
+Volatility in %
+30
+40
+50
+Implied Quotes
+Spline
+Spline Δ
+Polynomial Δ
+XSSVI Objective
+Dimension 2
+Dimension 5
+Figure 2. Vanilla implied volatilities for EUR/TRY 1y options with the XSSVI parameterization.
+Looking at those makes us think we may fit SABR or XSSVI directly to the vanilla option volatilities
+implied by an exact interpolation such as a cubic spline in log-moneyness from the ATM, RR and BF quotes.
+This is a third approach to the FX smile calibration. Its main advantages would be simplicity, robustness
+(because the interpolations are exact, and thus the conversions with market convention deltas are more
+direct), and easy reuse of existing model calibration algorithms to vanillas. In the next section we will discover
+that the choice of exact interpolation may matter more than we would like.
+3. When exact interpolations lead to different volatilities
+We consider now options on EUR/TRY of maturity 2 year as of 2022/11/29 (Table 3). The Turkish Lira is
+particularly volatile, due to the high inflation in Turkey in 2022 and the resulting implied volatility smile has a
+somewhat unusual shape.
+Table 3. Quotes for options on EUR/TRY as of 2022/11/29 in forward ∆ with premium. For the maturity of 1
+year, we have rTRY = 37.73%, rEUR = 1.784%, spot=19.3483. For the maturity of 2 years, we have rTRY = 37.65%,
+rEUR = 1.950%. The ⋆ indicates manufactured quotes.
+Maturity ATM 25∆-RR 25∆-BF 10∆-RR 10∆-BF
+6m 22.12 9.385 2.187 21.148 7.633
+1y 31.13 11.568 2.931 27.120 9.307
+10∆-Put 25∆-Put ATM 25∆-Call 10∆-Call
+1y 24.08 28.64 31.13 40.21 51.20
+We calibrate the cubic spline in log-moneyness, cubic spline in forward ∆ and polynomial in simple
+∆. They interpolate exactly the vanilla option volatilities and thus, the objective dimension does not matter.
+It turns out that the resulting vanilla implied volatilities can be quite different, especially the 10∆ Put and
+Call, even though the error in MS, RR and ATM prices is zero. This is also an example where the simple smile
+convention approximation does not lead to correct vanilla implied volatilities. The exponential polynomial in
+simple4 ∆ of [Clark 2011] leads to nearly the same implied vanilla quotes as the cubic spline on forward ∆.
+4 ∆simple = Φ(log(F /K )/σ p T ). Contrary to Clark, we use the actual volatility and fully solve the strike for a given ∆.
+===== page 6 =====
+6 of 11
+Forward log-moneyness
+−0.5 0.0 0.5 1.0 1.5
+Volat
+ility in %
+20
+30
+40
+50
+60
+Spline
+Spline Δ
+Polynomial Δ
+Smile convention
+Figure 3. Exact interpolations calibrated to options on EUR/TRY expiring in 2 year as of 2022/11/29.
+Which vanillas are better to calibrate to? In Figure 4, we calibrate SABR and XSSVI to the vanilla option
+volatilities implied by the cubic spline in ∆ and in log-moneyness. On this somewhat extreme data, the full
+model calibration is very close to the calibration of vanillas implied by the log-moneyness based spline.
+Forward log-moneyness
+−0.5 0.0 0.5 1.0 1.5
+Volat
+ility in %
+30
+40
+50
+60
+Implied Quotes
+Spline
+Spline Δ
+SABR ATM Calibration
+Market Quotes
+Vanilla Spline
+Vanilla Spline Δ
+(a) SABR
+Forward log-moneyness
+−0.5 0.0 0.5 1.0 1.5
+Volat
+ility in %
+30
+40
+50
+60
+Implied Quotes
+Spline
+Spline Δ
+XSSVI Calibration
+Market Quotes
+Vanilla Spline
+Vanilla Spline Δ (b) XSSVI
+Figure 4. SABR and XSSVI calibrated to vanilla implied quotes for EUR/TRY expiring in 2 year as of 2022/11/29.
+This is not always the case, in Figure 5, we calibrate XSSVI to options on USD/JPY of maturity 1 year with
+quotes given in [Clark 2011, Table 3.4 and Section 3.5.5]. The Delta based spline calibration is then the closest
+to the full model calibration. Here, the SABR calibration (not displayed) is nearly identical regardless of the
+choice of approach.
+===== page 7 =====
+7 of 11
+Forward log-moneyness
+−0.25 0.00 0.25
+Volat
+ility in %
+15
+20
+25
+30 Implied Quotes
+Spline
+Spline Δ
+XSSVI Calibration
+Market Quotes
+Vanilla Spline
+Vanilla Spline Δ
+Figure 5. Exact interpolations calibrated to options on USD/JPY expiring in 1 year.
+4. Manufactured example
+If we bump slightly the 25∆-RR quote and change the sign of the RR quotes in Table 3, we still have
+arbitrage-free quotes. The calibration against those manufactured market quotes using a polynomial in ∆
+leads to an oscillating smile. The resulting vanilla implied volatilities at 10∆ are also clearly distinct from the
+ones of the spline based calibrations (Figure 6).
+Forward log-moneyness
+−1.0 −0.5 0.0 0.5
+Volat
+ility in %
+30
+40
+50
+60
+Spline
+Spline Δ
+Polynomial Δ
+Smile convention
+Figure 6. Exact interpolations calibrated to manufactured quotes for options on EUR/TRY options expiring in
+2 year as of 2022/11/29. The polynomial in ∆ oscillates.
+5. Numerical issues
+5.1. Call ∆ with premium
+Delta lookups can be tricky: the Call ∆F ,pct is a non monotonic function of strike, or equivalently, of
+log-moneyness. As a consequence, Reiswich and Wystup [2012] advise to first search for the maximum and
+then solve for the strike on the right side of the maximum, corresponding to OTM strikes. Jäckel [2020]
+proposes a fast, accurate and robust numerical method tailored to this problem.
+It becomes even more challenging if we calibrate the smile function based on the market Delta quotes
+directly, which is essentially what is described in [Clark 2011]. A non-linear solver needs to be used to lookup
+the model volatility at given ∆s, for each choice of model parameters done by the smile calibration minimizer.
+Some ∆s may not be reachable by any strike as, for high volatilities, the maximum ∆F ,pct can be below 25%
+(e.g. Figure 7). This means that the smile function may not be able to produce a quote for the 25∆ call option.
+===== page 8 =====
+8 of 11
+Forward log-moneyness
+−2 0 2
+Call forward Δ with premium
+0.00
+0.05
+0.10
+0.15
+0.20
+Figure 7. Call Forward ∆ with premium as a function of log-moneyness for a large volatility σ = 125% and
+T = 2 years. Notice the non-monotonicity and the peak not reaching ∆ = 25%.
+There are other edge cases, such as very low quoted vols, or exploding model vols, which may happen in
+the wings of SABR and lead to non-sensical Deltas, during the minimization.
+5.2. Delta for a given strike
+Some smile representations we considered involve a direct ∆ based interpolation. For example, the
+polynomial in ∆ function with coefficients (ai )i=0,...,5 reads
+σ(∆simple) = exp
+(
+4∑
+i=0
+ai ∆simple(K ,σ)i
+)
+(14)
+where ∆simple(K ,σ) = Φ
+(
+lnF (0,T )/K
+σ
+p
+T
+)
+.
+In order to price vanilla options, we need to find the volatility for a given fixed strike, with the above
+implicit definition of the smile function in terms of ∆simple. Wystup [2017, Section 1.4.9] describes the simple
+fixed point iteration:
+1. Choose σ0 = at-the-money vol.
+2. Calculate ∆n+1 = ∆simple(K ,σn).
+3. Take σn+1 = σ(∆n+1), using Equation 14.
+4. If |σn+1 −σn| < ϵ, then quit, otherwise continue with Step 2.
+This leads to an infinite loop for a = (0.114,−11.8,49.2,−84.1,48.5), T = 2, F (0,T ) = 39.51, σ0 = 32%, K = 10.
+The smile corresponding to this polynomial is presented in Figure 8. A better idea would be to use the
+Newton’s method:
+1. Choose σ0 = at-the-money vol.
+2. Define the objective function f (v) = σ(∆simple(K , v))− v, using Equation 14.
+3. Use Newton’s method on f , starting with v = σ0.
+This also fails, this time for a lower strike, for example K = 5. A more robust way is to define the objective as a
+function of ∆ instead of volatility:
+1. Define the objective function g (d) = ∆simple(K ,σ(d))− d, using Equation 14.
+2. Use bracketing solver such the TOMS748 solver of Alefeld et al. [1995] to solve g (d) = 0 on [0,1]. This
+leads to a solution dfinal.
+3. Then ∆simple(K ,σ) = dfinal.
+If, instead of a bracketing solver, we were to use Newton’s method, d may pushed beyond the range [0,1]. It
+is possible to rely on Newton’s method, using a transformation h on d from R → (0,1), such as the sigmoid
+function.
+===== page 9 =====
+9 of 11
+Δsimple
+0.25 0.50 0.75
+Implied volatility
+ %
+40
+60
+80
+(a) Smile in ∆simple
+Forward log-moneyness
+−2 0 2
+Δsimple
+0.0
+0.2
+0.4
+0.6
+0.8 (b) ∆simple(K ,σ) is monotonic
+Figure 8. Example of problematic polynomial in ∆simple.
+5.3. Non monotonic Deltas
+During the calibration of SABR, some parameters tried by the minimizer may lead to arbitrages, because
+we use only an approximation for the SABR model (the one from Oblój [2007]), a common practice, but this
+expansion is really only valid for a small vol-of-vol. A consequence is a non monotonic forward ∆, even for
+Put-∆ or ∆F ,pips (without premium). Two examples of SABR parameters are provided in Table 4. Figure 9
+shows the non-monotonic Call ∆F ,pips, which does not reach 30%, meaning the SABR wing is bad, and has
+arbitrages.
+Table 4. Examples of SABR parameters which lead to non monotonic ∆F ,pips with F (0,T ) = 39.512, T = 2,
+B(0,T ) = 0.96175.
+Set α β ρ ν
+I 34.9% 1 54.4% 127%
+II 37.5 % 1 66.0% 100%
+Forward log-moneyness
+−2 −1 0 1 2 3 4
+Implied volatility in %
+50
+100
+150
+(a) Smile
+Forward log-moneyness
+−2 −1 0 1 2 3 4
+Call Forward Δ without
+ premium
+0.4
+0.5
+0.6
+0.7
+0.8
+0.9
+1.0 (b) Call ∆F ,pips
+Figure 9. A problematic SABR smile. The ∆F ,pips does not reach 25% and is not monotonic.
+Those parameters do not allow to obtain a price for a 10∆ or a 25∆ Call. This will need to be dealt with in
+not-so-obvious manners in the minimization. A remedy may be to use an arbitrage-free implementation of
+SABR [Le Floc’h and Kennedy 2017].
+6. Conclusion
+We reviewed different ways to calibrate a model to the market quotes, and how this choice may impact
+the outcome of the calibration.
+The most precise is to fully calibrate directly the model to the market MS, RR and ATM quotes, but care
+needs to be taken such that the final objective is sensitive to all quotes. There is then a negligible difference
+between a calibration of the smile parameterization directly to volatilities in the market ∆ convention or to
+===== page 10 =====
+10 of 11
+volatilities in fixed strikes. While calibrating directly to quotes in ∆s is attractive, is suffers from the eventuality
+of many more numerical issues, and requires more computational resources.
+The simplest, and likely more robust way is to use an exact interpolation to imply some vanilla
+implied volatilities, which replicate exactly the market quotes. And then to calibrate the chosen smooth
+parameterization on top of those. The exact interpolation bypasses many caveats with ∆ inversions. We have
+seen that there is no unique solution to this problem, the use of a cubic spline on log-moneyness seems the
+simplest. The difference in the error against market quotes is usually negligible (Table A1).
+Acknowledgments: The author would like to thank Dr. Gary Kennedy and Dr. Fabien Le Floc’h for fruitful
+conversations and feedback on early drafts of this paper.
+Alefeld, GE, Florian A Potra, and Yixun Shi. 1995. Algorithm 748: Enclosing zeros of continuous functions. ACM
+Transactions on Mathematical Software (TOMS) 21(3), 327–344.
+Clark, Iain J. 2011. Foreign exchange option pricing: A practitioner’s guide. John Wiley & Sons.
+Corbetta, Jacopo, Pierre Cohort, Ismail Laachir, and Claude Martini. 2019. Robust calibration and arbitrage-free
+interpolation of SSVI slices. Decisions in Economics and Finance 42(2), 665–677.
+Hagan, Patrick S, Deep Kumar, Andrew S Lesniewski, and Diana E Woodward. 2002. Managing smile risk. Wilmott
+magazine.
+Jäckel, Peter. 2020. Strike from volatility and delta-with-premium. Quantitative Finance 20(8), 1227–1235.
+Klare, Kenneth and Guthrie Miller. 2013. Gn–a simple and effective nonlinear least-squares algorithm for the open
+source literature.
+Le Floc’h and Gary J Kennedy. 2017. Finite difference techniques for arbitrage free sabr. Journal of Computational
+Finance 20(3), 51–79.
+Oblój, Jan. 2007. Fine-tune your smile: Correction to hagan et al. arXiv preprint arXiv:0708.0998.
+Reiswich, Dimitri and Uwe Wystup. 2012. Fx volatility smile construction. Wilmott 2012(60), 58–69.
+West, Graeme. 2005. Calibration of the sabr model in illiquid markets. Applied Mathematical Finance 12(4), 371–385.
+Wystup, Uwe. 2017. FX options and structured products. John Wiley & Sons.
+Wystup, Uwe. 2022. Negative butterflies and why we check butterfly arbitrage by a non-negative probability density.
+Wilmott 2022(121), 48–49.
+Appendix A Calibration errors
+===== page 11 =====
+11 of 11
+Table A1. Calibration error corresponding to the objective of dimension 5, for different option sets, using a
+calibration, (a) on top of vanilla quotes implied by a spline in log-moneyness, (b) on top of vanilla quotes
+implied by a spline in ∆, (c1) with the objective of dimension 2 and converting strikes up-front before the
+smile calibration step 4, (c2) with the objective of dimension 2 and steps 3 and 4 merged such that the
+parameterization is directly calibrated to ∆ quotes, (d1) with the objective of dimension 5 and converting
+strikes up-front before the smile calibration step 4, (d2) with the objective of dimension 5 and steps 3 and 4
+merged.
+Option set Model Calibration ℓ2 Error
+Fixed Strikes Fixed ∆s
+USD/AED 7d ATM SABR Spline 0.00005
+Spline ∆ 0.00005
+Dimension 2 0.00258 0.00004
+Dimension 5 0.00004 0.00004
+SABR Dimension 5 0.00004 0.00004
+XSSVI Spline 0.00259
+Spline ∆ 0.00261
+Dimension 2 0.00491 0.00491
+Dimension 5 0.00149 0.00149
+EUR/TRY 2y ATM SABR Spline 0.00679
+Spline ∆ 0.01140
+Dimension 2 0.00821 0.00831
+Dimension 5 0.00665 0.00663
+SABR Dimension 5 0.00665 0.00663
+XSSVI Spline 0.01557
+Spline ∆ 0.01657
+Dimension 2 0.01593 0.03203
+Dimension 5 0.01536 0.01536
+EUR/HKD 147d ATM SABR Spline 0.00069
+Spline ∆ 0.00069
+Dimension 2 0.00722 0.00073
+Dimension 5 0.00068 0.00067
+SABR Dimension 5 0.00059 0.00059
+XSSVI Spline 0.00057
+Spline ∆ 0.00057
+Dimension 2 0.01870 0.00083
+Dimension 5 0.00056 0.00057
+AUD/NZD 1w ATM SABR Spline 0.00219
+Spline ∆ 0.00219
+Dimension 2 0.00238 0.00215
+Dimension 5 0.00215 0.00215
+SABR Dimension 5 0.00218 0.00214
+XSSVI Spline 0.00212
+Spline ∆ 0.00212
+Dimension 2 0.00213 0.00211
+Dimension 5 0.00211 0.00211
+USD/JPY 1y ATM SABR Spline 0.00325
+Spline ∆ 0.00314
+Dimension 2 0.00280 0.00266
+Dimension 5 0.00260 0.00257
+SABR Dimension 5 0.00260 0.00257
+XSSVI Spline 0.00856
+Spline ∆ 0.00771
+Dimension 2 0.00876 0.00749
+Dimension 5 0.00737 0.00743

@@ -1,0 +1,2444 @@
+===== page 1 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 1k
+k k
+k
+CHAPTER 1
+Foreign Exchange Derivatives
+T
+heFXderivativesmarketconsistsofFXswaps,FXforwards,FXorcurrencyoptions,
+and other more general derivatives. FX structured products are either standardized
+or tailor-made linear combinations of simple FX derivatives including both vanilla and
+exotic options, or more general structured derivatives that cannot be decomposed into
+simplebuildingblocks.Themarketforstructuredproductsisrestrictedtothemarketof
+the necessary ingredients. Hence, typically there are mostly structured products traded
+in the currency pairs that can be formed between USD, JPY, EUR, CHF, GBP, CAD and
+AUD. In this chapter we start with a brief history of options, followed by a technical
+section on vanilla options and volatility, and deal with commonly used linear combina-
+tions of vanilla options. Then we will illustrate the most important ingredients for FX
+structured products: the first and second generation exotics.
+1.1 LITERATURE REVIEW
+While there are tons of books on options and derivatives in general, very few are
+dedicated specifically to FX options. After the 2008 financial crisis, more such books
+appeared. Shamah [118] is a good source to learn about FX markets with a focus on
+marketconventions,spot,forward,andswapcontracts,andvanillaoptions.Forpricing
+and modeling of exotic FX options I (obviously) suggest Hakala and Wystup’sForeign
+Exchange Risk [65] or its translation into Mandarin [68] as useful companions to this
+book. One of the first books dedicated to Mathematical Models for Foreign Exchange
+is by Lipton [92]. In2010, IainClark publishedForeignExchangeOptionPricing [28],
+andAntonioCastagnaoneonFXOptionsandSmileRisk[25],whichbothmakeavalu-
+able contribution to the FX derivatives literature. A classic is Alan Hicks’s Managing
+CurrencyRiskUsingForeignExchangeOptions[76].ItprovidesagoodoverviewofFX
+optionsmainlyfromthecorporate’spointofview.AnintroductorybookonOptionson
+ForeignExchange is by DeRosa [38]. TheHandbookofExchangeRates [82] provides
+a comprehensive compilation of articles on the FX market structure, products, policies,
+and economic models.
+1.2 A JOURNEY THROUGH THE HISTORY OF OPTIONS
+The very first options and futures were traded in ancient Greece, when olives were sold
+before they had reached ripeness. Thereafter the market evolved in the following way.
+1
+COPYRIGHTED MATERIAL
+===== page 2 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 2k
+k k
+k
+2 FX OPTIONS AND STRUCTURED PRODUCTS
+16thcentury Eversincethe15thcentury,tulips,whichweredesiredfortheirexotic
+appearance, were grown in Turkey. The head of the royal medical gardens in
+Vienna, Austria, was the first to cultivate those Turkish tulips successfully in
+Europe. When he fled to Holland because of religious persecution, he took the
+bulbs along. As the new head of the botanical gardens of Leiden, Netherlands,
+he cultivated several new strains. It was from these gardens that avaricious
+tradersstolethebulbstocommercializethem,becausetulipswereagreatstatus
+symbol.
+17th century The first futures on tulips were traded in 1630. As of 1634, people
+could buy special tulip strains by the weight of their bulbs – the bulbs had the
+same value as gold. Along with the regular trading, speculators entered the
+market and the prices skyrocketed. A bulb of the strain, “Semper Octavian,”
+was worth two wagonloads of wheat, four loads of rye, four fat oxen, eight
+fat swine, twelve fat sheep, two hogsheads of wine, four barrels of beer, two
+barrelsofbutter,1,000poundsofcheese,onemarriagebedwithlinen,andone
+sizablewagon.Peoplelefttheirfamilies,soldalltheirbelongings,andevenbor-
+rowed money to become tulip traders. When in 1637 this supposedly risk-free
+market crashed, traders as well as private individuals went bankrupt. The
+Dutch government prohibited speculative trading; the period became famous
+as Tulipmania.
+18th century In 1728, the West India and Guinea Company, the monopolist in
+trading with the Caribbean Islands and the African coast, issued the first
+stock options. These were options on the purchase of the French island of
+Sainte-Croix, on which sugar plantings were planned. The project was realized
+in 1733 and paper stocks were issued in 1734. Along with the stock, people
+purchased a relative share of the island and the valuables, as well as the
+privileges and the rights of the company.
+19th century In 1848, 82 businessmen founded the Chicago Board of Trade
+(CBOT). Today it is the biggest and oldest futures market in the entire world.
+Most written documents were lost in the great fire of 1871; however, it is
+commonly believed that the first standardized futures were traded as of 1860.
+CBOT now trades several futures and forwards, not only treasury bonds but
+also options and gold.
+In 1870, the New York Cotton Exchange was founded. In 1880, the gold
+standard was introduced.
+20th century
+■ In 1914, the gold standard was abandoned because of the First World War.
+■ In 1919, the Chicago Produce Exchange, in charge of trading agricultural
+products, was renamed the Chicago Mercantile Exchange. Today it is the
+most important futures market for the Eurodollar, foreign exchange, and
+livestock.
+■ In 1944, the Bretton Woods System was implemented in an attempt to stabi-
+lize the currency system.
+■ In 1970, the Bretton Woods System was abandoned for several reasons.
+===== page 3 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 3k
+k k
+k
+Foreign Exchange Derivatives 3
+■ In1971,theSmithsonianAgreementonfixedexchangerateswasintroduced.
+■ In 1972, the International Monetary Market (IMM) traded futures on coins,
+currencies and precious metal.
+■ In 1973, the CBOE (Chicago Board of Exchange) firstly traded call options;
+four years later it added put options. The Smithsonian Agreement was aban-
+doned; the currencies followed managed floating.
+■ In 1975, the CBOT sold the first interest rate future, the first future with no
+“real” underlying asset.
+■ In 1978, the Dutch stock market traded the first standardized financial
+derivatives.
+■ In1979,theEuropeanCurrencySystemwasimplemented,andtheEuropean
+Currency Unit (ECU) was introduced.
+■ In 1991, the Maastricht Treaty on a common currency and economic policy
+in Europe was signed.
+■ In 1999, the Euro was introduced, but the countries still used cash of their
+old currencies, while the exchange rates were kept fixed.
+21st century In 2002, the Euro was introduced as new money in the form of cash.
+FX forwards and options originate from the need of corporate treasury to hedge
+currency risk. This is the key to understanding FX options. Originally, FX options were
+not speculative products but hedging products. This is why they trade over the counter
+(OTC). They are tailored, i.e. cash flow matching currency risk hedging instruments
+for corporates. The way to think about an option is that a corporate treasurer in the
+EUR zone has income in USD and needs a hedge to sell the USD and to buy EUR
+for these USD. He would go long a forward or a EUR call option. At maturity he
+would exercise the option if it is in-the-money and receive EUR and pay USD. FX
+options are by default delivery settled. While FX derivatives were used later also as
+investment products or speculative instruments, the key to understanding FX options
+is corporate treasury.
+1.3 CURRENCY OPTIONS
+Let us start with a definition of a currency option:
+Definition 1.3.1 A Currency Option Transaction means a transaction entitling the
+Buyer,uponExercise,topurchasefromtheSellerattheStrikePriceaspecifiedquantity
+of Call Currency and to sell to the Seller at the Strike Price a specified quantity of Put
+Currency.
+This is the definition taken from the 1998 FX and Currency Option Definitions pub-
+lished by the International Swaps and Derivatives Association (ISDA) in 1998 [77].
+This definition was the result of a process of standardization of currency options in the
+industry and is now widely accepted. Note that the key feature of an option is that the
+holder has a right to exercise. The definition also demonstrates clearly that calls and
+===== page 4 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 4k
+k k
+k
+4 FX OPTIONS AND STRUCTURED PRODUCTS
+puts are equivalent, i.e. a call on one currency is always a put on the other currency.
+The definition is designed for a treasurer, where an actual cash flow of two curren-
+cies is triggered upon exercise. The definition also shows that the terms derivative and
+option are not synonyms. Derivative is a much wider term for financial transactions
+that depend on an underlying traded instrument. Derivatives include forwards, swaps,
+options, and exotic options. But not any derivative is also an option. For a currency
+option there is always a holder, the buyer after buying the option, equipped with the
+right to exercise, and upon exercise a cash flow of two pre-specified currencies is trig-
+gered. Anything outside this definition does not constitute a currency option. I highly
+recommend reading the 1998 ISDA definitions. The text uses legal language, but it does
+make all the terms around FX and currency options very clear and it is the benchmark
+in the industry. It covers only put and call options, options that are typically referred
+to as vanilla options, because they are the most common and simple products. The
+definition allows for different exercise styles: European for exercise permitted only at
+maturity, American for exercise permitted at any time between inception and matu-
+rity, as well as Bermudan for exercise permitted as finitely many pre-specified points
+in time. Usually, FX options are European. If you don’t mention anything, they are
+understood to be of European exercise style. Features like cash settlement are possi-
+ble: in this case one would have to make the call currency amount the net payoff and
+the put currency amount equal to zero. There are a number of exotic options, which
+we will cover later in this book, that still fit into this framework: in particular, barrier
+options. While they have special features not covered by the 1998 ISDA definitions,
+they still can be considered currency option transactions. However, variance swaps,
+volatility swaps, correlation swaps, combination of options, structured products, tar-
+get forwards, just to mention a few obvious transactions, do not constitute currency
+option transactions.
+1.4 TECHNICAL ISSUES FOR VANILLA OPTIONS
+ItisastandardintheFXoptionsmarkettoquotepricesforFXoptionsintermsoftheir
+implied volatility. The one-to-one correspondence between volatilities and options val-
+ues rests on the convex payoff function of both call and put options. The conversion
+firmly rests on the Black-Scholes model. It is well known in the financial industry and
+academia that the Black-Scholes model has many weaknesses in modeling the underly-
+ing market properly. Strictly speaking, it is inappropriate. And there are in fact many
+other models, such as local volatility or stochastic volatility models or their hybrids,
+which reflect the dynamics much better than the Black-Scholes model. Nevertheless,
+as a basic tool to convert volatilities into values and values into volatilities, it is the
+market standard for dealers, brokers, and basically all risk management systems. This
+means: good news for those who have already learned it – it was not a waste of time
+and effort – and bad news for the quant-averse – you need to deal with it to a certain
+extent, as otherwise the FX volatility surface and the FX smile construction will not be
+accessible to you. Therefore, I do want to get the basic math done, even in this book,
+which I don’t intend to be a quant book. However, I don’t want to scare away much of
+mypotentialreadership.Ifyoudon’tlikethemath,youcanstillreadmostofthisbook.
+===== page 5 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 5k
+k k
+k
+Foreign Exchange Derivatives 5
+We consider the modelgeometricBrownianmotion
+dSt =(rd −rf)St dt+𝜎St dWt (1)
+fortheunderlyingexchangeratequotedinFOR-DOM(foreign-domestic),whichmeans
+that one unit of the foreign currency costs FOR-DOM units of the domestic currency.
+In the case of EUR-USD with a spot of 1.2000, this means that the price of one EUR
+is 1.2000 USD. The notion of foreign and domestic does not refer to the location of
+the trading entity but only to this quotation convention. There are other terms used for
+FOR, which are underlying, CCY1, base; there are also other terms for DOM, which
+arebase,CCY2,counter orterm, respectively. For the quants, DOM is also considered
+the numeraire currency. I leave it to you to decide which one you wish to use. I find
+“base” a bit confusing, because it refers sometimes to FOR and sometimes to DOM.
+I also find “CCY1” and “CCY2” not very conclusive. The term “numeraire” does not
+have an established counterpart for FOR. So I prefer FOR and DOM. You may also
+stick to the most liquid currency pair EUR/USD, and think of FOR as EUR and DOM
+as USD.
+We denote the (continuous) foreign interest rate by rf and the (continuous)
+domestic interest rate by rd. In an equity scenario, rf would represent a continuous
+dividend rate. Note that rf is not the interest rate that is typically used to discount
+cash flows in foreign currency, but is the (artificial) foreign interest rate that ensures
+that the forward price calculated in Equation (9) matches the market forward price.
+The volatility is denoted by 𝜎, and Wt is a standard Brownian motion. The sample
+paths are displayed in Figure 1.1. We consider this standard model not because it
+reflects the statistical properties of the exchange rate (in fact, it doesn’t) but because
+it is widely used in practice and front-office systems and mainly serves as a tool to
+0
+0
+0.5
+1
+1.5
+0.2 0.4 0.6 0.8 1 0
+0
+0.5
+1
+Probability density
+2 4
+Exchange rate development
+1.5
+FIGURE 1.1 Simulated paths of a geometric Brownian motion. The distribution of the spotST at
+timeT is log-normal. The light gray line reflects the average spot movement.
+===== page 6 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 6k
+k k
+k
+6 FX OPTIONS AND STRUCTURED PRODUCTS
+communicate prices of vanilla call and put options and switch between quotations in
+price and in terms of implied volatility. Currency option prices are commonly quoted
+in terms of volatility in the sense of this model. Model (1) is sometimes referred to as
+the Garman-Kohlhagen model [54]. However, all that happened there was adding the
+foreign interest rate rf to the Black-Scholes model [15]. For this reason Model (1) is
+generally and in this book referred to as the Black-Scholes model.
+Applying Itô’s rule to lnSt yields the following solution for the processSt
+St =S0 exp
+{(
+rd −rf − 1 2𝜎2
+)
+t+𝜎Wt
+}
+, (2)
+which shows that St is log-normally distributed, more precisely, lnSt is normal with
+mean lnS0 +(rd −rf − 1 2𝜎2)t and variance 𝜎2t. Further model assumptions are:
+1. There is no arbitrage.
+2. Trading is frictionless, no transaction costs.
+3. Any position can be taken at any time, short, long, arbitrary fraction, no liquidity
+constraints.
+The payoff for a vanilla option (European put or call) is given by
+F =[𝜙(ST −K)]+, (3)
+where the contractual parameters are the strike K, the expiration time T and the type
+𝜙, a binary variable which takes the value +1 in the case of a call and −1 in the case
+of a put. The symbolx+ denotes the positive part ofx, i.e.,x+ Δ= max(0,x) Δ= 0∨x.We
+generally use the symbol Δ= to define a quantity. Most commonly, vanilla options on
+foreign exchange are of European style, i.e. the holder can only exercise the option at
+time T. American style options, where the holder can exercise any time, or Bermudan
+style options, where the holder can exercise at selected times, are not used very often
+except fortimeoptions, see Section 2.1.19.
+1.4.1 Valuation in the Black-Scholes Model
+In the Black-Scholes model the value of the payoff F at time t if the spot is at x is
+denotedby𝑣(t,x)andcanbecomputedeitherasthesolutionoftheBlack-Scholespartial
+differentialequation (see [15])
+𝑣t −rd𝑣+(rd −rf)x𝑣x + 1 2𝜎2x2𝑣xx =0, (4)
+𝑣(T,x)=F (5)
+or equivalently (Feynman-Kac Theorem) as the discounted expected value of the
+payoff-function
+𝑣(x,K,T,t,𝜎,rd,rf,𝜙)=e−rd𝜏IE[F]. (6)
+===== page 7 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 7k
+k k
+k
+Foreign Exchange Derivatives 7
+This is the reason why basic financial engineering is mostly concerned with solving
+partial differential equations or computing expectations (numerical integration). The
+result is theBlack-Scholesformula
+𝑣(x,K,T,t,𝜎,rd,rf,𝜙)=𝜙e−rd𝜏[f(𝜙d+)−K(𝜙d−)]. (7)
+The result of this formula is the value of a vanilla option in USD for one unit of EUR
+nominal. We abbreviate
+x ∶ current price of the underlying,
+𝜏 Δ=T −t:timetomaturity, (8)
+f Δ=IE[ST|St =x]=xe(rd−rf)𝜏: forward price of the underlying, (9)
+𝜃± Δ= rd −rf 𝜎 ± 𝜎 2, (10)
+d± Δ= ln x K +𝜎𝜃±𝜏 𝜎 √ 𝜏 = ln f K ± 𝜎2 2 𝜏 𝜎 √ 𝜏 , (11)
+n(t)Δ= 1√
+2𝜋
+e−1 2t2 =n(−t) normal density, (12)
+(x)Δ= ∫ x −∞ n(t) dt = 1− (−x) normal distribution function. (13)
+Weobservethatsomeauthorsused1 ford+ andd2 ford−,whichrequiresextramemory
+and completely ruins the beautiful symmetry of the formula.
+The Black-Scholes formula can be derived using the integral representation of
+Equation (6)
+𝑣=e−rd𝜏IE[F]
+=e−rd𝜏IE[[𝜙(ST −K)]+]
+=e−rd𝜏
+∫
++∞
+−∞
+[
+𝜙
+(
+xe(rd−rf−1 2𝜎2)𝜏+𝜎 √ 𝜏y −K )]+ n(y) dy. (14)
+Next one has to deal with the positive part and then complete the square to get the
+Black-Scholes formula. A derivation based on the partial differential equation can be
+done using results about the well-studied heat equation. For valuation of options it
+is very important to ensure that the interest rates are chosen such that the forward
+price (9) matches the market, as otherwise the options may not satisfy the put-call
+parity (41).
+===== page 8 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 8k
+k k
+k
+8 FX OPTIONS AND STRUCTURED PRODUCTS
+1.4.2 A Note on the Forward
+Theforwardpricef is the pre-agreed exchange rate which makes the time zero value of
+theforwardcontract with payoff
+F =ST −f (15)
+equaltozero.Itfollowsthatf =IE[ST]=xe(rd−rf)T,i.e.theforwardpriceistheexpected
+price of the underlying at timeT in a risk-neutral measure (drift of the geometric Brow-
+nian motion is equal to cost of carry rd −rf). The situation rd >rf is called contango,
+and the situationrd <rf is calledbackwardation. Note that in the Black-Scholes model
+theclassofforwardpricecurvesisquiterestricted.Forexample,noseasonaleffectscan
+be included. Note that the post-trade value of the forward contract after time zero is
+usually different from zero, and since one of the counterparties is always short, there
+may be settlement risk of the short party. A futures contract prevents this dangerous
+affair: it is basically a forward contract, but the counterparties have to maintain a
+margin account to ensure the amount of cash or commodity owed does not exceed
+a specified limit.
+1.4.3 Vanilla Greeks in the Black-Scholes Model
+Greeks are derivatives of the value function with respect to model and contract param-
+eters. They are important information for traders and have become standard informa-
+tion provided by front-office systems. More details on Greeks and the relations among
+Greeks are presented in Hakala and Wystup [65] or Reiss and Wystup [107]. Initially
+there was a desire to use Greek letters for all these mathematical derivatives. However,
+it turned out that since the early days of risk management many higher order Greeks
+have been added whose terms no longer reflect Greek letters. Even vega is not a Greek
+letter but we needed a Greek sounding term that starts with a “v” to reflect volatility
+and Greek doesn’t have such a letter. For vanilla options we list some of them now.
+(Spot) Delta.
+𝜕𝑣
+𝜕x = 𝜙e−rf𝜏(𝜙d+) (16)
+This spot delta ranges between 0% and a discounted ±100%. The interpreta-
+tion of this quantity is the amount of FOR the trader needs to buy to delta
+hedge a short option. So for instance, if you sell a call on 1 M EUR, that has a
+25% delta, you need to buy 250,000 EUR to delta hedge the option. The cor-
+responding forward delta ranges between 0% and ±100% and is symmetric in
+the sense that a 60-delta call is a 40-delta put, a 75-delta put is a 25-delta call,
+etc. I had wrongly called it “driftless delta” in the first edition of this book.
+Forward Delta.
+𝜙(𝜙d+) (17)
+The interpretation of forward delta is the number of units of FOR of forward
+contracts a trader needs to buy to delta hedge a short option. See Section 1.4.7
+for a justification.
+===== page 9 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 9k
+k k
+k
+Foreign Exchange Derivatives 9
+Future Delta.
+𝜙e−rd𝜏(𝜙d+) (18)
+Gamma.
+𝜕2𝑣
+𝜕x2 =e−rf𝜏 n(d+) x𝜎 √ 𝜏 (19)
+The interpretation of gamma is the change of delta as spot changes. A high
+gamma means that the delta hedge must be adapted very frequently and will
+hence cause transaction costs. Gamma is typically high when the spot is near
+a strike of a barrier, generally whenever the payoff has a kink or more dra-
+matically a jump. Trading systems usually quote gamma as a traders’ gamma,
+using a 1%relative change in the spot price. For example, if gamma is quoted
+as 10,000 EUR, then delta will increase by that amount if the spot rises from
+1.3000 to 1.3130 = 1.3000 ⋅(1+1%). This can be approximated by 𝜕2𝑣 𝜕x2 ⋅ x 100.
+Speed.
+𝜕3𝑣
+𝜕x3 =−e−rf𝜏 n(d+) x2𝜎 √ 𝜏
+(
+d+
+𝜎
+√
+𝜏
++1
+)
+(20)
+The interpretation of speed is the change of gamma as spot changes.
+Theta.
+𝜕𝑣
+𝜕t =−e−rf𝜏 n(d+)x𝜎 2 √ 𝜏
++𝜙[rfxe−rf𝜏(𝜙d+)−rdKe−rd𝜏(𝜙d−)] (21)
+Theta reflects the change of the option value as the clock ticks. The traders’
+theta that you spot in a risk management system usually refers to a change
+of the option value in one day, i.e. the traders’ theta can be approximated by
+365𝜕𝑣 𝜕t .
+Charm.
+𝜕2𝑣
+𝜕x𝜕𝜏 =−𝜙rfe−rf𝜏(𝜙d+)+𝜙e−rf𝜏n(d+) 2(rd −rf)𝜏 −d−𝜎
+√
+𝜏
+2𝜏𝜎
+√
+𝜏
+(22)
+Color.
+𝜕3𝑣
+𝜕x2𝜕𝜏 =−e−rf𝜏 n(d+) 2x𝜏𝜎 √ 𝜏
+[
+2rf𝜏 +1+
+2(rd −rf)𝜏 −d−𝜎
+√
+𝜏
+2𝜏𝜎
+√
+𝜏
+d+
+]
+(23)
+===== page 10 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 10k
+k k
+k
+10 FX OPTIONS AND STRUCTURED PRODUCTS
+Vega.
+𝜕𝑣
+𝜕𝜎 =xe−rf𝜏√ 𝜏n(d+) (24)
+Trading and risk management systems usually quote vega as a traders’ vega,
+using a 1% absolute change in the volatility. For example, if vega is quoted
+as 4,000 EUR, then the option value will increase by that amount if the
+volatility rises from 10% to 11%=10%+1%. This can be approximated by
+𝜕𝑣
+𝜕𝜎 ⋅100.
+Volga.
+𝜕2𝑣
+𝜕𝜎2 =xe−rf𝜏√ 𝜏n(d+)d+d− 𝜎 (25)
+Volga is also sometimes called vomma or volgamma or dvega/dvol. Volga
+reflects the change of vega as volatility changes. Traders’ volga assumes again
+a 1% absolute change in volatility.
+Vanna.
+𝜕2𝑣
+𝜕𝜎𝜕x =−e−rf𝜏n(d+)d− 𝜎 (26)
+Vanna is also sometimes called dvega/dspot. It reflects the change of vega as
+spot changes. Traders’ vanna assumes again a 1% relative change in spot. The
+origin of the term vanna is not clear. I suspect it goes back to an article inRisk
+magazine by Tim Owens in the 1990s, where he asked “Wanna lose a lot of
+money?”andthenexplainedhowalossmayoccurifsecondorderGreekssuch
+as vanna and volga are not hedged.
+Volunga.
+𝜕3𝑣
+𝜕𝜎3 = vega 𝜎2 ((d+d−)2 −d2 + −d+d− −d2 − ) (27)
+This is actually not a joke.
+Vanunga.
+𝜕3𝑣
+𝜕x𝜕𝜎2 = vega 𝜎2x √ 𝜏 (d+ +d+d− −d+d2 − ) (28)
+This one isn’t a joke either.
+Rho.
+𝜕𝑣
+𝜕rd
+=𝜙K𝜏e−rd𝜏(𝜙d−) (29)
+𝜕𝑣
+𝜕rf
+=−𝜙x𝜏e−rf𝜏(𝜙d+) (30)
+===== page 11 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 11k
+k k
+k
+Foreign Exchange Derivatives 11
+Tradingandriskmanagementsystemsusuallyquoterhoasatraders’rho,using
+a1%absolutechangeintheinterestrate.Forexample,ifrhoisquotedas4,000
+EUR,thentheoptionvaluewillincreasebythatamountiftheinterestraterises
+from 2% to 3%=2%+1%. This can be approximated by 𝜕𝑣 𝜕𝜌 ⋅100. Warning:
+FXoptionsalways involvetwocurrencies. Therefore,therewillbetwointerest
+rates, a domestic interest rate rd, and a foreign interest rate rf. The value of
+the option can be represented in both DOM and FOR units. This means that
+you can have a change of the option value in FOR as the FOR rate changes, a
+change of the value of the option in FOR as the DOM rate changes, a change
+of the value of the option in DOM as the FOR rate changes, and a change of
+the value of the option in DOM as the DOM rate changes. Some systems add
+to the confusion as they list one rho, which refers to the change of the option
+value as thedifferenceoftheinterestrates changes, and again possibly in both
+DOM and FOR terms.
+Dual Delta.
+𝜕𝑣
+𝜕K =−𝜙e−rd𝜏(𝜙d−) (31)
+The non-discounted version of the dual delta, also referred to as the forward
+dual delta, also represents the risk-neutral exercise probability of the option.
+Dual Gamma.
+𝜕2𝑣
+𝜕K2 =e−rd𝜏 n(d−) K𝜎 √ 𝜏 (32)
+Dual Theta.
+𝜕𝑣
+𝜕T =−𝑣t (33)
+Dual Greeks refer to changes of the option value as contractual parameters
+change. This has no application in market risk management, because the con-
+tractual parameters are fixed between counterparts and cannot be changed on
+the way. However, the dual Greeks contribute a lot to understanding of deriva-
+tives. The dual gamma (on the strike space) for example – up to a discount
+factor – is identical to the probability density of the underlying exchange rate.
+1.4.4 Reoccurring Identities
+𝜕d±
+𝜕𝜎 =−d∓ 𝜎 (34)
+𝜕d±
+𝜕rd
+=
+√
+𝜏
+𝜎 (35)
+===== page 12 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 12k
+k k
+k
+12 FX OPTIONS AND STRUCTURED PRODUCTS
+𝜕d±
+𝜕rf
+=−
+√
+𝜏
+𝜎 (36)
+xe−rf𝜏n(d+)=Ke−rd𝜏n(d−) (37)
+(𝜙d−)=IP[𝜙ST ≥ 𝜙K] (38)
+(𝜙d+)=IP
+[
+𝜙ST ≤ 𝜙f2 K ] (39)
+Theput-callparityisawaytoexpressthetrivialequationx =x+ −x− infinancialterms
+and is the relationship on the payoff level
+call−put=forward
+(ST −K)+ −(K−ST)+ =ST −K, (40)
+which translates to the value functions of these products via
+𝑣(x,K,T,t,𝜎,rd,rf,+1)−𝑣(x,K,T,t,𝜎,rd,rf,−1)=xe−rf𝜏 −Ke−rd𝜏. (41)
+A forward contract that is constructed using a long call and a short put option is called
+asyntheticforward.
+Theput-calldeltaparity is
+𝜕𝑣(x,K,T,t,𝜎,rd,rf,+1)
+𝜕x −
+𝜕𝑣(x,K,T,t,𝜎,rd,rf,−1)
+𝜕x =e−rf𝜏. (42)
+In particular, we learn that the absolute values of a spot put delta and a spot call delta
+are not exactly adding up to 100%, but only to a positive number e−rf𝜏. They add up
+to one approximately if either the time to expiration 𝜏 is short or if the foreign interest
+raterf is close to zero. The corresponding forward deltas do add up to 100%.
+Whereas the choice K =f produces identical values for call and put, we seek the
+delta-symmetric strike or delta-neutral strike K+ which produces absolutely identical
+deltas (spot, forward or future). This condition impliesd+ = 0 and thus
+K+ =fe+𝜎2 2 𝜏, (43)
+in which case the absolute spot delta is e−rf𝜏∕2. In particular, we learn that always
+K+ >f, i.e., there can’t be a put and a call with identical values and deltas. Note that
+thestrikeK+ isusuallychosenasthemiddlestrikewhentradingastraddleorabutterfly.
+Similarlythedual-delta-symmetricstrikeK− =fe−𝜎2 2 T canbederivedfromthecondition
+d− = 0. Note that the delta-symmetric strike K+ also maximizes gamma and vega of a
+vanilla option and is thus often considered a center of symmetry.
+===== page 13 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 13k
+k k
+k
+Foreign Exchange Derivatives 13
+1.4.5 Homogeneity based Relationships
+We may wish to measure the value of the underlying in a different unit. This will obvi-
+ously affect the option pricing formula as follows:
+a𝑣(x,K,T,t,𝜎,rd,rf,𝜙)=𝑣(ax,aK,T,t,𝜎,rd,rf,𝜙) for all a > 0. (44)
+Differentiating both sides with respect toa and then settinga = 1 yields
+𝑣 =x𝑣x +K𝑣K. (45)
+Comparing the coefficients of x and K in Equations (7) and (45) leads to suggestive
+results for the delta 𝑣x and dual delta 𝑣K.Thisspace-homogeneity is the reason behind
+the simplicity of the delta formulas, whose tedious computation can be saved this way.
+Time Homogeneity We can perform a similar computation for the time-affected parame-
+ters and obtain the obvious equation
+𝑣(x,K,T,t,𝜎,rd,rf,𝜙)=𝑣
+(
+x,K, T a, t a, √ a𝜎,ard,arf,𝜙 ) for all a > 0. (46)
+Differentiating both sides with respect toa and then settinga = 1 yields
+0 = 𝜏𝑣t + 1 2𝜎𝑣𝜎 +rd𝑣rd +rf𝑣rf . (47)
+Of course, this can also be verified by direct computation. The overall use of such
+equations is to generate double checking benchmarks when computing Greeks. These
+homogeneity methods can easily be extended to other more complex options.
+Put-Call Symmetry Byput-call symmetry we understand the relationship (see [9, 10, 19]
+and [24])
+𝑣(x,K,T,t,𝜎,rd,rf,+1)=K f 𝑣
+(
+x, f2
+K,T,t,𝜎,rd,rf,−1
+)
+. (48)
+The strike of the put and the strike of the call result in a geometric mean equal to
+the forward f. The forward can be interpreted as a geometric mirror reflecting a call
+into a certain number of puts. Note that for at-the-money options (K =f) the put-call
+symmetry coincides with the special case of the put-call parity where the call and the
+put have the same value.
+Rates Symmetry Direct computation shows that theratessymmetry
+𝜕𝑣
+𝜕rd
++ 𝜕𝑣 𝜕rf =−𝜏𝑣 (49)
+===== page 14 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 14k
+k k
+k
+14 FX OPTIONS AND STRUCTURED PRODUCTS
+holds for vanilla options. In fact, this relationship holds for all European options and a
+wide class of path-dependent options as shown in [107].
+Foreign-Domestic Symmetry One can directly verify the foreign-domestic symmetry as
+relationship
+1
+x𝑣(x,K,T,t,𝜎,rd,rf,𝜙)=K𝑣
+(
+1
+x, 1 K,T,t,𝜎,rf,rd,−𝜙
+)
+. (50)
+This equality can be viewed as one of the faces of put-call symmetry. The rea-
+son is that the value of an option can be computed in units of domestic currency
+as well as in units of foreign currency. We consider the example of St modeling
+the exchange rate of EUR/USD. In New York, the call option (ST −K)+ costs
+𝑣(x,K,T,t,𝜎,rusd,reur,1) USD and hence 𝑣(x,K,T,t,𝜎,rusd,reur,1)∕x EUR. This
+EUR-call option can also be viewed as a USD-put option with payoff K
+(
+1
+K − 1 ST
+)+
+.
+This option costs K𝑣(1 x, 1 K,T,t,𝜎,reur,rusd,−1) EUR in Frankfurt, because St and 1 St
+have the same volatility. Of course, the New York value and the Frankfurt value must
+agree, which leads to (50). We will also learn later that this symmetry is just one
+possible result based onchangeofnumeraire.
+1.4.6 Quotation Conventions
+Quotation of the Underlying Exchange Rate Equation (1) is a model for the exchange rate.
+Thequotationisapermanentlyconfusingissue,soletusclarifythishere.Theexchange
+rate means how many units of thedomestic currency are needed to buy one unit offor-
+eign currency. For example, if we take EUR/USD as an exchange rate, then the default
+quotation is EUR-USD, where USD is the domestic currency and EUR is the foreign
+currency. The term domestic is in no way related to the location of the trader or any
+country. It merely means the numeraire currency. The terms domestic, numeraire, cur-
+rencytwo orbasecurrency are synonyms, as areforeign,currencyone andunderlying.
+Some market participants even refer to the foreign currency as the base currency, one
+of the reasons why I prefer to avoid the term base currency altogether. Throughout this
+book we denote with the slash (/) the currency pair and with a dash (-) the quotation.
+The slash (/) does not mean a division. For instance, EUR/USD can also be quoted in
+either EUR-USD, which then means how many USD are needed to buy one EUR, or in
+USD-EUR, which then means how many EUR are needed to buy one USD. There are
+certain market standard quotations listed in Table 1.1.
+Trading Floor Language We call one million a buck, one billion a yard. This is because
+a billion is called “milliarde” in French, German and other languages. For the British
+pound one million is also often called aquid.
+===== page 15 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 15k
+k k
+k
+Foreign Exchange Derivatives 15
+TABLE 1.1 Standard market quotation of major
+currency pairs with sample spot prices.
+Currency pair Default quotation Sample quote
+GBP/USD GBP-USD 1.6000
+GBP/CHF GBP-CHF 2.2500
+EUR/USD EUR-USD 1.3000
+EUR/GBP EUR-GBP 0.8000
+EUR/JPY EUR-JPY 135.00
+EUR/CHF EUR-CHF 1.2000
+USD/JPY USD-JPY 108.00
+USD/CHF USD-CHF 1.0100
+Certain currencies also have names, e.g. the New Zealand dollar NZD is called a
+Kiwi, the Australian dollar AUD is called Aussie, the Canadian dollar CAD is called
+Loonie, the Scandinavian currencies DKK, NOK (Nokkies) and SEK (Stockies) are col-
+lectively calledScandies.
+Exchange rates are generally quoted up to five relevant figures, e.g. in EUR-USD
+we could observe a quote of 1.2375. The last digit “5” is called the pip, the middle
+digit “3” is called thebigfigure, as exchange rates are often displayed in trading floors
+and the big figure, which is displayed in bigger size, is the most relevant information.
+The digits left of the big figure are known anyway. If a trader doesn’t know these when
+getting to the office in the morning, he may most likely not have the right job. The pips
+right of the big figure are often negligible for general market participants of other asset
+classes and are highly relevant only for currency spot traders. To make it clear, a rise of
+USD-JPY 108.25 by 20 pips will be 108.45 and a rise by 2 big figures will be 110.25.
+Cable Currency pairs are often referred to by nicknames. The price of one pound
+sterling in US dollars, denoted by GBP/USD, is known by traders as the cable, which
+originates from the time when a communications cable under the Atlantic Ocean syn-
+chronized the GBP/USD quote between the London and New York markets. So where
+is the cable?
+I stumbled upon a small town called Porthcurno near Land’s End on the south-
+western Cornish coast and by mere accident spotted a small hut called the “cable
+house” admittedly a strange object to find on a beautiful sandy beach. Trying to find
+Cornish cream tea I ended up at a telegraphic museum, which had all I ever wanted
+to know about the cable (see the photographs in Figure 1.2). Telegraphic news trans-
+mission was introduced in 1837, typically along the railway lines. Iron was rapidly
+replaced by copper. A new insulating material, gutta-percha, which is similar to rubber,
+allowed cables to function under the sea, and as Britain neared the height of its interna-
+tional power, submarine cables started to be laid, gradually creating a global network
+ofcables,whichincludedthefirstlong-termsuccessfultrans-Atlanticcableof1865laid
+by the Great Eastern ship.
+===== page 16 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 16k
+k k
+k
+16 FX OPTIONS AND STRUCTURED PRODUCTS
+FIGURE 1.2 The Cable at Porthcurno, in the telegraphic museum and on the beach near the
+cable house.
+The entrepreneur of that age was John Pender, founder of the Eastern Telegraph
+Company. He had started as a cotton trader and needed to communicate quickly with
+variousendsoftheworld.Inthe1860stelegraphicmessagingwasthenewandonlyway
+to do this. Pender quickly discovered the value of fast communication. In the 1870s, an
+annualtrafficofaround200,000wordswentthroughPorthcurno.By1900,cablescon-
+nected Porthcurno with India (via Gibraltar and Malta), Australia and New Zealand.
+The cable network charts of the late 1800s reflect the financial trading centers of today
+very closely: Tokyo, Sydney, Singapore, Mumbai, London, New York.
+Fast communication is ever so important for the financial industry. You can still go
+to Porthcurno and touch the cables. They have been in the sea for more than 100 years,
+but they still work. However, they have been replaced by fiber glass cables, and com-
+munications have been extended by radio and satellites. Algorithmic trading relies on
+getting all the market information within milliseconds.
+The word “cable” itself is still used as the GBP/USD rate, reflecting the importance
+of fast information.
+Crosses Currency pairs not involving the USD such as EUR/JPY are called a cross
+because it is the cross rate of the more liquidly traded USD/JPY and EUR/USD. If the
+cross is illiquid, such as ILS/MYR, it is called an illiquid cross. Spot transactions would
+then happen in two steps via USD. Options on an illiquid cross are rare or traded at
+very high bid-offer spreads.
+Quotation of Option Prices Values and prices of vanilla options may be quoted in the six
+ways explained in Table 1.2.
+===== page 17 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 17k
+k k
+k
+Foreign Exchange Derivatives 17
+TABLE 1.2 Standard market quotation types for option values. In the example we take
+FOR = EUR, DOM = USD,S0 = 1.2000,rd = 3.0%,rf = 2.5%, 𝜎 = 10%,K = 1.2500,
+T = 1year,𝜙 =+1 (call), notional = 1,000,000 EUR = 1,250,000 USD. For the pips, the
+quotation 291.48 USD pips per EUR is also sometimes stated as 2.9148% USD per 1 EUR.
+Similarly, the 194.32 EUR pips per USD can also be quoted as 1.9432% EUR per 1 USD.
+Name Symbol Value in units of Example
+domestic cash d DOM 29,148 USD
+foreign cash f FOR 24,290 EUR
+% domestic %d DOM per unit of DOM 2.3318% USD
+%foreign %f FOR per unit of FOR 2.4290% EUR
+domestic pips d pips DOM per unit of FOR 291.48 USD pips per EUR
+foreign pips f pips FOR per unit of DOM 194.32 EUR pips per USD
+The Black-Scholes formula quotes dpips. The others can be computed using the
+following instruction.
+dpips
+× 1 S0
+−→%f
+×S0 K
+−→%d
+× 1 S0
+−→fpips
+×S0K
+−→ dpips (51)
+Delta and Premium Convention ThespotdeltaofaEuropeanoptionassumingthepremium
+ispaidinDOMiswellknown.Itwillbecalledrawspotdelta𝛿ra𝑤 now.Itcanbequoted
+in either of the two currencies involved. The relationship is
+𝛿re𝑣erse ra𝑤 =−𝛿ra𝑤 S K. (52)
+The delta is used to buy or sell spot in the corresponding amount in order to hedge the
+option up to first order. The raw spot delta, multiplied by the FOR nominal amount,
+represents the amount of FOR currency the trader needs to buy in order to delta hedge
+a short option. How do we get to the reverse delta? It rests firmly on the symmetry of
+currency options. A FOR call is a DOM put. Hence, buying FOR amount in the delta
+hedge is equivalent to selling DOM amount multiplied by the spotS. The negative sign
+reflects the change from buying to selling. This explains the negative sign and the spot
+factor. A right to buy 1 FOR (and pay for this K DOM) is equivalent to the right to
+sell K DOM and receive for that 1 DOM. Therefore, viewing the FOR call as a DOM
+put and applying the delta hedge to one unit of DOM (instead of K units of DOM)
+requires a division by K. Now read this paragraph again and again and again, until it
+clicks. Sorry.
+For consistency the premium needs to be incorporated into the delta hedge, since a
+premiuminforeigncurrencywillalreadyhedgepartoftheoption’sdeltarisk.Inastock
+options context such a question never comes up, as an option on a stock is always paid
+in cash, rather than paid in shares of stock. In foreign exchange, both currencies are
+cash, and it is perfectly reasonable to pay for a currency option in either DOM or FOR
+currency. To make this clear, let us consider EUR-USD. In any financial markets model,
+𝑣(x)denotesthevalueorpremiuminUSDofanoptionwith1EURnotional,ifthespot
+is at x, and the raw delta 𝑣x denotes the number of EUR to buy to delta hedge a short
+===== page 18 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 18k
+k k
+k
+18 FX OPTIONS AND STRUCTURED PRODUCTS
+position of this option. If this raw delta is negative, then EUR have to be sold (silly but
+hopefully helpful remark for the non-math freak). Therefore,x𝑣x is the number of USD
+to sell. If now the premium is paid in EUR rather than in USD, then we already have 𝑣 x
+EUR,andthenumberofEURtobuyhastobereducedbythisamount,i.e.ifEURisthe
+premium currency, we need to buy 𝑣x − 𝑣 x EUR for the delta hedge or equivalently sell
+x𝑣x −𝑣 USD. This is called apremium-adjusteddelta or delta with premium included.
+The same result can be derived by looking at the risk management of a portfolio
+whose accounting currency is EUR and risky currency is USD. In this case spot is 1 x
+rather than x. The value of the option – or in fact more generally of a portfolio of
+derivatives – is then 𝑣
+(
+1
+x
+)
+in USD, and 𝑣
+(
+1
+x
+)
+1
+x in EUR, and the change of the portfolio
+value in EUR as the price of the USD measured in EUR is
+𝜕
+𝜕1 x
+𝑣
+(
+1
+x
+)
+x = 𝜕 𝜕x 𝑣
+(
+1
+x
+)
+x
+𝜕x
+𝜕1 x
+=
+𝑣x
+(
+1
+x
+)
+x−𝑣
+(
+1
+x
+)
+x2
+⎛
+⎜
+⎜⎝
+𝜕1 x
+𝜕x
+⎞
+⎟
+⎟⎠
+−1
+= x𝑣x −𝑣 x2
+(
+− 1 x2
+)−1
+=−[x𝑣x −𝑣]. (53)
+Weobservethatboththetrader’sapproachderivingdeltafromthepremiumandtherisk
+manager’s approach deriving delta from the portfolio risk arrive at the same number.
+Not really a surprise, is it?
+The premium-adjusted delta for a vanilla option in the Black-Scholes model
+becomes
+−[x𝑣x −𝑣]=−[𝜙xe−rf𝜏(𝜙d+)−𝜙[xe−rf𝜏(𝜙d+)−Ke−rd𝜏(𝜙d−)]]
+=−𝜙Ke−rd𝜏(𝜙d−) (54)
+in USD, or −𝜙e−rd𝜏 K x (𝜙d−) in EUR. If we sell USD instead of buying EUR, and if
+we assume a notional of 1 USD rather than 1 EUR (=K USD) for the option, the
+premium-adjusted delta becomes just
+𝜙e−rd𝜏(𝜙d−). (55)
+If you ever wondered why delta uses (d+) and not (d−), which is really not fair,
+you now have an answer: both these terms are deltas, and only the FX market can
+really explain what’s going on:
+■ 𝜙e−rf𝜏(𝜙d+) is the delta if the premium is paid in USD,
+■ 𝜙e−rd𝜏(𝜙d−) is the delta if the premium is paid in EUR.
+===== page 19 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 19k
+k k
+k
+Foreign Exchange Derivatives 19
+InFXoptionsmarketsthereisnopreferencebetweenthetwo,asapremiumcanalways
+(well,normallyalways)bepaidineithercurrency.Thepremium-adjusteddeltaisthere-
+fore also related to the dual delta (31).
+Default Premium Currency Quotations in FX require some patience because we need
+to first sort out which currency is domestic, which is foreign, what is the notional
+currency of the option, and what is the premium currency. Unfortunately this is not
+symmetric, since the counterpart might have another notion of domestic currency for
+a given currency pair. Hence in the professional inter bank market there is a generic
+notion of delta per currency pair. Table 1.3 provides a short overview. Details on all
+currency pairs can be found in your risk management system (if you have a good one).
+Essentiallythereareonlyfourcurrencypairswithapremiumpaidindomesticcurrency
+by default. All other pairs use premium adjustment.
+Example of Delta Quotations WeconsidertwoexamplesinTable1.4andTable1.5tocom-
+pare the various versions of deltas that are used in practice.
+TABLE 1.3 Default premium currency for a
+small selection of currency pairs. LHS
+currency pairs assume premium paid in USD
+(domestic currency), RHS assume premium
+paid in foreign currency.
+Premium-unadjusted Premium-adjusted
+EUR/USD USD/CAD
+GBP/USD EUR/GBP
+AUD/USD USD/JPY
+NZD/USD EUR/JPY
+USD/BRL
+USD/CHF
+EUR/CHF
+USD/ILS
+USD/SGD
+EUR/TRY
+TABLE 1.4 1y EUR call USD put strikeK = 0.9090 for a EUR-based bank.
+Market data: spotS = 0.9090, volatility 𝜎 = 12%,EURraterf = 3.96%,USD
+raterd = 3.57%. The raw delta is 49.15% EUR and the value is 4.427% EUR.
+Delta ccy Prem ccy FENICS Formula Delta
+%EUR EUR lhs 𝛿ra𝑤 −P 44.72
+% EUR USD rhs 𝛿ra𝑤 49.15
+% USD EUR rhs [flip F4] −(𝛿ra𝑤 −P)S∕K −44.72
+% USD USD lhs [flip F4] −(𝛿ra𝑤)S∕K −49.15
+===== page 20 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 20k
+k k
+k
+20 FX OPTIONS AND STRUCTURED PRODUCTS
+TABLE 1.5 1y EUR call USD put strikeK = 0.7000 for a EUR-based bank.
+Market data: spotS = 0.9090, volatility 𝜎 = 12%,EURraterf = 3.96%,USD
+raterd = 3.57%. The raw delta is 94.82% EUR and the value is 21.88% EUR.
+Delta ccy Prem ccy FENICS Formula Delta
+%EUR EUR lhs 𝛿ra𝑤 −P 72.94
+% EUR USD rhs 𝛿ra𝑤 94.82
+% USD EUR rhs [flip F4] −(𝛿ra𝑤 −P)S∕K −94.72
+% USD USD lhs [flip F4] −𝛿ra𝑤S∕K −123.13
+1.4.7 Strike in Terms of Delta
+Since 𝑣x =Δ=𝜙e−rf𝜏(𝜙d+) we can retrieve the strike as
+K =xexp
+{
+−𝜙−1(𝜙Δerf𝜏)𝜎 √ 𝜏 +𝜎𝜃+𝜏 } . (56)
+Forward Delta I had labeled 𝜙(𝜙d+) as forward delta in (17) and interpreted it as the
+number of units of FOR of forward contracts a trader needs to buy to delta hedge a
+shortoption.Hereisjustification:translatingtheabovehedgeratiointocalculusmeans
+that we need to compute (for a call)
+𝜕𝑣option
+𝜕𝑣forward
+. (57)
+The value of a forward contract 𝑣forward for an agreed forward exchange rate K is
+obviously
+𝜙[xe−rf𝜏 −Ke−rd𝜏], (58)
+(the Black-Scholes formula with the normal probabilities set equal to one, because a
+forward is always transacted at maturity), and its derivative with respect to spotx is
+𝜕𝑣forward
+𝜕x = 𝜙e−rf𝜏. (59)
+Usingthechainruleandthederivativeoftheinversefunction,weobtainfortheforward
+delta
+𝜕𝑣option
+𝜕𝑣forward
+=
+𝜕𝑣option
+𝜕x
+𝜕x
+𝜕𝑣forward
+=𝜙e−rf𝜏(𝜙d+)
+(𝜕𝑣forward
+𝜕x
+)−1
+=𝜙e−rf𝜏(𝜙d+)(e−rf𝜏)−1
+=𝜙(𝜙d+), (60)
+===== page 21 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 21k
+k k
+k
+Foreign Exchange Derivatives 21
+and Bob’s your uncle. High-school calculus – no university degree needed. Needless
+to say, there can also be a premium-adjusted forward delta which is (for the sake of
+completeness)
+𝜙K f (𝜙d−). (61)
+BynowyouarehopefullyawarethatinFXoptionsmarketsthenotionofdeltaishighly
+important. It is imperative to develop a habit to ask which notion of delta is applied
+when traders or quants talk about it: with or without premium adjustment, spot or
+forward, nominal currency and the quotation of the respective currency pair. And all of
+this will expand even further once other models beyond Black-Scholes are applied and
+smile is included.
+1.4.8 Volatility in Terms of Delta
+The mapping 𝜎 → Δ=𝜙e−rf𝜏(𝜙d+) is not one-to-one. The two solutions are given by
+𝜎± = 1√ 𝜏
+{
+𝜙−1(𝜙Δerf𝜏)±
+√
+(−1(𝜙Δerf𝜏))2 −𝜎 √ 𝜏(d+ +d−) } . (62)
+Thus using just the delta to retrieve the volatility of an option is not advisable.
+1.4.9 Volatility and Delta for a Given Strike
+Thedeterminationofthevolatilityandthedeltaforagivenstrikeisaniterativeprocess
+involving the determination of the delta for the option using at-the-money volatilities
+in a first step and then using the determined volatility to re-determine the delta and to
+continuously iterate the delta and volatility until the volatility does not change more
+than 𝜖 = 0.001% between iterations. More precisely, one can perform the following
+algorithm. Let the given strike beK.
+1. Choose 𝜎0 = at-the-money volatility from the volatility matrix.
+2. Calculate Δn+1 =Δ(call(K,𝜎n)).
+3. Take𝜎n+1 = 𝜎(Δn+1)fromthevolatilitymatrix,possiblyviaasuitableinterpolation.
+4. If|𝜎n+1 −𝜎n| <𝜖, then quit, otherwise continue with step 2.
+In order to prove the convergence of this algorithm we need to establish convergence
+of the recursion
+Δn+1 =e−rf𝜏(d+(Δn)) (63)
+=e−rf𝜏
+(ln(S∕K)+(rd −rf + 1 2𝜎2(Δn))𝜏
+𝜎(Δn)
+√
+𝜏
+)
+for sufficiently large 𝜎(Δn) and a sufficiently smooth volatility smile surface. We must
+show that the sequence of these Δn converges to a fixed point Δ∗ ∈[0,1] with a fixed
+volatility 𝜎∗ = 𝜎(Δ∗).
+===== page 22 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 22k
+k k
+k
+22 FX OPTIONS AND STRUCTURED PRODUCTS
+This proof has been carried out in the thesis by Borowski [18] and works like this.
+We consider the derivative
+𝜕Δn+1
+𝜕Δn
+=−e−rf𝜏n(d+(Δn))d−(Δn) 𝜎(Δn) ⋅ 𝜕 𝜕Δn 𝜎(Δn). (64)
+The term
+−e−rf𝜏n(d+(Δn))d−(Δn) 𝜎(Δn)
+converges rapidly to zero for very small and very large spots, being an argument of
+the standard normal density n. For sufficiently large 𝜎(Δn) and a sufficiently smooth
+volatility surface in the sense that 𝜕 𝜕Δn 𝜎(Δn) is sufficiently small, we obtain
+|||| 𝜕 𝜕Δn 𝜎(Δn)|||| Δ= q < 1. (65)
+Thus for any two values Δ(1) n+1, Δ(2) n+1, and continuously differentiable smile surface we
+obtain
+|Δ(1) n+1 −Δ(2) n+1| <q|Δ(1) n −Δ(2) n |, (66)
+due to the mean value theorem. Hence the sequence Δn is a contraction in the sense of
+thefixedpointtheoremofBanach.Thisimpliesthatthesequenceconvergestoaunique
+fixed point in [0,1], which is given by 𝜎∗ = 𝜎(Δ∗).
+1.4.10 Greeks in Terms of Deltas
+In foreign exchange markets the moneyness of vanilla options is always expressed in
+terms of deltas and prices are quoted in terms of volatility. This makes a ten-delta call a
+financial object as such independent of spot and strike. This method and the quotation
+in volatility makes objects and prices transparent in a very intelligent and user-friendly
+way. At this point we list the Greeks in terms of deltas instead of spot and strike. Let us
+introduce the quantities
+Δ+ Δ=𝜙e−rf𝜏(𝜙d+) spot delta, (67)
+Δ− Δ=−𝜙e−rd𝜏(𝜙d−) dual delta, (68)
+which we assume to be given. From these we can retrieve
+d+ =𝜙−1(𝜙erf𝜏Δ+), (69)
+d− =𝜙−1(−𝜙erd𝜏Δ−). (70)
+===== page 23 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 23k
+k k
+k
+Foreign Exchange Derivatives 23
+Interpretation of Dual Delta The dual delta introduced in (31) as the sensitivity with
+respect to strike has another – more practical – interpretation in a foreign exchange
+setup. We have seen in Section 1.4.5 that the domestic value
+𝑣(x,K,𝜏,𝜎,rd,rf,𝜙) (71)
+corresponds to a foreign value
+𝑣
+(
+1
+x, 1 K,𝜏,𝜎,rf,rd,−𝜙
+)
+(72)
+up to an adjustment of the nominal amount by the factorxK. From a foreign viewpoint
+the delta is thus given by
+−𝜙e−rd𝜏
+⎛
+⎜
+⎜⎝ −𝜙
+ln(K x )+(rf −rd + 1 2𝜎2𝜏)
+𝜎
+√
+𝜏
+⎞
+⎟
+⎟⎠
+=−𝜙e−rd𝜏
+(
+𝜙
+ln(x K )+(rd −rf − 1 2𝜎2𝜏)
+𝜎
+√
+𝜏
+)
+=Δ−, (73)
+which means the dual delta is the delta from the foreign viewpoint. This is again in
+line with its interpretation of a premium-adjusted delta as in Equation (55). We will see
+below that foreign rho, vega and gamma do not require knowing the dual delta. We
+will now state the Greeks in terms ofx,Δ+,Δ−,rd,rf,𝜏,𝜙.
+Value.
+𝑣(x,Δ+,Δ−,rd,rf,𝜏,𝜙)=xΔ+ +KΔ−
+e−rf𝜏n(d+)
+e−rd𝜏n(d−) (74)
+(Spot) Delta.
+𝜕𝑣
+𝜕x =Δ+ (75)
+Forward Delta.
+𝜕𝑣
+𝜕𝑣f
+=erf𝜏Δ+ (76)
+Gamma.
+𝜕2𝑣
+𝜕x2 =e−rf𝜏 n(d+) x(d+ −d−) (77)
+===== page 24 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 24k
+k k
+k
+24 FX OPTIONS AND STRUCTURED PRODUCTS
+Taking a trader’s gamma (change of delta if spot moves by 1%) additionally
+removes the spot dependence, because
+Γtrader = x 100 𝜕2𝑣 𝜕x2 =e−rf𝜏 n(d+) 100(d+ −d−) (78)
+Speed.
+𝜕3𝑣
+𝜕x3 =−e−rf𝜏 n(d+) x2(d+ −d−)2 (2d+ −d− ) (79)
+Theta.
+1
+x
+𝜕𝑣
+𝜕t =−e−rf𝜏 n(d+)(d+ −d−) 2𝜏
++
+[
+rfΔ+ +rdΔ−
+e−rf𝜏n(d+)
+e−rd𝜏n(d−)
+]
+(80)
+Charm.
+𝜕2𝑣
+𝜕x𝜕𝜏 =−𝜙rfe−rf𝜏(𝜙d+)+𝜙e−rf𝜏n(d+) 2(rd −rf)𝜏 −d−(d+ −d−) 2𝜏(d+ −d−) (81)
+Color.
+𝜕3𝑣
+𝜕x2𝜕𝜏 =− e−rf𝜏n(d+) 2x𝜏(d+ −d−) [ 2rf𝜏 +1+ 2(rd −rf)𝜏 −d−(d+ −d−) 2𝜏(d+ −d−) d+ ] (82)
+Vega.
+𝜕𝑣
+𝜕𝜎 =xe−rf𝜏√ 𝜏n(d+) (83)
+Volga.
+𝜕2𝑣
+𝜕𝜎2 =xe−rf𝜏𝜏n(d+) d+d− d+ −d− (84)
+Vanna.
+𝜕2𝑣
+𝜕𝜎𝜕x =−e−rf𝜏n(d+)
+√
+𝜏d−
+d+ −d−
+(85)
+Rho.
+𝜕𝑣
+𝜕rd
+=−x𝜏Δ−
+e−rf𝜏n(d+)
+e−rd𝜏n(d−) (86)
+𝜕𝑣
+𝜕rf
+=−x𝜏Δ+ (87)
+===== page 25 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 25k
+k k
+k
+Foreign Exchange Derivatives 25
+Dual Delta.
+𝜕𝑣
+𝜕K =Δ− (88)
+Dual Gamma.
+K2 𝜕2𝑣 𝜕K2 =x2 𝜕2𝑣 𝜕x2 (89)
+Dual Theta.
+𝜕𝑣
+𝜕T =−𝑣t (90)
+As an important example we consider vega.
+Vega in Terms of Delta The mapping Δ → 𝑣𝜎 =xe−rf𝜏√ 𝜏n(−1(erf𝜏Δ)) is important for
+trading vanilla options. Observe that this function does not depend on rd or 𝜎,just
+on rf. Quoting vega in % foreign will additionally remove the spot dependence. This
+means that for a moderately stable foreign term structure curve, traders will be able
+to use a moderately stable vega matrix. For rf = 3% the vega matrix is presented in
+Table 1.6. There are traders who know this table by heart. Just as motivation in case
+you don’t have any plans for tonight. Usually, a vega hedge uses an option with the
+same maturity, so the table is in fact also independent of rf. The vega hedging default
+product is an at-the-money straddle with the same maturity. However, note that vega
+is mostly hedged on a portfolio level, rather than on individual transactions. Individual
+vega hedging would be performed on big size tickets.
+TABLE 1.6 Vega in terms of delta for the standard maturity labels and various
+deltas. It shows that one can vega hedge a long 9M 35 delta call with 4 short
+1M 20 delta puts.
+Mat/𝚫 50% 45% 40% 35% 30% 25% 20% 15% 10% 5%
+1D 2222221111
+1W 6555544321
+1W 8887765532
+1M 11 11 11 11 10 9 8 7 5 3
+2M 16 16 16 15 14 13 11 9 7 4
+3M 20 20 19 18 17 16 14 12 9 5
+6M 28 28 27 26 24 22 20 16 12 7
+9M 34 34 33 32 30 27 24 20 15 9
+1Y 39 39 38 36 34 31 28 23 17 10
+2Y 53 53 52 50 48 44 39 32 24 14
+3Y 63 63 62 60 57 53 47 39 30 18
+===== page 26 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 26k
+k k
+k
+26 FX OPTIONS AND STRUCTURED PRODUCTS
+1.4.11 Settlement
+Standard textbooks dealing withthevaluation ofoptions deal withonly twotimes,one
+for the beginning and one for the end of the deal. In practice, the story is a bit more
+advanced and deals with the dates listed in Figure 1.3.
+We are going to use the following notation:
+Th horizondate, represents the date on which the derivative is evaluated. In many
+cases it represents today.
+Ths horizonspotdate, two business days after the horizon date.
+Te expiry date. For path independent options the payoff depends on the quoted
+spot or forward on this date.
+Tes expiryspotdate, two business days after the expiry date.
+Td delivery date, represents the date on which cash flows implied by the option
+payoff will be settled.
+For corridors, faders, target forwards and other derivatives transactions whose payoff
+depends on a fixing schedule, additional fixing dates are introduced:
+Tf fixingdate, on this date it is decided whether the underlying is inside a specified
+range.
+Tfs fixingspotdate, two business days after the fixing date.
+In general we have
+Th
+2bd
+≤ Ths ≤Tf
+2bd
+≤ Tfs ≤Te
+2bd
+≤ Tes ≤Td. (91)
+Time
+Delivery
+date
+Expiry
+date
+Horizon
+date
+Horizon
+spot
+date
+Fixing
+spot
+date
+Fixing
+date
+Expiry
+spot
+date
+2bd 2bd 2bd
+Th Ths Tf Tfs Te Tes Td
+FIGURE 1.3 Relevant dates for trading options. The spot dates are usually two business days
+(2bd) after the horizon, fixing or expiry date.
+===== page 27 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 27k
+k k
+k
+Foreign Exchange Derivatives 27
+The payoff of FX options depends either on the quoted (2bd) spot STe at the expiry
+date Te, or the forward FTes,Td from that date to a specific delivery date Td. In many
+cases the delivery date Td corresponds to the expiry spot date Tes, where we have
+FTes,Td =STe.
+Theconstantvolatilityusedinthemodel(seeEquation(1))correspondstothetime
+periodTh = 0toTe =T. This is the time interval that is relevant for the exchange rate
+risk.Theriskstartsrightafterthetransactionandendsassoonastheoptionisexercised
+or expires.
+Allinterestratesrd andrf areassumedtocorrespondtotherespectiveperiodintheir
+context,forexample:theterme−rd(Td−Ths) representsthefactorusedfordiscountingthe
+payoff, using the domestic (forward) interest rate from the spot dateThs to the delivery
+dateTd.
+Remark 1.4.1 Inrarecasesthedeliverydatecanbebeforetheexpiryspotdate,thatis
+Tes >Td. However, it can never be before the expiry date Te. For instance, in Canada,
+thedeliverydateisusuallyonlyonebusinessdayaftertheexpirydate.Onecanhavea
+deliveryonthesamedayuponspecialrequest.
+The Black-Scholes Model for the Actual Spot The standard approach is to assume a
+Black-Scholes model as in Equation (1)
+d̂St
+̂St
+=(rd −rf) dt+𝜎 dWt (92)
+for the underlying, where ̂St means the price of the underlying at timet.
+Instead of modeling this zero-day spot ̂S we need to model the2bdspotS, which is
+usually quoted in FX markets.
+Assuming no arbitrage opportunities this leads to the relationships
+̂St =Ste−(rd−rf)(Ths−t), (93)
+̂STe =STee−(rd−rf)(Tes−Te).
+Assuming the exponents in (93) are deterministic, the quoted spot at some future time
+Te satisfies
+STe =St exp
+[
+(rd −rf)(Tes −Ths)−1 2𝜎2(Te −t)+𝜎WTe−t
+]
+, (94)
+which follows directly from (93) and (2).
+Cash Settlement In case of cash settlement the seller of the option pays a cash amount
+depending on the payoff formula and the quoted spotSTe to the holder. By default, the
+cash arrives in the holder’s account on the expiry spot date Tes, but in general on the
+===== page 28 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 28k
+k k
+k
+28 FX OPTIONS AND STRUCTURED PRODUCTS
+delivery dateTd. For example, in the case of a vanilla quoted in FOR-DOM, the DOM
+cash amount (
+𝜙
+(
+STe −K
+))+
+(95)
+is paid, where as usual 𝜙 =±1 for calls and puts respectively. The option will usually
+be exercised if 𝜙STe >𝜙K.
+The value of the vanilla option at timet =Ths is then given by
+𝑣C t =IE
+[
+e−rd(Td−Ths)
+(
+𝜙
+(
+STe −K
+))+|||| St ]
+=IE
+[
+e−rd(Td−Tes)e−rd(Tes−Ths)
+(
+𝜙
+(
+STe −K
+))+
+St
+]
+=e−rd(Td−Tes)𝑣PV t , (96)
+where 𝑣PV t denotes the value of a vanilla in the Black-Scholes model published in
+textbooks – compare with Equation (7). In particular, we have
+dC ± = ln St K +(rd −rf)(Tes −Ths)±1 2𝜎2(Te −t) 𝜎 √ Te −t , (97)
+and
+𝑣C t =𝜙e−rd(Td−Ths)
+(
+e(rd−rf)(Tes−Ths)St(𝜙dC +)−K(𝜙dC −) )
+=𝜙e−rd(Td−Tes)
+(
+e−rf(Tes−Ths)St(𝜙dC +)−e−rd(Tes−Ths)K(𝜙dC −) ) . (98)
+For other options this works similarly.
+Delivery Settlement In the case of delivery settlement the cash amounts of the two
+involved currencies FOR and DOM are physically exchanged on the delivery date Td.
+Therefore the intrinsic value is given by
+(
+𝜙
+(
+FTes,Td −K
+))+
+(99)
+=
+(
+𝜙
+(
+STee(rd−rf)⋅(Td−Tes) −K ))+ , (100)
+wherethesecondequalityismeanttoholdatexpirydateTe,whentheratesareknown.
+The option will typically be exercised if
+𝜙FTes,Td >𝜙K, (101)
+which is equivalent to
+𝜙STe >𝜙Ke−(rd−rf)(Td−Tes). (102)
+===== page 29 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 29k
+k k
+k
+Foreign Exchange Derivatives 29
+The value of a vanilla option at timet =Ths is then given by
+𝑣D t =IE
+[
+e−rd(Td−Ths)
+(
+𝜙
+(
+FTes,Td −K
+))+|||| St ] (103)
+=𝜙e−rd(Td−Ths)
+(
+e(rd−rf)(Td−Ths)St(𝜙dD +)−K(𝜙dD −) )
+=𝜙e−rf(Td−Ths)St(𝜙dD +)−𝜙e−rd(Td−Ths)K(𝜙dD −),
+dD ± = ln St K +(rd −rf)(Td −Ths)±1 2𝜎2(Te −t) 𝜎 √ Te −t .
+Options with Deferred Delivery Options in FX OTC markets are typically delivery-settled,
+as corporates do have cash to exchange. Options are bought for the purpose of invest-
+ment, or speculation as well, and in that case a cash settlement is more suitable. In this
+section we deal with delivery-settled options, where the delivery date is deferred.
+In the case of an option with delivery settlement often it becomes important to the
+corporate treasurer to have a settlement date significantly after the expiration date of
+the contract. The default is two business days, but corporates sometimes wish to delay
+the settlement up to one year or even further. The reason is that a decision to exchange
+amounts in different currencies in the future is often taken much earlier than the actual
+payment time, just like in the case ofcompound orinstallment options.
+ThismeansthattheoptionunderconsiderationisnotanoptionontheFXspotbut
+rather an option on the FXforward, which is sometimes calledcompoundonforward.
+Tobeconcrete,letusderivetheformulaforthedeferreddelivery-settledvanillacall.
+We let the current time be Th, the expiration time be Te, and the delivery time be Td.
+The buyer of a deferred-delivery call with strikeK has the right to enter into a forward
+contract with strikeK at timeTe, which is then delivered at timeTd. In a Black-Scholes
+model framework with constant interest rates, the forward price at time t maturing at
+timeTd is given by the random variable
+ft(Td)=Ste(rd−rf)(Td−t), (104)
+in particular, at time zero,
+f0(Td)=S0e(rd−rf)Td, (105)
+is the current forward price. We let Td be fixed and view t as the variable. Using Itô’s
+formula,1 we see that the forward price satisfies
+dft(Td)=𝜎ft(Td)dWt, (106)
+hence it is a martingale. In a risk-neutral valuation approach, the value of a call on
+ft(Td) is given by
+𝑣(0)=e−rdTdIE[(ft(Td)−K)+]. (107)
+1df(St)=f′(St) dSt + 1 2f′′(St)(dSt)2
+===== page 30 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 30k
+k k
+k
+30 FX OPTIONS AND STRUCTURED PRODUCTS
+In order to compute this, we notice that we can use the existing Black-Scholes
+Equation (7) for the special case rd =rf (due to Equation (106)) and S0 =f0(Td),
+which is
+𝑣(0)=e−rdTd [f0(Td)(d+)−K(d−)]
+=S0e−rfTd (d+)−Ke−rdTd (d−), (108)
+d± =
+ln f0(Td) K ± 1 2𝜎2Te
+𝜎
+√
+Te
+=
+ln S0 K +(rd −rf)Td ± 1 2𝜎2Te
+𝜎
+√
+Te
+. (109)
+This calculation works similarly for all European style path-independent options. The
+basic procedure is to reuse existing formulas for options as a function of the spot for a
+zero driftrd =rf and replace the spot variable by the forward.
+1.4.12 Exercises
+Vega Maximizing Strike Show that the delta-symmetric strikeK+ maximizes vega.
+Gamma Maximizing Strike Show that the delta-symmetric strikeK+ maximizes gamma.
+Forward Delta Normally,whensellinganoption,thetraderbuysdeltatimesthenotional
+of the option contract of the underlying in the spot market. However, in many situa-
+tions,suchastradinglong-termcontracts in-the-money, itturnsouttobemoresuitable
+to replace this spot hedge by a forward hedge. This means that instead of buying the
+underlying,thetraderbuysaforwardcontractontheunderlyingwiththesamematurity
+as the option.
+(i) Theforwarddelta is defined to be the number of units of forward contracts to buy
+so the total delta of the short option and the long forward contract is zero. Show
+that the forward delta is equal to
+𝜙(𝜙d+). (110)
+(ii) Let us fix the initial notional of the forward traded to hedge and call it
+𝜙 ̃(𝜙d+). (111)
+Keeping this quantity fixed, write down the value of the portfolio P of the short
+vanilla option and the long forward contract. Verify that the total initial spot delta
+is zero.
+(iii) Arguewhyreplacingthespothedgewithaforwardhedgedoesnotchangethevega
+and gamma positions.
+===== page 31 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 31k
+k k
+k
+Foreign Exchange Derivatives 31
+(iv) Show that the portfolioP has a foreign rho 𝜕P 𝜕rf of zero.
+(v) Compute the domestic rho of the portfolio 𝜕P 𝜕rd and argue why this is often consid-
+erably smaller than the domestic rho of a vanilla contract.
+Overall these considerations show that forward hedging also takes care of most of
+the interest rate risk, which is why, in principle, it is the better way to hedge. However,
+spot markets are normally more liquid than forward markets, and bid-ask spreads are
+smaller,whichpreventstradersfromdoingforwardhedgesmostofthetime.Acommon
+practiceistoalwaysdoaspothedgeatinceptionofthetradeandreplaceitbyaforward
+hedge if the underlying contract has a high sensitivity to the carry (difference of interest
+rates). This can be done by an FX swap.
+Vega-Delta Implied volatility is sometimes quoted in terms of the spot delta in the
+Black-Scholesmodel,ratherthanintermsofthestrike,particularlyinforeignexchange
+markets. The reason is that vega
+𝜕𝑣
+𝜕𝜎 =xe−rf𝜏√ 𝜏n(d+) (112)
+does not depend on the domestic rate rd and not on the volatility 𝜎, when quoted in
+terms of delta. Prove these two statements.
+Premium-Adjusted Delta If the underlying security is an exchange rate, then the option
+premiumcanbepaidinboththedomesticandtheforeigncurrency.Therefore,wemust
+re-think our notion of delta, which represents the number of units of foreign currency
+to buy when selling a vanilla option. This works fine if the premium is paid in domestic
+currency. However, if the premium is paid in foreign currency, applying a standard
+delta hedge would be wrong, because the trader would end up having too many units
+of foreign currency in his book. We define thepremium-adjustedspotdelta as
+x ⋅ 𝜕 𝜕x (𝑣 x ) . (113)
+(i) Show that the premium-adjusted spot delta can be written as
+ΔS − 𝑣 x, (114)
+where ΔS is the standard vanilla delta, which is not premium-adjusted. Argue intu-
+itively, why this is the correct quantity.
+(ii) Similarly, we define thepremium-adjustedforwarddelta as
+ΔFpa Δ= x ⋅ 𝜕 𝜕x
+(
+𝑣
+x
+)
+𝜕𝑣f
+𝜕x
+, (115)
+===== page 32 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 32k
+k k
+k
+32 FX OPTIONS AND STRUCTURED PRODUCTS
+which is the number of forward contracts to buy when the premium is paid in
+foreign currency. Show that the premium-adjusted forward delta is given by
+𝜙K f (𝜙d−). (116)
+(iii) Show that the strike K− that generates a premium-adjusted forward delta position
+of zero of a straddle (call and put with strikeK−) is given by
+K− =fe−1 2𝜎2𝜏. (117)
+Such a straddle is used to hedge vega without affecting the delta position.
+(iv) Show that in the case of spot deltas without premium adjustment the relationship
+of strike and delta is monotone and show how to retrieve the strike from a given
+spot delta.
+(v) Show that in the case of premium-adjusted forward deltas the relationship of strike
+to delta is no longer guaranteed to be monotone. In particular, show that there is
+another strike that generates the same delta as ̌K if
+𝜎>
+√
+2
+𝜋𝜏. (118)
+This ambiguity would pop up for 30-year options for volatilities above 14.6%,
+which is not unrealistic, even in FX markets.
+Deferred Delivery Driven by Forward Discusstheimplicationsofadeferreddeliveryonthe
+valueofavanillacallwithafixedstrike.Whathappenstothevalueiftheforwardcurve
+is downward sloping? What are the main risk factors involved if the deferral period is
+very long? How about correlation between the spot and the interest rates?
+Greeks in a Binomial Tree Model ImplementanN-stepbinomialtreemodelthatallowsthe
+value and delta of European style call and put options to be computed.
+1. Compute the values and deltas of put and call options for the following sample
+contract data: strikeK = 1.4500, maturity 𝜏 = 1 year. UseN = 120 time steps, so a
+singletimestepwillbeΔt = 𝜏 N.LetthemarketdatabegivenbyS0 = 1.5000,r = 5%
+p.a.,rf = 4% p.a., volatility 𝜎 = 10%. For the implementation use the formulas
+u=e+𝜎
+√
+Δt, (119)
+d=e−𝜎
+√
+Δt, (120)
+̃p= e(r−rf)Δt −d u−d . (121)
+For the discounting per time step you need to usee−rΔt.
+===== page 33 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 33k
+k k
+k
+Foreign Exchange Derivatives 33
+2. Examine the convergence behavior of the call option value and delta for a strike
+of K = 1.4500 and maturity of T = 1 year empirically. This means computing the
+sequencesofresultsforvaluesofN rangingfrom1to200.Again,asingletimestep
+will be Δt = T N. Let the market data be given by S0 = 1.5000, r = 5% p.a., rf = 0,
+volatility𝜎 = 10%.PlotyourresultsinagraphtakingthevaluesforN onthex-axis
+and the value and delta on the y-axis. Describe the convergence behavior you see,
+explain, why it possibly looks the way it looks, and suggest and try methods to
+improve the convergence.
+1.5 VOLATILITY
+Volatility is the annualized standard deviation of the log-returns.Itisthe crucial input
+parameter in determining the value of an option. Hence, the crucial question is where
+to derive the volatility from. If no active option market is present, the only source of
+information is estimating the historic volatility. This would give some clue about the
+past. In liquid currency pairs volatility is often a traded quantity on its own, quoted
+by traders, brokers, and real-time data pages. These quotes reflect market participants’
+views about thefuture.
+Sincevolatilitynormallydoesnotstayconstant,optiontradersarehighlyconcerned
+with hedging their volatility exposure. Hedging vanilla options’ vega is comparatively
+easy because vanilla options have convex payoffs, whence vega is always positive, i.e.
+thehigherthevolatility,thehighertheprice.LetustakeforexampleaEUR-USDmarket
+with spot 1.2000, USD- and EUR rate at 2.5%. A three-month at-the-money call with
+1 M EUR notional would cost 29,000 USD at a volatility of 12%. If the volatility
+now drops to a value of 8%, then the value of the call would be only 19,000 USD.
+This monotone dependence is not guaranteed for non-convex payoffs, as we illustrate
+in Figure 1.4.
+1.5.1 Historic Volatility
+We briefly describe how to compute the historic volatility of a time series
+S0,S1, … ,SN (122)
+of daily data. First, we create the sequence of log-returns
+ri = ln Si Si−1 , i = 1, … ,N. (123)
+Then, we compute the average log-return
+r = 1 N
+N∑
+i=1
+ri, (124)
+===== page 34 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 34k
+k k
+k
+34 FX OPTIONS AND STRUCTURED PRODUCTS
+Vanilla vs. barrier option values depending on
+volatility
+Volatility
+0.000
+0.005
+0.010
+0.015
+0.020
+0.025
+Value
+vanilla value
+barrier value
+2%
+3%
+4%
+5%
+6%
+8%
+9%
+10%
+11%
+12%
+FIGURE 1.4 Dependence of the value of a vanilla call and a reverse knock-out call on volatility.
+The vanilla value is monotone in the volatility, whereas the barrier value is not. The reason is
+that as the spot gets closer to the upper knock-out barrier, an increasing volatility would
+increase the chance of knock-out and hence decrease the value.
+their variance
+̂𝜎2 = 1 N −1
+N∑
+i=1
+(ri −r)2, (125)
+and their standard deviation
+̂𝜎 =
+√√√√ 1
+N −1
+N∑
+i=1
+(ri −r)2. (126)
+The annualized standard deviation, which is the volatility, is then given by
+̂𝜎a =
+√√√√ B
+N −1
+N∑
+i=1
+(ri −r)2, (127)
+where theannualizationfactorB is given by
+B = N kd, (128)
+===== page 35 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 35k
+k k
+k
+Foreign Exchange Derivatives 35
+and k denotes the number of calendar days within the time series and d denotes the
+number of calendar days per year.
+Assuming normally distributed log-returns, we know that ̂𝜎2 is 𝜒2-distributed.
+Therefore, given a confidence level of p and a corresponding error probability
+𝛼 = 1−p,thep-confidence interval is given by
+⎡
+⎢
+⎢
+⎢⎣
+̂𝜎a
+√√√√ N −1
+𝜒2 N−1;1−𝛼 2
+,̂𝜎a
+√√√√ N −1
+𝜒2 N−1;𝛼 2
+⎤
+⎥
+⎥
+⎥⎦
+, (129)
+where 𝜒2 n;p denotes thep-quantile of a 𝜒2-distribution2 withn degrees of freedom.
+As an example let us take the 256 ECB fixings of EUR-USD from 4 March 2003 to
+3March2004displayedinFigure1.5.WegetN = 255log-returns.Takingk =d = 365,
+we obtain
+r= 1 N
+N∑
+i=1
+ri = 0.0004166,
+̂𝜎a =
+√√√√ B
+N −1
+N∑
+i=1
+(ri −r)2 = 10.85%,
+anda95% confidence interval of [9.99%,11.89%].
+EUR//USD Fixings ECB
+1.0500
+1.1000
+1.1500
+1.2000
+1.2500
+1.3000
+3/4/03
+4/4/03
+5/4/03
+6/4/03
+7/4/03
+8/4/03
+9/4/03
+10/4/03
+11/4/03
+12/4/03
+1/4/04
+2/4/04
+Exchange rate
+FIGURE 1.5 ECB fixings of EUR-USD from 4 March 2003 to 3 March 2004 and the line
+of average growth.
+2Values and quantiles of the 𝜒2-distribution and other distributions can be computed on the
+internet,e.g.athttp://eswf.uni-koeln.de/allg/surfstat/tables.htmorviaEXCELfunctionCHIINV.
+===== page 36 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 36k
+k k
+k
+36 FX OPTIONS AND STRUCTURED PRODUCTS
+Notice that the quality of the return estimate is horrendously bad. All that matters
+istheslopeofthelineconnectingthestartpointandtheendpoint.Therefore,thereturn
+estimate is completely determined by the choice of these two points and can hence be
+considered arbitrary. This is good news for asset managers as they will always be able
+to find a time interval in a historic data series with positive return. Furthermore, the
+fact that returns are impossible to estimate justifies more than 95% of all jobs in asset
+management. It is also why Markowitz doesn’t work but Black-Scholes does.
+Quality of the volatility estimate is substantially better than the return estimate. In
+risk-neutral pricing (assuming it works), returns can be inferred from money market
+rates and do not need to be estimated from historic time series. The remaining uncer-
+taintyisvolatility,whichinturnhasbecomealiquidtradablequantityinmanycurrency
+pairs. If there are no options in a currency pair, then volatility can only be estimated
+from historic data.
+1.5.2 Historic Correlation
+As in the preceding section we briefly describe how to compute the historic correlation
+of two time series,
+x0,x1, … ,xN,
+y0,y1, … ,yN,
+of daily data. First, we create the sequences of log-returns
+Xi =ln xi xi−1 , i = 1, … ,N,
+Yi =ln yi yi−1 , i = 1, … ,N. (130)
+Then, we compute the average log-returns
+X= 1 N
+N∑
+i=1
+Xi,
+Y = 1 N
+N∑
+i=1
+Yi, (131)
+their variances and covariance
+̂𝜎2 X = 1 N −1
+N∑
+i=1
+(Xi −X)2, (132)
+̂𝜎2 Y = 1 N −1
+N∑
+i=1
+(Yi −Y)2, (133)
+===== page 37 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 37k
+k k
+k
+Foreign Exchange Derivatives 37
+̂𝜎XY = 1 N −1
+N∑
+i=1
+(Xi −X)(Yi −Y), (134)
+and their standard deviations
+̂𝜎X =
+√√√√ 1
+N −1
+N∑
+i=1
+(Xi −X)2, (135)
+̂𝜎Y =
+√√√√ 1
+N −1
+N∑
+i=1
+(Yi −Y)2. (136)
+The estimate for the correlation of the log-returns is given by
+̂𝜌 = ̂𝜎XY
+̂𝜎X ̂𝜎Y
+. (137)
+This correlation estimate is often not very stable, yet often it is the only available infor-
+mation.MorerecentworkbyJäkel[51]treatsrobustestimationofcorrelation.Wewill
+revisit FX correlation risk in Section 1.9.2.
+1.5.3 Volatility Smile
+The Black-Scholes model assumes constant volatility throughout. However, market
+prices of traded options imply different volatilities for different maturities and different
+deltas. We start with some technical issues on how to imply the volatility from vanilla
+options.
+Retrieving the Volatility from Vanilla Options Given the value of an option. Recall the Black-
+Scholes formula in Equation (7). We now look at the function 𝑣(𝜎), whose derivative
+(vega) is
+𝑣′(𝜎)=xe−rf𝜏√ 𝜏n(d+). (138)
+The function 𝜎 → 𝑣(𝜎) is
+1. strictly increasing,
+2. concave up for 𝜎 ∈[0,
+√
+2|lnf −lnK|∕𝜏),
+3. concave down for 𝜎 ∈(
+√
+2|lnf −lnK|∕𝜏,∞)
+and also satisfies
+𝑣(0)=[𝜙(xe−rf𝜏 −fe−rd𝜏)]+, (139)
+𝑣(∞,𝜙= 1)=xe−rf𝜏, (140)
+𝑣(𝜎 =∞,𝜙=−1)=Ke−rd𝜏, (141)
+𝑣′(0)=xe−rf𝜏√ 𝜏∕ √ 2𝜋II{f=K}. (142)
+===== page 38 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 38k
+k k
+k
+38 FX OPTIONS AND STRUCTURED PRODUCTS
+In particular the mapping 𝜎 → 𝑣(𝜎) is invertible. However, the starting guess for
+employing Newton’s method should be chosen with care, because the mapping
+𝜎 → 𝑣(𝜎) has a saddle point at
+⎛
+⎜
+⎜
+⎜⎝
+√
+2
+𝜏
+||||| ln f K ||||| ,𝜙e−rd𝜏
+⎧
+⎪
+⎨
+⎪⎩
+f
+⎛
+⎜
+⎜⎝ 𝜙
+√
+2𝜏
+[
+ln f K ]+⎞ ⎟ ⎟⎠ −K ⎛ ⎜ ⎜⎝ 𝜙 √ 2𝜏 [ ln K f ]+⎞ ⎟ ⎟⎠ ⎫ ⎪ ⎬ ⎪⎭ ⎞ ⎟ ⎟ ⎟⎠ , (143)
+as illustrated in Figure 1.6.
+To ensure convergence of Newton’s method, we are advised to use initial guesses
+for 𝜎 on the same side of the saddle point as the desired implied volatility. The danger
+is that a large initial guess could lead to a negative successive guess for 𝜎. Therefore one
+should start with small initial guesses at or below the saddle point. For at-the-money
+options, the saddle point is degenerate for a zero volatility and small volatilities serve
+as good initial guesses.
+The problem is well known and has been studied in detail by Jäckel [80]. He uses
+a clever rearrangement of the variables in combination with Newton’s and Halley’s
+method along with a good initial guess. Li and Lee show that the calculation speed can
+be substantially improved bySuccessiveOver-Relaxation(SOR) [90, 91].
+Market Data Now that we know how to imply the volatility from a given value, we
+can take a look at the market. We take EUR/GBP at the beginning of April 2005. The
+at-the-money volatilities for various maturities are listed in Table 1.7. We observe that
+implied volatilities are not constant but depend on the time to maturity of the option
+1.00
+Volatility
+0.95
+0.90
+0.85
+0.80
+0.75
+0.70
+0.65
+0.60
+1%
+14%
+27%
+40%
+53%
+66%
+79%
+92%
+105%
+118%
+131%
+144%
+157%
+170%
+183%
+196%
+209%
+222%
+FIGURE 1.6 Value of a European call in terms of volatility with parametersx = 1,K = 1, 𝜏 = 5,
+rd = 20%,rf = 0%. The saddle point is at 𝜎 = 60%. The value starts at the value of the forward
+contract 0.5981 USD per EUR and converges to 1.0000 EUR, which is the (foreign discounted)
+value of the call currency amount expressed in USD.
+===== page 39 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 39k
+k k
+k
+Foreign Exchange Derivatives 39
+TABLE 1.7 EUR/GBP implied volatilities in % for at-the-money vanilla
+options. Source: BBA (British Bankers’ Association), http://www.bba.org.uk.
+Date Spot 1 week 1 month 3 month 6 month 1 year 2 year
+1-Apr-05 0.6864 4.69 4.83 5.42 5.79 6.02 6.09
+4-Apr-05 0.6851 4.51 4.88 5.34 5.72 5.99 6.07
+5-Apr-05 0.6840 4.66 4.95 5.34 5.70 5.97 6.03
+6-Apr-05 0.6847 4.65 4.91 5.39 5.79 6.05 6.12
+7-Apr-05 0.6875 4.78 4.97 5.39 5.79 6.01 6.10
+8-Apr-05 0.6858 4.76 5.00 5.41 5.78 6.00 6.09
+as well as on the current time. This shows that the Black-Scholes assumption of a con-
+stant volatility is not fully justified looking at market data. We have atermstructureof
+volatility as well as a stochastic nature of the term structure curve as time passes.
+Besides the dependence on the time to maturity (term structure) we also observe
+different implied volatilities for different degrees of moneyness. This effect is called the
+volatility smile. The term structure and smile together are called a volatility matrix or
+volatilitysurface,ifitisgraphicallydisplayed.Variouspossiblereasonsforthisempirical
+phenomenon are discussed by Bates, among others, for example in [10].
+In foreign exchange options markets implied volatilities are generally quoted and
+plotted against the deltas of out-of-the-money call and put options. This allows market
+participantstoaskvariouspartnersforquotesona25-deltacall,whichisspotindepen-
+dent. The actual strike will be set depending on the spot once the trade is close to being
+finalized. The at-the-money option has a specific strike. In foreign exchange options
+markets, there are essentially three variants. For retail products, strike is commonly
+understood to be at the current spot. In the interbank market, strike is equal to the
+forward rate for options with tenors above one year or for emerging markets currency
+pairs. Setting the strike equal to the outright forward rate is equivalent to the value of
+the call and the put being equal. For tenors up to one year in standard currency pairs,
+strikeischosentomakethedeltaofthecalland putequal. Othertypesofat-the-money
+are discussed in Section 1.5.6. The delta of a vanilla option in the case of strike equal
+to the outright forward rate is
+𝜕𝑣
+𝜕x = 𝜙e−rf𝜏 ( 𝜙1 2𝜎 √ 𝜏 ) , (144)
+for a small volatility 𝜎 and short time to maturity 𝜏, a number near 𝜙50%.Thisiswhy
+an at-the-money option is often called a 50-delta option. This is acceptable as a rough
+approximation; however, it is incorrect. In particular, it is incorrect for long-term
+vanilla options. Further market information is the implied volatilities for puts and
+calls with a delta of 𝜙25%. Other or additional implied volatilities for 𝜙10% deltas
+are also quoted. Volatility matrices for more delta pillars are usually interpolated.
+Which at-the-money version is applied is convention-based and may change over time.
+A first source of information can be your risk management system, provided it is good
+and current.
+===== page 40 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 40k
+k k
+k
+40 FX OPTIONS AND STRUCTURED PRODUCTS
+Symmetric Decomposition Generally in Foreign Exchange, volatilities are decomposed
+into a symmetric part of the smile reflecting the convexity and a skew-symmetric
+part of the smile reflecting the skew. The way this works is that the market quotes
+risk reversals (RR) and butterflies (BF) or strangles – see Sections 1.6.2 and 1.6.4 for
+the description of the products and Figure 1.7 for the payoffs. Note that the terms
+risk reversal and butterfly/strangle are used both as names for trading strategies and
+numbers indicating the symmetric decomposition of the volatility smile. Not easy
+for newcomers. Here we are talking about the respective volatilities and volatility
+differences and about how to use these to construct the volatility smile and eventually
+priceallvanillaoptionsacrosstherangeofdeltas.SamplequotesarelistedinTables1.8
+and 1.9. The relationship between risk reversal and strangle/butterfly quotes and the
+volatility smile are graphically explained in Figure 1.8.
+FIGURE 1.7 The risk reversal (upper payoff) is a
+skew-symmetric product, the butterfly (lower payoff) is
+a symmetric product.
+TABLE 1.8 EUR/GBP 25 delta risk reversal in %. Source: BBA
+(British Bankers’ Association). This means that for example
+on 4 April 2005, the 1-month 25-delta EUR call was priced
+with a volatility of 0.15% higher than the 25-delta EUR put.
+At that moment the market apparently favored calls
+indicating a market sentiment in an upward movement.
+Date Spot 1 month 3 month 1 year
+1-Apr-05 0.6864 0.18 0.23 0.30
+4-Apr-05 0.6851 0.15 0.20 0.29
+5-Apr-05 0.6840 0.11 0.19 0.28
+6-Apr-05 0.6847 0.08 0.19 0.28
+7-Apr-05 0.6875 0.13 0.19 0.28
+8-Apr-05 0.6858 0.13 0.19 0.28
+===== page 41 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 41k
+k k
+k
+Foreign Exchange Derivatives 41
+TABLE 1.9 EUR/GBP25deltabutterflyin%.Source:BBA.This
+means that for example on 4 April 2005, the 1-month 25-delta EUR
+call and the 1-month 25-delta EUR put are on average quoted with
+a volatility of 0.15% higher than the 1-month at-the-money calls
+and puts. Using the quotes in Table 1.7 and Table 1.8, the result is
+that the 1-month 25-delta EUR call is quoted with a volatility of
+4.88%+0.15%+0.075% and the 1-month 25-delta EUR put is
+quoted with a volatility of 4.88%+0.15%−0.075%. Note that
+some market participants (including BBA) also use the term
+“strangle” as a synonym for the butterfly quote. The vocabulary is
+not consistent, but the meaning has to be inferred from the context.
+Date Spot 1 month 3 month 1 year
+1-Apr-05 0.6864 0.15 0.16 0.16
+4-Apr-05 0.6851 0.15 0.16 0.16
+5-Apr-05 0.6840 0.15 0.16 0.16
+6-Apr-05 0.6847 0.15 0.16 0.16
+7-Apr-05 0.6875 0.15 0.16 0.16
+8-Apr-05 0.6858 0.15 0.16 0.16
+Smile curve for a fixed maturity
+Call deltaPut delta
+Vol
+ATM
+BF
+RR
+–25% +25%
+FIGURE 1.8 Risk reversal and butterfly in terms of volatility for a given FX vanilla option smile.
+Generally, there are several ways the FX volatility smile can be constructed from
+quotes for at-the-money, risk reversals and butterflies/strangles. In the next two para-
+graphsIoutlinethebasictwoversions,onebeingthesmileversion,whichworkspurely
+on the level of implied volatilities, the other one being the brokers’ version, which
+requires a detour via values of strangles, in which the construction is harder than just
+solving a set of linear equations in volatility.
+===== page 42 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 42k
+k k
+k
+42 FX OPTIONS AND STRUCTURED PRODUCTS
+Smile Version In the smile version, the relationships between risk reversal quoted in
+terms of volatility (RR) and butterfly/strangle (BF) quoted in terms of volatility are
+defined by
+RR=𝜎+ −𝜎−, (145)
+BF= 𝜎+ +𝜎−
+2 −ATM, (146)
+and therefore, equivalently, the volatilities of 25-delta calls and puts are
+𝜎+ =ATM +BF+ 1 2RR, (147)
+𝜎− =ATM +BF− 1 2RR, (148)
+whereATM= 𝜎0 denotestheat-the-moneyvolatilityofbothputandcall,seeTable1.7,
+𝜎+ the volatility of an out-of-the-money call (usually 25Δ) and 𝜎− the volatility of an
+out-of-the-money put (usually 25Δ). Our sample market data is given in terms of RR
+and BF. Translated into implied volatilities of vanilla options we obtain the data listed
+in Table 1.10 and illustrated in Figure 1.9.
+Brokers’ Version In the more common brokers’ version of the smile, (146) is
+replaced by
+𝜎Str +𝜎Str Δ= 2(ATM +BF)=𝜎+ +𝜎− (149)
+Call(KC25,𝜎Str)+Put(KP25,𝜎Str)=Call(KC25,𝜎+)+Put(KP25,𝜎−), (150)
+where the 25-delta call strike KC25 and 25-delta put strike KP25 are calculated with
+the – yet to be found – 25-delta call volatility 𝜎+ and 25-delta put volatility 𝜎−.The
+non-linear (150) means that the LHS value of the 25-delta strangle is calculated as
+the sum of a call and a put value, both of which are wrong, because they are valued
+with the at-the-money volatility rather than with the volatilities from the actual FX
+smile. The RHS value adds up to the correct value, where also both summands are
+correct values. The smile version is much easier to solve because it is linear, and can
+TABLE 1.10 EUR/GBP implied volatilities in % of
+4 April 2005. Source: BBA. They are computed based
+on the market data displayed in Tables 1.7, 1.8 and 1.9
+using Equations (147) and (148).
+Maturity 25 delta put at-the-money 25 delta call
+1M 4.955 4.880 5.105
+3M 5.400 5.340 5.600
+1Y 6.030 5.990 6.295
+===== page 43 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 43k
+k k
+k
+Foreign Exchange Derivatives 43
+4.80
+5.30
+5.80
+6.30
+25 delta put at-the-money 25 delta call
+Moneyness
+Volatility (%)
+1M
+3M
+1Y
+FIGURE 1.9 Implied volatilities for EUR-GBP vanilla options as of 4 April 2005. Source: BBA.
+Note that the dots are the only market input. Their interpolation and extrapolation are part of
+the volatility smile construction.
+be considered a good approximation, especially if risk reversals are small. Note that
+the risk reversal (145) stays the same, and is not translated to the level of values of the
+building blocks. The strikes of the market strangle can also be determined using the
+at-the-money volatility 𝜎0. This is easier, but the delta of the strangle will no longer be
+zero after it is booked.
+You might – legitimately – ask the question: why is this made so complicated? As a
+matter of legacy, brokers liked to quote just one number, which is the market strangle
+volatility𝜎Str,tobeinterpretedapproximatelyastheaveragevolatilityfor25-deltacalls
+and puts. Figure 1.10 illustrates this.
+Smile curve for a fixed maturity
+Strangle (1 vol)
+Call deltaPut delta
+Vol
+ATM
+BF
+ATM
+RR
+–25% +25%
+FIGURE 1.10 Relationship of risk reversal, butterfly, and market strangle volatility (the 1-vol
+strangle).
+===== page 44 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 44k
+k k
+k
+44 FX OPTIONS AND STRUCTURED PRODUCTS
+FX smile construction has been studied in detail in a number of papers by Dimitri
+Reiswich and myself, see [108, 109, 110, 111], and we will revisit the topic in [141] for
+quantitative matters. Bloomberg’s method has been documented in [62]. An advanced
+parametric construction of the FX implied volatility surface is treated by Damghani
+in [35].
+1.5.4 At-The-Money Volatility Interpolation
+We denote by 𝜎 the volatility, which is the spot volatility for the time interval from
+horizon to expiry. The corresponding spot variance is denoted by 𝜎2𝜏, where 𝜏 is the
+time difference between expiry and horizon. Corresponding forward volatilities 𝜎f and
+forward variances apply to a time interval starting later than horizon. The interpo-
+lation of at-the-money volatilities takes into account the effect of reduced volatility
+on weekends and on days closed in the global main trading centers London or New
+York and the local market, e.g. Tokyo for JPY trades. The change is done for the
+one-day forward volatility. You may apply a reduction in the one-day forward vari-
+ance of 25% for each London and New York closed day. For local market holidays you
+mayuseareductionof25%,wherelocalholidaysforEURareignored.Weekendscanbe
+accounted for by a reduction to 15% variance. The variance on trading days is adjusted
+tomatchthevolatilityonthepillarsoftheATM–volatilitycurveexactly.Obviously,the
+reduction percentages are arbitrary and different traders may have different opinions
+about these.
+The procedure starts from the two pillars t1,t2 surrounding the date tr in ques-
+tion. The ATM forward volatility for the period is calculated based on the consistency
+condition
+𝜎2(t1)(t1 −t0)+𝜎2 f (t1,t2)(t2 −t1)=𝜎2(t2)(t2 −t0), (151)
+which means that total variance over a time interval from t0 to t2 is the sum of all the
+variances of the sub-intervals, in this case the spot variance and the forward variance.
+Therefore,
+𝜎f(t1,t2)=
+√
+𝜎2(t2)(t2 −t0)−𝜎2(t1)(t1 −t0)
+t2 −t1
+. (152)
+For each day the factor is determined, and from the constraint that the sum of one-day
+forwardvariancesmatchesexactlythetotalvariance,thefactorfortheenlargedone-day
+business variances 𝛼(t) witht business day is determined.
+𝜎2(t1,t2)(t2 −t1)=
+tr∑
+t=t1
+𝛼(t)𝜎2 f (t,t+1) (153)
+The variance for the period is the sum of variances to the start and sum of variances to
+the required date.
+𝜎2(tr)=
+√√√√𝜎2(t1)(t1 −t0)+∑tr t=t1 𝛼(t)𝜎2 f (t,t+1)
+tr −t0
+(154)
+===== page 45 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 45k
+k k
+k
+Foreign Exchange Derivatives 45
+1.5.5 Volatility Smile Conventions
+The volatility smile is quoted in terms of delta and one at-the-money pillar. We recall
+that there are several notions of delta, namely
+■ spot deltae−rf𝜏N(d+),
+■ forward deltaN(d+),
+andthereisthepremiumwhichmightbeincludedineitherdelta.Itisimportanttospec-
+ify the notion that is used to quote the smile. There are four different deltas concerning
+plain vanilla options.
+1.5.6 At-The-Money Deﬁnition
+There is one specific at-the-money pillar in the middle. There are numerous notions for
+the meaning ofat-the-money(ATM).
+Value parity: choose the strike such that call value = put value
+Delta parity: choose the strike such that delta call =−delta put
+Fifty delta: call delta = 50% and put delta = 50%
+Maximum vega: choose the strike that maximizes vega of a call (or put)
+Maximum gamma: choose the strike that maximizes gamma of a call (or put)
+ATM spot: set strike equal to spot
+Maximum time value: choose the strike that maximizes the time value of the call
+(or put)
+Moreover,thenotionsinvolvingdeltausedifferentversionsofdelta,namelyeitherspot,
+forward, and premium included or excluded.
+Obviously,put–callparityimpliesthatvalueparityisequivalenttosettingthestrike
+equal to the outright forward rate. Therefore, value parity is also referred to as ATM
+forward. The 50-delta notion is flawed, as for a fixed strike we cannot have both the
+call and the put have a spot delta of 50% (except in the case where rf = 0). However,
+this flawed notion that an ATM option has a 50-delta is surprisingly widespread. Prob-
+ably caused by herds of backyard academics writing books and papers about options
+ignoring interest and dividend rates. The 50-delta notion is only well defined when we
+use forward deltas and in that case becomes equivalent to delta parity. This notion is
+also referred to asATMdelta-neutral. I leave it to you to determine the details of which
+notions of ATM are equivalent. For risk management systems and common FX pric-
+ing tools there are two essential notions:ATM forward (K =f) andATMdelta-neutral
+(K =K±) as derived in Equation (43) in Section 1.4.4. Entering “ATM” into the box
+for the strike in a pricing tool for EUR/USD options up to one-year tenor is expected to
+produceK+ (K− respectively for USD/JPY).
+1.5.7 Interpolation of the Volatility on Fixed Maturity Pillars
+Now let me provide a short introduction into the handling of FX implied volatility
+market data – especially their inter- and extrapolation across delta space and time.
+===== page 46 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 46k
+k k
+k
+46 FX OPTIONS AND STRUCTURED PRODUCTS
+Wediscussalow-dimensionalGaussiankernelapproachasanexampleshowingseveral
+advantages over usual smile interpolation methods, for example cubic splines.
+Before the discussion of specific interpolation methods it is recommended to take a
+step backwards and remember Rebonato’s well-known statement of implied volatil-
+ity as the wrong number in the wrong formula to obtain the right price [105]. So
+the explanatory power of implied volatilities for the dynamics of a stochastic pro-
+cess remains limited. Implied volatilities give a lattice on which marginal distributions
+can be constructed. However, even using many data points to generate marginal distri-
+butions, forward distributions, and extremal distributions – determining the prices of
+compound and barrier products, for example – cannot be uniquely defined by implied
+volatilities – see Tistaertetal. [127] for a discussion of this.
+The attempt to capture FX smile features can lead into two different general
+approaches.
+Parameterization One possibility for expressing smile or skew patterns is just to cap-
+ture them as the calibration parameter set of an arbitrary stochastic volatility or jump
+diffusion model which generates the observed market implied volatilities. However, as
+spreads are rather narrow in liquid FX options markets, it is preferable to exactly fit
+the given input volatilities. This automatically leads to an interpolation approach.
+Pure Interpolation As an introduction we would like to pose four requirements for an
+acceptable volatility surface interpolation:
+1. Smoothness in the sense of continuous differentiability. Especially with respect
+to the possible application of Dupire-style local volatility models it is crucial to
+construct an interpolation which is at least 2 (twice continuously differentiable).
+This becomes obvious when looking at the expression for the local volatility in
+this context:
+𝜎local t (S(t))=
+⎛
+⎜
+⎜⎝ 2
+𝜕Call(S,t;K,T)
+𝜕T + 𝜕Call(S,t;K,T) 𝜕K
+K2𝜕2Call(S,t;K,T) 𝜕K2
+⎞
+⎟
+⎟⎠
+1
+2
+.
+Noteinadditionthatlocalvolatilitiescandirectlybeextractedfromdelta-basedFX
+volatility surfaces, i.e. the Dupire formula can alternatively be expressed in terms
+of delta. See Hakala and Wystup [66] for details.
+2. Absence of oscillations, which is guaranteed if the sign of the curvature of the sur-
+face does not change over different strike or delta levels.
+3. Absence of arbitrage possibilities on single smiles of the surface as well as absence
+of calendar arbitrage.
+4. A reasonable extrapolation available for the interpolation method.
+A classical interpolation method widely spread are cubic splines. They attempt to fit
+surfaces by fitting piecewise cubic polynomials to given data points. They are specified
+bymatchingtheirsecondderivativesateachintersection.Whilethisensurestherequired
+smoothness by construction, it does not prevent oscillations – which directly leads to
+===== page 47 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 47k
+k k
+k
+Foreign Exchange Derivatives 47
+the danger of arbitrage possibilities – nor does it define how to extrapolate the smile.
+We therefore introduce the concept of a slice kernel volatility surface – as described in
+Hakala and Wystup [66] – as an alternative:
+Definition 1.5.1 (Slice Kernel) Let (x1,y1),(x2,y2)···,(xn,yn) be n given points and
+g ∶IR →IRasmoothfunctionwhichfulfills
+g(xn)=yn,∀n =1, … ,n. (155)
+Asmoothinterpolationisthengivenby
+g(x) Δ= 1 Φ𝜆(x)
+N∑
+i=1
+𝛼iK𝜆(∥x−xi ∥), (156)
+where
+Φ𝜆(x) Δ=
+N∑
+i=1
+K𝜆(∥x−xi ∥) (157)
+and
+K𝜆(u) Δ= exp
+{
+− u2
+2𝜆2
+}
+. (158)
+The described kernel is also called a Gaussian kernel. The interpolation reduces to the
+determination of the 𝛼i which is straightforward via solving a linear equation system.
+Notethat𝜆remainsafreesmoothingparameterwhichalsoimpactstheconditionofthe
+equationsystem.Atthesametimeitcanbeusedtofine-tunetheextrapolationbehavior
+of the kernel.
+The idea behind this approach is as follows. The parameters which solve the inter-
+polation conditions hyperref[interpolbed] (156) are 𝛼1, … ,𝛼n. The parameter 𝜆 deter-
+mines the “smoothness” of the resulting interpolationg and should be fixed according
+to the nature of the points (xn,yn). If these points yield a smooth surface, a “large” 𝜆
+might yield a good fit, whereas in the opposite case when for neighboring pointsxk,xn
+the appropriate values yk,yn vary significantly, only a small 𝜆, that means 𝜆<<minn,k
+∥Xk −Xn ∥, can provide the needed flexibility.
+Forthesetofdeltapillarsof10%,25%,ATM,−25%,−10%onecanuse𝜆 = 25%for
+a smooth interpolation.
+Normally the slice kernel produces reasonable output smiles based on a maximum
+of seven delta-volatility points. Then it fulfills all above mentioned requirements: it is
+∞,doesnotcreateoscillations,passestypicalno-arbitrageconditionsastheyareposed
+by Gatheral [55], for example, and finally has an inherent extrapolation method.
+In time direction one might connect different slice kernels by linear interpolation
+of the variances for same deltas. This also normally ensures the absence of calendar
+arbitrage, for which a necessary condition is a non-decreasing variance for constant
+moneynessF∕K (see also Gatheral [55] for a discussion of this).
+Figure 1.11 displays the shape of a slice kernel applied to a typical FX vol surface
+constructed from 10- and 25-delta volatilities, and the ATM volatility.
+===== page 48 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 48k
+k k
+k
+48 FX OPTIONS AND STRUCTURED PRODUCTS
+0 20 40 60 80 1000.08
+0.09
+0.1
+0.11
+0.12
+0.13
+0.14
+Percent delta
+Implied vol
+FIGURE 1.11 Kernel interpolation to generate an FX volatility smile.
+Critical Judgment Kernels have been used in the industry going back to the 1990s.
+I had discussed slice kernels in [66] and [137]. However, kernels are by no means the
+only way to interpolate. Other methods include splines, stochastic volatility-based
+approaches(Heston,SABR),vanna-volga-basedapproaches.Malz’parabolicapproach
+isdiscussedintheexercisesinSection1.5.12.Theso-calledstochasticvolatility-inspired
+(SVI) approach reported by Gatheral [55] appears to be one of the most promising.
+A clever way of illustrating its practical implementation can be found in Zeliade [144].
+We come back to the issue of interpolation and extrapolation on the smile in more
+detail in [141].
+1.5.8 Interpolation of the Volatility Spread between Maturity Pillars
+Interpolation of smile curves between maturity pillars is another issue. One can come
+up with numerous ideas, which we revisit in [141]. A simple method to interpolate the
+volatility spread to ATM uses the interpolation of the spread on the two surrounding
+maturity pillars for the initial Black–Scholes delta of the option. The spread is interpo-
+lated using square root of time where ̃𝜎 is the volatility spread,
+̃𝜎(t)=̃𝜎1 +
+√
+t−√t1
+√t2 −√t1 (̃𝜎2 − ̃𝜎1). (159)
+The spread is added to the interpolated ATM volatility as calculated above.
+An example of a complete volatility surface with interpolation is shown in
+Figure 1.12.
+===== page 49 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 49k
+k k
+k
+Foreign Exchange Derivatives 49
+0.0
+25
+1M ATM Vol
+20
+15
+Time
+0.2
+0.4
+0.6
+0.8
+Put delta
+Maturity in M
+JPYUSD Vol on 2008–06–18
+5
+10
+FIGURE 1.12 USD/JPY volatility surface on the delta space up to one-year tenor and historic
+ATM volatilities.
+1.5.9 Volatility Sources
+1. BBA, the British Bankers’ Association, used to provide historic smile data for all
+major currency pairs in spreadsheet format at www.bba.org.uk.
+2. Olsen Data (www.olsendata.com) can provide tic data of historic spot rates, from
+which the historic volatilities can be computed.
+===== page 50 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 50k
+k k
+k
+50 FX OPTIONS AND STRUCTURED PRODUCTS
+FIGURE 1.13 Bloomberg page OVDV quoting currency option volatilities.
+3. Bloomberg provides both implied volatilities (OVDV) and historic volatilities, see
+Figure 1.13.
+4. SuperDerivatives (www.superderivatives.com) besides being an internet pricing
+platform also provides FX volatility surfaces. An example of such a surface is
+presented in Figure 1.14.
+5. Reuters pages such as FXMOX, SGFXVOL01, and others are commonly used and
+contain mostly implied volatilities. JYSKEOPT is a common reference for volatili-
+tiesofScandinavia(scandie-vols).NMRChassomeimpliedvolatilitiesforprecious
+metals. An example of a EUR/USD volatility surface is presented in Figure 1.15.
+The common RICs (Reuters Instrument Codes) used for EUR-USD are EUR= for
+thespot,EUR6M=forthe6-monthoutrightforward,EUR6MD=andUSD6MD=
+for the 6-month money market deposit rates in EUR and USD, EUR6MO= for the
+6-monthATMvolatility,EUR6MRR=,EUR6MR10=,EUR6MBF=,EUR6MB10=
+for 6-month 25-delta and 10-delta risk reversals and butterflies. The entries of
+the EURVOLSURF page are available as RIC via EUR20P3M=R for the 6-month
+20-delta EUR put volatility; the different contributing brokers can be addressed
+directly by stating EUR6MRR=FI for GFI (FENICS), =ICAP, =TPI for Tullett, =R
+for a recalculation performed by Reuters. Good luck!
+6. Among thecommon brokerswefindICAP,GFI,orTullettPrebon –seeFigure1.16
+for an example of USD-JPY volatilities.
+7. Telerate pages such as 4720 deliver implied volatilities.
+8. Cantorspeed 90 also provides implied volatilities.
+===== page 51 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 51k
+k k
+k
+Foreign Exchange Derivatives 51
+FIGURE 1.14 SuperDerivatives displaying EUR/INR option volatilities. The figures in boxes are
+meant to be read as market input; all other figures are calculated by SuperDerivatives’
+proprietary interpolation and extrapolation methods.
+FIGURE 1.15 Reuters displaying EUR/USD option volatilities. It is not obvious to me (but
+hopefully to Reuters and its subscribers) which figures are used as market input and how the
+rest of the figures are interpolated or extrapolated.
+===== page 52 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 52k
+k k
+k
+52 FX OPTIONS AND STRUCTURED PRODUCTS
+FIGURE 1.16 Tullett Prebon quoting USD-JPY volatilities of 14 April 2014 in terms of
+at-the-money, risk reversals and butterflies.
+The way market data is organized can be best seen in Volmaster, as shown in
+Figure 1.17.
+1.5.10 Volatility Cones
+Volatility cones visualize whether current at-the-money volatility levels for various
+maturities are high or low compared with a recent history of these implied volatilities.
+This may provide information on whether it is currently advisable to buy volatility or
+sell volatility, i.e. to buy vanilla options or to sell vanilla options. We fix a time horizon
+of historic observations of mid-market at-the-money implied volatility and look at the
+maximum, the minimum that traded over this time horizon, and compare this with the
+current volatility level. Since long-term volatilities tend to fluctuate less than short-term
+volatility levels, the chart of the minimum and the maximum typically looks like a part
+of a cone. We illustrate this in Figure 1.18 based on the data provided in Table 1.11.
+1.5.11 Stochastic Volatility
+Stochastic volatility models are very popular in FX options, whereas jump diffusion
+models can be considered as the cherry on the cake and are left to currency pairs
+with high jump risk. The most prominent reason for the popularity is very simple: FX
+volatilityappearsstochastic,asisshownforinstanceinFigure1.19.Treatingstochastic
+volatility in detail here is way beyond the scope of this book. A more recent overview
+===== page 53 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 53k
+k k
+k
+Foreign Exchange Derivatives 53
+FIGURE 1.17 Volmaster single leg pricing screen with market input data on the right. “Fly” and
+“Rev” represent butterfly and risk reversal respectively.
+7.00
+8.00
+9.00
+10.00
+11.00
+12.00
+13.00
+14.00
+15.00
+1M 2M 3M 6M 9M
+Maturity label
+ATM implied
+volatility
+low
+high
+current
+FIGURE 1.18 Example of a volatility cone in USD-JPY for a 6-month time horizon from 6
+September 2003 to 24 February 2005.
+===== page 54 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 54k
+k k
+k
+54 FX OPTIONS AND STRUCTURED PRODUCTS
+TABLE 1.11 Sample data of a volatility cone
+in USD-JPY for a 6-month time horizon from
+6 September 2003 to 24 February 2005.
+Maturity Low High Current
+1M 7.60 13.85 11.60
+2M 7.80 12.40 11.10
+3M 7.90 11.40 10.85
+6M 8.00 11.00 10.40
+12M 8.20 10.75 10.00
+0
+5
+Volatility (%)
+10
+15
+20
+25
+30
+35
+40
+FIGURE 1.19 Historic implied volatilities for USD-JPY 1-month vanilla at-the-money options
+for the period 1994–2000.
+canbefoundinthearticleTheHestonModelandtheSmileinWeronandWystup[132]
+and subsequently by Janeketal. [81].
+1.5.12 Exercises
+Converting Risk Reversals and Strangles into Volatilities For the market data in Tables 1.7,
+1.8 and 1.9 determine a smile matrix for at-the-money and the 25-deltas. Also com-
+pute the corresponding strikes for the three pillars or moneyness. We assume the con-
+tinuous EUR interest rate to be rf = 3% and the continuous GBP interest rate to be
+rd = 5%. The at-the-money notion here is spot delta without premium adjustment for
+the delta-neutral straddle.
+===== page 55 =====
+Trim Size: 170mm x 244mm Wystup c01.tex V1 - 06/13/2017 6:42am Page 55k
+k k
+k
+Foreign Exchange Derivatives 55
+Malz Parabolic Interpolation One way of generating a quick (and semi-dirty) volatility
+smile from ATM, risk reversals, and butterflies is to fit the three pieces of information
+to a parabola on the delta space. Assume you want to generate a parabolic function
+𝜎(Δf)=A+B(Δf −50%)+C(Δf −50%)2, (160)
+where the variable is the forward delta Δf, the market input parameters are ATM, RR,
+and BF (in %), and 𝜎 is the desired parabolic interpolation function. Determine A, B,
+and C as functions of ATM, RR, and BF quoted in the smile version (not the brokers’
+version), and hereby derive the formula by Malz [95].
+Slope of the Malz-Smile on the Strike Space Using the Malz parabola [95]
+𝜎(Δf)=A+B(Δf −50%)+C(Δf −50%)2 (161)
+of the previous exercise, calculate the slope of the smileon the strike space in the Black-
+Scholes model, i.e. determine the function 𝜎′(K). Show that for the ATM delta-neutral
+strike, the windmill-adjustment (which is vanilla vega times 𝜎′(K)) converges to
+− RR 𝜋𝜎ATM , (162)
+as time to maturity turns to zero. As usual RR denotes the risk reversal. Assume that
+RR and the ATM volatility 𝜎ATM are constant over time.
+Volatility Cones Using the historic data, generate a volatility cone for USD-JPY.
+At-the-money Delta for Long-Term Options It is often believed that an at-the-money (in the
+sense that the strike is set equal to the forward) vanilla call has a delta near 50%. What
+can you say about the delta of a 15-year at-the-money USD-JPY call if USD rates are at
+5%, JPY rates are at 1%, and the volatility is at 11%?
+Vega Hedging ATM Calls Suppose you have just sold a 2Y ATM call. How many 1Y ATM
+calls do you need to buy to be vega neutral? You may assume the ATM convention to
+be delta-neutral.
+Which Forward Rate Does the Smile Surface Use? Suppose you are provided with a EUR/
+USD volatility smile matrix as in Reuters VOLSURF, and for 6 months (182 days) you
+seea25-deltaputvolatility12.191%forstrike1.0273,10-deltaputvolatility14.147%
+for strike 0.9591: which forward rate and EUR money market rate are used? You may
+assume that delta is spot delta, premium excluded.
+1.6 BASIC STRATEGIES CONTAINING VANILLA OPTIONS
+Linearcombinationsofvanillasarequitewellknownandhavebeenexplainedinseveral
+textbooks, including the one by Spies [121]. Therefore, we will restrict our attention in
+this section to the most basic strategies.
