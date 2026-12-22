@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>銀行のデリバティブと市場リスク</title>
 <style>
-  :root { color-scheme: light dark; --fg: #1f2328; --bg: #fbfaf7; --mute: #6a6f76; --line: #d9d6cf; --link: #1d5fa8; }
-  @media (prefers-color-scheme: dark) { :root { --fg: #e6e4df; --bg: #1b1c1e; --mute: #9a9ea5; --line: #3a3c40; --link: #8ab8ec; } }
+  :root { color-scheme: light dark; --fg: light-dark(#1f2328, #e6e4df); --bg: light-dark(#fbfaf7, #1b1c1e); --mute: light-dark(#6a6f76, #9a9ea5); --line: light-dark(#d9d6cf, #3a3c40); --link: light-dark(#1d5fa8, #8ab8ec); }
+  :root[data-theme=light] { color-scheme: light; } :root[data-theme=dark] { color-scheme: dark; }
   body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.8 "Noto Sans JP", "Hiragino Sans", sans-serif; }
   main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem; }
   h1 { font-size: 1.6rem; margin: 0 0 .5rem; }
@@ -15,10 +15,15 @@
   li { border-bottom: 1px solid var(--line); }
   a { display: block; padding: .9rem 0; color: var(--link); text-decoration: none; font-size: 1.1rem; }
   a:hover { text-decoration: underline; }
+  .theme { display: flex; width: fit-content; margin: 0 0 2rem auto; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .theme button { font: inherit; font-size: 13px; line-height: 1; color: var(--mute); background: none; border: 0; padding: 7px 11px; cursor: pointer; }
+  .theme button[aria-pressed=true] { background: var(--line); color: var(--fg); font-weight: 600; }
 </style>
+<script>try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <main>
+<div class="theme" role="group" aria-label="表示の明るさ"><button type="button" data-t="auto">自動</button><button type="button" data-t="light">明るい</button><button type="button" data-t="dark">暗い</button></div>
 <h1>銀行のデリバティブと市場リスク</h1>
 <p>書き終えた章から順に載せています。</p>
 <ol>
@@ -27,5 +32,17 @@
   <li><a href="chapters/03/page.html">③ 金利カーブと割引</a></li>
 </ol>
 </main>
+<script>
+{
+const root=document.documentElement, tbs=[...document.querySelectorAll('.theme button')];
+function setTheme(t,save){
+  if(t==='auto')delete root.dataset.theme; else root.dataset.theme=t;
+  if(save)try{t==='auto'?localStorage.removeItem('theme'):localStorage.setItem('theme',t)}catch(e){}
+  tbs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
+}
+setTheme(root.dataset.theme||'auto',false);
+tbs.forEach(b=>b.onclick=()=>setTheme(b.dataset.t,true));
+}
+</script>
 </body>
 </html>
