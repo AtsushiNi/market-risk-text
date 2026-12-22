@@ -371,15 +371,17 @@ print("平行の感応度だけで金利の動きを説明した場合（全期�
 avg = sum(moves_bp) / len(moves_bp)
 for t in ["T1", "T2"]:
     ir = sum(gps[t][i] * moves_bp[i] for i in range(11))
-    print(f"  {t}: 期間ごと {ir:+.4f}、平行 {par_all[t]:+.4f} x 平均 {avg:.2f}bp = {par_all[t] * avg:+.4f}")
-print("T5 でガンマを入れない場合: 説明の合計 " +
-      f"{theta['T5'] + delta['T5'] * dS + vg['T5'] * dsig * 100:+.4f}、残り {full['T5'] - (theta['T5'] + delta['T5'] * dS + vg['T5'] * dsig * 100):+.4f}")
+    print(f"  {t}: 期間ごと {ir:+.4f}、平行 {par_all[t]:+.4f} x 平均 {avg:.2f}bp = {par_all[t] * avg:+.4f}、外れ（平行 - 期間ごと）{par_all[t] * avg - ir:+.4f}")
+print(f"  1日の変動の金利（12-14 のカーブの1日分、単利の年率）: {(1 / M0.curve.df(DAY) - 1) * 365:.4%}")
+ir5 = sum(gps["T5"][i] * moves_bp[i] for i in range(11))
+ng = theta["T5"] + ir5 + delta["T5"] * dS + vg["T5"] * dsig * 100
+print(f"T5 でガンマを入れない場合: 説明の合計 {ng:+.4f}、残り {full['T5'] - ng:+.4f}")
 # 大きく動いた日
 M1b = Market([p + moves_bp[i + 1] * 1e-4 for i, p in enumerate(PAR)], JPY_6M + moves_bp[0] * 1e-4,
              SPOT + 5.0, SIGMA + 0.02, days=1, prev_curve=M0.curve)
 dv = value("T5", M1b) - value("T5", M0)
-ex = theta["T5"] + delta["T5"] * 5 + 0.5 * gamma["T5"] * 25 + vg["T5"] * 2
-print(f"大きく動いた日（仮定: 為替 +5円、ボラティリティ +2ポイント、金利は上と同じ）の T5: 計算し直した変化 {dv:+.4f}、説明 {ex:+.4f}、残り {dv - ex:+.4f}")
+ex = theta["T5"] + ir5 + delta["T5"] * 5 + 0.5 * gamma["T5"] * 25 + vg["T5"] * 2
+print(f"大きく動いた日（仮定: 為替 +5円、ボラティリティ +2ポイント、円の金利は12-15 と同じ動き）の T5: 計算し直した変化 {dv:+.4f}、説明 {ex:+.4f}、残り {dv - ex:+.4f}")
 vanna = ((vega("T5", M0.copy(spot=SPOT + 0.5)) - vega("T5", M0.copy(spot=SPOT - 0.5))))
 print(f"  残りの主な理由: 為替が動くとベガも変わる（為替 +1円でベガ {vanna:+.4f} の変化）。為替とボラティリティが同時に大きく動くと、別々の感応度の和では足りない")
 

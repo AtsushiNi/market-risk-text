@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>⑤ 感応度、ヘッジ、損益の説明</title>
+<meta name="claude:search" content="金利や為替が少し動いたとき時価がいくら変わるか、デルタヘッジで何が残るか、前日からの損益を感応度で説明する方法">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Caslon+Text&family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e3e9ea);--mute:light-dark(#5b6266,#98a6a8);--acc:light-dark(#0b5d63,#6cc3c8);--blue:var(--acc);--rule:light-dark(#dcdfe1,#26393c);--zone:light-dark(#f1f5f5,#132023);--hero:light-dark(#0b5d63,#0f3b3f);
+--sans:"Inter","Noto Sans JP","Hiragino Sans",system-ui,sans-serif;--serif:"Libre Caslon Text","Noto Serif JP","Hiragino Mincho ProN",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 var(--sans);overflow-x:clip;font-feature-settings:"palt" 0}
+a{color:var(--acc)}
+.pad{padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
+.in{max-width:720px;margin:0 auto}
+
+header{position:relative;background:var(--hero);color:#fff;padding-top:clamp(56px,8vw,88px);padding-bottom:clamp(28px,5vw,48px)}
+header h1{font:600 clamp(30px,6.2vw,50px)/1.2 var(--serif);margin:0 0 .5em;letter-spacing:.01em}
+header p{margin:0;max-width:40em;font-size:16px;line-height:1.8;color:#d7ebec}
+header .meta{margin-top:1.4em;font-size:14px;color:#a9d3d6}
+.theme{position:absolute;top:10px;right:max(5vw,18px,env(safe-area-inset-right,0px));display:flex;border:1px solid rgb(255 255 255/.35);border-radius:999px;overflow:hidden}
+.theme button{font:13px/1 var(--sans);color:#d7ebec;background:none;border:0;padding:7px 11px;cursor:pointer}
+.theme button[aria-pressed=true]{background:rgb(255 255 255/.2);color:#fff;font-weight:600}
+
+nav{position:sticky;top:0;z-index:4;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:10px;max-width:1080px;margin:0 auto}
+nav .row::-webkit-scrollbar{display:none}
+nav a{flex:none;max-width:15em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;line-height:1;padding:10px 13px;border-radius:999px;color:var(--mute);text-decoration:none;border:1px solid var(--rule)}
+nav a .no{color:var(--acc);font-weight:600;margin-right:.35em}
+nav a.on{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+nav a.on .no{color:inherit}
+nav a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--acc);transform-origin:left;transform:scaleX(0)}
+
+main{padding-top:8px;padding-bottom:96px}
+h1,h2,h3{text-wrap:balance;word-break:auto-phrase}
+article>h1{display:none}
+h2{font:600 clamp(24px,3.6vw,31px)/1.35 var(--serif);margin:2.6em 0 .7em}
+h2 .no{display:block;font:400 clamp(40px,6vw,56px)/1 var(--serif);color:var(--acc);margin-bottom:.2em}
+h3{font-size:19px;line-height:1.5;margin:2.2em 0 .5em}
+p{margin:0 0 1.15em}
+ul,ol{padding-left:1.4em;margin:0 0 1.2em}
+li{margin:.25em 0}
+strong{font-weight:700}
+p.src{font-size:14px;line-height:1.75;color:var(--mute);border-top:1px solid var(--rule);padding-top:.9em;margin-top:1.6em}
+
+.steps{list-style:none;padding:0;margin:1.6em 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;counter-reset:s}
+.steps li{counter-increment:s;margin:0;background:var(--zone);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.6}
+.steps li::before{content:counter(s);display:block;font:400 22px/1 var(--serif);color:var(--acc);margin-bottom:6px}
+
+.scroll{overflow-x:auto;margin:1.5em 0}
+table{border-collapse:collapse;font-size:15px;line-height:1.6;width:100%}
+th,td{border-bottom:1px solid var(--rule);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-weight:700;font-size:13.5px;color:var(--mute);border-bottom:2px solid var(--ink);word-break:auto-phrase}
+th,td{min-width:4.2em}
+td:not(:first-child){font-variant-numeric:tabular-nums}
+
+code{font-size:.9em;background:var(--zone);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.code{margin:1.5em 0;border-radius:12px;background:var(--zone)}
+.code button{display:block;margin-left:auto;font:600 13px var(--sans);color:var(--acc);background:none;border:0;min-height:44px;padding:0 16px;cursor:pointer}
+pre{overflow-x:auto;margin:0;padding:0 18px 18px;font-size:13.5px;line-height:1.65}
+pre code{font-size:inherit;background:none;padding:0;overflow-wrap:normal}
+
+figure{margin:2em 0}
+figcaption{font-size:14px;line-height:1.75;color:var(--mute);margin-top:12px}
+.figsum{text-align:center;font-weight:700;margin:16px 0 0}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);align-items:center}
+.flow .box{border:1.5px solid var(--ink);border-radius:12px;padding:26px 6px;text-align:center;font-weight:700;line-height:1.5}
+.ar{display:grid;gap:22px;padding:0 6px}
+.ar span{position:relative;display:block;text-align:center;font-size:14px;line-height:1.4;padding-bottom:7px;border-bottom:2px solid}
+.ar .fx{color:var(--acc)}
+.ar .fl{color:var(--mute);border-bottom-style:dashed}
+.ar span::after{content:"";position:absolute;bottom:-7px;border:6px solid transparent}
+.ar .fx::after{right:-3px;border-left:10px solid currentColor;border-right:0}
+.ar .fl::after{left:-3px;border-right:10px solid currentColor;border-left:0}
+@media(max-width:600px){
+ .flow{grid-template-columns:minmax(0,1fr);justify-items:center}
+ .flow .box{width:min(100%,240px);padding:14px 6px}
+ .ar{grid-template-columns:auto auto;gap:28px;padding:10px 0}
+ .ar span{text-align:left;border:0;padding:14px 0 14px 14px;border-left:2px solid}
+ .ar .fl{border-left-style:dashed}
+ .ar span::after{left:-7px;right:auto}
+ .ar .fx::after{bottom:-3px;top:auto;border:6px solid transparent;border-top:10px solid currentColor;border-bottom:0}
+ .ar .fl::after{top:-3px;bottom:auto;border:6px solid transparent;border-bottom:10px solid currentColor;border-top:0}
+}
+.chart{display:block;width:100%;max-width:520px;margin:0 auto;overflow:visible}
+.chart text{fill:var(--mute);font:13px var(--sans)}.chart .em{fill:var(--acc);font-weight:700}
+.chart .ax{stroke:var(--rule);stroke-width:1}.chart .zr{stroke:var(--ink);stroke-width:1.2}
+.chart .ln{stroke:var(--acc);stroke-width:2.6;fill:none;stroke-linejoin:round}.chart .ln2{stroke:var(--ink);stroke-width:1.8;fill:none;stroke-dasharray:6 4}.chart .lg{fill:var(--ink)}.chart .pt{fill:var(--acc)}.chart .gd{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 3}
+.doc{border:1.5px solid var(--ink);border-radius:14px;padding:14px;display:grid;gap:10px}
+.doc .hd{font-weight:700;text-align:center}
+.doc .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.doc .part{background:var(--zone);border-radius:10px;padding:10px 12px;font-size:14.5px;line-height:1.6}
+.doc .part b{display:block;color:var(--acc);margin-bottom:2px}
+.doc .pr{display:block;margin-top:4px;font-size:13px;color:var(--mute)}
+.doc .confs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:6px}
+.doc .confs span{border:1.5px solid var(--acc);border-radius:8px;text-align:center;padding:4px 0;font-weight:700;font-size:14px;background:var(--bg)}
+@media(max-width:600px){.doc .two{grid-template-columns:minmax(0,1fr)}}
+.gantt{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:10px 14px;align-items:center}
+.gantt .lb{font-size:14px;line-height:1.45}.gantt .lb b{display:block}
+.gantt .tk{position:relative;height:36px;background:linear-gradient(var(--mute),var(--mute)) 50% 0/1px 100% no-repeat}
+.gantt .sc{height:22px;background:none;font-size:13px;color:var(--mute)}
+.gantt .sc span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}.gantt .sc span:first-child{transform:none}.gantt .sc span:last-child{transform:translateX(-100%)}
+.gantt .br{position:absolute;top:4px;bottom:4px;display:flex;align-items:center;padding:0 8px;border-radius:4px;font-size:14px;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
+.gantt .buy{background:var(--acc);color:var(--bg);font-weight:700}
+.gantt .sell{border:1.5px solid var(--ink);background:var(--bg)}
+.gantt .zero{border:1.5px dashed var(--mute);color:var(--mute);background:var(--bg)}
+.gantt .net{border-top:1px solid var(--rule);padding-top:10px}
+.tl{list-style:none;padding:0;margin:0}
+.tl li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:0 18px;margin:0}
+.tl .d{text-align:right;font-size:14px;color:var(--mute);padding:9px 0;font-variant-numeric:tabular-nums}
+.tl .e{position:relative;padding:9px 0 9px 20px;border-left:2px solid var(--rule);font-size:15px;line-height:1.6}
+.tl .e::before{content:"";position:absolute;left:-7px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.tl .hit .e{color:var(--acc);font-weight:700}
+.tl .hit .e::before{background:var(--acc)}
+.tl .bar{display:block;height:8px;min-width:3px;margin-top:6px;border-radius:2px;background:var(--acc)}
+@media(max-width:600px){
+ body{font-size:16px;line-height:1.85}
+ table{font-size:13.5px}
+ table:not(.stack) :is(th,td){padding:8px 6px;min-width:3.4em}
+ .tl li{grid-template-columns:5.6em minmax(0,1fr);gap:0 12px}
+ .tl .d{font-size:13px}
+ .gantt{grid-template-columns:minmax(0,1fr);gap:2px 0}.gantt .tk{margin-bottom:10px}.gantt .lb.sp{display:none}.gantt .lb b{display:inline;margin-right:.6em}.gantt .net{border-top:0;padding-top:0}.gantt .tk.net{border:0}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;min-width:0}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-size:12.5px;color:var(--mute)}.stack td:empty{display:none}
+}
+sup.footnote-ref a{color:var(--acc);text-decoration:none;font-size:12px;padding:0 2px;font-weight:700}
+.footnotes{font-size:14px;line-height:1.7;color:var(--mute);border-top:1px solid var(--rule);margin-top:3em}
+.footnotes-sep{display:none}
+.pop{position:absolute;z-index:5;max-width:min(420px,calc(100vw - 24px));background:var(--bg);color:var(--ink);border:1px solid var(--rule);box-shadow:0 8px 28px rgb(0 0 0/.18);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.7}
+.pop p{margin:0}
+.terms{margin:-.3em 0 1.5em}
+.term{background:var(--zone);border-radius:10px;font-size:14.5px;line-height:1.75;margin:0 0 8px}
+.term summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:.55em;min-height:44px;padding:8px 14px;font-weight:700;color:var(--acc)}
+.term summary::-webkit-details-marker{display:none}
+.term summary::before{content:"";flex:none;border:5px solid transparent;border-left:7px solid currentColor;border-right:0;transition:transform .15s}
+.term[open] summary::before{transform:rotate(90deg)}
+.term .tb{padding:0 14px 12px}
+.term .tb :is(p,ul){margin:0 0 .5em}.term .tb ul{padding-left:1.2em}.term .tb li{margin:.15em 0}.term .tb>:last-child{margin-bottom:0}
+@media(min-width:1240px){
+ header .in,article.in{margin-left:calc((100% - 1016px)/2)}
+ .tw{position:relative}
+ .terms{position:absolute;top:.35em;left:calc(100% + 36px);width:260px;margin:0}
+ .term{font-size:14px;line-height:1.7}
+ .term summary{cursor:default;min-height:0;padding:12px 14px 4px}
+ .term summary::before{display:none}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<script>try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="pad">
+<div class="theme" role="group" aria-label="表示の明るさ"><button type="button" data-t="auto">自動</button><button type="button" data-t="light">明るい</button><button type="button" data-t="dark">暗い</button></div>
+<div class="in">
+<h1>⑤ 感応度、ヘッジ、損益の説明</h1>
+<p>金利や為替が少し動いたとき時価がいくら変わるか、デルタヘッジで何が残るか、前日からの損益を感応度で説明する方法</p>
+<p class="meta">本文 約16,000字・読む時間の目安 約30分</p>
+</div></header>
+<nav class="pad" aria-label="この章の節"><div class="row"><a href="#s1">この章の位置</a><a href="#s2"><span class="no">1</span>金利が0.01%動いたら：T1 の感応度</a><a href="#s3"><span class="no">2</span>期間ごとに見る：グリッド別の感応度</a><a href="#s4"><span class="no">3</span>為替とオプション：デルタ、ガンマ、ベガ、セータ</a><a href="#s5"><span class="no">4</span>デルタヘッジ：打ち消しても残るもの</a><a href="#s6"><span class="no">5</span>損益の説明：昨日から今日まで</a><a href="#s7"><span class="no">6</span>時価は信じてよいか：独立価格検証、評価の調整、公正価値の区分</a><a href="#s8">まとめ</a><a href="#s9">演習</a><a href="#s10">解答例</a><a href="#s11">さらに読むなら</a><a href="#s12">付録：この章の計算</a></div><div class="prog"></div></nav>
+<main class="pad"><article class="in"><h1>⑤ 感応度、ヘッジ、損益の説明</h1>
+<h2 id="s1">この章の位置</h2>
+<p>この本は、取引のデータが処理されていく順番を地図として使う。</p>
+<ol class="steps"><li>取引を登録する</li><li>市場の金利や為替のデータを集める</li><li>今の価値（時価）を計算する</li><li>市場が少し動いたら時価がいくら変わるかを計算する</li><li>起こりうる損失の大きさを見積もる</li><li>決めた上限と比べる</li><li>規制で求められる資本を計算する</li><li>集計して報告する</li></ol>
+<p>この章は、地図の4つ目、「市場が少し動いたら時価がいくら変わるかを計算する」を扱う。③④で出した T1〜T5 の時価を出発点に、3つの問いに答える。</p>
+<ol>
+<li>金利や為替が少し動いたら、T1〜T5 の時価はいくら変わるか。それをどう数え、何を記録するか（1〜3節）。</li>
+<li>銀行はその動きをどう打ち消し、打ち消した後に何が残るか（4節）。</li>
+<li>昨日から今日までの損益を、何がいくら動かしたと説明できるか。そもそも、その時価は信じてよいか（5、6節）。</li>
+</ol>
+<p><strong>市場の値と時点。</strong> 評価日は2026年12月14日（月）、翌日は12月15日（火）である。市場の値はすべて仮想の値で、②〜④と同じものを使う。円のカーブは、半年の金利0.85%と、1〜10年の釣り合う固定金利（③の2.3節）から作り、点の間は③の4節の方法 B でつなぐ。ドルの金利は年3.6%のまま動かさず、営業日の調整はしない。T5 のボラティリティは ATM の9.997%（④の5.2節）を使い、スマイルは使わない。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>取引</th>
+<th>中身</th>
+<th style="text-align:right">12-14 の時価</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>円金利スワップ。銀行が固定 1.826% を受け取る。想定元本 10,000、残り7年</td>
+<td style="text-align:right">+250.18</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>円金利スワップ。銀行が固定 1.866% を払う。想定元本 8,000、残り3年</td>
+<td style="text-align:right">−180.10</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>ドル円の為替予約。銀行がドルを買う。3,200万ドル、149.34円、受渡日 2027-12-14</td>
+<td style="text-align:right">+90.00</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>ドル円の為替予約。銀行がドルを売る。1,920万ドル、152.05円、受渡日 2027-06-14</td>
+<td style="text-align:right">−39.95</td>
+</tr>
+<tr>
+<td>T5</td>
+<td>銀行が B社に売ったドルのコール。2,000万ドル、行使価格 150円、満期 2027-12-10</td>
+<td style="text-align:right">−141.56</td>
+</tr>
+<tr>
+<td>合計</td>
+<td></td>
+<td style="text-align:right">−21.43</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>単位。</strong> 金額は、断りがなければ百万円、ドルは百万ドルである。計算には丸める前の数を使うので、表の値を足し引きしても、最後の桁が合わないことがある。</p>
+<h2 id="s2"><span class="no">1</span>金利が0.01%動いたら：T1 の感応度</h2>
+<p>T1 では、銀行が毎年1.826%の固定を受け取る。金利が上がれば、同じ1.826%を受け取る権利の値打ちは下がる。今なら、もっと高い固定金利で新しいスワップを結べるからである。では、どれだけ下がるのか。</p>
+<h3>1.1 動かして、計算し直す</h3>
+<p>答えの出し方は単純である。市場の金利を少し動かし、③と同じ手順でカーブを作り直し、T1 の時価を計算し直して、元の時価との差を取る。</p>
+<p>動かすのは、割引の係数ではなく、カーブを作る元の市場の値である。市場で毎日動いて見えるのは釣り合う固定金利のほうで、割引の係数はそこから③の2.3節のブートストラップで作ったものだからである。手順にすると、(1) 入力の金利を動かす、(2) カーブを作り直す、(3) 取引の時価を計算し直す、(4) 元の時価との差を取る、の4つになる。係数やゼロレートを直接動かす方法もあり、2.3節で比べる。</p>
+<p>ここでは、すべての期間の金利、つまり半年の金利と1〜10年の釣り合う固定金利を、0.01%ずつ上げる。0.01%を<strong>1ベーシス・ポイント</strong>（bp。③の5.1節）と呼ぶ。作り直したカーブでは、例えば7年の割引の係数が0.903521から0.902894に下がる。T1 の時価は+250.18から+243.43になり、変化は −6.75 である。</p>
+<p>大きさは目安でも確かめられる。③の2.4節で見たとおり、T1 の時価は 10,000 ×（1.826% − 7年の釣り合う固定金利）× 1〜7年の係数の合計 で書ける。7年の金利が1bp 上がると、かっこの中が0.01%減るので、時価は 10,000 × 0.01% × 6.6537 ＝ 6.65 ほど減る。計算し直した6.75はこれより少し大きい。係数そのものも下がるので、T1 が今持っている+250の値打ちも、少し目減りするからである。</p>
+<div class="tw"><p>このように、市場の値を少し動かしたときの時価の変化を、<strong>感応度</strong>と呼ぶ。金利を1bp 動かしたときの感応度は、英語の本では DV01（1bp あたりのドルの値打ち、の意味）と呼ぶことが多い。日本の市場では BPV（ベーシス・ポイント・バリュー）とよく呼ぶ。</p><div class="terms"><details class="term" open><summary>DV01・BPV とは</summary><div class="tb"><p>金利を1bp（0.01%）動かしたときの時価の変化。英語の本では DV01、日本の市場では BPV と呼ぶことが多い。</p>
+<ul>
+<li>上げたときの変化か下げたときか、大きさだけか。符号の約束はシステムごとに違う。</li>
+<li>全部の期間を同時に動かす（平行）か、点ごとに動かす（GPS）か。</li>
+<li>動かすのは釣り合う固定金利か、ゼロレートか。</li>
+</ul>
+<p>詳しくは1節、2節。</p>
+</div></details></div></div>
+<h3>1.2 符号と幅を決めて記録する</h3>
+<p>金利を1bp 下げると、T1 の時価は+6.75 変わる。上げたときと符号が逆で、大きさはほぼ同じである。上げたときと下げたときの差を2で割り、両側の平均を取るシステムもある。片側だけで計算するより、この後で見る曲がりの影響を受けにくい。</p>
+<p>ここに、システムの間で数が合わなくなる種がある。あるシステムは「1bp 上げたときの変化 −6.75」を記録し、別のシステムは「1bp 下げたときの変化 +6.75」を記録する。大きさだけを「BPV 6.75」と記録するシステムもある。同じ T1 でも、符号の約束が違えば、2つのシステムの数は合わない。足し合わせると、打ち消し合うはずのものが倍になることもある。だから感応度には、上げたときか下げたときか、1bp あたりか、何で割ったかを添えて記録する。</p>
+<p>例えば、フロントのシステムが下げたときの変化で記録し、リスク管理のシステムが上げたときの変化で記録していれば、同じ T1 の数は符号だけが逆になる。照合の仕様に符号の約束が書かれていないと、どちらかが誤っていると考えて、ないはずの誤りを探し始めることになる。</p>
+<p>動かす幅も添える。幅を大きくすると、1bp あたりの変化は小さくなる。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>上げる幅</th>
+<th style="text-align:right">時価の変化</th>
+<th style="text-align:right">1bp あたり</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1bp</td>
+<td style="text-align:right">−6.749</td>
+<td style="text-align:right">−6.7488</td>
+</tr>
+<tr>
+<td>10bp</td>
+<td style="text-align:right">−67.252</td>
+<td style="text-align:right">−6.7252</td>
+</tr>
+<tr>
+<td>50bp</td>
+<td style="text-align:right">−331.099</td>
+<td style="text-align:right">−6.6220</td>
+</tr>
+<tr>
+<td>100bp</td>
+<td style="text-align:right">−649.628</td>
+<td style="text-align:right">−6.4963</td>
+</tr>
+</tbody>
+</table></div>
+<p>金利が上がるほど、将来の受け払いの今の値は小さくなる。小さくなった額に次の1bp が効くので、同じ1bp で減る額も小さくなる。時価は金利に対してまっすぐではなく、少し曲がっている。この曲がりを<strong>コンベクシティ</strong>と呼ぶ。「1% あたりの感応度」と書かれていたら、1bp の値を100倍したものか、実際に100bp 動かした −649.63 なのかを確かめる必要がある。</p>
+<h3>1.3 どの商品にも使える</h3>
+<p>この節の求め方は、時価を計算する手順さえあれば、どの商品にも使える。金利スワップでも、為替予約でも、オプションでも、市場の値を動かして同じ時価の計算を呼び直し、差を取ればよい。商品ごとに感応度の式を別に持つ必要がない。その代わり、時価の計算を何度も繰り返すので、計算の時間がかかる。</p>
+<p>これに対して、商品ごとに感応度の式を書く方法もある。3節で見るように、T5 のデルタは④のブラック・ショールズの式から直接出せる。式なら計算は速いが、商品ごとに式を用意し、それが時価の計算と同じ前提に立っているかを確かめ続ける必要がある。計算し直す方法なら、時価と感応度が同じ計算から出るので、食い違いが起きない。</p>
+<p>動かす幅は、小さすぎても大きすぎてもよくない。大きすぎれば、上の表のように曲がりの分が混ざる。小さすぎれば、コンピュータの計算の桁の限りから来る誤差が目立つ。この章の付録では、金利は1bp、今の為替は0.01円（ガンマは1円）、ボラティリティは0.01ポイント動かしている。どの幅にしたかも、記録に残す。</p>
+<h2 id="s3"><span class="no">2</span>期間ごとに見る：グリッド別の感応度</h2>
+<p>1節では、すべての期間の金利を同時に1bp 上げた。しかし金利は、期間によって動き方が違う（①の3.2節）。短い期間だけが上がる日も、長い期間だけが下がる日もある。そこで、期間ごとに分けて動かしてみる。</p>
+<h3>2.1 点を1つずつ動かす</h3>
+<p>カーブを作る点（半年、1〜10年）のうち、1つだけを1bp 上げてカーブを作り直し、時価を計算し直す。これを点の数だけ繰り返す。</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>点</th>
+<th style="text-align:right">T1</th>
+<th style="text-align:right">T2</th>
+<th style="text-align:right">T3</th>
+<th style="text-align:right">T4</th>
+<th style="text-align:right">T5</th>
+<th style="text-align:right">合計</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>半年</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">−0.1447</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">−0.1447</td>
+</tr>
+<tr>
+<td>1年</td>
+<td style="text-align:right">−0.0034</td>
+<td style="text-align:right">+0.0059</td>
+<td style="text-align:right">+0.4694</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">−0.1586</td>
+<td style="text-align:right">+0.3133</td>
+</tr>
+<tr>
+<td>2年</td>
+<td style="text-align:right">−0.0069</td>
+<td style="text-align:right">+0.0118</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">+0.0049</td>
+</tr>
+<tr>
+<td>3年</td>
+<td style="text-align:right">−0.0104</td>
+<td style="text-align:right">+2.3688</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">+2.3584</td>
+</tr>
+<tr>
+<td>4年</td>
+<td style="text-align:right">−0.0139</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">−0.0139</td>
+</tr>
+<tr>
+<td>5年</td>
+<td style="text-align:right">−0.0174</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">−0.0174</td>
+</tr>
+<tr>
+<td>6年</td>
+<td style="text-align:right">−0.0210</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">−0.0210</td>
+</tr>
+<tr>
+<td>7年</td>
+<td style="text-align:right">−6.6777</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">−6.6777</td>
+</tr>
+<tr>
+<td>8〜10年</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">0.0000</td>
+</tr>
+<tr>
+<td>足したもの</td>
+<td style="text-align:right">−6.7507</td>
+<td style="text-align:right">+2.3865</td>
+<td style="text-align:right">+0.4694</td>
+<td style="text-align:right">−0.1447</td>
+<td style="text-align:right">−0.1586</td>
+<td style="text-align:right">−4.1981</td>
+</tr>
+<tr>
+<td>全部を同時に（平行）</td>
+<td style="text-align:right">−6.7488</td>
+<td style="text-align:right">+2.3863</td>
+<td style="text-align:right">+0.4694</td>
+<td style="text-align:right">−0.1447</td>
+<td style="text-align:right">−0.1586</td>
+<td style="text-align:right">−4.1964</td>
+</tr>
+</tbody>
+</table></div>
+<figure><svg class="chart" viewBox="0 0 360 248" role="img" aria-label="横軸は動かす点（半年〜7年）、縦軸は1bp 上げたときの時価の変化（百万円）。T1 は7年に −6.68、1〜6年はどれも0.03未満。T2 は3年に +2.37、1年と2年に0.02未満。8年以降はどちらも0。"><line class="ax" x1="46" x2="350" y1="182.9" y2="182.9"/><text x="4" y="186.9">−6</text><line class="ax" x1="46" x2="350" y1="145.8" y2="145.8"/><text x="4" y="149.8">−4</text><line class="ax" x1="46" x2="350" y1="108.7" y2="108.7"/><text x="4" y="112.7">−2</text><line class="ax" x1="46" x2="350" y1="34.5" y2="34.5"/><text x="4" y="38.5">+2</text><line class="zr" x1="46" x2="350" y1="71.6" y2="71.6"/><rect class="pt" x="52.0" y="71.6" width="11.0" height="0.6"/><rect class="lg" x="67.0" y="71.6" width="11.0" height="0.6"/><text x="65.0" y="238" text-anchor="middle">半年</text><rect class="pt" x="90.0" y="71.6" width="11.0" height="0.6"/><rect class="lg" x="105.0" y="71.5" width="11.0" height="0.6"/><text x="103.0" y="238" text-anchor="middle">1年</text><rect class="pt" x="128.0" y="71.6" width="11.0" height="0.6"/><rect class="lg" x="143.0" y="71.4" width="11.0" height="0.6"/><text x="141.0" y="238" text-anchor="middle">2年</text><rect class="pt" x="166.0" y="71.6" width="11.0" height="0.6"/><rect class="lg" x="181.0" y="27.7" width="11.0" height="43.9"/><text x="179.0" y="238" text-anchor="middle">3年</text><rect class="pt" x="204.0" y="71.6" width="11.0" height="0.6"/><rect class="lg" x="219.0" y="71.6" width="11.0" height="0.6"/><text x="217.0" y="238" text-anchor="middle">4年</text><rect class="pt" x="242.0" y="71.6" width="11.0" height="0.6"/><rect class="lg" x="257.0" y="71.6" width="11.0" height="0.6"/><text x="255.0" y="238" text-anchor="middle">5年</text><rect class="pt" x="280.0" y="71.6" width="11.0" height="0.6"/><rect class="lg" x="295.0" y="71.6" width="11.0" height="0.6"/><text x="293.0" y="238" text-anchor="middle">6年</text><rect class="pt" x="318.0" y="71.6" width="11.0" height="123.8"/><rect class="lg" x="333.0" y="71.6" width="11.0" height="0.6"/><text x="331.0" y="238" text-anchor="middle">7年</text><text class="em" x="310.0" y="155.1" text-anchor="end">T1 の7年 −6.68</text><text class="lg" x="179.0" y="21.7" text-anchor="middle">T2 の3年 +2.37</text><rect class="pt" x="54" y="119.9" width="12" height="12"/><text class="lg" x="72" y="130.9">T1（固定を受け取る）</text><rect class="lg" x="54" y="138.4" width="12" height="12"/><text class="lg" x="72" y="149.4">T2（固定を払う）</text></svg><figcaption>図　T1 と T2 の期間ごとの感応度。点を1つずつ1bp 上げて、時価を計算し直した変化。T1 は7年、T2 は3年に集まる。2つを足した平行の感応度は −4.36 だが、中身は3年の上向きと7年の下向きに分かれている。8年以降の点は、どちらの取引にも効かない。市場の値は仮想のもの。</figcaption></figure>
+<p>T1 の感応度は、ほとんど7年に集まる（−6.68）。1.1節の式のとおり、T1 の時価は7年の釣り合う固定金利との差でほぼ決まるからである。③の練習1で、7年の金利だけを1.46%にすると T1 が6.68下がったのは、この数である。同じ理由で、残り3年で固定を払う T2 は、3年に +2.37 が集まる。</p>
+<p>T1 の1〜6年にも、小さなマイナスが並ぶ。例えば3年の金利だけを上げると、ブートストラップで3年の係数が下がり、それを使って解く4年以降の係数も少しずつ変わる。しかし T1 の時価はほとんど変わらない。7年の金利が同じなら、7年のスワップを新しく結ぶ条件も同じだからである。</p>
+<p>為替予約とオプションにも、円の金利の感応度が少しある。円の受け払いを割り引くからである。例えば T3 は1年後に円を払うので、1年の金利が上がると、払う円の今の値が減り、時価が上がる。</p>
+<p>点ごとの感応度を足すと、全部を同時に上げたときとほぼ同じになる。T1 では足したものが −6.7507、同時に上げたものが −6.7488 である。わずかな差は、別々に動かすか一度に動かすかの違いで、1.2節の曲がりと同じ種類のものである。このように点ごとに分けた感応度を、日本ではグリッド・ポイント・センシティビティ（GPS）とも呼ぶ。英語の本では key rate（鍵になる期間の金利）の DV01 などの名で出てくる。これに対して、全部を同時に同じ幅だけ動かすことを<strong>平行</strong>に動かすという。</p>
+<h3>2.2 小さな合計に隠れる2つのリスク</h3>
+<p>T1 と T2 を合わせて見ると、平行の感応度は −4.36 である。金利が1bp 上がっても4ほどしか動かないので、小さなリスクに見える。</p>
+<p>しかし中身は、3年の +2.36 と7年の −6.68 という、別々の2つのリスクである。3年の金利と7年の金利が同じだけ動く日ばかりではない。例えば、3年が2bp 上がり、7年が2bp 下がった日を考える。平均の動きは0なので、平行の感応度だけで見積もると、時価の変化も0である。</p>
+<p>実際に計算し直すと、T1 と T2 を合わせた時価は +18.07 変わる。期間ごとの感応度で見積もると、3年の +2.36 × 2 と、7年の −6.68 ×（−2）を足して、やはり +18.07 になる。平行の感応度は、この動きをまったく捉えられない。</p>
+<p>長い期間の金利が短い期間に比べて下がる動きを、カーブの<strong>フラット化</strong>と呼び、逆を<strong>スティープ化</strong>と呼ぶ。7年で固定を受け取り、3年で固定を払っているこの銀行は、フラット化で得をし、スティープ化で損をする。平行の −4.36 からは、この向きは読み取れない。だからシステムは、平行の1つの数でなく、点ごとの数を毎日出す。</p>
+<p>ヘッジを考えるときも同じである。平行の −4.36 だけを見て、例えば残り5年のスワップ1本で打ち消すと、平行の動きには強くなるが、3年と7年が逆に動く日には、2つのリスクがそのまま残る。打ち消すには、3年と7年のそれぞれに見合う取引が要る。</p>
+<h3>2.3 どの金利を動かすかで、形が変わる</h3>
+<p>2.1節では、釣り合う固定金利を動かしてカーブを作り直した。代わりに、作った後のカーブのゼロレート（③の1.2節）を、点ごとに1bp 動かすこともできる。</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>T1 の感応度</th>
+<th style="text-align:right">1年</th>
+<th style="text-align:right">2年</th>
+<th style="text-align:right">3年</th>
+<th style="text-align:right">4年</th>
+<th style="text-align:right">5年</th>
+<th style="text-align:right">6年</th>
+<th style="text-align:right">7年</th>
+<th style="text-align:right">合計</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>釣り合う固定金利を動かす</td>
+<td style="text-align:right">−0.0034</td>
+<td style="text-align:right">−0.0069</td>
+<td style="text-align:right">−0.0104</td>
+<td style="text-align:right">−0.0139</td>
+<td style="text-align:right">−0.0174</td>
+<td style="text-align:right">−0.0210</td>
+<td style="text-align:right">−6.6777</td>
+<td style="text-align:right">−6.7507</td>
+</tr>
+<tr>
+<td>ゼロレートを動かす</td>
+<td style="text-align:right">−0.0181</td>
+<td style="text-align:right">−0.0358</td>
+<td style="text-align:right">−0.0530</td>
+<td style="text-align:right">−0.0696</td>
+<td style="text-align:right">−0.0855</td>
+<td style="text-align:right">−0.1008</td>
+<td style="text-align:right">−6.4379</td>
+<td style="text-align:right">−6.8008</td>
+</tr>
+</tbody>
+</table></div>
+<p>合計は近いが、ゼロレートを動かすと、7年は −6.44 に減り、残りが1〜6年に散らばる。ゼロレートの3年を動かすと、T1 が3年目に受け取る固定の今の値が直接変わる。一方、釣り合う固定金利の3年を動かしても、7年の金利が同じなら、作り直したカーブで T1 の値打ちはほとんど戻る。どちらが正しいということはなく、何を動かしたかで、期間ごとの形が変わる。</p>
+<p>この違いは、システムの間の食い違いとして現れる。フロントのシステムが釣り合う固定金利を動かし、リスク管理のシステムがゼロレートを動かしていれば、時価がぴったり一致していても、T1 の7年の感応度は −6.68 と −6.44 で合わない。どちらかの誤りではなく、定義の違いである。</p>
+<p>だから期間ごとの感応度には、どの金利（釣り合う固定金利か、ゼロレートか）を、どの点で、どれだけ動かし、カーブをどう作り直したか（補間の方法を含む）を記録する。点の決め方は、⑥で起こりうる損失を見積もるときと、⑧で規制の資本を計算するときにも使う。規制の計算では点の位置が決められているので、システムの点がそれと違えば、感応度を決められた点に配り直す必要がある。</p>
+<h2 id="s4"><span class="no">3</span>為替とオプション：デルタ、ガンマ、ベガ、セータ</h2>
+<p>今度は今の為替を動かす。T3 は、1年後に3,200万ドルを受け取り、決まった円を払う為替予約だった（③の1.1節）。今の為替が1円上がれば、受け取るドルの値打ちが上がる。</p>
+<h3>3.1 為替が1円動いたら：デルタ</h3>
+<p>今の為替を1円動かして T3 の時価を計算し直すと、時価は +30.89 変わる。これは、3,200万ドルにドルの1年の割引の係数0.965251を掛けた額である。T3 の時価は、受け取るドルを今のドルの値に直し、今の為替で円にした額から、払う円の今の値を引いたものと書ける。為替が1円動くと、前の項だけが「受け取るドルの今の値 × 1円」だけ動く。</p>
+<p>円の割引の係数は、この計算から消えている。③の1.1節では、受け取るドルをフォワードで円にし、円の割引の係数で割り引いて T3 の時価を出した。フォワードは今の為替にドルの係数を掛けて円の係数で割ったもの（④の1.2節）なので、円の係数で割り引くと、円の係数どうしが打ち消し合う。</p>
+<p>このように、今の為替が1円動いたときの時価の変化を、<strong>デルタ</strong>と呼ぶ。④の5.3節で、オプションの値段の動きの割合として名前だけ出したものである。T3 のデルタ +30.89 は、「今の値で3,089万ドルのドルを持っているのと同じ」とも読める。デルタは、ドルの量として読めるのである。</p>
+<p>ただし、デルタの表し方はシステムによって違う。1円あたりの時価の変化で表すもの、今の為替が1%動いたときの変化で表すもの、ドルの量で表すものがある。1節の符号と同じく、どれで表したかを添えないと、数が合わない。</p>
+<p>ドルを売る T4 のデルタは、1,920万ドルにドルの半年の割引の係数0.982318を掛けて、−18.86 になる。</p>
+<p>T5 では、−2,000万ドルに、ドルの割引の係数と N(d1)（④の3.2節。0.5772）を掛けた −11.14 になる。④の3.2節で、B社が受け取るドルの平均はフォワードに N(d1) を掛けて出した。為替が1円動いたとき、銀行が売ったコールは、2,000万ドルのうち N(d1) の割合だけのドルを売っているように動くのである（ドルの量で数えれば、銀行は売る向きなのでマイナス）。</p>
+<p>5取引のデルタの合計は +0.88 である。ドルの量にして100万ドルに満たず、この銀行は今、為替にはほとんど張っていない。</p>
+<h3>3.2 デルタが動く：ガンマ</h3>
+<p>ただし T5 のデルタは、今の為替によって変わる。為替を5円ずつ動かして計算し直すと、次のようになる。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>今の為替</th>
+<th style="text-align:right">T5 の時価</th>
+<th style="text-align:right">T5 のデルタ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>146.25円</td>
+<td style="text-align:right">−55.16</td>
+<td style="text-align:right">−6.1578</td>
+</tr>
+<tr>
+<td>151.25円</td>
+<td style="text-align:right">−92.07</td>
+<td style="text-align:right">−8.6355</td>
+</tr>
+<tr>
+<td>156.25円</td>
+<td style="text-align:right">−141.56</td>
+<td style="text-align:right">−11.1426</td>
+</tr>
+<tr>
+<td>161.25円</td>
+<td style="text-align:right">−203.12</td>
+<td style="text-align:right">−13.4268</td>
+</tr>
+<tr>
+<td>166.25円</td>
+<td style="text-align:right">−275.17</td>
+<td style="text-align:right">−15.3189</td>
+</tr>
+</tbody>
+</table></div>
+<figure><svg class="chart" viewBox="0 0 360 226" role="img" aria-label="横軸は今の為替（146.25〜166.25円）、縦軸は銀行から見た T5 のデルタ（百万円／円）。146.25円で−6.16、156.25円で−11.14、166.25円で−15.32。円安になるほどマイナスが大きくなる。今の点での傾きがガンマ -0.486。"><line class="ax" x1="50" x2="350" y1="162.9" y2="162.9"/><text x="4" y="166.9">−14</text><line class="ax" x1="50" x2="350" y1="129.8" y2="129.8"/><text x="4" y="133.8">−12</text><line class="ax" x1="50" x2="350" y1="96.7" y2="96.7"/><text x="4" y="100.7">−10</text><line class="ax" x1="50" x2="350" y1="63.6" y2="63.6"/><text x="4" y="67.6">−8</text><text x="50.0" y="214" text-anchor="middle">146.25</text><text x="125.0" y="214" text-anchor="middle">151.25</text><text x="200.0" y="214" text-anchor="middle">156.25</text><text x="275.0" y="214" text-anchor="middle">161.25</text><text x="350.0" y="214" text-anchor="middle">166.25</text><polyline class="ln" points="50.0,33.2 57.5,37.1 65.0,41.1 72.5,45.1 80.0,49.2 87.5,53.3 95.0,57.4 102.5,61.6 110.0,65.8 117.5,70.0 125.0,74.2 132.5,78.4 140.0,82.6 147.5,86.8 155.0,90.9 162.5,95.1 170.0,99.3 177.5,103.4 185.0,107.5 192.5,111.6 200.0,115.6 207.5,119.6 215.0,123.6 222.5,127.5 230.0,131.4 237.5,135.2 245.0,139.0 252.5,142.7 260.0,146.3 267.5,149.9 275.0,153.4 282.5,156.9 290.0,160.3 297.5,163.6 305.0,166.8 312.5,170.0 320.0,173.1 327.5,176.1 335.0,179.1 342.5,181.9 350.0,184.7"/><polyline class="ln2" points="125.0,75.4 275.0,155.9"/><circle class="pt" cx="50.0" cy="33.2" r="4"/><circle class="pt" cx="200.0" cy="115.6" r="4"/><circle class="pt" cx="350.0" cy="184.7" r="4"/><text class="em" x="208.0" y="107.6">今 −11.14</text><text class="lg" x="60.0" y="29.2">−6.16</text><text class="lg" x="344.0" y="174.7" text-anchor="end">−15.32</text><text class="lg" x="233.8" y="80.2">傾き＝ガンマ −0.486</text></svg><figcaption>図　銀行から見た T5 のデルタ（今の為替が1円動いたときの時価の変化）を、今の為替を変えて計算し直したもの。ほかの市場の値は12月14日のまま。円安になるほど B社が行使しそうになり、銀行のマイナスが大きくなる。点線は今の点での傾きで、これがガンマ。市場の値は仮想のもの。</figcaption></figure>
+<p>為替が上がるほど、B社が行使する見込みが高くなり、N(d1) が大きくなる。だから銀行のデルタのマイナスは大きくなる。買った B社から見れば、符号が逆になる。オプションを買った側のガンマはプラス、売った側のガンマはマイナスである。今の為替が1円動いたときのデルタの変化を、<strong>ガンマ</strong>と呼ぶ。T5 のガンマは −0.486 である。表でも、5円ごとにデルタは2前後ずつ変わる。ただし変わり方は一定ではなく、為替が高い側では小さくなっていく。B社がほぼ確実に行使するところまで為替が上がれば、N(d1) は1に近づき、デルタはそれ以上大きくならないからである。為替予約の T3、T4 では、デルタは為替によらず一定なので、ガンマは0である。</p>
+<p>ここで、数学の言葉を1つ使っておく。時価は、今の為替、金利、ボラティリティ、時間など、いくつもの数で決まる。ほかの数を止めて、1つだけを少し動かしたときの変化の割合を、<strong>偏微分</strong>と呼ぶ。デルタは時価の今の為替についての偏微分で、ガンマはデルタをもう一度、今の為替について偏微分したものである。専門書では、デルタを ∂V/∂S（V は時価、S は今の為替）のように書く。感応度を計算し直して求めるのは、この割合を、小さく動かした差で近づけて出すことに当たる。ガンマなら、今の為替を1円上げた時価と1円下げた時価を足し、今の時価の2倍を引けばよい（付録）。</p>
+<h3>3.3 ボラティリティと時間：ベガとセータ</h3>
+<p>ボラティリティを1ポイント（1%）上げたときの時価の変化を、<strong>ベガ</strong>と呼ぶ。T5 のベガは −11.74 である。④の1.3節で、ボラティリティを1ポイント上げると T5 の値段が11.62〜11.78増えるのを見た。売った銀行から見ると、時価はその分だけ下がる。</p>
+<p>④の5節で見たとおり、ボラティリティは期間と行使価格ごとに違う面だった。ベガを出すときに、ATM の値だけを動かすのか、面全体を同じ幅だけ動かすのか、期間ごとに分けるのかで、数は変わりうる。この章では、スマイルを使わずに9.997%の1つの値を動かしている。</p>
+<p>市場が変わらずに1日たったときの時価の変化を、<strong>セータ</strong>と呼ぶ。ここで「市場が変わらない」の意味を決めておく必要がある。この章では、期間ごとの金利、今の為替、ボラティリティが前日と同じことを指す。例えば「受渡日のフォワードが変わらない」と決めれば、同じ1日でも数は変わる。暦の日で数えるなら、金曜から月曜までは3日たつ。何日として数えるかも決めておく。セータは、市場がまったく動かなかった日にも、時価がこれだけ動くはずだという見込みである。5節で損益を説明するとき、最初に差し引く項になる。</p>
+<p>T5 のセータは +0.04 と小さい。2つの動きが打ち消し合っているからである。1つ目は、満期までの期間が1日縮み、時間的な価値（④の1.2節）が減る分で、売った銀行には +0.16 になる。2つ目は、受渡日が1日近づき、フォワードが今の為替に近づく分と、割引が1日分減る分で、合わせて −0.12 になる。1つ目が売った銀行に得になるのは、時間的な価値が、満期までに為替が有利に動く可能性につく値打ち（④の1.2節）で、残りの日数が減れば小さくなるからである。今の為替156.25円はフォワード152.18円より高いので、フォワードが近づくとコールの値打ちが上がり、売った銀行には損になる。</p>
+<h3>3.4 システムが毎日出す表</h3>
+<p>5取引の感応度をまとめると、次の表になる。デルタは1円あたり、ガンマはデルタの1円あたりの変化、ベガは1ポイントあたり、セータは1日あたりの時価の変化である。</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>取引</th>
+<th style="text-align:right">デルタ</th>
+<th style="text-align:right">ガンマ</th>
+<th style="text-align:right">ベガ</th>
+<th style="text-align:right">セータ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">0.00000</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">+0.2806</td>
+</tr>
+<tr>
+<td>T2</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">0.00000</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">−0.1022</td>
+</tr>
+<tr>
+<td>T3</td>
+<td style="text-align:right">+30.8880</td>
+<td style="text-align:right">0.00000</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">+0.3371</td>
+</tr>
+<tr>
+<td>T4</td>
+<td style="text-align:right">−18.8605</td>
+<td style="text-align:right">0.00000</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">−0.2180</td>
+</tr>
+<tr>
+<td>T5</td>
+<td style="text-align:right">−11.1426</td>
+<td style="text-align:right">−0.48633</td>
+<td style="text-align:right">−11.7429</td>
+<td style="text-align:right">+0.0383</td>
+</tr>
+<tr>
+<td>合計</td>
+<td style="text-align:right">+0.8849</td>
+<td style="text-align:right">−0.48633</td>
+<td style="text-align:right">−11.7429</td>
+<td style="text-align:right">+0.3357</td>
+</tr>
+</tbody>
+</table></div>
+<p>金利スワップと為替予約にもセータがある。T1 では、受け取る固定の1.826%が、変動の側の1日の金利（0.85%ほど）より高いので、その差が1日分ずつ積み上がる。受け払いの日が1日近づいて、割り引く期間が短くなる分も加わる。固定を払う T2 は、同じ理由で向きが逆になる。為替予約では、受渡日が近づくにつれてフォワードが今の為替に近づくので、ドルを買う T3 はプラス、ドルを売る T4 はマイナスになる。</p>
+<p>市場リスクのシステムが毎日出すのは、この表と、2節の期間ごとの金利の感応度の表である。どちらにも、何を、どれだけ動かして、どう計算し直したかを添える。</p>
+<h2 id="s5"><span class="no">4</span>デルタヘッジ：打ち消しても残るもの</h2>
+<p>T5 のデルタは −11.14 だった。今の為替が1円上がるたびに、銀行は11ほど損をする。この動きを打ち消すにはどうするか。3.1節で見たとおり、ドルを買う為替予約は、為替が上がると得をする。</p>
+<p>実際の銀行は、取引ごとでなく全体のデルタを見る。3.4節では、T3 と T4 がすでに T5 のデルタの多くを打ち消していた。ここでは仕組みを見るために、T5 だけを取り出す。</p>
+<h3>4.1 予約で打ち消す</h3>
+<p>銀行は、T5 と受渡日が同じ2027年12月14日に、ドルを買う為替予約を結ぶ。量は 2,000万ドル × N(d1) ＝ 1,154万ドル、約定レートは今のフォワード152.18円である。今のフォワードで結ぶので、結んだときの時価は0である。予約のデルタは、3.1節の T3 と同じく、ドルの量にドルの割引の係数を掛けたものである。だから T5 のデルタ −11.14 を0.965251で割った量を買えばよく、それが 2,000万ドル × N(d1) に等しい。この予約のデルタは +11.14 で、T5 のデルタと打ち消し合う。</p>
+<p>このように、デルタが0になるように反対の取引を持つことを、<strong>デルタヘッジ</strong>と呼ぶ。</p>
+<p>ここで、為替が一瞬で動いたとする（日はたたない）。</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>為替の動き</th>
+<th style="text-align:right">T5 の時価の変化</th>
+<th style="text-align:right">予約の時価の変化</th>
+<th style="text-align:right">合計</th>
+<th style="text-align:right">(1/2) × ガンマ × 動き²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>−5円</td>
+<td style="text-align:right">+49.4899</td>
+<td style="text-align:right">−55.7129</td>
+<td style="text-align:right">−6.2230</td>
+<td style="text-align:right">−6.0791</td>
+</tr>
+<tr>
+<td>−1円</td>
+<td style="text-align:right">+10.8979</td>
+<td style="text-align:right">−11.1426</td>
+<td style="text-align:right">−0.2447</td>
+<td style="text-align:right">−0.2432</td>
+</tr>
+<tr>
+<td>+1円</td>
+<td style="text-align:right">−11.3842</td>
+<td style="text-align:right">+11.1426</td>
+<td style="text-align:right">−0.2416</td>
+<td style="text-align:right">−0.2432</td>
+</tr>
+<tr>
+<td>+5円</td>
+<td style="text-align:right">−61.5597</td>
+<td style="text-align:right">+55.7129</td>
+<td style="text-align:right">−5.8468</td>
+<td style="text-align:right">−6.0791</td>
+</tr>
+</tbody>
+</table></div>
+<p>±1円では、合計は −0.24 で、ほとんど打ち消せている。しかし±5円では −6.2 と −5.8 で、損が残る。予約のデルタは一定だが、T5 のデルタは為替とともに変わるからである。</p>
+<p>ヘッジしない T5 だけで見ても、同じことが分かる。+5円のときの実際の変化 −61.56 を、デルタだけで見積もると −55.71 で、外れが大きい。ガンマの項を足すと −61.79 になり、ずっと近づく。</p>
+<p>残る損は、(1/2) × ガンマ × 動き² でよく見積もれる。±5円なら −6.08 である。動きを2乗するので、上がっても下がっても同じ向き、つまり損になる。売ったオプションは、デルタを打ち消しても、為替が大きく動けばどちらの向きでも損をする。これが、ガンマがマイナスということの意味である。</p>
+<h3>4.2 1日たつと受け取るもの</h3>
+<p>それでも銀行がオプションを売るのは、時間がたつと受け取るものがあるからである。市場が変わらずに1日たつと、T5 のセータは +0.04、予約のセータは +0.12 で、ヘッジ込みのセータは +0.16 になる。予約の +0.12 は、3.3節の T5 の −0.12 とほぼ反対の動きで、フォワードが今の為替に近づく分である。残る +0.16 は、時間的な価値が減る分（3.3節の +0.16）にほぼ当たる。</p>
+<p>1日たって、為替も動いたときは次のようになる（ヘッジはそのまま）。</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>1日の為替の動き</th>
+<th style="text-align:right">T5</th>
+<th style="text-align:right">予約</th>
+<th style="text-align:right">合計</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0円</td>
+<td style="text-align:right">+0.0383</td>
+<td style="text-align:right">+0.1207</td>
+<td style="text-align:right">+0.1590</td>
+</tr>
+<tr>
+<td>−1円</td>
+<td style="text-align:right">+10.9431</td>
+<td style="text-align:right">−11.0229</td>
+<td style="text-align:right">−0.0797</td>
+</tr>
+<tr>
+<td>+1円</td>
+<td style="text-align:right">−11.3536</td>
+<td style="text-align:right">+11.2644</td>
+<td style="text-align:right">−0.0892</td>
+</tr>
+<tr>
+<td>−2円</td>
+<td style="text-align:right">+21.3527</td>
+<td style="text-align:right">−22.1665</td>
+<td style="text-align:right">−0.8138</td>
+</tr>
+<tr>
+<td>+2円</td>
+<td style="text-align:right">−23.2223</td>
+<td style="text-align:right">+22.4080</td>
+<td style="text-align:right">−0.8143</td>
+</tr>
+</tbody>
+</table></div>
+<p>動きが小さければ、セータの受け取りが勝つ。大きければ、ガンマの損が勝つ。損益がほぼ0になるのは、ガンマの損 (1/2) × |ガンマ| × 動き² が、ヘッジ込みのセータと等しくなる動きで、0.81円である。</p>
+<p>一方、T5 の値段に使ったボラティリティ9.997%を、今の為替156.25円の1日分の動きに直すと、0.82円になり、0.81円とほぼ同じである。直し方は④の4.3節と同じで、1年を365日として、年あたりのボラティリティを√365 で割り、今の為替を掛ける。つまり、値段に使ったボラティリティどおりに為替が動けば、ヘッジした銀行の損益はならして0に近くなる。B社から受け取った代金で、ガンマの損が埋まるのである。これは、④の2節で見た複製の続きである。売った代金でドルの持ち方を調整し続ければ、満期の支払いを用意できる。実際の動きが値段に使ったボラティリティより大きければ、銀行は損をする。</p>
+<h3>4.3 ヘッジは足し直す</h3>
+<p>為替が動くとデルタが変わるので、一度結んだヘッジはずれていく。例えば為替が5円上がった後、T5 のデルタは −13.43 になるが、予約のデルタは +11.14 のままである。ヘッジを保つには、予約で約237万ドル（2.3665百万ドル）を買い足す。</p>
+<p>足し直すたびに、売り値と買い値の差（6節）の分だけ費用がかかる。頻繁に足し直せばずれは小さくなるが、費用はかさむ。間を空ければ費用は減るが、4.1節の損が大きくなりうる。どこで足し直すかは、取引の担当者が決める。システムに求められるのは、毎日の感応度を正しく出し、ヘッジの後に何が残っているかを見せることである。</p>
+<p>また、為替予約にはガンマもベガもない（3.4節）。予約で打ち消せるのはデルタだけで、ガンマとベガを打ち消すには、ほかのオプションを買う必要がある。オプションを買えば、今度はそのオプションの時間的な価値を、マイナスのセータとして払うことになる。</p>
+<h2 id="s6"><span class="no">5</span>損益の説明：昨日から今日まで</h2>
+<p>ここまでで、感応度は「市場がこれだけ動いたら、時価がこれだけ変わる」という見積もりだと分かった。それなら逆に、実際に市場が動いた日に、時価の変化を感応度で説明できるはずである。</p>
+<h3>5.1 12月15日の市場</h3>
+<p>12月15日（火）の市場は、次のように動いたとする。今の為替は156.25円から157.25円へ1円上がり、ボラティリティは0.30ポイント上がった。円の金利は、短い期間ほど小さく上がった。ドルの金利は変わらない。</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>点</th>
+<th style="text-align:right">半年</th>
+<th style="text-align:right">1年</th>
+<th style="text-align:right">2年</th>
+<th style="text-align:right">3年</th>
+<th style="text-align:right">4年</th>
+<th style="text-align:right">5年</th>
+<th style="text-align:right">6年</th>
+<th style="text-align:right">7年</th>
+<th style="text-align:right">8〜10年</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>動き（bp）</td>
+<td style="text-align:right">+1</td>
+<td style="text-align:right">+1</td>
+<td style="text-align:right">+1</td>
+<td style="text-align:right">+2</td>
+<td style="text-align:right">+2</td>
+<td style="text-align:right">+3</td>
+<td style="text-align:right">+3</td>
+<td style="text-align:right">+4</td>
+<td style="text-align:right">+4</td>
+</tr>
+</tbody>
+</table></div>
+<p>12月15日の市場で、5取引の時価を計算し直すと、次のようになる。</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>取引</th>
+<th style="text-align:right">12-14 の時価</th>
+<th style="text-align:right">12-15 の時価</th>
+<th style="text-align:right">変化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td style="text-align:right">+250.18</td>
+<td style="text-align:right">+223.63</td>
+<td style="text-align:right">−26.5526</td>
+</tr>
+<tr>
+<td>T2</td>
+<td style="text-align:right">−180.10</td>
+<td style="text-align:right">−175.46</td>
+<td style="text-align:right">+4.6437</td>
+</tr>
+<tr>
+<td>T3</td>
+<td style="text-align:right">+90.00</td>
+<td style="text-align:right">+121.70</td>
+<td style="text-align:right">+31.6961</td>
+</tr>
+<tr>
+<td>T4</td>
+<td style="text-align:right">−39.95</td>
+<td style="text-align:right">−59.17</td>
+<td style="text-align:right">−19.2243</td>
+</tr>
+<tr>
+<td>T5</td>
+<td style="text-align:right">−141.56</td>
+<td style="text-align:right">−156.57</td>
+<td style="text-align:right">−15.0094</td>
+</tr>
+<tr>
+<td>合計</td>
+<td style="text-align:right">−21.43</td>
+<td style="text-align:right">−45.88</td>
+<td style="text-align:right">−24.4464</td>
+</tr>
+</tbody>
+</table></div>
+<p>1日で5取引の合計は −24.45 動いた。これを報告するだけでは、何が起きたかは分からない。T1 が下がったのが金利のせいか、日がたったせいか、計算の誤りのせいかを、合計の数は教えてくれない。12月15日の時価は、12月15日の市場の値をすべて入れ、評価日を1日進めて、5取引を計算し直したものである。</p>
+<h3>5.2 感応度で分ける</h3>
+<p>そこで、12月14日に計算しておいた感応度に、実際の動きを掛けて、変化を分ける。</p>
+<ul>
+<li>1日の経過：セータそのもの。</li>
+<li>円の金利：2節の点ごとの感応度に、その点の動き（bp）を掛けて足す。</li>
+<li>為替：デルタ × 1円と、(1/2) × ガンマ × 1円²。</li>
+<li>ボラティリティ：ベガ × 0.30。</li>
+</ul>
+<p>例えば T1 の円の金利の分は、2節の T1 の列の各点の感応度に、上の表の動きを掛けて足したもので、大部分は7年の −6.68 × 4bp から来る。T5 のボラティリティの分は、ベガ −11.74 × 0.30 ＝ −3.52 である。T5 のガンマの分は、(1/2) × −0.486 × 1円² ＝ −0.24 になる。</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>取引</th>
+<th style="text-align:right">1日の経過</th>
+<th style="text-align:right">円の金利</th>
+<th style="text-align:right">為替（デルタ）</th>
+<th style="text-align:right">為替（ガンマ）</th>
+<th style="text-align:right">ボラティリティ</th>
+<th style="text-align:right">説明の合計</th>
+<th style="text-align:right">計算し直した変化</th>
+<th style="text-align:right">残り</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td style="text-align:right">+0.2806</td>
+<td style="text-align:right">−26.8850</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">−26.6044</td>
+<td style="text-align:right">−26.5526</td>
+<td style="text-align:right">+0.0518</td>
+</tr>
+<tr>
+<td>T2</td>
+<td style="text-align:right">−0.1022</td>
+<td style="text-align:right">+4.7553</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">+4.6532</td>
+<td style="text-align:right">+4.6437</td>
+<td style="text-align:right">−0.0095</td>
+</tr>
+<tr>
+<td>T3</td>
+<td style="text-align:right">+0.3371</td>
+<td style="text-align:right">+0.4694</td>
+<td style="text-align:right">+30.8880</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">+31.6944</td>
+<td style="text-align:right">+31.6961</td>
+<td style="text-align:right">+0.0017</td>
+</tr>
+<tr>
+<td>T4</td>
+<td style="text-align:right">−0.2180</td>
+<td style="text-align:right">−0.1447</td>
+<td style="text-align:right">−18.8605</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">−19.2232</td>
+<td style="text-align:right">−19.2243</td>
+<td style="text-align:right">−0.0010</td>
+</tr>
+<tr>
+<td>T5</td>
+<td style="text-align:right">+0.0383</td>
+<td style="text-align:right">−0.1586</td>
+<td style="text-align:right">−11.1426</td>
+<td style="text-align:right">−0.2432</td>
+<td style="text-align:right">−3.5229</td>
+<td style="text-align:right">−15.0289</td>
+<td style="text-align:right">−15.0094</td>
+<td style="text-align:right">+0.0195</td>
+</tr>
+<tr>
+<td>合計</td>
+<td style="text-align:right">+0.3357</td>
+<td style="text-align:right">−21.9636</td>
+<td style="text-align:right">+0.8849</td>
+<td style="text-align:right">−0.2432</td>
+<td style="text-align:right">−3.5229</td>
+<td style="text-align:right">−24.5090</td>
+<td style="text-align:right">−24.4464</td>
+<td style="text-align:right">+0.0625</td>
+</tr>
+</tbody>
+</table></div>
+<figure><ol class="tl"><li><span class="d">+0.34</span><span class="e">1日の経過（セータ）<span class="bar" style="width:1.5%;"></span></span></li><li><span class="d">−21.96</span><span class="e">円の金利<span class="bar" style="width:99.8%;"></span></span></li><li><span class="d">+0.88</span><span class="e">為替（デルタ）<span class="bar" style="width:4.0%;"></span></span></li><li><span class="d">−0.24</span><span class="e">為替（ガンマ）<span class="bar" style="width:1.1%;"></span></span></li><li><span class="d">−3.52</span><span class="e">ボラティリティ（ベガ）<span class="bar" style="width:16.0%;"></span></span></li><li><span class="d">+0.06</span><span class="e">説明できない残り<span class="bar" style="width:0.3%;"></span></span></li><li class="hit"><span class="d">−24.45</span><span class="e">計算し直した変化（5取引の合計）</span></li></ol><figcaption>図　12月14日から15日までの5取引の時価の変化 −24.45 を、前日に計算した感応度と市場の動きで分けたもの。棒の長さは額の大きさで、符号は左の数で示した。金利の動きが最も大きく効き、為替のデルタは5取引でほとんど打ち消し合っている。説明できない残りは +0.06。市場の値は仮想のもの。</figcaption></figure>
+<p>説明の合計は −24.51 で、計算し直した変化 −24.45 との差、つまり説明できない残りは +0.06 である。この日の損失は、ほとんどが円の金利の上昇で T1 が下がったことによる。為替は T3、T4、T5 の間でほぼ打ち消し合い、T5 ではボラティリティの上昇が効いた。</p>
+<p>このように、時価の変化を市場の動きごとに分けることを、<strong>損益の説明</strong>（損益の要因分析）と呼ぶ。</p>
+<p>分け方には、もう1つの方法がある。市場の値を1つずつ12月15日の値に入れ替えて、そのたびに計算し直し、入れ替える前との差をその要因の分とする方法である。まず日だけを進め、次に金利を、次に為替を、と入れ替えていけば、最後には12月15日の時価にたどり着くので、説明できない残りは出ない。その代わり、入れ替える順番で各要因の分が変わる。感応度で分ける方法は、計算が軽く、残りの大きさで説明の質を測れる。どちらの方法で、どの順に分けたかも、記録に残す。</p>
+<h3>5.3 平行の感応度だけでは足りない</h3>
+<p>円の金利の分を、1節の平行の感応度だけで説明したらどうなるか。この日の金利の動きを全期間で平均すると2.64bp である。T1 では、平行の感応度 × 2.64bp で −17.79 になる。期間ごとに計算した −26.89 から大きく外れる。T1 の感応度が集まる7年が +4bp と、平均より大きく動いたからである。2節で期間ごとに分けた理由が、ここで効いてくる。</p>
+<p>T2 でも同じことが起きる。平行の感応度で説明すると +6.29 になり、期間ごとの +4.76 から外れる。T2 の感応度が集まる3年は +2bp と、平均より小さく動いたからである。外れは、T1 が +9.09、T2 が +1.54 で、どちらも同じ向きである。T1 の外れのほうがずっと大きいのは、T1 の感応度が大きく、しかも7年が平均から大きく離れて動いたからである。</p>
+<p>同じように、T5 でガンマを入れずにデルタだけで為替の分を説明すると、残りは −0.22 になる。ガンマを入れたときの +0.02 より、ずっと大きい。</p>
+<h3>5.4 大きく動いた日</h3>
+<p>感応度による説明は、動きが小さいほどよく合う。仮に、為替が5円、ボラティリティが2ポイント上がった日（円の金利は12月15日と同じ動き）を考えると、T5 の残りは +1.63 になる。</p>
+<p>主な理由は、為替が動くとベガも変わることである。ボラティリティの1ポイントの値打ちは、今の為替によって違う。この例では、為替が1円上がると、T5 のベガは +0.0720 変わる。為替が5円上がれば、ボラティリティの2ポイントの上昇は、12月14日のベガで見積もった額とは違う額を動かす。ベガ × 動き、デルタ × 動きを別々に足すだけでは、為替とボラティリティが同時に大きく動いたときの、交差の効きが入らない。こうした日は、交差の項を足すか、市場の動きを1つずつ順に入れて計算し直して分ける。</p>
+<h3>5.5 残りが大きいとき、どこを疑うか</h3>
+<p>ふだんの日に残りが急に大きくなったら、市場が大きく動いたのでなければ、計算の外に原因があることが多い。調べる順は、例えば次のとおりである。</p>
+<ul>
+<li>市場の値の取り込みの誤り。ある点の金利の桁違い、古い日付の値、別の通貨の値の取り違え。</li>
+<li>取引の抜けや二重の登録。前日にあった取引が今日ない、同じ取引が2回入っている。</li>
+<li>その日に結んだ取引や、受け払い、金利の確定（この例にはない）。これらは市場の動きでは説明できないので、別の行として分ける。</li>
+<li>時価の計算の方法の変更。カーブの作り方、補間の方法、モデルの版を変えた日には、方法の変更の分が残りに出る。</li>
+<li>古い感応度。前日の感応度でなく、もっと前の感応度を掛けていないか。</li>
+</ul>
+<p>絞り込むには、残りを取引ごと、要因ごとに分けて見る。この章の表でも、残りは取引ごとに出ている。1つの取引に集まっていればその取引の登録か計算を、金利の取引のすべてに散らばっていればカーブの入力を疑う。前日までの残りの推移と比べることも役に立つ。</p>
+<p>この説明は、ミドル・オフィスが毎日作り、フロントの報告する損益と突き合わせる（①の7節）。⑧では、規制の資本を計算するモデルについて、リスクの計算で出した損益とフロントの評価で出した損益を比べるテスト（損益要因分析テスト、PLA）を扱う。この章の説明は、その土台になる。</p>
+<h2 id="s7"><span class="no">6</span>時価は信じてよいか：独立価格検証、評価の調整、公正価値の区分</h2>
+<p>5節では、時価の変化を説明した。しかし、元の時価そのものが正しくなければ、説明しても意味がない。T5 の時価を決めたボラティリティ9.997%は、誰が決めたのか。</p>
+<h3>6.1 別の部署が別の値で確かめる</h3>
+<p>T5 のボラティリティは、取引の担当（フロント）がシステムに入れた値だとする。オプションのボラティリティは、確認書にも金利のカーブにもない（④の1.4節）。入れる人が取引の損益に責任を持つなら、その値が甘くなっていないかを、別の人が確かめる必要がある。</p>
+<p>そこでミドル・オフィスが、別の入手先から同じ期間のボラティリティを集める。仮に、集めた値が10.20%だったとする。この値で T5 の時価を計算し直すと −143.95 になり、フロントの −141.56 と −2.39 違う。ベガ −11.74 に差の約0.20ポイントを掛けても、ほぼ同じ −2.39 になる。差が前もって決めた幅を超えたら、報告して、どちらの値を使うかを決め、直す。</p>
+<div class="tw"><p>このように、取引の担当から離れた部署が、別の入手先の値で時価の入力を確かめることを、<strong>独立価格検証</strong>（IPV）と呼ぶ。記録には、それぞれの値の入手先と時刻、両方の値、許す幅、誰がどう判断したかを残す。</p><div class="terms"><details class="term" open><summary>独立価格検証（IPV）とは</summary><div class="tb"><p>時価の入力（ボラティリティや金利）を、取引の担当から離れた部署が、別の入手先の値で確かめること。</p>
+<ul>
+<li>差が前もって決めた幅を超えたら、報告して直す。</li>
+<li>入手先と時刻、両方の値、許す幅、判断を記録する。</li>
+<li>差の大きさは、ベガなどの感応度ですぐ見積もれる。</li>
+</ul>
+<p>詳しくは6.1節。</p>
+</div></details></div></div>
+<p>部署を分けるのは、時価の入力を決める人と、その時価で損益が決まる人が同じだと、甘い値を入れても気づかれにくいからである。どれだけ違えば報告するかの幅は、前もって商品ごとに決めておく。差が出たときに T5 で −2.39 とすぐ見積もれるのは、3節のベガがあるからで、感応度は確かめる側の道具にもなる。</p>
+<h3>6.2 手じまえる値に寄せる：評価の調整</h3>
+<p>④までの時価は、売り値と買い値の真ん中の値で計算した。しかし実際に取引を手じまうときは、真ん中では取引できない。</p>
+<p>T5 を手じまうには、売ったコールを買い戻す。仮に、ボラティリティの売り値と買い値の幅が0.50ポイントあるとすると、買う側の値は真ん中より0.25ポイント高い。ベガの大きさ11.74 × 0.25で、2.94だけ時価を下げて見ておく必要がある。T1 なら、7年のスワップの気配の幅を0.5bp（仮定）として、7年の感応度の大きさ6.68 × 0.25bp で1.67 になる。どちらも感応度を使って出している。</p>
+<p>調整は、取引ごとに掛けるとは限らない。打ち消し合う取引を一緒に手じまうなら、手じまう量は全体の感応度で決まる。ただし2節で見たとおり、T1 と T2 は点ごとには打ち消し合わないので、全体で見るときも、点ごとの感応度に気配の幅を掛けることになる。</p>
+<p>このように、真ん中の値で計算した時価を、実際に手じまえる値に寄せることを、<strong>評価の調整</strong>と呼ぶ。ほかにも、モデルの選び方による不確かさの調整などがある。相手が倒産したときの損に備える調整（CVA）は⑫で扱う。バーゼルの枠組みにも、慎重な評価の指針（CAP50）がある。</p>
+<h3>6.3 公正価値の3つの区分</h3>
+<p>会計では、時価（公正価値）を、入力がどれだけ市場で見えるかで3つに区分する。</p>
+<ul>
+<li>レベル1：同じ商品の、活発な市場での値段をそのまま使う。</li>
+<li>レベル2：レベル1でないが、市場で見える入力から計算する。</li>
+<li>レベル3：市場で見えない入力が、時価に大きく効く。</li>
+</ul>
+<p>IFRS 第13号と、日本の企業会計基準第30号「時価の算定に関する会計基準」（2019年公表、2021年4月1日以後に始まる年度から適用）は、同じ3つの区分を使う。</p>
+<p>T1〜T5 は、同じ取引の値段が市場にあるわけではないが、カーブの金利、今の為替、ATM のボラティリティという市場で見える入力から計算するので、レベル2にあたると考えられる。一方、市場で値段が付かない遠い行使価格や長い期間のボラティリティのように、見えない入力に頼る取引は、レベル3になりうる。どの区分にするかを決めるためにも、6.1節の記録、つまりどの入力をどこから取ったかが要る。</p>
+<p>レベル3の時価は、入力を市場で確かめられないので、6.1節の検証も難しくなる。そのため、使った入力と、それを変えたときに時価がどれだけ動くかを、より詳しく示すことが求められる。</p>
+<h2 id="s8">まとめ</h2>
+<p>1つ目の問いへの答え。市場の値を少し動かし、カーブを作り直して時価を計算し直し、差を取る。T1 は1bp で −6.75、そのほとんどは7年の点にある。T5 には、為替のデルタ −11.14、ガンマ −0.486、ベガ −11.74、セータ +0.04 がある。記録には、符号の約束、動かした金利と点と幅、作り直し方を添える。</p>
+<p>2つ目の問いへの答え。T5 のデルタは、1,154万ドルのドルを買う予約で打ち消せる。それでもガンマの損が残り、大きく動けばどちらの向きでも損をする。その損を、1日ごとのセータで受け取る。</p>
+<p>3つ目の問いへの答え。12月15日の変化 −24.45 は、セータ、期間ごとの金利、デルタ、ガンマ、ベガで −24.51 と説明でき、残りは +0.06 だった。元の時価は、別の部署が別の値で確かめ、手じまえる値に寄せて使う。ここでも、ベガや期間ごとの感応度が、差の大きさを見積もる道具になる。</p>
+<p>次の⑥では、地図の5つ目、起こりうる損失の大きさを見積もる。この章の感応度と、点の決め方を使う。</p>
+<h2 id="s9">演習</h2>
+<ol>
+<li>
+<p>損益の説明で、5取引の説明できない残りが、ふだんの +0.06 ほどの10倍を超えた日があった。市場は前日と同じくらいしか動いていない。どこから調べるか。</p>
+</li>
+<li>
+<p>要件に「金利スワップの DV01 を出す」とだけある。T1 を例に、何を確認するか。</p>
+</li>
+<li>
+<p>担当者が「T5 をデルタヘッジしたのに、2日続けて損が出た」と言う。どちらの日も、為替は2円ほど動いていた。なぜ損が出たのか。損は想定どおりか。</p>
+</li>
+</ol>
+<h2 id="s10">解答例</h2>
+<ol>
+<li>
+<p>市場が大きく動いていないので、5.4節の交差の効きではない。5.5節の順に調べる。まず市場の値の取り込みを確かめる。T1 の7年の感応度は −6.68 なので、7年の金利が1bp 違って取り込まれただけで、T1 の時価は6.68ほど動く。説明に使う動きと、計算し直しに使う市場の値が別々に取り込まれていれば、その差が残りに出る。次に、取引の抜けや二重の登録、その日に結んだ取引や受け払いがないかを、取引の一覧の前日との差で確かめる。最後に、計算の方法の変更がなかったか、掛けた感応度が前日のものかを確かめる。残りを取引ごとに分けると、どこから来たかを絞り込める。</p>
+</li>
+<li>
+<p>1節と2節の論点を聞く。(1) 符号：1bp 上げたときの変化（T1 なら −6.75）か、下げたときか、大きさだけか。(2) 幅：1bp で計算するのか、もっと大きく動かして割るのか（100bp なら1bp あたり −6.50 になる）。(3) 何を動かすか：釣り合う固定金利か、ゼロレートか（T1 の合計は −6.75 と −6.80 で違う）。(4) 平行の1つの数か、点ごとの数か。点ごとなら、どの点か。(5) カーブの作り直し方（補間の方法）。(6) 半年の金利のような、カーブの全部の入力を動かすのか。</p>
+</li>
+<li>
+<p>4.2節の表のとおり、ヘッジした T5 は、1日に2円動くと約0.81の損になる。デルタを打ち消しても、ガンマ −0.486 の損は残り、上がっても下がっても損になるからである。損益がほぼ0になる1日の動きは0.81円で、値段に使ったボラティリティ9.997%の1日分0.82円とほぼ同じである。2円の動きは、その倍を超える。値段に使ったボラティリティより大きく為替が動いた日には、売った側は損をするので、仕組みの上では想定どおりである。続くなら、実際の為替の動きが値段のボラティリティより大きいことを意味するので、ボラティリティの値（6.1節）とヘッジの足し直し方（4.3節）を見直す。</p>
+</li>
+</ol>
+<h2 id="s11">さらに読むなら</h2>
+<ul>
+<li>Hull『Risk Management and Financial Institutions』第6版の第14章（14.5〜14.8節）と第15章。感応度とヘッジ、期間ごとの金利の感応度の扱いを、英語の言葉で読める。</li>
+<li>FRM の Valuation and Risk Models のうち、Applying Duration, Convexity, and DV01 と Option Sensitivity Measures: The &quot;Greeks&quot;。1節の DV01 とコンベクシティ、3節と4節のデルタ、ガンマ、ベガ、セータとヘッジに当たる。</li>
+<li>IFRS 第13号と、企業会計基準第30号「時価の算定に関する会計基準」。6.3節の3つの区分の原文である。</li>
+</ul>
+<h2 id="s12">付録：この章の計算</h2>
+<p>次の Python は、③のパーレートと半年の金利から円のカーブを作り、T1 の平行の感応度と、T5 のデルタ、ガンマ、ベガ、セータを、市場の値を動かして計算し直し、差を取って出す。デルタは今の為替を0.01円ずつ上下に動かし、ガンマは1円ずつ上下に動かす。ベガはボラティリティを0.01ポイントずつ上下に動かし、1ポイントあたりに直す。セータは、期間ごとの金利、今の為替、ボラティリティを変えずに1日進める。</p>
+<pre><code class="language-python">from math import exp, log, sqrt
+from statistics import NormalDist
+
+N = NormalDist().cdf
+PAR = [0.009, 0.010, 0.011, 0.012, 0.013, 0.0138, 0.0145, 0.0152, 0.0158, 0.0165]
+
+def curve(bp=0.0):
+    &quot;&quot;&quot;(年数, 割引の係数) の点の並び。bp だけすべての金利を上げる&quot;&quot;&quot;
+    points, total = [(0.0, 1.0), (0.5, 1 / (1 + (0.0085 + bp) * 0.5))], 0.0
+    for n, s in enumerate(PAR, start=1):
+        d = (1 - (s + bp) * total) / (1 + s + bp)
+        points.append((n, d))
+        total += d
+    return points
+
+def df(t, points):
+    &quot;&quot;&quot;点の間は係数の対数を直線でつなぐ（③の4節の方法 B）&quot;&quot;&quot;
+    for (t0, d0), (t1, d1) in zip(points, points[1:]):
+        if t0 &lt;= t &lt;= t1:
+            w = (t - t0) / (t1 - t0)
+            return exp((1 - w) * log(d0) + w * log(d1))
+
+def t1(bp=0.0):
+    d = [df(n, curve(bp)) for n in range(1, 8)]
+    return 10000 * 0.01826 * sum(d) - 10000 * (1 - d[6])
+
+w = (361 / 365 - 0.5) / 0.5
+VOL = sqrt(((1 - w) * 0.097**2 * 0.5 + w * 0.10**2) / (361 / 365))
+
+def t5(spot=156.25, vol=VOL, days=0):
+    &quot;&quot;&quot;銀行から見た T5 の時価。days 日たった後の値&quot;&quot;&quot;
+    pay = (365 - days) / 365
+    d, usd = df(pay, curve()), 1 / (1 + 0.036 * pay)
+    f, s = spot * usd / d, vol * sqrt((361 - days) / 365)
+    d1 = log(f / 150) / s + s / 2
+    return -20 * d * (f * N(d1) - 150 * N(d1 - s))
+
+print(f&quot;T1 の平行の感応度 {t1(0.0001) - t1():+.4f}&quot;)
+print(f&quot;T5 のデルタ {(t5(156.26) - t5(156.24)) / 0.02:+.4f}&quot;)
+print(f&quot;T5 のガンマ {t5(157.25) - 2 * t5() + t5(155.25):+.5f}&quot;)
+print(f&quot;T5 のベガ {(t5(vol=VOL + 0.0001) - t5(vol=VOL - 0.0001)) / 0.02:+.4f}&quot;)
+print(f&quot;T5 のセータ {t5(days=1) - t5():+.4f}&quot;)
+</code></pre>
+<p>出力は次のとおりである。</p>
+<pre><code>T1 の平行の感応度 -6.7488
+T5 のデルタ -11.1426
+T5 のガンマ -0.48633
+T5 のベガ -11.7429
+T5 のセータ +0.0383
+</code></pre>
+</article></main>
+<script>
+{
+const root=document.documentElement, tbs=[...document.querySelectorAll('.theme button')];
+function setTheme(t,save){
+  if(t==='auto')delete root.dataset.theme; else root.dataset.theme=t;
+  if(save)try{t==='auto'?localStorage.removeItem('theme'):localStorage.setItem('theme',t)}catch(e){}
+  tbs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
+}
+setTheme(root.dataset.theme||'auto',false);
+tbs.forEach(b=>b.onclick=()=>setTheme(b.dataset.t,true));
+
+const links=[...document.querySelectorAll('nav .row a')];
+const heads=links.map(a=>document.getElementById(a.hash.slice(1)));
+const bar=document.querySelector('.prog');
+let cur=null;
+function onScroll(){
+  const h=document.documentElement, max=h.scrollHeight-innerHeight;
+  bar.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';
+  let k=-1; heads.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<120)k=i});
+  const a=links[k]||null;
+  if(a!==cur){cur&&cur.classList.remove('on');cur=a;if(a){a.classList.add('on');const r=a.parentElement;r.scrollTo({left:a.offsetLeft-r.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}}
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+document.querySelectorAll('pre').forEach((pre,i)=>{
+  const w=document.createElement('div');w.className='code';pre.before(w);
+  const b=document.createElement('button');b.type='button';b.id='copy'+i;b.textContent='コピー';
+  b.onclick=()=>navigator.clipboard.writeText(pre.innerText).then(()=>{b.textContent='コピーしました';setTimeout(()=>b.textContent='コピー',1600)});
+  w.append(b,pre);
+});
+
+let pop=null;
+function closePop(){if(pop){pop.remove();pop=null}}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('sup.footnote-ref a');
+  if(a){e.preventDefault(); closePop();
+    const li=document.getElementById(a.getAttribute('href').slice(1)); if(!li)return;
+    const c=li.cloneNode(true); c.querySelectorAll('.footnote-backref').forEach(x=>x.remove());
+    pop=document.createElement('div'); pop.className='pop'; pop.innerHTML=c.innerHTML; document.body.appendChild(pop);
+    const r=a.getBoundingClientRect(), w=pop.offsetWidth;
+    pop.style.top=(window.scrollY+r.bottom+6)+'px';
+    pop.style.left=Math.max(12,Math.min(window.scrollX+r.left-w/2,window.scrollX+document.documentElement.clientWidth-w-12))+'px';
+    return;}
+  if(pop&&!e.target.closest('.pop'))closePop();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+
+const wide=matchMedia('(min-width:1240px)');
+const terms=[...document.querySelectorAll('details.term')];
+function syncTerms(){terms.forEach(d=>d.open=wide.matches)}
+syncTerms();wide.addEventListener('change',syncTerms);
+document.addEventListener('click',e=>{if(wide.matches&&e.target.closest('.term summary'))e.preventDefault()});
+}
+</script>
+</body>
+</html>

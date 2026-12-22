@@ -12,6 +12,7 @@
 | ② 商品と契約、取引の一生 | [読む](https://atsushini.github.io/market-risk-text/chapters/02/page.html) | [chapter.md](chapters/02/chapter.md) |
 | ③ 金利カーブと割引 | [読む](https://atsushini.github.io/market-risk-text/chapters/03/page.html) | [chapter.md](chapters/03/chapter.md) |
 | ④ オプションとボラティリティ | [読む](https://atsushini.github.io/market-risk-text/chapters/04/page.html) | [chapter.md](chapters/04/chapter.md) |
+| ⑤ 感応度、ヘッジ、損益の説明 | [読む](https://atsushini.github.io/market-risk-text/chapters/05/page.html) | [chapter.md](chapters/05/chapter.md) |
 
 ⑤「感応度、ヘッジ、損益の説明」は準備中です。原稿を GitHub の画面で開いても読めますが、図と用語の枠は出ません。読むならページのほうです。
 
