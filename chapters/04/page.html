@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>④ オプションとボラティリティ</title>
+<meta name="claude:search" content="通貨オプション T5 の値段を、複製、ブラック・ショールズの式、インプライド・ボラティリティ、スマイル、モンテカルロ法で出す。円の金利のキャップとスワップション。時価を再現するために記録するもの。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Caslon+Text&family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e3e9ea);--mute:light-dark(#5b6266,#98a6a8);--acc:light-dark(#0b5d63,#6cc3c8);--blue:var(--acc);--rule:light-dark(#dcdfe1,#26393c);--zone:light-dark(#f1f5f5,#132023);--hero:light-dark(#0b5d63,#0f3b3f);
+--sans:"Inter","Noto Sans JP","Hiragino Sans",system-ui,sans-serif;--serif:"Libre Caslon Text","Noto Serif JP","Hiragino Mincho ProN",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 var(--sans);overflow-x:clip;font-feature-settings:"palt" 0}
+a{color:var(--acc)}
+.pad{padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
+.in{max-width:720px;margin:0 auto}
+
+header{position:relative;background:var(--hero);color:#fff;padding-top:clamp(56px,8vw,88px);padding-bottom:clamp(28px,5vw,48px)}
+header h1{font:600 clamp(30px,6.2vw,50px)/1.2 var(--serif);margin:0 0 .5em;letter-spacing:.01em}
+header p{margin:0;max-width:40em;font-size:16px;line-height:1.8;color:#d7ebec}
+header .meta{margin-top:1.4em;font-size:14px;color:#a9d3d6}
+.theme{position:absolute;top:10px;right:max(5vw,18px,env(safe-area-inset-right,0px));display:flex;border:1px solid rgb(255 255 255/.35);border-radius:999px;overflow:hidden}
+.theme button{font:13px/1 var(--sans);color:#d7ebec;background:none;border:0;padding:7px 11px;cursor:pointer}
+.theme button[aria-pressed=true]{background:rgb(255 255 255/.2);color:#fff;font-weight:600}
+
+nav{position:sticky;top:0;z-index:4;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:10px;max-width:1080px;margin:0 auto}
+nav .row::-webkit-scrollbar{display:none}
+nav a{flex:none;max-width:15em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;line-height:1;padding:10px 13px;border-radius:999px;color:var(--mute);text-decoration:none;border:1px solid var(--rule)}
+nav a .no{color:var(--acc);font-weight:600;margin-right:.35em}
+nav a.on{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+nav a.on .no{color:inherit}
+nav a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--acc);transform-origin:left;transform:scaleX(0)}
+
+main{padding-top:8px;padding-bottom:96px}
+h1,h2,h3{text-wrap:balance;word-break:auto-phrase}
+article>h1{display:none}
+h2{font:600 clamp(24px,3.6vw,31px)/1.35 var(--serif);margin:2.6em 0 .7em}
+h2 .no{display:block;font:400 clamp(40px,6vw,56px)/1 var(--serif);color:var(--acc);margin-bottom:.2em}
+h3{font-size:19px;line-height:1.5;margin:2.2em 0 .5em}
+p{margin:0 0 1.15em}
+ul,ol{padding-left:1.4em;margin:0 0 1.2em}
+li{margin:.25em 0}
+strong{font-weight:700}
+p.src{font-size:14px;line-height:1.75;color:var(--mute);border-top:1px solid var(--rule);padding-top:.9em;margin-top:1.6em}
+
+.steps{list-style:none;padding:0;margin:1.6em 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;counter-reset:s}
+.steps li{counter-increment:s;margin:0;background:var(--zone);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.6}
+.steps li::before{content:counter(s);display:block;font:400 22px/1 var(--serif);color:var(--acc);margin-bottom:6px}
+
+.scroll{overflow-x:auto;margin:1.5em 0}
+table{border-collapse:collapse;font-size:15px;line-height:1.6;width:100%}
+th,td{border-bottom:1px solid var(--rule);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-weight:700;font-size:13.5px;color:var(--mute);border-bottom:2px solid var(--ink);word-break:auto-phrase}
+th,td{min-width:4.2em}
+td:not(:first-child){font-variant-numeric:tabular-nums}
+
+code{font-size:.9em;background:var(--zone);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.code{margin:1.5em 0;border-radius:12px;background:var(--zone)}
+.code button{display:block;margin-left:auto;font:600 13px var(--sans);color:var(--acc);background:none;border:0;min-height:44px;padding:0 16px;cursor:pointer}
+pre{overflow-x:auto;margin:0;padding:0 18px 18px;font-size:13.5px;line-height:1.65}
+pre code{font-size:inherit;background:none;padding:0;overflow-wrap:normal}
+
+figure{margin:2em 0}
+figcaption{font-size:14px;line-height:1.75;color:var(--mute);margin-top:12px}
+.figsum{text-align:center;font-weight:700;margin:16px 0 0}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);align-items:center}
+.flow .box{border:1.5px solid var(--ink);border-radius:12px;padding:26px 6px;text-align:center;font-weight:700;line-height:1.5}
+.ar{display:grid;gap:22px;padding:0 6px}
+.ar span{position:relative;display:block;text-align:center;font-size:14px;line-height:1.4;padding-bottom:7px;border-bottom:2px solid}
+.ar .fx{color:var(--acc)}
+.ar .fl{color:var(--mute);border-bottom-style:dashed}
+.ar span::after{content:"";position:absolute;bottom:-7px;border:6px solid transparent}
+.ar .fx::after{right:-3px;border-left:10px solid currentColor;border-right:0}
+.ar .fl::after{left:-3px;border-right:10px solid currentColor;border-left:0}
+@media(max-width:600px){
+ .flow{grid-template-columns:minmax(0,1fr);justify-items:center}
+ .flow .box{width:min(100%,240px);padding:14px 6px}
+ .ar{grid-template-columns:auto auto;gap:28px;padding:10px 0}
+ .ar span{text-align:left;border:0;padding:14px 0 14px 14px;border-left:2px solid}
+ .ar .fl{border-left-style:dashed}
+ .ar span::after{left:-7px;right:auto}
+ .ar .fx::after{bottom:-3px;top:auto;border:6px solid transparent;border-top:10px solid currentColor;border-bottom:0}
+ .ar .fl::after{top:-3px;bottom:auto;border:6px solid transparent;border-bottom:10px solid currentColor;border-top:0}
+}
+.chart{display:block;width:100%;max-width:520px;margin:0 auto;overflow:visible}
+.chart text{fill:var(--mute);font:13px var(--sans)}.chart .em{fill:var(--acc);font-weight:700}
+.chart .ax{stroke:var(--rule);stroke-width:1}.chart .zr{stroke:var(--ink);stroke-width:1.2}
+.chart .ln{stroke:var(--acc);stroke-width:2.6;fill:none;stroke-linejoin:round}.chart .ln2{stroke:var(--ink);stroke-width:1.8;fill:none;stroke-dasharray:6 4}.chart .lg{fill:var(--ink)}.chart .pt{fill:var(--acc)}.chart .gd{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 3}
+.doc{border:1.5px solid var(--ink);border-radius:14px;padding:14px;display:grid;gap:10px}
+.doc .hd{font-weight:700;text-align:center}
+.doc .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.doc .part{background:var(--zone);border-radius:10px;padding:10px 12px;font-size:14.5px;line-height:1.6}
+.doc .part b{display:block;color:var(--acc);margin-bottom:2px}
+.doc .pr{display:block;margin-top:4px;font-size:13px;color:var(--mute)}
+.doc .confs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:6px}
+.doc .confs span{border:1.5px solid var(--acc);border-radius:8px;text-align:center;padding:4px 0;font-weight:700;font-size:14px;background:var(--bg)}
+@media(max-width:600px){.doc .two{grid-template-columns:minmax(0,1fr)}}
+.gantt{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:10px 14px;align-items:center}
+.gantt .lb{font-size:14px;line-height:1.45}.gantt .lb b{display:block}
+.gantt .tk{position:relative;height:36px;background:linear-gradient(var(--mute),var(--mute)) 50% 0/1px 100% no-repeat}
+.gantt .sc{height:22px;background:none;font-size:13px;color:var(--mute)}
+.gantt .sc span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}.gantt .sc span:first-child{transform:none}.gantt .sc span:last-child{transform:translateX(-100%)}
+.gantt .br{position:absolute;top:4px;bottom:4px;display:flex;align-items:center;padding:0 8px;border-radius:4px;font-size:14px;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
+.gantt .buy{background:var(--acc);color:var(--bg);font-weight:700}
+.gantt .sell{border:1.5px solid var(--ink);background:var(--bg)}
+.gantt .zero{border:1.5px dashed var(--mute);color:var(--mute);background:var(--bg)}
+.gantt .net{border-top:1px solid var(--rule);padding-top:10px}
+.tl{list-style:none;padding:0;margin:0}
+.tl li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:0 18px;margin:0}
+.tl .d{text-align:right;font-size:14px;color:var(--mute);padding:9px 0;font-variant-numeric:tabular-nums}
+.tl .e{position:relative;padding:9px 0 9px 20px;border-left:2px solid var(--rule);font-size:15px;line-height:1.6}
+.tl .e::before{content:"";position:absolute;left:-7px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.tl .hit .e{color:var(--acc);font-weight:700}
+.tl .hit .e::before{background:var(--acc)}
+.tl .bar{display:block;height:8px;min-width:3px;margin-top:6px;border-radius:2px;background:var(--acc)}
+@media(max-width:600px){
+ body{font-size:16px;line-height:1.85}
+ table{font-size:13.5px}
+ table:not(.stack) :is(th,td){padding:8px 6px;min-width:3.4em}
+ .tl li{grid-template-columns:5.6em minmax(0,1fr);gap:0 12px}
+ .tl .d{font-size:13px}
+ .gantt{grid-template-columns:minmax(0,1fr);gap:2px 0}.gantt .tk{margin-bottom:10px}.gantt .lb.sp{display:none}.gantt .lb b{display:inline;margin-right:.6em}.gantt .net{border-top:0;padding-top:0}.gantt .tk.net{border:0}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;min-width:0}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-size:12.5px;color:var(--mute)}.stack td:empty{display:none}
+}
+sup.footnote-ref a{color:var(--acc);text-decoration:none;font-size:12px;padding:0 2px;font-weight:700}
+.footnotes{font-size:14px;line-height:1.7;color:var(--mute);border-top:1px solid var(--rule);margin-top:3em}
+.footnotes-sep{display:none}
+.pop{position:absolute;z-index:5;max-width:min(420px,calc(100vw - 24px));background:var(--bg);color:var(--ink);border:1px solid var(--rule);box-shadow:0 8px 28px rgb(0 0 0/.18);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.7}
+.pop p{margin:0}
+.terms{margin:-.3em 0 1.5em}
+.term{background:var(--zone);border-radius:10px;font-size:14.5px;line-height:1.75;margin:0 0 8px}
+.term summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:.55em;min-height:44px;padding:8px 14px;font-weight:700;color:var(--acc)}
+.term summary::-webkit-details-marker{display:none}
+.term summary::before{content:"";flex:none;border:5px solid transparent;border-left:7px solid currentColor;border-right:0;transition:transform .15s}
+.term[open] summary::before{transform:rotate(90deg)}
+.term .tb{padding:0 14px 12px}
+.term .tb :is(p,ul){margin:0 0 .5em}.term .tb ul{padding-left:1.2em}.term .tb li{margin:.15em 0}.term .tb>:last-child{margin-bottom:0}
+@media(min-width:1240px){
+ header .in,article.in{margin-left:calc((100% - 1016px)/2)}
+ .tw{position:relative}
+ .terms{position:absolute;top:.35em;left:calc(100% + 36px);width:260px;margin:0}
+ .term{font-size:14px;line-height:1.7}
+ .term summary{cursor:default;min-height:0;padding:12px 14px 4px}
+ .term summary::before{display:none}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<script>try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="pad">
+<div class="theme" role="group" aria-label="表示の明るさ"><button type="button" data-t="auto">自動</button><button type="button" data-t="light">明るい</button><button type="button" data-t="dark">暗い</button></div>
+<div class="in">
+<h1>④ オプションとボラティリティ</h1>
+<p>通貨オプション T5 の値段を、複製、ブラック・ショールズの式、インプライド・ボラティリティ、スマイル、モンテカルロ法で出す。円の金利のキャップとスワップション。時価を再現するために記録するもの。</p>
+<p class="meta">本文 約20,000字・読む時間の目安 約40分</p>
+</div></header>
+<nav class="pad" aria-label="この章の節"><div class="row"><a href="#s1">この章の位置</a><a href="#s2"><span class="no">1</span>T5 の値段は何で決まるか</a><a href="#s3"><span class="no">2</span>満期の為替を予想せずに値段を付ける</a><a href="#s4"><span class="no">3</span>ブラック・ショールズの式でドルのコールに値段を付ける</a><a href="#s5"><span class="no">4</span>値段からボラティリティを逆算する</a><a href="#s6"><span class="no">5</span>行使価格150円、満期まで361日の値を探す</a><a href="#s7"><span class="no">6</span>乱数で満期の為替を作る</a><a href="#s8"><span class="no">7</span>円の金利のオプションに値段を付ける</a><a href="#s9"><span class="no">8</span>公開資料では分からないこと</a><a href="#s10">まとめ</a><a href="#s11">演習</a><a href="#s12">解答例</a><a href="#s13">付録：この章の計算</a></div><div class="prog"></div></nav>
+<main class="pad"><article class="in"><h1>④ オプションとボラティリティ</h1>
+<h2 id="s1">この章の位置</h2>
+<p>この本は、取引のデータが処理されていく順番を地図として使う。</p>
+<ol class="steps"><li>取引を登録する</li><li>市場の金利や為替のデータを集める</li><li>今の価値（時価）を計算する</li><li>市場が少し動いたら時価がいくら変わるかを計算する</li><li>起こりうる損失の大きさを見積もる</li><li>決めた上限と比べる</li><li>規制で求められる資本を計算する</li><li>集計して報告する</li></ol>
+<p>この章は、地図の2つ目と3つ目、「市場の金利や為替のデータを集める → 今の価値（時価）を計算する」のうち、オプション（②の4節）の部分を扱う。銀行が B社に売った、1ドル150円で2,000万ドルを買う権利（T5）を例に、3つの問いに答える。</p>
+<ol>
+<li>T5 の時価はいくらか。どの数を使ったか。満期の為替を予想せずに、なぜ値段が決まるのか（1〜3節）。</li>
+<li>為替の変化率のばらつきを表す「ボラティリティ」は、どこから持ってくるのか。なぜ行使価格や期間ごとに違うのか（4、5節）。</li>
+<li>時価を後から再現するには、市場の値のほかに何を記録するか（4〜7節）。</li>
+</ol>
+<p><strong>市場の値と時点。</strong> 評価日は2026年12月14日（月）である。今の為替は1ドル156.25円、ドルの金利は年3.6%（単利）とする。円の金利には③で作った TONA のカーブ（③の2.3節）を使う。この章で加えるのは、ドル円のボラティリティと、7節の金利のオプションに使う円の金利のボラティリティである。市場の値はすべて仮想の値である。</p>
+<p><strong>担保と割引。</strong> 銀行と B社は、③の7.1節と同じく、時価に応じて円の現金を担保として受け渡すと仮定する（担保の取り決め、CSA。②の6.4節）。そこで銀行は、T5 の受け取りを今の値に直すとき、TONA のカーブの割引の係数を使う。</p>
+<p><strong>単位。</strong> 金額は、断りがなければ百万円、ドルは百万ドルである。1ドルあたりの値段は円で示す。計算には丸める前の数を使うので、表の値を引き算しても、差の最後の桁が合わないことがある。</p>
+<h2 id="s2"><span class="no">1</span>T5 の値段は何で決まるか</h2>
+<p>B社がドルを買う権利 T5 の値段を出すために、筆者は②の満期の損益の表にない数を一つ補いたい。満期の為替がどれだけばらつくかを表す数である。</p>
+<h3>1.1 満期の受け取りの形</h3>
+<p>T5 で B社がドルを買う権利を行使できるのは、満期の2027年12月10日だけである。こうした権利をヨーロッパ型と呼んだ（②の4.1節）。以下では、ドルを買う権利をドルのコールと呼ぶ。ドルを受け渡すのは、受渡日（②の1.1節）の2027年12月14日である。以下でいう満期の為替は、満期の日に、この受渡日に受け取るドルを買える値段とする。</p>
+<p>②の4.2節の表は、満期の為替ごとの損益を並べたもので、今の値段はここからは出ない。例えば満期の為替が160円なら、B社は160円の値打ちのドルを150円で買えるので、銀行はドルの交換で（160 − 150）× 2,000万ドル ＝ 200 を失い、代金90を含めた損は110になる（表では受渡日までの割引を省き、代金もそのまま足している）。</p>
+<p>B社の側から見ると、B社は満期の為替が150円を超えた分を、ドルを安く買うことで受け取れる。150円より下なら、どこまで円高になっても行使を見送ればよい。つまり B社の受け取りは、上には満期の為替とともに増え、下は0で止まる。以下でいう「受け取り」は、この交換で得をする分を円で表した額で、払い済みの代金は含めない。</p>
+<h3>1.2 今の予約の値段で比べる</h3>
+<p>受渡日に同じドルを買う為替予約（①の冒頭）と比べて、B社はいくら有利か。今の予約の値段は1ドル152.18円で（②の1.2節）、以下ではこれを<strong>フォワード</strong>と呼ぶ。今の為替にドルの割引の係数（③の1.1節。1 ÷ 1.036 ＝ 0.965251）を掛け、円の割引の係数で割った 156.25 × 0.965251 ÷ 0.991080 ≒ 152.18円である。②の1.2節の 157.66 ÷ 1.036 を割引の係数で書いたもので、満期の為替の予想は入っていない。</p>
+<p>今のフォワードで比べると、B社は予約なら152.18円で買うドルを、150円で買える。2,000万ドル分の得を、円の割引の係数で今の値に直すと、0.991080 ×（152.1778 − 150.00）× 20.0 ≒ 43.17 になる。フォワードが行使価格以下なら、この額は0である。</p>
+<p>筆者はこの章で、今のフォワードで測ったこの額を<strong>本質的な価値</strong>と呼ぶ。オプションの値段のうち、本質的な価値を超える分を<strong>時間的な価値</strong>と呼ぶ。満期までの時間に為替が動き、もっと有利になる可能性につく値打ちである（1.3節）。この2つの用語をこう定義するところまでは、今回の資料では確かめていない。</p>
+<h3>1.3 為替のばらつきにいくら払うか</h3>
+<p>満期の為替のばらつきを大きく見るほど、T5 の値段は上がる。ばらつきがまったくなければ、値段は本質的な価値の43.17にとどまる。</p>
+<p>理由は1.1節の受け取りの形にある、と筆者は読む。ドルが大きく上がれば、その分だけ B社の受け取りは増える。反対に、150円を割った後でさらに下がっても、受け取りは0のままである。このため、満期の為替の平均が同じでも、上下に大きく動く可能性が増すと、受け取りの平均は増える。</p>
+<p>為替がどの範囲にどれくらいの確率で入るかを表すものを、確率分布という。ばらつきの大きさは、為替の変化率の散らばり方で表す。変化率は、例えば今日の為替を前日の為替で割った値の自然対数で測る。対数で測ると、日々の変化率を足せば期間全体の変化率になる（ln(b ÷ a) ＋ ln(c ÷ b) ＝ ln(c ÷ a)。筆者の補足）。</p>
+<div class="tw"><p>変化率が平均からどれだけ離れるかを2乗し、平均したものを、分散という。分散の平方根が<strong>標準偏差</strong>である。為替の変化率の標準偏差を年あたりに直したもの（直し方は4.3節）を、為替の<strong>ボラティリティ</strong>と呼ぶ。</p><div class="terms"><details class="term" open><summary>ボラティリティとは</summary><div class="tb"><p>値動きの変化率（対数）の標準偏差を、年あたりにした数。オプションの値段を決める数のうち、契約にも金利のカーブにもないのはこれだけである。</p>
+<ul>
+<li>過去の値動きから測るもの（ヒストリカル）と、今のオプションの値段から逆算するもの（インプライド）があり、測るものと時点が違う。</li>
+<li>金利では、変化率でなく変化の幅で測るもの（ノーマル・ボラティリティ）も使う。</li>
+<li>どのモデルで、何から出した値かを添えないと、受け取った側は値段に戻せない。</li>
+</ul>
+<p>詳しくは1.3節、4節、7.1節。</p>
+</div></details></div></div>
+<p>ボラティリティだけを変えて T5 の値段を計算すると、次の表になる。計算の式は3節で説明するので、ここでは結果だけを見る。売り手の銀行から見た時価は、全体の値段と同じ額のマイナスになる（10%なら−141.60）。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>年あたりのボラティリティ</th>
+<th style="text-align:right">1ドルあたり</th>
+<th style="text-align:right">全体の値段</th>
+<th style="text-align:right">うち時間的な価値</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0%</td>
+<td style="text-align:right">2.1584円</td>
+<td style="text-align:right">43.17</td>
+<td style="text-align:right">0.00</td>
+</tr>
+<tr>
+<td>6%</td>
+<td style="text-align:right">4.7467円</td>
+<td style="text-align:right">94.93</td>
+<td style="text-align:right">51.77</td>
+</tr>
+<tr>
+<td>8%</td>
+<td style="text-align:right">5.9085円</td>
+<td style="text-align:right">118.17</td>
+<td style="text-align:right">75.00</td>
+</tr>
+<tr>
+<td>10%</td>
+<td style="text-align:right">7.0800円</td>
+<td style="text-align:right">141.60</td>
+<td style="text-align:right">98.43</td>
+</tr>
+<tr>
+<td>12%</td>
+<td style="text-align:right">8.2560円</td>
+<td style="text-align:right">165.12</td>
+<td style="text-align:right">121.95</td>
+</tr>
+<tr>
+<td>14%</td>
+<td style="text-align:right">9.4343円</td>
+<td style="text-align:right">188.69</td>
+<td style="text-align:right">145.52</td>
+</tr>
+</tbody>
+</table></div>
+<p>この範囲では、ボラティリティを1ポイント上げるごとに、全体の値段は11.62〜11.78増える。この変化をどう管理するかは⑤で扱う。</p>
+<h3>1.4 値段を決める数と、その出どころ</h3>
+<p>T5 の値段を決める数は、今の為替、金利（円とドル）、行使価格、残りの期間、ボラティリティの5種類である。今の為替と金利は②③の仮想の市場から、行使価格と残りの期間は確認書（②の6.1節）から分かる。ボラティリティだけが、確認書にも金利のカーブにもない。</p>
+<p>残りの期間は2通りに使う。B社が行使するかどうかは、満期の日の為替で決まる。そこで、為替のばらつきを見る期間は、評価日から満期までの361日を365で割った0.989041年とする。一方、ドルと円を受け渡すのは受渡日なので、フォワードと割引の係数には、受渡日までのちょうど1年の値を使う。</p>
+<p class="src">原典を読むなら：Wystup『FX Options and Structured Products』（第2版、2017年）第1章の1.5節の冒頭にボラティリティの定義、1.5.1節に式がある。</p>
+<h2 id="s3"><span class="no">2</span>満期の為替を予想せずに値段を付ける</h2>
+<p>銀行が B社に売ったドルのコール T5 を、1ドル分だけ取り出そう。為替の行き先について2.1節の仮定を置くと、銀行は、ドルを預けて円を借りるだけで、満期に B社が得をする分と同じ額を手元に残せる。このように、ある取引と同じ受け払いを別の取引の組み合わせで作ることを<strong>複製</strong>と呼ぶ。複製の費用が分かれば、コールの値段が分かる。</p>
+<h3>2.1 満期に22円か0円を手元に残す</h3>
+<p>ここだけ、満期と受渡日をともに1年後とする。為替は今から満期までに1回だけ動き、172円か140円のどちらかになると仮定する。このように、ひと区切りごとに行き先を2通りに限るのが2項モデルである。この1期間の例と複製の計算手順は、筆者が説明用に組み立てた。今回の資料ではこの形では確かめていない。</p>
+<p>この仮定で、行使価格150円のコールを複製する費用は8.2976円になる。銀行が今用意するのは、0.663610ドルの預金と95.3915円の借り入れである（出し方はこの後で示す）。満期には、利息を含めて0.687500ドルを受け取り、96.2500円を返す。次の表で、銀行がドルを円に替えて借金を返した後の額を、買い手の受け取りと比べよう。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>満期の為替</th>
+<th style="text-align:right">コールの買い手の受け取り</th>
+<th style="text-align:right">銀行が返済後に手元に残せる額</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>172円</td>
+<td style="text-align:right">22円</td>
+<td style="text-align:right">0.687500 × 172 − 96.2500 = 22円</td>
+</tr>
+<tr>
+<td>140円</td>
+<td style="text-align:right">0円</td>
+<td style="text-align:right">0.687500 × 140 − 96.2500 = 0円</td>
+</tr>
+</tbody>
+</table></div>
+<figure><div class="doc"><div class="hd">今（評価日）、銀行が用意する</div><div class="part"><b>ドルを 0.663610 預け、円を 95.3915円 借りる</b>ドルを今の為替 156.25円で買う費用 103.6891円のうち、借りた円で足りない <strong>8.2976円</strong>を銀行が負担する<span class="pr">満期には利息が付いて、ドル 0.687500、返す円 96.2500円になる</span></div><div class="two"><div class="part"><b>満期に172円になったら</b>ドル 0.687500 を円に替えて 118.2500円。借りた円 96.2500円を返すと、<strong>22円</strong>が残る。<span class="pr">買い手の受け取り 22円と同じ</span></div><div class="part"><b>満期に140円になったら</b>ドル 0.687500 を円に替えて 96.2500円。借りた円 96.2500円を返すと、<strong>0円</strong>が残る。<span class="pr">買い手の受け取り 0円と同じ</span></div></div></div><figcaption>図　満期の為替が 172円か 140円のどちらかになると仮定したとき、行使価格 150円のコール（1ドル分）を、ドルの預金と円の借り入れで作る。どちらになっても、手元に残る額はコールの受け取りと同じになる。費用なしに売買でき、確実に得をする機会がないとすれば、作る費用 8.2976円がコールの値段になる。満期と受渡日はともに1年後とした。2つの行き先と複製の手順は、筆者が説明用に置いた仮定で、資料ではこの形では確かめていない。</figcaption></figure>
+<p>銀行はどうやってドルの額を決めたのか。上と下で手元に残る額に22円の差を付けたい。返す円の額は上下で変わらないので、ドルの円換算額だけでこの差を作る。満期に持つドルの額は、受け取りの差を為替の差で割った（22 − 0）÷（172 − 140）= 0.687500ドルになる。</p>
+<p>次に銀行は、140円のときにちょうど手元に0円が残るように、返す円の額を決める。そのときのドルの円換算額 0.687500 × 140 = 96.2500円を、そっくり返済に回せばよい。</p>
+<p>最後に今の額に戻す。0.687500ドルをドルの割引の係数で、96.2500円を円の割引の係数で割り引くと、今預ける0.663610ドルと今借りる95.3915円になる。0.663610ドルを今の為替156.25円で買う費用103.6891円のうち、借りた円で足りない 103.6891 − 95.3915 = 8.2976円を銀行が負担する。</p>
+<h3>2.2 予想を変えても費用は変わらない</h3>
+<p>ここでは銀行が、必要な額だけ、いつでも費用なしに売買や貸し借りができるとする。筆者は、複製の費用が値段になる理由を、売り手の側から次のように考える。もしコールが8.2976円より高く売れれば、銀行は受け取った代金の一部で複製できる。満期の支払いは表のどちらの行でも賄えるので、残った代金は確実な得になる。</p>
+<p>逆にコールが8.2976円より安ければ、銀行はコールを買い、複製と逆の組み合わせ（ドルを借り、円を預ける）を作る。満期のコールの受け取りで逆の組み合わせの支払いを賄えるので、安く買った差額が確実な得になる。どちらの向きにも確実に得をする機会がないとすれば、コールの値段は複製の費用と同じ8.2976円に決まる。</p>
+<p>では、銀行が172円になる見込みを高く見直したらどうか。銀行が予想した確率で22円と0円の平均を取り、円の割引の係数で割り引いた額は増える。ところが、銀行が満期に用意する額は、上がれば22円、下がれば0円のままである。預けるドルも借りる円も変わらない。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>172円になると予想した確率</th>
+<th style="text-align:right">予想に基づく受け取りの平均を割り引いた額</th>
+<th style="text-align:right">複製の費用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>30%</td>
+<td style="text-align:right">6.5411円</td>
+<td style="text-align:right">8.2976円</td>
+</tr>
+<tr>
+<td>50%</td>
+<td style="text-align:right">10.9019円</td>
+<td style="text-align:right">8.2976円</td>
+</tr>
+<tr>
+<td>70%</td>
+<td style="text-align:right">15.2626円</td>
+<td style="text-align:right">8.2976円</td>
+</tr>
+</tbody>
+</table></div>
+<h3>2.3 どの確率で平均すると値段になるか</h3>
+<p>複製の費用は、ある確率で受け取りの平均を取って割り引いても出せる。その確率は、満期の為替の平均が今のフォワードになるように決めたもので、2.2節の予想した確率とは別のものである。</p>
+<div class="tw"><p>2.1節の例で、172円になる確率を0.3806、140円になる確率を0.6194とする。この確率（丸める前の値）で受け取りの平均を取って割り引くと、0.991080 ×（0.3806 × 22 ＋ 0.6194 × 0）≒ 8.2976円で、複製の費用と同じになる。0.3806は、満期の為替の平均がフォワード152.1778円に等しくなるように、上下の幅のうち140円からフォワードまでが占める割合として決めた。（152.1778 − 140）÷（172 − 140）≒ 0.3806 である。値段を付けるためにこう決めた確率を、<strong>リスク中立の確率</strong>と呼ぶ。</p><div class="terms"><details class="term" open><summary>リスク中立の確率とは</summary><div class="tb"><p>値段を付けるために、満期の値の平均が今のフォワードになるように決めた確率。</p>
+<ul>
+<li>実際に起こる確率の予想ではない。オプションの値段から取り出せる確率分布も、この確率の分布である（2024年1月の日銀レビューの脚注）。</li>
+<li>式の N(d2) は、この確率で測った行使する確率である。</li>
+<li>モンテカルロ法で満期の値を作るときも、この確率で作る。</li>
+</ul>
+<p>詳しくは2.3節、3.2節、6.1節。</p>
+</div></details></div></div>
+<p>これは市場参加者の予想と食い違って見えるかもしれない。円金利とドル円を扱った2024年1月の日銀レビューは、オプションの価格には市場参加者の予想が映ると書く一方、脚注で、値段から取り出せる確率分布はリスク中立のもので、実際の確率の分布とは違うと断っている。筆者の整理では、参加者が予想をもとに売買した結果として値段が決まり、その値段から逆に読めるのがリスク中立の確率で、予想そのものではない。銀行が時価を計算するときに、172円になる見込みを別に入力する必要はない。</p>
+<h3>2.4 上下に分かれる回数を増やす</h3>
+<p>2.1節の2通りの行き先は、説明のための仮定だった。満期までを細かく区切り、区切りごとに為替が上か下に分かれるとすると、区切りの数（以下、段数）を増やすと、この例では、値段は3節の式の値に近づいていく（下の表）。満期までを元の361日に戻し、ボラティリティを10%ちょうどとすると、2,000万ドル分の値段は、1,000段で141.62になり、3節の式に同じ10%を入れた141.60に近い。段数が少ないうちは、式の値の上下に大きく外れながら近づく。</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>段数</th>
+<th style="text-align:right">1</th>
+<th style="text-align:right">2</th>
+<th style="text-align:right">10</th>
+<th style="text-align:right">100</th>
+<th style="text-align:right">1,000</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全体の値段</td>
+<td style="text-align:right">170.38</td>
+<td style="text-align:right">137.62</td>
+<td style="text-align:right">142.73</td>
+<td style="text-align:right">141.77</td>
+<td style="text-align:right">141.62</td>
+</tr>
+</tbody>
+</table></div>
+<p>上下の幅は、2.1節のように置くのでなく、段ごとの変化率（対数）の散らばりを足すと年あたり10%にほぼ合うように決める。今のフォワード152.18円から出発し、1段なら行き先は168.09円と137.77円になる。確率は、各段で上下に分かれた後の為替の平均が、分かれる前の為替に等しくなるように付けるので、満期の為替の平均はフォワードになり、2.3節の条件を満たす。最後に受け取りの平均を割り引く。</p>
+<p>筆者は、各段で複製を繰り返し、時間の区切りを限りなく短くした極限が3節の式だと考える。この説明と、フォワードから枝分かれさせる方法、上下の幅の決め方の説明は、資料では確かめていない。</p>
+<p class="src">原典を読むなら：スウェーデン王立科学アカデミーの1997年の経済学賞の解説（Advanced information）の「The history of option valuation」と「The Black-Scholes formula」の項。</p>
+<h2 id="s4"><span class="no">3</span>ブラック・ショールズの式でドルのコールに値段を付ける</h2>
+<p>銀行が B社に売ったドルのコール T5 は、ボラティリティを9.997%として計算すると、<strong>1ドルあたり7.0780円、全体で141.56、銀行から見た時価は−141.56</strong>になる。9.997%は、期間ごとの市場の値を満期までの361日に合わせて読んだ値である（5.2節）。ここでは行使価格によるボラティリティの違いをいったん無視し、5節でこの仮定を外す。</p>
+<p>買い手から見て、141.56のうち43.17が本質的な価値で、差し引き98.39が時間的な価値である。時間的な価値が値段の69.5%を占める。</p>
+<p>②の4.2節で④に回した代金90について、この章で出せるのは今の値段（141.56）である。代金を決めた約定の日（2026年6月12日）の市場の値は②③にないので、当時の90が妥当だったかや、今との差のうちいくらが為替の動きによるかは分からない。</p>
+<h3>3.1 どんな値動きを仮定するか</h3>
+<p>この先の式は、どの長さの期間で測っても、為替の変化率（対数。1.3節）が、平均の近くに集まりやすく、左右対称の釣り鐘の形に散らばると仮定する。この形の分布を<strong>正規分布</strong>と呼ぶ。平均から上下に標準偏差1つ分ずつの範囲に約68%が入る。これは分布の形をつかむための目安で、筆者はこの割合の導出までは資料で確かめていない。</p>
+<p>満期の為替は、今の為替に、満期までの変化率を指数にした倍率を掛けたものである。変化率が正規分布なら、満期の為替は、対数を取ると正規分布になる。この分布を<strong>対数正規分布</strong>と呼ぶ。対数正規分布は0より大きい値だけを取り、高い側に長く裾を引く。</p>
+<div class="tw"><p>この値動きの下で、ボラティリティを一定としてヨーロッパ型のオプションの値段を求めるのが、<strong>ブラック・ショールズの式</strong>である。式は金利も一定とし、為替は途中で飛ばずに動くと仮定する。いつでもどんな額でも費用なしに売買できることも前提にする。実際には売値と買値に差があり、借りられる額にも限りがある。</p><div class="terms"><details class="term" open><summary>ブラック・ショールズの式とは</summary><div class="tb"><p>値動きの変化率（対数）が正規分布に従い、ボラティリティと金利が一定だと仮定して、ヨーロッパ型のオプションの値段を出す式。</p>
+<ul>
+<li>通貨のオプションでは2つの通貨の金利が入る。この形は Garman–Kohlhagen の式とも呼ばれる。</li>
+<li>式の中で観察できないのはボラティリティだけである。</li>
+<li>仮定は実際の為替の動きと合わないが、値段とボラティリティを換算する道具として、市場とシステムの標準になっている（2017年の教科書による）。</li>
+</ul>
+<p>詳しくは3節、4節。</p>
+</div></details></div></div>
+<h3>3.2 行使したときに受け取るドルと払う円</h3>
+<p>ブラック・ショールズの式は、B社が行使したときに受け取るドルの平均から、行使したときに払う円の平均を引き、受渡日から今の値に割り引いたものである。平均は、2節のリスク中立の確率で取る。T5 の1ドル分（ボラティリティ9.997%）では、次のようになる。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>平均の出し方</th>
+<th style="text-align:right">受渡日の額（1ドルあたり）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B社が受け取るドル（満期の為替で円に直す）</td>
+<td>フォワード × 0.5772</td>
+<td style="text-align:right">87.8349円</td>
+</tr>
+<tr>
+<td>B社が払う円</td>
+<td>行使価格150円 × 0.5380</td>
+<td style="text-align:right">80.6931円</td>
+</tr>
+<tr>
+<td>差を今の値に直す</td>
+<td>0.991080 ×（87.8349 − 80.6931）</td>
+<td style="text-align:right">7.0780円</td>
+</tr>
+</tbody>
+</table></div>
+<p>表の重み0.5772と0.5380は丸めた値で、受渡日の額は丸める前の重みで計算した。</p>
+<p>B社が円を払うのは行使したときだけで、額はいつも150円である。だから払う円の平均は、150円に行使する確率を掛ければよい。この確率0.5380はリスク中立の確率で測った値で、T5 が実際に行使される見込みではない。</p>
+<p>受け取るドルの円での値打ちは、満期の為替で決まる。B社が行使するのは満期の為替が150円を超えたときなので、行使したときの満期の為替は、平均するとフォワードより高い。そのため、フォワードに掛ける数0.5772は、行使する確率0.5380より大きくなる。この2つの数の意味づけは筆者の説明で、資料では確かめていない。</p>
+<p>2つの数は、平均0、標準偏差1の正規分布（標準正規分布）で計算する。値が x 以下になる確率を N(x) と書く。満期までの変化率の標準偏差は σ√T（σ は年あたりのボラティリティ、T は満期までの年数）で、T5 では0.099418である。d2 は、フォワードと行使価格の隔たりを対数で測り、分散の半分 σ²T ÷ 2 を引いて σ√T で割った数、d1 は d2 に σ√T を足した数である。半分を引くのは、満期の為替の平均がフォワードになるように散らすと、対数で測った変化率の平均が分散の半分だけ負になるからである。N(d2) が行使する確率、N(d1) がフォワードに掛ける数になる（この説明も筆者の補足）。</p>
+<blockquote>
+<p>値段（1ドルあたり）＝ 円の割引の係数 ×（フォワード × N(d1) − 行使価格 × N(d2)）<br />
+d1 ＝（ln（フォワード ÷ 行使価格）＋ σ²T ÷ 2）÷（σ√T）＝（0.014415 ＋ 0.004942）÷ 0.099418 ≒ 0.1947<br />
+d2 ＝ d1 − σ√T ≒ 0.0953<br />
+N(d1) ≒ 0.5772、N(d2) ≒ 0.5380</p>
+</blockquote>
+<figure><ol class="tl"><li><span class="d">入力</span><span class="e">フォワード 152.1778円、行使価格 150円、満期までの標準偏差 σ√T ＝ 0.099418</span></li><li><span class="d">隔たりを測る</span><span class="e">d2 ＝（ln（152.1778 ÷ 150）− σ²T ÷ 2）÷ σ√T ≒ 0.0953<br>d1 ＝ d2 ＋ σ√T ≒ 0.1947</span></li><li><span class="d">重みにする</span><span class="e">N(d1) ≒ 0.5772<br>N(d2) ≒ 0.5380（リスク中立の確率での行使する確率）</span></li><li><span class="d">受渡日の平均</span><span class="e">受け取るドル 152.1778 × 0.5772 ＝ 87.8349円<br>払う円 150 × 0.5380 ＝ 80.6931円</span></li><li class="hit"><span class="d">今の値に直す</span><span class="e">0.991080 ×（87.8349 − 80.6931）＝ 7.0780円。2,000万ドル分で 141.56</span></li></ol><figcaption>図　T5 の1ドル分の値段を、ブラック・ショールズの式で出す順番（ボラティリティ 9.997%）。上から下へ、前の段の数を使って次の段を出す。重みは丸めて示したが、額は丸める前の重みで計算した。N(d1) と N(d2) を2つの平均の重みと読むのは筆者の説明で、資料では確かめていない。市場の値は仮想のもの。</figcaption></figure>
+<p>2つの通貨の金利を使うこの式は、Garman–Kohlhagen の式とも呼ぶ。フォワードを1.2節の形に戻した 156.25 × 0.965251 × 0.5772 − 150 × 0.991080 × 0.5380 でも、（丸める前の重みで計算すれば）7.0780円になる。</p>
+<h3>3.3 為替予約の時価で検算する</h3>
+<p>同じ行使価格でドルを売る権利を、ドルのプットと呼ぶ。同じ条件のコールとプットの値段の差は、150円でドルを買う為替予約の時価に等しいので、式の計算を検算できる。</p>
+<p>ボラティリティ9.997%のプットの値段は98.39である。コールの141.56から引くと43.17で、予約の買い手から見た時価（1.2節の本質的な価値と同じ式）に一致する。このプットは今のフォワードで行使しても得がないので、98.39はすべて時間的な価値で、コールの時間的な価値と同じ額になる。</p>
+<p>一致するのは、コールを買いプットを売った人は、満期の為替が150円より高ければ自分がコールを、安ければ相手がプットを行使し、どちらでも150円でドルを買うからである。ただしこの一致は、式に入れたフォワードが市場の予約の値段と合っていることが前提である。だから検算では、2つの金利から出したフォワードと市場の予約の値段も照らし合わせる。</p>
+<p class="src">原典を読むなら：Wystup の第1章の1.4.1節と1.4.2節に2つの金利を使う式とフォワードを使う形、1.4.4節にコールとプットの関係（式(40)(41)）がある。</p>
+<h2 id="s5"><span class="no">4</span>値段からボラティリティを逆算する</h2>
+<p>3節の式に入れる数のうち、これから満期までのボラティリティだけは直接観察できない。ところが市場でコールの値段を聞ければ、その値段を出すには式にどれだけのボラティリティを入れればよいかが分かる。こうしてオプションの値段から逆算した数を、<strong>インプライド・ボラティリティ</strong>と呼ぶ。</p>
+<div class="tw"><p>為替のオプションの市場では、この数で値段を伝え合うのが標準である。売り手と買い手は、同じ式と同じ入力を使えば、円でいくらかに戻せる。ブラック・ショールズの式の仮定が実際の為替の動きと合わなくても、式が換算に使われるのはこのためである。</p><div class="terms"><details class="term" open><summary>インプライド・ボラティリティとは</summary><div class="tb"><p>オプションの値段から、式を逆に解いて出したボラティリティ。</p>
+<ul>
+<li>為替のオプションの市場では、値段をこの数で伝え合う。</li>
+<li>同じ値段でも、式に入れたフォワードや期間の数え方が違えば、別の数になる。だから数には、モデルと入力を添える。</li>
+<li>取引のしやすさ（流動性）も映る（2022年6月の日銀レビュー。2020年3月の例）。</li>
+</ul>
+<p>詳しくは4節。</p>
+</div></details></div></div>
+<h3>4.1 1ドルあたり7.50円を何%と伝えるか</h3>
+<p>ここだけ、T5 と同じ条件のコールの市場の値段が、1ドルあたり7.50円だったとしよう。3節の式で逆算すると、ボラティリティは10.7149%になる。</p>
+<p>1.3節の表のように、値段はボラティリティとともに上がる。そこで、答えを挟む範囲の真ん中で値段を計算し、7.50円より高ければ真ん中より上を、安ければ下を捨てる。筆者はこの例で、1%から50%の範囲から始め、範囲を毎回半分にするこの方法（二分法）を使った。この手順自体は今回の資料では確かめていない。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>回</th>
+<th style="text-align:right">真ん中のボラティリティ</th>
+<th style="text-align:right">1ドルあたりの値段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align:right">25.500000%</td>
+<td style="text-align:right">16.212502円</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align:right">13.250000%</td>
+<td style="text-align:right">8.992277円</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align:right">7.125000%</td>
+<td style="text-align:right">5.398508円</td>
+</tr>
+<tr>
+<td>4</td>
+<td style="text-align:right">10.187500%</td>
+<td style="text-align:right">7.190079円</td>
+</tr>
+<tr>
+<td>34</td>
+<td style="text-align:right">10.714936%</td>
+<td style="text-align:right">7.500000円</td>
+</tr>
+</tbody>
+</table></div>
+<p>3回目に初めて7.50円を下回ったので、4回目は7.1250%と13.2500%の間を探した。34回で範囲の幅は0.00000001%より小さくなった。</p>
+<p>別の方法、例えば値段の傾き（ボラティリティを少し動かしたときの値段の変わり方）から次に試す値を決めるニュートン法では、大きすぎる値から始めると、次に試す値が負になることがある。</p>
+<h3>4.2 値段は同じでも、入力を取り違えるとどうなるか</h3>
+<p>同じ7.50円からでも、式に入れる数を取り違えると、逆算したボラティリティは変わる。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>取り違え</th>
+<th style="text-align:right">フォワード</th>
+<th style="text-align:right">逆算したボラティリティ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>なし（4.1節）</td>
+<td style="text-align:right">152.1778円</td>
+<td style="text-align:right">10.7149%</td>
+</tr>
+<tr>
+<td>フォワードとして、今の為替を入れた</td>
+<td style="text-align:right">156.2500円</td>
+<td style="text-align:right">5.9524%</td>
+</tr>
+<tr>
+<td>ばらつきを見る期間を、受渡日までの1年にした</td>
+<td style="text-align:right">152.1778円</td>
+<td style="text-align:right">10.6561%</td>
+</tr>
+<tr>
+<td>ドルの金利を入れ忘れた</td>
+<td style="text-align:right">157.6562円</td>
+<td style="text-align:right">答えがない</td>
+</tr>
+</tbody>
+</table></div>
+<p>ドルの金利を入れ忘れると、フォワードは 156.25 ÷ 0.991080 ≒ 157.6562円になる。すると、ボラティリティを0にしてもコールは7.5880円で、ばらつきを大きくすると7.50円からさらに離れる。</p>
+<p>ボラティリティを受け取った人が元の値段に戻せるように、筆者ならボラティリティにモデル、フォワード、割引の係数、期間の数え方を添える。③の1節で金利に複利の表し方を添えたのと同じ理由である。</p>
+<h3>4.3 過去の為替から測るとどうなるか</h3>
+<p>過去の為替から測るボラティリティは、年あたりへの直し方で値が変わる。また、今の値段から逆算した値とは、測るものと時点が違う。</p>
+<p>オプションの取引が活発でなければ、過去の為替の動きからばらつきを見積もる方法がある。過去の一定期間の変化率の標準偏差を年あたりにしたものを、<strong>ヒストリカル・ボラティリティ</strong>と呼ぶ。評価日までの11営業日の終値を仮に155.40円、156.10円…と置くと、最初の変化率は ln（156.10 ÷ 155.40）≒ +0.4494% で、10個の変化率の標準偏差は1日あたり0.4672%だった。過去の一部のデータから見積もるので、資料の式に従い、差の2乗の合計をデータの個数から1を引いた数で割った（1.3節の「平均」とは割る数が違う）。</p>
+<p>1年を250営業日として √250 を掛けると、年あたり7.39%になる。365日として √365 を掛ければ8.93%である。平方根を掛けるのは、次の考え方による（筆者の補足）。1年の変化率は、1日の変化率を足したものである（1.3節）。日々の変化率が互いに無関係なら、足した変化率の分散は1日分の日数倍になり、標準偏差は日数の平方根倍になる。</p>
+<p>一方、3節の9.997%は、今の値段に織り込まれた、これから満期までの値である。逆算した値には取引のしやすさも映る。2022年6月の日銀レビューは、少なくとも一方が日本の金融機関か、日本にある外国の金融機関であるドル円の取引を分析した。それによると、2020年3月に大口の売買が難しくなり、オプションの値段が上がった。</p>
+<p class="src">原典を読むなら：Wystup の第1章の1.5.1節（過去の値動きから測る式）と1.5.3節の冒頭（逆算の注意）。日銀レビュー2022-J-10 の PDF の7ページの BOX。</p>
+<h2 id="s6"><span class="no">5</span>行使価格150円、満期まで361日の値を探す</h2>
+<p>3節では、期間ごとの市場の値を満期までの361日に合わせて読んだボラティリティ9.997%を使い、T5 の値段は141.56だった。ボラティリティは行使価格によっても違う。行使価格150円の値も市場の値から読んで使うと、この章の例では値段は144.24になる。差の2.68はどこから来るのか。</p>
+<h3>5.1 市場で値段が付くのは面の上の数点</h3>
+<p>同じ期間でも、行使価格ごとに市場の値段を3節の式に入れて逆算すると、違うボラティリティが出てくる。横軸を行使価格、縦軸をボラティリティとした曲線を<strong>スマイル</strong>と呼ぶ。両端が上がって笑った口のように見えることがあるからだ。どの行使価格にも同じボラティリティを使う仮定では、この違いを表せない。</p>
+<p>服部孝洋の2020年7月の解説は、日本の国債先物（②の5節）のオプションを例に、スマイルができる理由の一つを示す。正規分布を前提にした売り手は、価格の暴落が起きる頻度を低く見積もる場合があるので、市場では、暴落に備える権利に、正規分布から出る値段より高い上乗せが付く。そのため、その行使価格の値段から逆算したボラティリティが高くなる。急騰の側も同じように考えられる、というのは筆者の見方である。</p>
+<div class="tw"><p>満期までの期間によっても値は違う。期間に沿った値の並びを「期間の構造」という。期間ごとのスマイルを並べると、期間と行使価格を指定すれば高さが決まる面になる。これが<strong>ボラティリティ・サーフェス</strong>である。市場から受け取れるのは、各期間について数点だけである（この章では5.2節と5.3節の点）。点の間を補間（③の4節）して、欲しい場所の高さを読む。</p><div class="terms"><details class="term" open><summary>スマイルとボラティリティ・サーフェスとは</summary><div class="tb"><p>スマイルは、同じ期間で行使価格ごとに違うインプライド・ボラティリティの並び。サーフェスは、期間と行使価格の2つで値が決まる面である。</p>
+<ul>
+<li>為替の市場では、行使価格でなくデルタ（25デルタなど）で点を示す。</li>
+<li>市場から受け取れるのは各期間の数点だけで、間と外は補間と外挿で埋める。換算の慣行と埋め方も、時価を変える。</li>
+</ul>
+<p>詳しくは5節。</p>
+</div></details></div></div>
+<h3>5.2 期間を合わせる</h3>
+<p>T5 の満期は361日後だが、市場の値は1か月、3か月、6か月、1年、2年の期間にしかない。その間を期間全体の分散で直線につなぐと、361日の値は9.997%になる。この例では、T5 ではつなぎ方を変えても値段はほとんど変わらないが、1.5年では差が出る。</p>
+<p>つなぐのは、各期間で行使価格を真ん中に置いたオプションの値である。これを <strong>ATM</strong>（アット・ザ・マネー）と呼ぶ。何を真ん中とするかにはいくつか慣行がある（5.4節）。ここでは簡単にするため、行使価格がフォワードに等しいものとする。期間全体の分散は、年あたりのボラティリティの2乗に年数を掛けたものである。</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>期間</th>
+<th style="text-align:right">1か月</th>
+<th style="text-align:right">3か月</th>
+<th style="text-align:right">6か月</th>
+<th style="text-align:right">1年</th>
+<th style="text-align:right">2年</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ATM（仮想）</td>
+<td style="text-align:right">9.0%</td>
+<td style="text-align:right">9.4%</td>
+<td style="text-align:right">9.7%</td>
+<td style="text-align:right">10.0%</td>
+<td style="text-align:right">10.3%</td>
+</tr>
+<tr>
+<td>期間全体の分散</td>
+<td style="text-align:right">0.000675</td>
+<td style="text-align:right">0.002209</td>
+<td style="text-align:right">0.004705</td>
+<td style="text-align:right">0.010000</td>
+<td style="text-align:right">0.021218</td>
+</tr>
+</tbody>
+</table></div>
+<p>分散でつなぐのは、4.3節と同じく、期間全体の分散は短い期間の分散の合計になると考えるからである。6か月（0.5年）から1年まで分散を直線でつなぐと、満期の0.989041年はこの区間の0.978082倍の所にあり、分散は 0.004705 ＋ 0.978082 ×（0.010000 − 0.004705）≒ 0.009884 になる。これを年数で割って平方根を取ると9.9967%で、3節の9.997%はこれを丸めた数である。</p>
+<p>ボラティリティそのものを直線でつなぐこともできる。2つのつなぎ方を、T5 と、1年と2年の真ん中の1.5年で満期になる仮定のコールで比べる。</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>つなぐもの</th>
+<th style="text-align:right">T5（361日）</th>
+<th style="text-align:right">T5 の値段</th>
+<th style="text-align:right">1.5年</th>
+<th style="text-align:right">1.5年のコールの値段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>期間全体の分散</td>
+<td style="text-align:right">9.9967%</td>
+<td style="text-align:right">141.56</td>
+<td style="text-align:right">10.2010%</td>
+<td style="text-align:right">147.68</td>
+</tr>
+<tr>
+<td>ボラティリティ</td>
+<td style="text-align:right">9.9934%</td>
+<td style="text-align:right">141.52</td>
+<td style="text-align:right">10.1500%</td>
+<td style="text-align:right">146.94</td>
+</tr>
+</tbody>
+</table></div>
+<p>T5 での差は0.04にすぎず、筆者は満期が1年の点のすぐ手前だからだと見る。1.5年では値段が0.74違う。1年から2年の間だけのボラティリティは10.59%と両端より高く、分散でつなぐとそれが効くが、ボラティリティでつなぐと10.0%と10.3%の真ん中を取るだけだからだと筆者は見る。1.5年のコールは、額2,000万ドル、行使価格を1.5年のフォワード150.40円とした（円の1.5年の割引の係数は、③の4節の方法 B、つまり係数の対数を直線でつなぐ方法で出した）。満期と受渡日は分けず、割引とボラティリティの期間はともに1.5年とした（単純化）。</p>
+<h3>5.3 1年のスマイルを3つの数から作る</h3>
+<p>次に、行使価格が真ん中から離れたときの値を探す。今の為替が少し動いたときの、為替の動きに対するオプションの値段の動きの割合を、<strong>デルタ</strong>という。為替の市場では「25デルタのコール」のように、行使価格でなくデルタで指定して値段を聞ける。25デルタは、この割合の絶対値が0.25という意味である。デルタで指定すると今の為替によらない言い方になり、行使価格は取引が決まる直前に今の為替から決められる。デルタを使った管理は⑤で扱う。</p>
+<p>ここだけ期間をちょうど1年にして、25デルタのボラティリティを求めよう。答えは、ドルのコールが9.55%、ドルのプットが11.05%である。市場からは、1年の ATM の10.00%に加えて、次の2つの差を受け取ったとする。</p>
+<ul>
+<li>同じ期間の25デルタのコールのボラティリティから、25デルタのプットのボラティリティを引いた差を、<strong>リスク・リバーサル</strong>と呼ぶ。この例では−1.50%とする。マイナスは、円高に備えるドルのプットのほうが、高いボラティリティで値段が付くことを表す。</li>
+<li>この章では、25デルタのコールとプットのボラティリティの平均から ATM のボラティリティを引いた差を、<strong>バタフライ</strong>と呼ぶ。ここでは0.30%とする。</li>
+</ul>
+<div class="tw"><p>ATM にバタフライを足すと、25デルタのコールとプットの平均に戻る。そこにリスク・リバーサルの半分を足せばコール、引けばプットになる。</p><div class="terms"><details class="term" open><summary>リスク・リバーサルとバタフライとは</summary><div class="tb"><p>スマイルを ATM のまわりの差で表す2つの数。</p>
+<ul>
+<li>リスク・リバーサルは、25デルタのコールとプットのボラティリティの差。スマイルの片寄りを示す。ドル円でマイナスなら、円高に備えるドルのプットのほうが高い。</li>
+<li>バタフライは、この章では、その2つの平均が ATM をどれだけ上回るか（簡単な版）。スマイルの膨らみを示す。ストラングルとも呼ぶ。</li>
+<li>どちらも取引の戦略の名前としても使われる。差を直接足し引きしてよいかは、受け取った数の定義（版）による。</li>
+</ul>
+<p>詳しくは5.3節。</p>
+</div></details></div></div>
+<blockquote>
+<p>コール ＝ 10.00% ＋ 0.30% ＋（−1.50%）÷ 2 ＝ 9.55%<br />
+プット ＝ 10.00% ＋ 0.30% −（−1.50%）÷ 2 ＝ 11.05%</p>
+</blockquote>
+<p>この足し引きは、2つの差をボラティリティの差として直接読む、簡単な版である。仲介業者がよく使う版では、コールとプットを組み合わせた取引の値段に合うように、ボラティリティを数値の計算で解く。リスク・リバーサルが小さいときは、簡単な版がよい近似になる。どちらで済むかは、受け取った数の定義による。</p>
+<h3>5.4 25デルタとは何円か</h3>
+<p>同じ「1年の25デルタのコール」でも、デルタの数え方の慣行で、当たる行使価格が変わる。この章の換算では163.04円、資料が示すドル円の慣行に近い換算では162.34円で、0.71円違う。ATM と25デルタのプットも、同じようにずれる。</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>フォワードに対するデルタの扱い</th>
+<th style="text-align:right">25デルタのプット</th>
+<th style="text-align:right">ATM</th>
+<th style="text-align:right">25デルタのコール</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>代金を含めず、ATM はフォワード（この章の換算）</td>
+<td style="text-align:right">142.11円</td>
+<td style="text-align:right">152.18円</td>
+<td style="text-align:right">163.04円</td>
+</tr>
+<tr>
+<td>代金を含め、ATM はデルタの絶対値をそろえる</td>
+<td style="text-align:right">141.31円</td>
+<td style="text-align:right">151.42円</td>
+<td style="text-align:right">162.34円</td>
+</tr>
+</tbody>
+</table></div>
+<p>違いは2つある。1つ目は、デルタに代金を含めるかどうかである。ここで T5 から離れ、代金をドルで受け渡す取引を考える（T5 の代金は円だった）。売り手はデルタを、値段の動きを打ち消すために持つドルの額の目安に使う（⑤で扱う）。代金をドルで受け取った売り手はその分のドルをすでに持つので、デルタからその分を引いて数える。これを代金を含めたデルタと呼ぶ。Wystup の2017年の教科書によると、ドル円は代金を含める側の通貨の組である。</p>
+<p>代金を含めると、デルタは小さく出る。この章の換算で0.25に当たる163.04円のコールを、代金を含めたデルタで測ると0.2364である。0.25にするには、行使価格を下げてデルタを大きくし、162.34円にする。</p>
+<p>2つ目は ATM の決め方である。この章では ATM をフォワードに置いた（5.2節）。同じ教科書によると、ドル円の1年までの取引では、コールとプットの（代金を含めた）デルタの絶対値が等しくなる行使価格を ATM とする。それは151.42円で、フォワードより0.76円低い。</p>
+<p>この章の換算では、3.2節の N(d1)（プットは N(−d1)）をフォワードに対するデルタとし、それが0.25になる行使価格を逆算した。この形に直した換算式は資料では確かめていない。代金を含めたコールのデルタは（行使価格 ÷ フォワード）× N(d2) で計算した。</p>
+<p>表はどちらの行もフォワードに対するデルタで数えたが、実際のドル円の1年までの取引では、今の為替が動いたときの割合（今の為替に対するデルタ）を使うこともある（Healy の2025年の論文）。</p>
+<h3>5.5 150円の値を読む</h3>
+<p>行使価格150円のボラティリティは、点の間のつなぎ方と換算の慣行によって、10.1058%〜10.225%に分かれる。T5 の値段も142.84〜144.24に分かれる。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>換算と補間</th>
+<th style="text-align:right">使うボラティリティ</th>
+<th style="text-align:right">全体の値段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ATM の値をそのまま使う（3節）</td>
+<td style="text-align:right">9.997%</td>
+<td style="text-align:right">141.56</td>
+</tr>
+<tr>
+<td>代金を含めず、直線</td>
+<td style="text-align:right">10.225%</td>
+<td style="text-align:right">144.24</td>
+</tr>
+<tr>
+<td>代金を含めず、放物線</td>
+<td style="text-align:right">10.169%</td>
+<td style="text-align:right">143.58</td>
+</tr>
+<tr>
+<td>代金を含め、ATM はデルタの絶対値をそろえる、直線</td>
+<td style="text-align:right">10.1458%</td>
+<td style="text-align:right">143.31</td>
+</tr>
+<tr>
+<td>代金を含め、ATM はデルタの絶対値をそろえる、放物線</td>
+<td style="text-align:right">10.1058%</td>
+<td style="text-align:right">142.84</td>
+</tr>
+</tbody>
+</table></div>
+<p>3つの点は次のように置いた。この章の仮想の市場では、期間ごとの値があるのは ATM だけで、リスク・リバーサルとバタフライは1年の値しかない。そこで ATM は361日に合わせた9.997%にし、2つの差には1年の値をそのまま使った（この章の単純化）。筆者は、代金を含めないフォワードのデルタで、361日に合わせて3点の行使価格を求め直した。</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>点</th>
+<th style="text-align:right">25デルタのプット</th>
+<th style="text-align:right">ATM</th>
+<th style="text-align:right">25デルタのコール</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>行使価格</td>
+<td style="text-align:right">142.16円</td>
+<td style="text-align:right">152.18円</td>
+<td style="text-align:right">162.97円</td>
+</tr>
+<tr>
+<td>ボラティリティ</td>
+<td style="text-align:right">11.047%</td>
+<td style="text-align:right">9.997%</td>
+<td style="text-align:right">9.547%</td>
+</tr>
+</tbody>
+</table></div>
+<figure><svg class="chart" viewBox="0 0 360 236" role="img" aria-label="横軸は行使価格（140〜165円）、縦軸はボラティリティ。代金を含めない換算での3点は 142.16円で11.047%、152.18円で9.997%、162.97円で9.547%。150円での値は、直線で10.225%、放物線で10.169%。ATM の値9.997%は横の点線。代金を含める換算では、同じボラティリティの点が 141.37円、151.43円、162.28円 へ左にずれる。"><line class="ax" x1="50" x2="350" y1="177.8" y2="177.8"/><text x="2" y="181.8">9.5%</text><line class="ax" x1="50" x2="350" y1="132.3" y2="132.3"/><text x="2" y="136.3">10.0%</text><line class="ax" x1="50" x2="350" y1="86.8" y2="86.8"/><text x="2" y="90.8">10.5%</text><line class="ax" x1="50" x2="350" y1="41.3" y2="41.3"/><text x="2" y="45.3">11.0%</text><text x="50.0" y="214" text-anchor="middle">140円</text><text x="110.0" y="214" text-anchor="middle">145円</text><text x="170.0" y="214" text-anchor="middle">150円</text><text x="230.0" y="214" text-anchor="middle">155円</text><text x="290.0" y="214" text-anchor="middle">160円</text><text x="350.0" y="214" text-anchor="middle">165円</text><line class="gd" x1="50" x2="350" y1="132.6" y2="132.6"/><text x="54" y="126.6">ATM 9.997%</text><line class="gd" x1="170.0" x2="170.0" y1="14" y2="196"/><polyline class="ln2" points="76.0,37.0 78.1,39.2 80.1,41.4 82.2,43.6 84.3,45.7 86.4,47.8 88.5,49.9 90.5,52.0 92.6,54.0 94.7,56.1 96.8,58.1 98.9,60.1 100.9,62.0 103.0,64.0 105.1,65.9 107.2,67.8 109.3,69.7 111.4,71.6 113.4,73.5 115.5,75.3 117.6,77.1 119.7,78.9 121.8,80.7 123.8,82.5 125.9,84.2 128.0,86.0 130.1,87.7 132.2,89.4 134.2,91.0 136.3,92.7 138.4,94.3 140.5,95.9 142.6,97.5 144.6,99.1 146.7,100.7 148.8,102.2 150.9,103.7 153.0,105.3 155.1,106.7 157.1,108.2 159.2,109.7 161.3,111.1 163.4,112.5 165.5,113.9 167.5,115.3 169.6,116.7 171.7,118.0 173.8,119.4 175.9,120.7 177.9,122.0 180.0,123.3 182.1,124.5 184.2,125.8 186.3,127.0 188.3,128.2 190.4,129.4 192.5,130.6 194.6,131.7 196.7,132.9 198.8,134.0 200.8,135.1 202.9,136.2 205.0,137.3 207.1,138.4 209.2,139.4 211.2,140.5 213.3,141.5 215.4,142.5 217.5,143.4 219.6,144.4 221.6,145.4 223.7,146.3 225.8,147.2 227.9,148.1 230.0,149.0 232.1,149.9 234.1,150.7 236.2,151.6 238.3,152.4 240.4,153.2 242.5,154.0 244.5,154.8 246.6,155.5 248.7,156.3 250.8,157.0 252.9,157.7 254.9,158.4 257.0,159.1 259.1,159.8 261.2,160.4 263.3,161.1 265.3,161.7 267.4,162.3 269.5,162.9 271.6,163.5 273.7,164.1 275.8,164.6 277.8,165.1 279.9,165.7 282.0,166.2 284.1,166.7 286.2,167.1 288.2,167.6 290.3,168.1 292.4,168.5 294.5,168.9 296.6,169.3 298.6,169.7 300.7,170.1 302.8,170.5 304.9,170.8 307.0,171.1 309.0,171.5 311.1,171.8 313.2,172.1 315.3,172.4 317.4,172.6 319.5,172.9 321.5,173.1 323.6,173.3 325.7,173.5"/><polyline class="ln" points="76.0,37.0 196.1,132.6 325.7,173.5"/><circle class="pt" cx="76.0" cy="37.0" r="4"/><circle class="pt" cx="196.1" cy="132.6" r="4"/><circle class="pt" cx="325.7" cy="173.5" r="4"/><circle class="ln2" cx="66.5" cy="37.0" r="4.5"/><circle class="ln2" cx="187.1" cy="132.6" r="4.5"/><circle class="ln2" cx="317.3" cy="173.5" r="4.5"/><circle class="pt" cx="170.0" cy="111.8" r="3"/><circle class="pt" cx="170.0" cy="116.9" r="3"/><text class="em" x="182.0" y="41.3">150円では</text><text class="em" x="182.0" y="58.3">直線 10.225%</text><text class="em" x="182.0" y="75.3">放物線 10.169%</text><line class="ln" x1="56.0" x2="76.0" y1="173.2" y2="173.2"/><text class="lg" x="82.0" y="177.2">直線</text><line class="ln2" x1="56.0" x2="76.0" y1="193.3" y2="193.3"/><text class="lg" x="82.0" y="197.3">放物線</text><circle class="ln2" cx="66.0" cy="153.2" r="4.5"/><text class="lg" x="82.0" y="157.2">代金を含める換算</text></svg><figcaption>図　T5 の満期でのスマイルの3点（左から25デルタのプット、ATM、25デルタのコール）と、行使価格150円での読み方。塗った点は代金を含めない換算（この章の単純化）、輪だけの点は代金を含め ATM でデルタの絶対値をそろえる換算で、同じボラティリティの点が少し左（安い行使価格）にずれる。実線は点を直線で、点線は行使価格の対数を横軸にした放物線でつなぐ。150円はフォワード 152.18円より円高の側にあり、ATM の値（横の点線）よりも高い値を読む。リスク・リバーサルとバタフライは1年の値をそのまま使った。市場の値は仮想のもの。</figcaption></figure>
+<p>直線でつなぐ場合、150円は25デルタのプットの点と ATM の点の間にある。2点の行使価格の差のうち、142.16円から150円までが占める割合は0.7825である。そこで、11.047%から9.997%に向けて同じ割合だけ下げ、10.225%を得た。筆者の読み方では、ドルのコールを評価するのに円高に備えるプットの値が効いたのは、行使価格150円がフォワードより円高の側にあるからだ。</p>
+<p>放物線は、横軸を行使価格の対数にして3点を通る放物線でつなぐ方法で、値段は直線より0.66低い。下の2行では、5.4節の表の2行目の慣行で換算するので、3点の行使価格が下がる。</p>
+<p>この差を後から説明するために、筆者なら、市場から受け取った数を期間ごとに入手先と時刻を添えて保存し、ATM の決め方、デルタの種類、バタフライの定義、行使価格と期間のそれぞれの補間の方法を残す。期間をつなぐときに休日を平日と同じに数えるか、点の外へ値を延ばす方法（外挿）、その取引に実際に使ったボラティリティと値段に換算した式も記録する。</p>
+<p class="src">原典を読むなら：Wystup の第1章の1.5.3節の後半（25デルタの値を出す式）、1.5.4節（期間のつなぎ方）、1.4.6節の表1.3（デルタの種類と通貨の組ごとの慣行）、1.5.6節（ATM の決め方）。</p>
+<h2 id="s7"><span class="no">6</span>乱数で満期の為替を作る</h2>
+<div class="tw"><p>T5 なら、満期の為替だけで受け取りが決まる。では、途中の為替を平均した値で受け取りが決まる契約ならどうか。途中の為替を順に乱数で作れば、契約どおりに受け取りを計算できる。乱数で為替の行き先を1通り作ることを、以下では1本と数え、途中の為替も含めた1本の行き先を経路と呼ぶ。これを繰り返し、受け取りの平均を割り引いて値段を見積もる方法を、<strong>モンテカルロ法</strong>という。</p><div class="terms"><details class="term" open><summary>モンテカルロ法とは</summary><div class="tb"><p>乱数で将来の値を多数作り、受け取りの平均を割り引いて値段を見積もる方法。</p>
+<ul>
+<li>値には誤差が残る。目安は標準誤差（6.1節）。</li>
+<li>同じ値を再現するには、乱数の種、本数、乱数を作るプログラムと使う順番、時点の刻み方を記録する。</li>
+<li>式で値段が出ない商品、途中の経路で支払いが決まる商品に使う。⑩の将来の値の見積もりでも使う。</li>
+</ul>
+<p>詳しくは6節。</p>
+</div></details></div></div>
+<h3>6.1 式で値段が分かる契約で試す</h3>
+<p>まず、満期だけで決まる T5 で試す。モンテカルロ法の値は、本数を増やすと式の値に近づくが、どの本数でもずれは残る。3節と同じ ATM のボラティリティ9.997%を使うと、100万本での値は141.96で、式の値141.56を0.396上回った。行使した本の割合は0.5383で、式のリスク中立の確率での行使する確率0.5380に近い。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:right">本数</th>
+<th style="text-align:right">推定値</th>
+<th style="text-align:right">標準誤差</th>
+<th style="text-align:right">式の値との差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1,000</td>
+<td style="text-align:right">147.03</td>
+<td style="text-align:right">6.181</td>
+<td style="text-align:right">+5.474</td>
+</tr>
+<tr>
+<td style="text-align:right">4,000</td>
+<td style="text-align:right">147.72</td>
+<td style="text-align:right">3.236</td>
+<td style="text-align:right">+6.164</td>
+</tr>
+<tr>
+<td style="text-align:right">16,000</td>
+<td style="text-align:right">143.78</td>
+<td style="text-align:right">1.600</td>
+<td style="text-align:right">+2.223</td>
+</tr>
+<tr>
+<td style="text-align:right">64,000</td>
+<td style="text-align:right">143.13</td>
+<td style="text-align:right">0.798</td>
+<td style="text-align:right">+1.573</td>
+</tr>
+<tr>
+<td style="text-align:right">256,000</td>
+<td style="text-align:right">142.35</td>
+<td style="text-align:right">0.397</td>
+<td style="text-align:right">+0.788</td>
+</tr>
+<tr>
+<td style="text-align:right">1,000,000</td>
+<td style="text-align:right">141.96</td>
+<td style="text-align:right">0.201</td>
+<td style="text-align:right">+0.396</td>
+</tr>
+</tbody>
+</table></div>
+<p>筆者は、満期の為替を次の式で作った。標準正規分布から取り出す乱数を Z とする。対数で測った変化率のばらつきを σ√T にし、平均の為替がフォワード152.18円に合うように、指数の中で分散の半分を引く（3.2節の d2 と同じ調整。2節のリスク中立の確率で作ることになる）。</p>
+<blockquote>
+<p>満期の為替 ＝ フォワード × exp（−σ²T ÷ 2 ＋ σ√T × Z）</p>
+</blockquote>
+<p>1本ごとに、B社の受け取り（満期の為替が150円を超えた分 × 2,000万ドル。超えなければ0）を計算し、円の割引の係数0.991080を掛ける。その平均が推定値である。</p>
+<p>推定値が本当の値からどれくらいずれうるかの目安を、<strong>標準誤差</strong>と呼ぶ。独立に作った1本ごとの値の標準偏差を、本数の平方根で割って見積もる。本数を4倍にすると、標準誤差はほぼ半分になる。ただし表のとおり、式の値との差が毎回半分になるわけではない。</p>
+<p>この節では、標準誤差を使って、推定値が式の値と食い違っていないかを確かめる。講義の資料（Giles）は、推定値の上下に標準誤差の3倍の範囲に、本当の値が約99.7%の確率で入るとする。100万本では141.36〜142.56で、式の値141.56は入る。95%に当たる1.96倍の範囲では、丸める前の式の値はわずかに外れるが、95%の範囲は20回に1回は外れる幅である。1.96という倍率は今回の資料では確かめていない。</p>
+<h3>6.2 同じ乱数で計算し直す</h3>
+<p>表では、乱数の列の出発点を決める数（種）を20261214に固定した。各行は、前の行の本を残して新しい本を足したもので、例えば4,000本の行は、1,000本の行に3,000本を足した。16,000本を同じ種でもう一度計算すると、1回目と同じ143.784063になった。種だけを20261215に替えると、16,000本で138.33になった。</p>
+<p>筆者なら、種と本数に加えて、乱数を作るプログラムと、乱数を使う順番を記録する。6.3節のように途中の為替を使う契約なら、途中の時点の刻み方も記録する。⑩で将来の値を見積もるときにも、同じ記録を使う。</p>
+<h3>6.3 平均の為替で決まる契約に替える</h3>
+<p>今度は同じ額と行使価格で、満期までの12回の為替の平均が150円を超えた分を、受渡日に円で受け取る契約を考える。推定値は119.17で、同じ経路の最後の為替（満期の為替）で決まる契約の140.80より21.64安い。140.80は、T5 と同じ契約をこの小節の経路で計算し直した値で、6.1節とは種と本数が違う。</p>
+<p>12回の時点は、月末などの決まった日の代わりに、満期までを12等分した時点とした（単純化）。途中のフォワードは156.25円から152.18円まで一定の割合で動くとした。ボラティリティは9.997%に固定し、種20261216で10万本の経路を作った。各経路に乱数を12個ずつ使った。</p>
+<p>途中のフォワードの平均は154.04円で、最後の152.18円より高い。それでも安くなった理由を、筆者は、平均を取ると為替のばらつきが小さくなり、時間的な価値が減るためと考える。この説明は資料では確かめていない。</p>
+<p class="src">原典を読むなら：Giles「Monte Carlo Methods」（Oxford 大学の講義資料）の PDF の1〜3ページは、満期の値の作り方、標準誤差、信頼区間を短く示す。</p>
+<h2 id="s8"><span class="no">7</span>円の金利のオプションに値段を付ける</h2>
+<p>変動金利で借りた企業が、金利が1.50%を超えた分を利払いのたびに受け取れるようにしたい。こうした権利を<strong>キャップ</strong>という。1.50%のように超えた分を数える基準の金利を、以下では行使の水準と呼ぶ（為替の行使価格に当たる）。1回の利払い分だけを取り出した権利が<strong>キャップレット</strong>である。銀行は各回のキャップレットの値段を足して、キャップの値段を出せる。</p>
+<h3>7.1 金利が動く幅を測る</h3>
+<p>円の金利のオプションでは、ボラティリティを、金利の変化率でなく変化の幅のばらつきで示すことが増えた。服部孝洋の2021年の解説によると、きっかけの一つはマイナス金利である。3節と同じく金利の変化率（対数）を正規分布とするモデルを、ブラックのモデルと呼ぶ（3節のフォワードを使う形の式を、金利に当てはめたもの）。このモデルでは、金利は対数正規分布（3.1節）に従い、0より大きい値しか取らないので、マイナスの金利を扱えない。金利の変化の幅そのものを正規分布とするのがバシュリエのモデルで、金利が0をまたぐことも扱える。</p>
+<p>服部孝洋の2021年10月の解説は、解説の筆者自身の経験として、円のスワップション（金利スワップを始める権利。7.3節）のボラティリティを計算する既定のモデルが、マイナス金利の下でブラックのモデルからバシュリエのモデルに移ったと書く。データ会社がブラックのモデルの値を出さなくなったためである。</p>
+<div class="tw"><p>バシュリエのモデルで、金利の変化の幅の標準偏差を年あたりで示したものを、<strong>ノーマル・ボラティリティ</strong>と呼ぶ。幅なので金利と同じ単位を使い、ベーシス・ポイント（bp、1bp は0.01%。③の5.1節）で表す。例えば年あたり60bp（0.60%）なら、モデルの上では、1年後の金利が平均から上下60bp 以内に入る確率が約68%である。</p><div class="terms"><details class="term" open><summary>ノーマル・ボラティリティとは</summary><div class="tb"><p>金利の変化の幅そのものを正規分布とするモデル（バシュリエのモデル）で、変化の幅の標準偏差を年あたりで示した数。bp で表す。</p>
+<ul>
+<li>金利がマイナスでも扱える。円の金利では、マイナス金利の下で広まった（2021年10月の解説の筆者の経験）。</li>
+<li>同じ値段を、変化率で測るブラックのモデルのボラティリティで言い表すと、別の数になる。</li>
+<li>年あたりの数である。1年を250営業日とすると、60bp なら1日あたりは60bp ÷ √250 ≒ 3.8bp。</li>
+</ul>
+<p>詳しくは7.1節、7.3節。</p>
+</div></details></div></div>
+<h3>7.2 後決めの金利はいつまで動くか</h3>
+<p>後決めの金利は、利息の期間が終わるまで決まらない。だから、金利がいつまで動きうると置くかで、キャップレットの値段が変わる。ここでいう金利が動く期間とは、利息の額がまだ決まらず、不確かさが残る期間である。</p>
+<p>例として、3年目（2年後から3年後までの1年）の TONA（③の6節）の後決め複利（②の2.2節）が1.50%を超えた分を、3年後に受け取る権利を考える。想定元本（①の冒頭）は10,000、ノーマル・ボラティリティは55bp（0.55%）とする。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>金利が動く期間の置き方</th>
+<th style="text-align:right">年数</th>
+<th style="text-align:right">値段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>利息の期間の初め（2年後）まで</td>
+<td style="text-align:right">2年</td>
+<td style="text-align:right">21.48</td>
+</tr>
+<tr>
+<td>利息の期間の中で、動く部分が直線的に減る</td>
+<td style="text-align:right">2 ＋ 1/3 年</td>
+<td style="text-align:right">23.82</td>
+</tr>
+<tr>
+<td>利息の期間の終わり（3年後）まで、同じように動く</td>
+<td style="text-align:right">3年</td>
+<td style="text-align:right">28.06</td>
+</tr>
+</tbody>
+</table></div>
+<figure><svg class="chart" viewBox="0 0 300 218" role="img" aria-label="後決めの金利が動く大きさの置き方3通りと値段。2年後で止まると置くと21.48。3年目に直線で0まで減ると置くと23.82。3年後まで同じ大きさで動くと置くと28.06。支払いはどれも3年後。"><rect x="152.0" y="14" width="70.0" height="192" fill="var(--zone)"/><text x="187.0" y="28" text-anchor="middle">利息の期間</text><text class="lg" x="12" y="46">2年後で止まる</text><polygon class="pt" style="opacity:.55" points="12.0,80.0 12.0,50.0 152.0,50.0 152.0,80.0"/><line class="zr" x1="12" x2="222" y1="80" y2="80"/><text class="em" x="232" y="72">21.48</text><text class="lg" x="12" y="102">3年目に直線で0へ減る</text><polygon class="pt" style="opacity:.55" points="12.0,136.0 12.0,106.0 152.0,106.0 222.0,136.0"/><line class="zr" x1="12" x2="222" y1="136" y2="136"/><text class="em" x="232" y="128">23.82</text><text class="lg" x="12" y="158">3年後まで同じ大きさで動く</text><polygon class="pt" style="opacity:.55" points="12.0,192.0 12.0,162.0 222.0,162.0 222.0,192.0"/><line class="zr" x1="12" x2="222" y1="192" y2="192"/><text class="em" x="232" y="184">28.06</text><text x="12.0" y="210" text-anchor="middle">今</text><text x="82.0" y="210" text-anchor="middle">1年後</text><text x="152.0" y="210" text-anchor="middle">2年後</text><text x="222.0" y="210" text-anchor="middle">3年後</text><text x="232" y="36">値段</text></svg><figcaption>図　3年目の TONA の後決め複利のキャップレット（想定元本10,000、行使の水準1.50%）で、金利が動く大きさを、時間に沿って3通りに置いた場合の値段。塗った高さは、その時点で金利が動く大きさ。支払いはどれも3年後。2年後で止まると置くと、期間の初めに決まる金利と同じ扱いになる。後決めの金利は、毎日の金利が決まるにつれて動きうる部分が減る。減り方を直線とすると、積み上がる分散は1年分の3分の1になり、実質の期間は 2 ＋ 1/3 年になる。この当てはめは筆者によるもの。</figcaption></figure>
+<p>筆者はこの利息を③の3節のフォワードレートで評価する。3年目の金利は 0.980286 ÷ 0.967671 − 1 ≒ 1.3037% で、1.50%より低いが、金利は上下に散らばるので超える場合もある。超えた分だけを数え、超えなければ0とするので、超えた分の平均は正になる。期間を2年とすると平均は0.221993%で、1年分の利息にして3年後から割り引くと 10,000 × 0.967671 × 0.221993% ≒ 21.48 である。</p>
+<p>この平均は、バシュリエの式で求める。フォワードレートを F、行使の水準を K、金利が動く年数を T とする。期間全体の標準偏差を w とし、F と K の差を w で測った数を d とする。N は3.2節の確率で、n は標準正規分布の釣り鐘の高さを表す。</p>
+<blockquote>
+<p>w ＝ ノーマル・ボラティリティ × √T、d ＝（F − K）÷ w<br />
+超えた分の平均 ＝（F − K）× N(d) ＋ w × n(d)</p>
+</blockquote>
+<p>では、どの年数を使うか。利息が期間の初めに決まる金利なら、金利が動くのは期間の初めまでである。後決めでは3年目に入っても最後の日まで利息は決まらないが、毎日の金利が決まるにつれて、まだ動きうる部分は減っていく。Willems の2020年の論文は、期間に入ってからの金利の動きの大きさが、期間の終わりに向けて0まで減るモデルを考える。減り方が直線なら、期間の中で積み上がる分散は、減らない場合の3分の1になる。論文の式は別のモデル（SABR）のためのものだが、筆者はこれをバシュリエの式に当てはめ、2年に利息の期間1年の3分の1を足した 2 ＋ 1/3 年を実質の期間とした。</p>
+<h3>7.3 行使するとその後も利払いが続く場合</h3>
+<div class="tw"><p>将来の決まった日に、あらかじめ決めた固定金利で金利スワップ（②の2節）を始める権利を、<strong>スワップション</strong>と呼ぶ。値段は、7.2節と同じく行使の水準を超えた分の平均から出す。違うのは、行使するとその後何年も支払いが続くので、割引の係数の合計を掛けることである。</p><div class="terms"><details class="term" open><summary>スワップションとは</summary><div class="tb"><p>将来の決まった日に、あらかじめ決めた固定金利で金利スワップを始める権利。</p>
+<ul>
+<li>固定金利を払うスワップを始める権利をペイヤー、受け取るスワップを始める権利をレシーバーと呼ぶ。</li>
+<li>行使すると支払いが何年も続くので、値段には割引の係数の合計が掛かる。</li>
+<li>円の金利の市場では、取引の値段を想定元本に対する代金（bp）で示す傾向がある。データ会社は特定のモデルのボラティリティを示すことがある（2021年8月の解説による）。</li>
+</ul>
+<p>詳しくは7.3節。</p>
+</div></details></div></div>
+<p>例として、1年後に、5年間固定金利を払う側でスワップを始める権利を考える。想定元本は10,000、ノーマル・ボラティリティは行使の水準によらず60bp（0.60%）と仮定する。行使の水準を2通りにすると、値段は次のようになる。</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>行使の水準（固定で払う金利）</th>
+<th style="text-align:right">値段</th>
+<th style="text-align:right">想定元本に対する代金</th>
+<th style="text-align:right">ブラックのモデルのボラティリティ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.4800%（釣り合う金利と同じ）</td>
+<td style="text-align:right">113.92</td>
+<td style="text-align:right">113.9bp</td>
+<td style="text-align:right">40.82%</td>
+</tr>
+<tr>
+<td>1.7300%（それより0.25%高い）</td>
+<td style="text-align:right">64.18</td>
+<td style="text-align:right">64.2bp</td>
+<td style="text-align:right">37.68%</td>
+</tr>
+</tbody>
+</table></div>
+<p>1.4800%は、このスワップで固定と変動が釣り合う金利である。支払いは2年後から6年後まで年1回で、その5回の割引の係数の合計4.759112は、固定の側の金利1%分の今の値を出すのに使う。変動の側の今の値は、③の2.2節の見方を1年後に始まる場合に当てはめると、1年と6年の係数の差になる。差を合計で割ると（0.991080 − 0.920647）÷ 4.759112 ≒ 1.4800% である。この当てはめは今回の資料では確かめていない。</p>
+<p>1.4800%の行では、7.2節の式で F に1.4800%、T に行使までの1年を入れると、超えた分の平均は0.239365%になる。行使するとこれが5年間の毎年の利払いになるので、今の値は 10,000 × 4.759112 × 0.239365% ≒ 113.92 である。</p>
+<p>表の右端は、同じ値段になるようにブラックのモデルで逆算したボラティリティである。ノーマル・ボラティリティは同じ60bp でも、ブラックのモデルでは行使の水準によって40.82%と37.68%に分かれる。</p>
+<p>服部の2021年8月の解説によると、円の金利のスワップションの市場では、取引の値段を想定元本に対する代金（表の bp の列）で示す傾向がある。一方、データ会社は特定のモデルのボラティリティを示すことがある。筆者なら、同じ bp でも代金か金利の変化幅かを区別して保存する。使ったモデルとカーブ、後決めなら金利が動く期間の置き方も残す。</p>
+<p class="src">原典を読むなら：服部孝洋「債券（金利）オプション入門 ―スワップションについて―」（財務総合政策研究所『ファイナンス』2021年8月）の PDF の2〜3ページ（スワップション）と10〜11ページ（キャップ）。</p>
+<h2 id="s9"><span class="no">8</span>公開資料では分からないこと</h2>
+<p>今回の資料からは、個々の銀行がどこからボラティリティを取り、どの慣行で換算し、どう補間するかは分からない。市場で値段が付かない遠い行使価格や長い期間をどう扱うかも分からない。B社との実際の担保の取り決めや、ドルのコールに使う割引のカーブも特定できない。</p>
+<p>参照した2つの日銀レビューの分析は、2020年と、2022〜2023年の時点のものである。評価日現在のドル円のスマイルの形や高さは分からない。</p>
+<p>日本で TONA をもとにしたキャップや、逆に金利が決めた水準を下回った分を受け取る権利が、どれだけ取引されているかも分からない。</p>
+<p>銀行がどの商品にモンテカルロ法を使うか、何本の経路を作るか、種をどう管理するかも、今回の資料には出てこない。</p>
+<h2 id="s10">まとめ</h2>
+<p>銀行が売ったドルのコール T5 の時価は、満期までの ATM のボラティリティ9.997%で−141.56だった。費用なしに売買できると仮定すると、値段は満期の為替の予想でなく、同じ受け取りを作る費用で決まる。</p>
+<p>ボラティリティは、値段から逆算した市場の数点の間を埋めて読む。行使価格150円の値をスマイルから読むと、値段は慣行と補間の方法によって142.84〜144.24になった。円の金利のオプションでは、同じ bp が代金のこともノーマル・ボラティリティのこともある。</p>
+<p>前に計算した時価と値が違ったとき、筆者なら、市場から届いた数、換算して置いた各点、補間して式に入れた数の順に比べ、乱数を使った場合は種と本数も確かめる。</p>
+<h2 id="s11">演習</h2>
+<ol>
+<li>
+<p>満期にドルが172円か140円になる2節の例で、担当者が「172円になる確率を30%から70%に見直したので、1ドル分のコールの値段も変えたい」と言った。担当者の計算と複製の費用はどこが違うか。</p>
+</li>
+<li>
+<p>銀行が B社に売ったドルのコール T5 と同じ条件で、1ドル7.50円からボラティリティを逆算する処理が止まった。ログにはフォワード157.6562円とある。繰り返しの回数を増やせば解決するか。</p>
+</li>
+<li>
+<p>要件に「ドル円の全取引に ATM のボラティリティを使う」とある。行使価格150円のコールを例に、依頼した人に何を確認するか。売り手の時価がどちらに動くかも説明しよう。</p>
+</li>
+<li>
+<p>同じ評価日のモンテカルロ法の時価が、再計算のたびに少しずつ違う。何を照合するか。本数を16,000本から64,000本に増やせば、同じ値が出るようになるか。</p>
+</li>
+<li>
+<p>円のスワップションのデータに、単位が bp とだけ書いてある。7.3節の固定金利1.4800%の例で、値段を出す前に何を質問するか。</p>
+</li>
+</ol>
+<h2 id="s12">解答例</h2>
+<ol>
+<li>
+<p>予想した確率で受け取りを平均して割り引いた額なら、6.5411円から15.2626円に増える。複製の費用は8.2976円のままである。どちらの予想でも、銀行が満期に用意するのは172円なら22円、140円なら0円だからだ。値付けに使う上昇の確率0.3806は、為替の平均をフォワードに合わせて決める。</p>
+</li>
+<li>
+<p>回数を増やしても解はない。ログのフォワードでは、ボラティリティが0でも7.5880円になり、すでに7.50円を超えている。筆者ならドルの金利が抜けていないかを調べる。フォワード152.1778円、円の割引の係数0.991080、期間0.989041年なら、答えは10.7149%である。</p>
+</li>
+<li>
+<p>筆者なら、行使価格による差を無視する意図があるかを、まず聞く。5節の例では、満期までの ATM の9.997%を使えば銀行の時価は−141.56である。代金を含めないフォワードのデルタで換算し、行使価格の間を直線でつなぐと、買い手の値段は144.24に上がり、売り手の時価は2.68下がる。スマイルを使うなら、データの出どころと時刻、ATM の決め方、デルタの種類、バタフライの定義、行使価格と期間の補間の方法を聞く。</p>
+</li>
+<li>
+<p>筆者なら、まず市場の値とモデルが同じかを調べる。次に乱数の種、本数、乱数を作るプログラム、使う順番、時点の刻み方を照合する。6節の例で本数を4倍にすると、標準誤差は1.600から0.798に減った。これは推定値のずれの目安が小さくなるだけである。種が毎回違えば、本数を増やしても同じ値が出る保証はない。</p>
+</li>
+<li>
+<p>筆者なら、想定元本に対する代金か、金利の変化幅を表すノーマル・ボラティリティかを聞く。前者なら、代金113.92を想定元本に対して表した値が113.9bp である。後者なら、年あたり60bp のノーマル・ボラティリティを式に入れる。行使までの1年と、行使後の支払いが続く5年を区別し、どのカーブで各支払いを割り引いたかも確認する。</p>
+</li>
+</ol>
+<h2 id="s13">付録：この章の計算</h2>
+<p>次の Python は、③の金利から出発して、ドルのコール T5 の値段と銀行の時価を求める。5節の期間の補間には分散を使う。行使価格150円の値を求めるところでは、代金を含めないフォワードのデルタを使い、行使価格の間を直線でつなぐ。6節の乱数の例は16,000本までとした。最後に同じ円のカーブで7節の値段を出す。</p>
+<pre><code class="language-python">from math import exp, log, sqrt
+from random import Random
+from statistics import NormalDist, mean, stdev
+
+normal = NormalDist()
+N = normal.cdf
+# D[年数] は円の割引の係数。D[0] は今日。
+D = [1.0]
+for rate in (0.009, 0.010, 0.011, 0.012, 0.013, 0.0138):
+    D.append((1 - rate * sum(D[1:])) / (1 + rate))
+usd = 1 / (1 + 0.036)
+F = 156.25 * usd / D[1]
+K, T, amount = 150, 361 / 365, 20
+
+# 2節。満期に持つドルと、円で返す額から今日の費用を出す。
+dollars = (172 - K) / (172 - 140)
+cost = dollars * usd * 156.25 - dollars * 140 * D[1]
+q = (F - 140) / (172 - 140)
+print(&quot;複製と確率での平均&quot;, f&quot;{cost:.4f}&quot;, f&quot;{D[1]*q*(172-K):.4f}&quot;)
+
+# 3〜5節。call は1ドルあたりの円、total は全体の百万円。
+def call(vol):
+    w = vol * sqrt(T)
+    if w == 0:
+        return D[1] * max(F - K, 0)
+    d1 = log(F / K) / w + w / 2
+    return D[1] * (F * N(d1) - K * N(d1 - w))
+
+weight = (T - 0.5) / 0.5
+variance = (1 - weight) * 0.097**2 * 0.5 + weight * 0.10**2
+atm = sqrt(variance / T)
+total = amount * call(atm)
+print(&quot;ATMと1ドル分&quot;, f&quot;{atm:.4%}&quot;, f&quot;{call(atm):.4f}&quot;)
+print(&quot;全体と銀行の時価&quot;, f&quot;{total:.2f}&quot;, f&quot;{-total:.2f}&quot;)
+print(&quot;10%ちょうど&quot;, f&quot;{amount * call(0.10):.2f}&quot;)
+
+low, high = 0.01, 0.50
+for _ in range(34):
+    mid = (low + high) / 2
+    if call(mid) &lt; 7.50:
+        low = mid
+    else:
+        high = mid
+print(&quot;7.50円から逆算&quot;, f&quot;{mid:.4%}&quot;)
+
+put_vol = atm + 0.003 - (-0.015) / 2
+w = put_vol * sqrt(T)
+put_strike = F * exp(normal.inv_cdf(0.25) * w + w*w / 2)
+vol = put_vol + (K - put_strike) / (F - put_strike) * (atm - put_vol)
+print(&quot;150円で補間&quot;, f&quot;{vol:.4%}&quot;, f&quot;{amount * call(vol):.2f}&quot;)
+
+# 6節。ボラティリティを ATM に戻す。
+rng = Random(20261214)
+w = atm * sqrt(T)
+values = []
+for _ in range(16000):
+    end = F * exp(-w*w / 2 + w * rng.gauss(0, 1))
+    values.append(D[1] * max(end - K, 0) * amount)
+print(&quot;推定値と標準誤差&quot;, f&quot;{mean(values):.6f}&quot;,
+      f&quot;{stdev(values) / sqrt(len(values)):.3f}&quot;)
+
+# 7節。行使の水準を超えた分の平均を求める。
+def excess(forward, strike, vol, years):
+    w = vol * sqrt(years)
+    d = (forward - strike) / w
+    return (forward - strike) * N(d) + w * normal.pdf(d)
+
+rate = D[2] / D[3] - 1
+for years in (2, 2 + 1/3, 3):
+    price = 10000 * D[3] * excess(rate, 0.015, 0.0055, years)
+    print(&quot;キャップレット&quot;, f&quot;{price:.2f}&quot;)
+
+factor = sum(D[2:7])
+swap = (D[1] - D[6]) / factor
+for strike in (swap, swap + 0.0025):
+    price = 10000 * factor * excess(swap, strike, 0.006, 1)
+    print(&quot;スワップション&quot;, f&quot;{strike:.4%}&quot;, f&quot;{price:.2f}&quot;)
+</code></pre>
+</article></main>
+<script>
+{
+const root=document.documentElement, tbs=[...document.querySelectorAll('.theme button')];
+function setTheme(t,save){
+  if(t==='auto')delete root.dataset.theme; else root.dataset.theme=t;
+  if(save)try{t==='auto'?localStorage.removeItem('theme'):localStorage.setItem('theme',t)}catch(e){}
+  tbs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
+}
+setTheme(root.dataset.theme||'auto',false);
+tbs.forEach(b=>b.onclick=()=>setTheme(b.dataset.t,true));
+
+const links=[...document.querySelectorAll('nav .row a')];
+const heads=links.map(a=>document.getElementById(a.hash.slice(1)));
+const bar=document.querySelector('.prog');
+let cur=null;
+function onScroll(){
+  const h=document.documentElement, max=h.scrollHeight-innerHeight;
+  bar.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';
+  let k=-1; heads.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<120)k=i});
+  const a=links[k]||null;
+  if(a!==cur){cur&&cur.classList.remove('on');cur=a;if(a){a.classList.add('on');const r=a.parentElement;r.scrollTo({left:a.offsetLeft-r.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}}
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+document.querySelectorAll('pre').forEach((pre,i)=>{
+  const w=document.createElement('div');w.className='code';pre.before(w);
+  const b=document.createElement('button');b.type='button';b.id='copy'+i;b.textContent='コピー';
+  b.onclick=()=>navigator.clipboard.writeText(pre.innerText).then(()=>{b.textContent='コピーしました';setTimeout(()=>b.textContent='コピー',1600)});
+  w.append(b,pre);
+});
+
+let pop=null;
+function closePop(){if(pop){pop.remove();pop=null}}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('sup.footnote-ref a');
+  if(a){e.preventDefault(); closePop();
+    const li=document.getElementById(a.getAttribute('href').slice(1)); if(!li)return;
+    const c=li.cloneNode(true); c.querySelectorAll('.footnote-backref').forEach(x=>x.remove());
+    pop=document.createElement('div'); pop.className='pop'; pop.innerHTML=c.innerHTML; document.body.appendChild(pop);
+    const r=a.getBoundingClientRect(), w=pop.offsetWidth;
+    pop.style.top=(window.scrollY+r.bottom+6)+'px';
+    pop.style.left=Math.max(12,Math.min(window.scrollX+r.left-w/2,window.scrollX+document.documentElement.clientWidth-w-12))+'px';
+    return;}
+  if(pop&&!e.target.closest('.pop'))closePop();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+
+const wide=matchMedia('(min-width:1240px)');
+const terms=[...document.querySelectorAll('details.term')];
+function syncTerms(){terms.forEach(d=>d.open=wide.matches)}
+syncTerms();wide.addEventListener('change',syncTerms);
+document.addEventListener('click',e=>{if(wide.matches&&e.target.closest('.term summary'))e.preventDefault()});
+}
+</script>
+</body>
+</html>
