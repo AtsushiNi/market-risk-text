@@ -5,3 +5,6 @@ __pycache__/
 
 # 資料の原本（大きいので Git に入れない。URL は各章の SOURCES.md）
 chapters/*/sources/raw/
+
+# 市販の本の画像と文字起こし（著作権があるので Git に入れない）
+reference/
