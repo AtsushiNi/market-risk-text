@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>⑬ 資本と与信枠</title>
+<meta name="claude:search" content="規制はどう資本にし、相手ごとにどう抑えるか。SA-CCR の EAD、担保の扱い、CVA の資本、レバレッジ比率、与信枠と大口信用供与、第4部の事件 Archegos。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Caslon+Text&family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e3e9ea);--mute:light-dark(#5b6266,#98a6a8);--acc:light-dark(#0b5d63,#6cc3c8);--blue:var(--acc);--rule:light-dark(#dcdfe1,#26393c);--zone:light-dark(#f1f5f5,#132023);--hero:light-dark(#0b5d63,#0f3b3f);
+--sans:"Inter","Noto Sans JP","Hiragino Sans",system-ui,sans-serif;--serif:"Libre Caslon Text","Noto Serif JP","Hiragino Mincho ProN",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 var(--sans);overflow-x:clip;font-feature-settings:"palt" 0}
+a{color:var(--acc)}
+.pad{padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
+.in{max-width:720px;margin:0 auto}
+
+header{position:relative;background:var(--hero);color:#fff;padding-top:clamp(56px,8vw,88px);padding-bottom:clamp(28px,5vw,48px)}
+header h1{font:600 clamp(30px,6.2vw,50px)/1.2 var(--serif);margin:0 0 .5em;letter-spacing:.01em}
+header p{margin:0;max-width:40em;font-size:16px;line-height:1.8;color:#d7ebec}
+header .meta{margin-top:1.4em;font-size:14px;color:#a9d3d6}
+.theme{position:absolute;top:10px;right:max(5vw,18px,env(safe-area-inset-right,0px));display:flex;border:1px solid rgb(255 255 255/.35);border-radius:999px;overflow:hidden}
+.theme button{font:13px/1 var(--sans);color:#d7ebec;background:none;border:0;padding:7px 11px;cursor:pointer}
+.theme button[aria-pressed=true]{background:rgb(255 255 255/.2);color:#fff;font-weight:600}
+
+nav{position:sticky;top:0;z-index:4;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:10px;max-width:1080px;margin:0 auto}
+nav .row::-webkit-scrollbar{display:none}
+nav a{flex:none;max-width:15em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;line-height:1;padding:10px 13px;border-radius:999px;color:var(--mute);text-decoration:none;border:1px solid var(--rule)}
+nav a .no{color:var(--acc);font-weight:600;margin-right:.35em}
+nav a.on{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+nav a.on .no{color:inherit}
+nav a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--acc);transform-origin:left;transform:scaleX(0)}
+
+main{padding-top:8px;padding-bottom:96px}
+h1,h2,h3{text-wrap:balance;word-break:auto-phrase}
+article>h1{display:none}
+h2{font:600 clamp(24px,3.6vw,31px)/1.35 var(--serif);margin:2.6em 0 .7em}
+h2 .no{display:block;font:400 clamp(40px,6vw,56px)/1 var(--serif);color:var(--acc);margin-bottom:.2em}
+h3{font-size:19px;line-height:1.5;margin:2.2em 0 .5em}
+p{margin:0 0 1.15em}
+ul,ol{padding-left:1.4em;margin:0 0 1.2em}
+li{margin:.25em 0}
+strong{font-weight:700}
+p.src{font-size:14px;line-height:1.75;color:var(--mute);border-top:1px solid var(--rule);padding-top:.9em;margin-top:1.6em}
+
+.steps{list-style:none;padding:0;margin:1.6em 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;counter-reset:s}
+.steps li{counter-increment:s;margin:0;background:var(--zone);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.6}
+.steps li::before{content:counter(s);display:block;font:400 22px/1 var(--serif);color:var(--acc);margin-bottom:6px}
+
+.scroll{overflow-x:auto;margin:1.5em 0}
+table{border-collapse:collapse;font-size:15px;line-height:1.6;width:100%}
+th,td{border-bottom:1px solid var(--rule);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-weight:700;font-size:13.5px;color:var(--mute);border-bottom:2px solid var(--ink);word-break:auto-phrase}
+th,td{min-width:4.2em}
+td:not(:first-child){font-variant-numeric:tabular-nums}
+
+code{font-size:.9em;background:var(--zone);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.code{margin:1.5em 0;border-radius:12px;background:var(--zone)}
+.code button{display:block;margin-left:auto;font:600 13px var(--sans);color:var(--acc);background:none;border:0;min-height:44px;padding:0 16px;cursor:pointer}
+pre{overflow-x:auto;margin:0;padding:0 18px 18px;font-size:13.5px;line-height:1.65}
+pre code{font-size:inherit;background:none;padding:0;overflow-wrap:normal}
+
+figure{margin:2em 0}
+figcaption{font-size:14px;line-height:1.75;color:var(--mute);margin-top:12px}
+.figsum{text-align:center;font-weight:700;margin:16px 0 0}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);align-items:center}
+.flow .box{border:1.5px solid var(--ink);border-radius:12px;padding:26px 6px;text-align:center;font-weight:700;line-height:1.5}
+.ar{display:grid;gap:22px;padding:0 6px}
+.ar span{position:relative;display:block;text-align:center;font-size:14px;line-height:1.4;padding-bottom:7px;border-bottom:2px solid}
+.ar .fx{color:var(--acc)}
+.ar .fl{color:var(--mute);border-bottom-style:dashed}
+.ar span::after{content:"";position:absolute;bottom:-7px;border:6px solid transparent}
+.ar .fx::after{right:-3px;border-left:10px solid currentColor;border-right:0}
+.ar .fl::after{left:-3px;border-right:10px solid currentColor;border-left:0}
+@media(max-width:600px){
+ .flow{grid-template-columns:minmax(0,1fr);justify-items:center}
+ .flow .box{width:min(100%,240px);padding:14px 6px}
+ .ar{grid-template-columns:auto auto;gap:28px;padding:10px 0}
+ .ar span{text-align:left;border:0;padding:14px 0 14px 14px;border-left:2px solid}
+ .ar .fl{border-left-style:dashed}
+ .ar span::after{left:-7px;right:auto}
+ .ar .fx::after{bottom:-3px;top:auto;border:6px solid transparent;border-top:10px solid currentColor;border-bottom:0}
+ .ar .fl::after{top:-3px;bottom:auto;border:6px solid transparent;border-bottom:10px solid currentColor;border-top:0}
+}
+.chart{display:block;width:100%;max-width:520px;margin:0 auto;overflow:visible}
+.chart text{fill:var(--mute);font:13px var(--sans)}.chart .em{fill:var(--acc);font-weight:700}
+.chart .ax{stroke:var(--rule);stroke-width:1}.chart .zr{stroke:var(--ink);stroke-width:1.2}
+.chart .ln{stroke:var(--acc);stroke-width:2.6;fill:none;stroke-linejoin:round}.chart .ln2{stroke:var(--ink);stroke-width:1.8;fill:none;stroke-dasharray:6 4}.chart .lg{fill:var(--ink)}.chart .pt{fill:var(--acc)}.chart .gd{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 3}
+.doc{border:1.5px solid var(--ink);border-radius:14px;padding:14px;display:grid;gap:10px}
+.doc .hd{font-weight:700;text-align:center}
+.doc .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.doc .part{background:var(--zone);border-radius:10px;padding:10px 12px;font-size:14.5px;line-height:1.6}
+.doc .part b{display:block;color:var(--acc);margin-bottom:2px}
+.doc .pr{display:block;margin-top:4px;font-size:13px;color:var(--mute)}
+.doc .confs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:6px}
+.doc .confs span{border:1.5px solid var(--acc);border-radius:8px;text-align:center;padding:4px 0;font-weight:700;font-size:14px;background:var(--bg)}
+@media(max-width:600px){.doc .two{grid-template-columns:minmax(0,1fr)}}
+.gantt{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:10px 14px;align-items:center}
+.gantt .lb{font-size:14px;line-height:1.45}.gantt .lb b{display:block}
+.gantt .tk{position:relative;height:36px;background:linear-gradient(var(--mute),var(--mute)) 50% 0/1px 100% no-repeat}
+.gantt .sc{height:22px;background:none;font-size:13px;color:var(--mute)}
+.gantt .sc span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}.gantt .sc span:first-child{transform:none}.gantt .sc span:last-child{transform:translateX(-100%)}
+.gantt .br{position:absolute;top:4px;bottom:4px;display:flex;align-items:center;padding:0 8px;border-radius:4px;font-size:14px;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
+.gantt .buy{background:var(--acc);color:var(--bg);font-weight:700}
+.gantt .sell{border:1.5px solid var(--ink);background:var(--bg)}
+.gantt .zero{border:1.5px dashed var(--mute);color:var(--mute);background:var(--bg)}
+.gantt .net{border-top:1px solid var(--rule);padding-top:10px}
+.tl{list-style:none;padding:0;margin:0}
+.tl li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:0 18px;margin:0}
+.tl .d{text-align:right;font-size:14px;color:var(--mute);padding:9px 0;font-variant-numeric:tabular-nums}
+.tl .e{position:relative;padding:9px 0 9px 20px;border-left:2px solid var(--rule);font-size:15px;line-height:1.6}
+.tl .e::before{content:"";position:absolute;left:-7px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.tl .hit .e{color:var(--acc);font-weight:700}
+.tl .hit .e::before{background:var(--acc)}
+.tl .bar{display:block;height:8px;min-width:3px;margin-top:6px;border-radius:2px;background:var(--acc)}
+@media(max-width:600px){
+ body{font-size:16px;line-height:1.85}
+ table{font-size:13.5px}
+ table:not(.stack) :is(th,td){padding:8px 6px;min-width:3.4em}
+ .tl li{grid-template-columns:5.6em minmax(0,1fr);gap:0 12px}
+ .tl .d{font-size:13px}
+ .gantt{grid-template-columns:minmax(0,1fr);gap:2px 0}.gantt .tk{margin-bottom:10px}.gantt .lb.sp{display:none}.gantt .lb b{display:inline;margin-right:.6em}.gantt .net{border-top:0;padding-top:0}.gantt .tk.net{border:0}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;min-width:0}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-size:12.5px;color:var(--mute)}.stack td:empty{display:none}
+}
+sup.footnote-ref a{color:var(--acc);text-decoration:none;font-size:12px;padding:0 2px;font-weight:700}
+.footnotes{font-size:14px;line-height:1.7;color:var(--mute);border-top:1px solid var(--rule);margin-top:3em}
+.footnotes-sep{display:none}
+.pop{position:absolute;z-index:5;max-width:min(420px,calc(100vw - 24px));background:var(--bg);color:var(--ink);border:1px solid var(--rule);box-shadow:0 8px 28px rgb(0 0 0/.18);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.7}
+.pop p{margin:0}
+.terms{margin:-.3em 0 1.5em}
+.term{background:var(--zone);border-radius:10px;font-size:14.5px;line-height:1.75;margin:0 0 8px}
+.term summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:.55em;min-height:44px;padding:8px 14px;font-weight:700;color:var(--acc)}
+.term summary::-webkit-details-marker{display:none}
+.term summary::before{content:"";flex:none;border:5px solid transparent;border-left:7px solid currentColor;border-right:0;transition:transform .15s}
+.term[open] summary::before{transform:rotate(90deg)}
+.term .tb{padding:0 14px 12px}
+.term .tb :is(p,ul){margin:0 0 .5em}.term .tb ul{padding-left:1.2em}.term .tb li{margin:.15em 0}.term .tb>:last-child{margin-bottom:0}
+@media(min-width:1240px){
+ header .in,article.in{margin-left:calc((100% - 1016px)/2)}
+ .tw{position:relative}
+ .terms{position:absolute;top:.35em;left:calc(100% + 36px);width:260px;margin:0}
+ .term{font-size:14px;line-height:1.7}
+ .term summary{cursor:default;min-height:0;padding:12px 14px 4px}
+ .term summary::before{display:none}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<script>try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="pad">
+<div class="theme" role="group" aria-label="表示の明るさ"><button type="button" data-t="auto">自動</button><button type="button" data-t="light">明るい</button><button type="button" data-t="dark">暗い</button></div>
+<div class="in">
+<h1>⑬ 資本と与信枠</h1>
+<p>規制はどう資本にし、相手ごとにどう抑えるか。SA-CCR の EAD、担保の扱い、CVA の資本、レバレッジ比率、与信枠と大口信用供与、第4部の事件 Archegos。</p>
+<p class="meta">本文 約17,000字・読む時間の目安 約30分</p>
+</div></header>
+<nav class="pad" aria-label="この章の節"><div class="row"><a href="#s1">この章の位置</a><a href="#s2"><span class="no">1</span>SA-CCR：規制のエクスポージャ</a><a href="#s3"><span class="no">2</span>担保ありの SA-CCR</a><a href="#s4"><span class="no">3</span>リスク・アセットと資本</a><a href="#s5"><span class="no">4</span>レバレッジ比率</a><a href="#s6"><span class="no">5</span>与信枠と大口信用供与</a><a href="#s7"><span class="no">6</span>第4部の事件：Archegos</a><a href="#s8">まとめ</a><a href="#s9">演習</a><a href="#s10">解答例</a><a href="#s11">さらに読むなら</a><a href="#s12">付録：この章の計算</a></div><div class="prog"></div></nav>
+<main class="pad"><article class="in"><h1>⑬ 資本と与信枠</h1>
+<h2 id="s1">この章の位置</h2>
+<p>この本は、取引のデータが処理されていく順番を地図として使う。</p>
+<ol class="steps"><li>取引を登録する</li><li>市場の金利や為替のデータを集める</li><li>今の価値（時価）を計算する</li><li>市場が少し動いたら時価がいくら変わるかを計算する</li><li>起こりうる損失の大きさを見積もる</li><li>決めた上限と比べる</li><li>規制で求められる資本を計算する</li><li>集計して報告する</li></ol>
+<p>この章は、第4部「相手が倒れたら」の最後の章である。地図の7つ目の「規制で求められる資本を計算する」と、6つ目の「決めた上限と比べる」を扱う。</p>
+<p>⑩では、B社が倒れたら失いうる額を、銀行が自分で将来の経路を作って測った。この章では、同じものを、規制が決めた式で測り、資本にする。そして、相手ごとの上限で、取ってよいリスクを抑える。3つの問いに答える。</p>
+<ol>
+<li>規制は、B社との5取引に、いくらの資本を求めるか（1〜3節）。</li>
+<li>同じ取引の大きさを、別の物差しのレバレッジ比率はどう測るか（4節）。</li>
+<li>相手ごとに、何をどこまで許すか。それが崩れると何が起きるか（5、6節）。</li>
+</ol>
+<p><strong>取引と時点。</strong> 評価日は2026年12月14日（月）である。今日の市場の値と5取引は、②〜⑫と同じ仮想のものを使う。<strong>B社の格付けと業種、銀行Aの Tier1 と自己資本、B社と C社への貸出は、この章で置いた仮の値</strong>で、実際の会社の値ではない。B社は格付けのない製造業の事業会社、銀行Aの Tier1 は 8,000、自己資本は 10,000、B社への貸出は 1,200、B社の子会社 C社への貸出は 500 とする。規制と法律は、2026年12月の時点のものを書く。</p>
+<p><strong>単位。</strong> 金額は、断りがなければ百万円である。計算には丸める前の数を使うので、表の値を足し引きしても、最後の桁が合わないことがある。</p>
+<h2 id="s2"><span class="no">1</span>SA-CCR：規制のエクスポージャ</h2>
+<h3>1.1 ⑩の測り方と、規制の測り方</h3>
+<p>⑩では、2000本の経路で将来の時価を作り、5取引の EE を月ごとに出した。1年間の実効 EPE は 97.44 だった。この数は、銀行が自分で選んだモデルと前提から出てくる。経路の作り方や金利の動き方の置き方が違えば、別の銀行は別の数を出す。</p>
+<p>資本の計算では、それでは困ることがある。⑧で、市場リスクの資本に、銀行が自分のモデルで測る内部モデル方式と、規制が決めた式で測る標準的方式があると見た。取引相手の信用リスクでも同じで、規制が決めた式で、どの銀行でも同じ数が出るように測る方法がある。それが <strong>SA-CCR</strong> である。この節では、5取引にこの式を当てる。</p>
+<h3>1.2 EAD の形</h3>
+<p>SA-CCR の式は、2つの部分を足して、係数を掛ける形をしている。1つ目は、相手が今すぐ倒れ、すぐに取引を清算したときに失う額である。これを <strong>RC</strong>（再構築コスト）と呼ぶ。2つ目は、今日から1年の間に、エクスポージャが増えうる分を、大きめに見積もったものである。これを <strong>PFE</strong> と呼ぶ。⑩の PFE（95%）は経路の分布の上の方の値だったが、SA-CCR の PFE は、式で決まる上乗せの額で、別のものである。この章で PFE と書くときは、断りがなければ SA-CCR の方を指す。</p>
+<p>掛ける係数を α と呼び、1.4 と決まっている。こうして出したエクスポージャの額を、<strong>EAD</strong> と呼ぶ。ネッティングセットごとに、次のように計算する。</p>
+<blockquote>
+<p>EAD = α × (RC + PFE)、α = 1.4</p>
+</blockquote>
+<figure><svg class="chart" viewBox="0 0 360 256" role="img" aria-label="5取引の SA-CCR の EAD は、金利のアドオン 231.42 とドル円 44.15 の合計 275.57 に、乗数 0.9619 と 1.4 を掛けて 371.10。比べ：取引ごとの合計 1372.85、T1〜T4 だけ 653.37、5取引（担保なし） 371.10、5取引（担保あり） 114.98、⑩の実効 EPE × 1.4 136.42。"><text class="lg" x="4" y="16">5取引の EAD の組み上がり</text><text x="4" y="38">金利のアドオン 231.42 ＋ ドル円 44.15 ＝ 275.57</text><text x="4" y="58">× 乗数 0.9619（RC は0）× α 1.4 ＝ </text><text class="em" x="250" y="58">EAD 371.10</text><g transform="translate(0,76)"><line class="ax" x1="196.7" x2="196.7" y1="6" y2="156"/><text x="196.7" y="172" text-anchor="middle">500</text><line class="ax" x1="243.3" x2="243.3" y1="6" y2="156"/><text x="243.3" y="172" text-anchor="middle">1,000</text><line class="zr" x1="150" x2="150" y1="6" y2="156"/><text x="150" y="172" text-anchor="middle">0</text><text x="4" y="25">取引ごとの合計</text><rect class="pt" opacity="0.4" x="150" y="13" width="128.1" height="18"/><text class="em" x="282.1" y="26">1372.85</text><text x="4" y="55">T1〜T4 だけ</text><rect class="pt" opacity="0.4" x="150" y="43" width="61.0" height="18"/><text class="em" x="215.0" y="56">653.37</text><text x="4" y="85">5取引（担保なし）</text><rect class="pt" x="150" y="73" width="34.6" height="18"/><text class="em" x="188.6" y="86">371.10</text><text x="4" y="115">5取引（担保あり）</text><rect class="pt" opacity="0.7" x="150" y="103" width="10.7" height="18"/><text class="em" x="164.7" y="116">114.98</text><text x="4" y="145">⑩の実効 EPE × 1.4</text><rect class="lg" opacity="0.45" x="150" y="133" width="12.7" height="18"/><text class="em" x="166.7" y="146">136.42</text></g></svg><figcaption>図　SA-CCR の EAD。5取引を1つのネッティングセットにまとめると、取引ごとの合計 1,372.85 の約 27% になる。担保を受け渡すと、MPOR の分だけが残り 114.98 に下がる。⑩のシミュレーションに 1.4 を掛けた 136.42 より大きいのは、規制の式が保守的に作られているため。</figcaption></figure>
+<div class="tw"><p>α は、⑩の実効 EPE とつながっている。内部モデル方式では、EAD を、実効 EPE に α を掛けたものとする。実効 EPE は、将来の EE を1年の間で平均したものである。α は、実効 EPE を、同じ信用リスクを持つ貸出の額に直す係数で、1.4 は内部モデル方式での既定の値である。SA-CCR は、RC + PFE を実効 EPE の近い値とみなし、同じ 1.4 を掛ける。</p><div class="terms"><details class="term" open><summary>SA-CCR の EAD とは</summary><div class="tb"><p>規制が決めた式で測る、取引相手が倒れたときのエクスポージャの額。</p>
+<ul>
+<li>EAD = α × (RC + PFE)。α は 1.4。</li>
+<li>RC は今すぐ倒れたときに失う額、PFE は1年の間に増えうる分を式で見積もった上乗せ。</li>
+<li>この PFE は、⑩の PFE（95% の値）とは別のもの。</li>
+</ul>
+<p>詳しくは1節。</p>
+</div></details></div></div>
+<h3>1.3 今日の分：RC</h3>
+<p>担保がなければ、RC は、ネッティングセットの時価の合計 V と0の大きい方である。</p>
+<blockquote>
+<p>RC = max(V, 0)</p>
+</blockquote>
+<p>5取引の時価の合計は −21.43 だった。今日は銀行Aが B社に払う側なので、RC は0である。ネッティングがなければ、取引ごとに max(時価, 0) を取って足すことになる。ネッティングがあれば、合計してから1回だけ max を取る。</p>
+<h3>1.4 これから増えうる分：アドオン</h3>
+<p>PFE は、取引を金利や為替のような種類に分けて計算する。この種類を、資産クラスと呼ぶ。資産クラスごとに、将来の時価の動きの大きさを見積もった額を出す。これを<strong>アドオン</strong>と呼ぶ。アドオンは足し合わせる。資産クラスの間で、リスクが打ち消し合う効果は認めない。</p>
+<p>アドオンの元になるのは、取引ごとの、リスクの大きさを表す元本の額である。これを<strong>実効想定元本</strong>と呼び、D と書く。D は、3つの数の積である。</p>
+<ul>
+<li>d は、元本の大きさである。金利なら、想定元本に監督上のデュレーションを掛ける。監督上のデュレーションは、取引の残りの年数から決まる数で、7年なら 5.9062、3年なら 2.7858 である。長い取引ほど、金利が動いたときの時価の動きが大きいことを表す。為替なら、ドルの側の額を円に直したものである。</li>
+<li>δ は、取引の向きである。金利が上がると時価が上がる固定払いは +1、固定受けは −1 である。為替は、ドルが上がると時価が上がる向きを +1 とする。</li>
+<li>MF は、残りの期間で決まる係数で、満期係数と呼ぶ。担保なしでは、残りの年数（1年が上限）の平方根である。</li>
+</ul>
+<blockquote>
+<p>D = d × δ × MF</p>
+</blockquote>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>取引</th>
+<th>中身</th>
+<th style="text-align:right">d</th>
+<th style="text-align:right">δ</th>
+<th style="text-align:right">MF</th>
+<th style="text-align:right">D</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>円金利スワップ、固定受け、10,000、7年</td>
+<td style="text-align:right">59,062.4</td>
+<td style="text-align:right">−1.0000</td>
+<td style="text-align:right">1.0000</td>
+<td style="text-align:right">−59,062.4</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>円金利スワップ、固定払い、8,000、3年</td>
+<td style="text-align:right">22,286.7</td>
+<td style="text-align:right">+1.0000</td>
+<td style="text-align:right">1.0000</td>
+<td style="text-align:right">+22,286.7</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>ドル円の為替予約、ドル買い、1年</td>
+<td style="text-align:right">5,000.0</td>
+<td style="text-align:right">+1.0000</td>
+<td style="text-align:right">1.0000</td>
+<td style="text-align:right">+5,000.0</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>ドル円の為替予約、ドル売り、半年</td>
+<td style="text-align:right">3,000.0</td>
+<td style="text-align:right">−1.0000</td>
+<td style="text-align:right">0.7071</td>
+<td style="text-align:right">−2,121.3</td>
+</tr>
+<tr>
+<td>T5</td>
+<td>ドル円のコールの売り、行使価格 150円、1年</td>
+<td style="text-align:right">3,125.0</td>
+<td style="text-align:right">−0.5680</td>
+<td style="text-align:right">1.0000</td>
+<td style="text-align:right">−1,774.9</td>
+</tr>
+</tbody>
+</table></div>
+<p>T5 だけ、δ が ±1 ではない。T5 は、銀行Aが B社に売ったコールである。ドルが上がると、B社が権利を使う見込みが高まり、銀行Aは損をする。ただし、ドルが1円上がっても、オプションの時価は1円ほどは動かない。どれだけ動くかの割合が、④で見たデルタである。SA-CCR では、オプションの δ に、規制が決めた方法で出すデルタを使う。これを<strong>監督上のデルタ</strong>と呼ぶ。</p>
+<p>監督上のデルタは、ブラックの式の N(d1) と同じ形をしている。違うのは、ボラティリティに、市場の値ではなく、規制が決めた値を使うことである。為替は 15% である。予約の値段 152.18円、行使価格 150円、σ 15% から N(d1) を出し、売りなので符号をマイナスにすると、−0.5680 になる。④で、銀行は T5 で為替が上がると損をすると見た。δ がマイナスなのは、その向きと同じである。なお、ここでは予約の値段に、受渡日までの値段を使った。単純化の1つである。</p>
+<h3>1.5 ヘッジング・セットと満期バケット</h3>
+<p>アドオンでは、同じ資産クラスの中でも、どこまで差し引くかが決まっている。差し引きを認めるまとまりを、<strong>ヘッジング・セット</strong>と呼ぶ。金利は通貨ごと、為替は通貨ペアごとに1つである。5取引では、円の金利（T1、T2）と、ドル円（T3、T4、T5）の2つになる。円の金利とドル円の間は、同じネッティングセットの中でも差し引かない。</p>
+<p>ネッティングセットは法律で決まり、ヘッジング・セットはリスクの近似で決まる。⑩で見たとおり、法的にまとまっていなければ、そもそも差し引けない。まとまっていても、PFE の中で差し引ける範囲は、ヘッジング・セットで限られる。</p>
+<div class="tw"><p>金利のヘッジング・セットの中は、さらに、取引の終わる日で、1年未満、1〜5年、5年超の3つに分ける。この区分を、<strong>満期バケット</strong>と呼ぶ。同じバケットの中は、完全に差し引く。バケットの間は、一部だけ差し引く。7年の金利と3年の金利は、同じようには動かないからである。</p><div class="terms"><details class="term" open><summary>ヘッジング・セットと満期バケットとは</summary><div class="tb"><p>SA-CCR のアドオンで、どこまで差し引くかを決めるまとまり。</p>
+<ul>
+<li>ヘッジング・セットは、金利なら通貨ごと、為替なら通貨ペアごと。その間では差し引かない。</li>
+<li>金利はさらに、1年未満、1〜5年、5年超の満期バケットに分け、バケットの間は一部だけ差し引く。</li>
+</ul>
+<p>詳しくは1節。</p>
+</div></details></div></div>
+<p>バケットごとの D の合計を、短い順に a、b、c とすると、ヘッジング・セットの実効想定元本は次の式になる。</p>
+<blockquote>
+<p>√(a² + b² + c² + 1.4·a·b + 1.4·b·c + 0.6·a·c)</p>
+</blockquote>
+<p>隣り合うバケットには 1.4 の係数が、1年未満と5年超には 0.6 の係数が付く。隣り合うものほど、よく打ち消し合うとみなす、という意味である。T1 は5年超、T2 は1〜5年に入る。向きが逆なので、2つは打ち消し合い、円の金利の実効想定元本は 46,284.3 になる。ただし、同じバケットにあれば完全に打ち消し合うところ、隣り合うバケットなので、一部しか打ち消し合わない。</p>
+<p>最後に、資産クラスごとに規制が決めた係数を掛ける。これを<strong>監督上の係数</strong>と呼ぶ。金利は 0.5%、為替は 4% である。</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>ヘッジング・セット</th>
+<th style="text-align:right">実効想定元本</th>
+<th style="text-align:right">監督上の係数</th>
+<th style="text-align:right">アドオン</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>円の金利</td>
+<td style="text-align:right">46,284.3</td>
+<td style="text-align:right">0.5%</td>
+<td style="text-align:right">231.42</td>
+</tr>
+<tr>
+<td>ドル円</td>
+<td style="text-align:right">1,103.8</td>
+<td style="text-align:right">4%</td>
+<td style="text-align:right">44.15</td>
+</tr>
+<tr>
+<td>合計</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right">275.57</td>
+</tr>
+</tbody>
+</table></div>
+<p>ドル円は、ヘッジング・セットの中で完全に差し引く。ドルを買う T3 に、ドルを売る向きの T4 と T5 が打ち消し合い、残りは 1,103.8 である。</p>
+<h3>1.6 乗数</h3>
+<p>5取引の時価の合計はマイナスである。今日は銀行Aが払う側なので、将来プラスに転じるまでには、まずこのマイナスを埋めるだけ相場が動く必要がある。その分、エクスポージャが増えうる見込みは小さい。ところが RC は0より小さくならないので、この余裕は RC には表れない。そこで SA-CCR は、PFE の側を割り引く。そのための係数を、<strong>乗数</strong>と呼ぶ。</p>
+<p>乗数は、V がマイナスのときに1より小さくなり、マイナスが大きいほど下がる。ただし、下限の F（5%）より下にはならない。exp は指数関数、アドオンは合計アドオンである。</p>
+<blockquote>
+<p>乗数 = min{1, F + (1 − F) × exp[V ÷ (2 × (1 − F) × アドオン)]}、F = 5%</p>
+</blockquote>
+<p>5取引では、乗数は 0.9619 になる。PFE は、合計アドオン 275.57 にこの乗数を掛けたものである。EAD は次のとおりになる。</p>
+<blockquote>
+<p>EAD = 1.4 × (0 + 0.9619 × 275.57) = 371.10</p>
+</blockquote>
+<h3>1.7 ネッティングとT5の効き方</h3>
+<p>ネッティングがないとどうなるか。取引ごとに別のネッティングセットにして、それぞれの EAD を足す。</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>取引</th>
+<th style="text-align:right">RC</th>
+<th style="text-align:right">アドオン</th>
+<th style="text-align:right">乗数</th>
+<th style="text-align:right">EAD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td style="text-align:right">250.18</td>
+<td style="text-align:right">295.31</td>
+<td style="text-align:right">1.0000</td>
+<td style="text-align:right">763.69</td>
+</tr>
+<tr>
+<td>T2</td>
+<td style="text-align:right">0.00</td>
+<td style="text-align:right">111.43</td>
+<td style="text-align:right">0.4558</td>
+<td style="text-align:right">71.10</td>
+</tr>
+<tr>
+<td>T3</td>
+<td style="text-align:right">90.00</td>
+<td style="text-align:right">200.00</td>
+<td style="text-align:right">1.0000</td>
+<td style="text-align:right">406.00</td>
+</tr>
+<tr>
+<td>T4</td>
+<td style="text-align:right">0.00</td>
+<td style="text-align:right">84.85</td>
+<td style="text-align:right">0.7915</td>
+<td style="text-align:right">94.02</td>
+</tr>
+<tr>
+<td>T5</td>
+<td style="text-align:right">0.00</td>
+<td style="text-align:right">71.00</td>
+<td style="text-align:right">0.3826</td>
+<td style="text-align:right">38.03</td>
+</tr>
+<tr>
+<td>取引ごとの合計</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right">1,372.85</td>
+</tr>
+<tr>
+<td>5取引で1つ</td>
+<td style="text-align:right">0.00</td>
+<td style="text-align:right">275.57</td>
+<td style="text-align:right">0.9619</td>
+<td style="text-align:right">371.10</td>
+</tr>
+</tbody>
+</table></div>
+<p>取引ごとの合計は 1,372.85 で、まとめると 371.10、つまり 27% になる。効いているのは3つである。RC は、プラスの T1 と T3 が、マイナスの T2、T4、T5 と打ち消し合って0になる。円の金利のアドオンは、T1 と T2 が満期バケットの間で一部打ち消し合う。ドル円のアドオンは、3本が完全に打ち消し合う。時価がマイナスの T2、T4、T5 は、単独でも乗数で割り引かれている。</p>
+<p>T5 の効き方も見ておく。T1〜T4 の4取引だけなら、RC は 120.13、合計アドオンは 346.57、乗数は1で、EAD は 653.37 になる。T5 を足すと、取引が増えたのに、EAD は 371.10 に下がる。T5 は時価が −141.56 で、合計の時価をマイナスに変えるので、RC が0になり、乗数も1より下がる。さらに、ドルを売る向きなので、ドル円のアドオンも下がる。SA-CCR でも、⑫の増分の CVA と同じく、新しい取引の重さは、その取引だけでは決まらない。</p>
+<h3>1.8 ⑩のシミュレーションと比べる</h3>
+<p>⑩の実効 EPE 97.44 に α の 1.4 を掛けると、136.42 になる。内部モデル方式なら、これが EAD の形である。SA-CCR の 371.10 は、それよりずっと大きい。</p>
+<p>差が出るのは、SA-CCR が、どの銀行でも同じ数が出るように、保守的に作られているからである。監督上の係数やボラティリティは、平穏な時期の市場の値ではなく、規制が決めた値である。資産クラスの間の打ち消し合いも認めない。⑧で見た、標準的方式と内部モデル方式の関係と同じである。銀行は、モデルを作り、規制の承認を受ければ、内部モデル方式を使える。承認の要件は、この章では扱わない。</p>
+<h2 id="s3"><span class="no">2</span>担保ありの SA-CCR</h2>
+<h3>2.1 担保があると、何が変わるか</h3>
+<p>⑩の4節では、B社と VM を毎日受け渡す契約を付けると、EE が大きく下がった。残ったのは、相手が担保を渡さなくなってから取引を手じまうまでの MPOR の間の動きだった。SA-CCR も、同じ考え方で式を切り替える。</p>
+<p>SA-CCR で担保ありとするのは、相手方が VM を差し入れる契約がある場合である。双方が差し入れる契約も含む。銀行Aだけが差し入れる片方向の契約は、担保なしとして扱う。</p>
+<h3>2.2 MF と MPOR</h3>
+<p>担保ありでは、満期係数 MF が変わる。担保なしの MF は、残りの年数（1年が上限）の平方根だった。担保ありでは、取引の残りの年数ではなく、MPOR の長さで決まる。1年を250営業日として、次の式になる。</p>
+<blockquote>
+<p>MF = 1.5 × √(MPOR ÷ 250)</p>
+</blockquote>
+<p>MPOR は、銀行がネッティングセットごとに見積もるが、規制が下限を決めている。⑩の4節で、MPOR の日数を規制がどう決めるかは⑬で扱うとした。その答えがこれである。</p>
+<ul>
+<li>毎日担保をやり取りし、清算機関を通さない取引は、10営業日。</li>
+<li>清算機関を相手としない取引が5,000件を超えるときや、売買しにくい担保を含むときは、20営業日。</li>
+<li>担保の額をめぐる争いが多ければ、下限は2倍になる。</li>
+</ul>
+<p>筆者の読み方では、取引が多いと、相手が倒れたとき、すべてを手じまうのに時間がかかる。担保が売りにくければ、現金に替えるまでに時間がかかる。争いが多い相手とは、担保がすぐには動かない。どれも、手じまうまでの期間が延びる理由である。10営業日なら、MF は 1.5 × √(10 ÷ 250) = 0.3000 になる。</p>
+<p>1.5 が付く理由は、担保なしと担保ありで、見ているものが違うからである。担保なしのアドオンは、1年間のエクスポージャを平均したもの、つまり実効 EPE に当たる。時価の広がりは時間の平方根に比例するので、√t を0〜1年で平均すると、2/3 が付く。担保ありのアドオンは、MPOR だけ先の1時点の値で、平均しない。2つを同じ形の式で書くと、その差が MF に集まり、2/3 の逆数の 1.5 が残る。</p>
+<h3>2.3 担保ありの RC</h3>
+<p>担保ありの RC は、今の損と、将来の倒産のときの損を大きめに見積もった額の、大きい方を取る。記号を先に説明する。</p>
+<ul>
+<li>V は、ネッティングセットの時価の合計である。</li>
+<li>C は、銀行Aが持っている担保の正味の額である。受け取った VM は足し、差し入れた VM は引く。実際には、IM など VM 以外の担保も C に入る。この章の例では、VM だけを考える。</li>
+<li>TH は閾値、MTA は最低の受け渡し額である。⑩で見たとおり、閾値までは担保を求めず、不足が最低の受け渡し額より小さいうちは担保を動かさない。</li>
+<li>NICA は、相手方から受け取った IM などの担保から、銀行が差し入れて、分別管理されていない分を引いたものである。倒産から切り離された口座に差し入れた担保は、相手方が倒れても戻るはずなので、引かない。</li>
+</ul>
+<blockquote>
+<p>RC = max(V − C, TH + MTA − NICA, 0)</p>
+</blockquote>
+<p>2つ目の項は、担保の請求が起きない最大のエクスポージャである。B社がいつ倒れ、そのとき時価がいくらかは分からない。そこで、倒れるときの時価は、ちょうど追加の担保を求める手前の TH + MTA にある、と大きめに置く。IM のような担保を受け取っていれば、その分を引く。</p>
+<h3>2.4 5取引で確かめる</h3>
+<p>5取引に、閾値0、最低の受け渡し額10、毎日の VM、MPOR 10営業日の契約を付ける。5取引の時価の合計は −21.43 なので、銀行Aが B社に VM 21.43 を差し入れている。C は −21.43 で、V − C は0になる。</p>
+<p>それでも RC は0にならない。2つ目の項が、0 + 10 − 0 = 10 だからである。時価の変化が最低の受け渡し額に届かないうちは、担保が動かない。その分は、いつでも残りうる。</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>契約</th>
+<th style="text-align:right">RC</th>
+<th style="text-align:right">合計アドオン</th>
+<th style="text-align:right">EAD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>担保なし</td>
+<td style="text-align:right">0.00</td>
+<td style="text-align:right">275.57</td>
+<td style="text-align:right">371.10</td>
+</tr>
+<tr>
+<td>閾値0、MPOR 10営業日</td>
+<td style="text-align:right">10.00</td>
+<td style="text-align:right">72.13</td>
+<td style="text-align:right">114.98</td>
+</tr>
+<tr>
+<td>閾値0、MPOR 20営業日</td>
+<td style="text-align:right">10.00</td>
+<td style="text-align:right">102.00</td>
+<td style="text-align:right">156.80</td>
+</tr>
+</tbody>
+</table></div>
+<p>担保ありでは、MF が 0.3000 になり、合計アドオンは 72.13 に下がる。V − C が0なので乗数は1で、EAD は 114.98 になる。MPOR が20営業日なら、MF は 0.4243 になり、EAD は 156.80 に増える。取引の件数が 5,000 件を超えるか、売りにくい担保を含むかで、同じ5取引の EAD が変わる。</p>
+<h3>2.5 閾値と上限</h3>
+<p>閾値を大きくするとどうなるか。今日は銀行Aが差し入れる側なので、VM の受け渡しは同じとして、B社の閾値だけを変える。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:right">閾値</th>
+<th style="text-align:right">RC</th>
+<th style="text-align:right">上限の前の EAD</th>
+<th style="text-align:right">EAD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0</td>
+<td style="text-align:right">10.00</td>
+<td style="text-align:right">114.98</td>
+<td style="text-align:right">114.98</td>
+</tr>
+<tr>
+<td style="text-align:right">100</td>
+<td style="text-align:right">110.00</td>
+<td style="text-align:right">254.98</td>
+<td style="text-align:right">254.98</td>
+</tr>
+<tr>
+<td style="text-align:right">500</td>
+<td style="text-align:right">510.00</td>
+<td style="text-align:right">814.98</td>
+<td style="text-align:right">371.10</td>
+</tr>
+</tbody>
+</table></div>
+<figure><svg class="chart" viewBox="0 0 360 190" role="img" aria-label="担保の条件ごとの EAD。閾値0、MPOR 10日 114.98、閾値0、MPOR 20日 156.80、閾値100、MPOR 10日 254.98、閾値500、MPOR 10日 371.10、担保なし（上限） 371.10。閾値500では上限の前は 814.98 だが、担保なしの 371.10 が上限になる。"><line class="ax" x1="219.3" x2="219.3" y1="6" y2="156"/><text x="219.3" y="172" text-anchor="middle">300</text><line class="ax" x1="268.7" x2="268.7" y1="6" y2="156"/><text x="268.7" y="172" text-anchor="middle">600</text><line class="ax" x1="318.0" x2="318.0" y1="6" y2="156"/><text x="318.0" y="172" text-anchor="middle">900</text><line class="zr" x1="170" x2="170" y1="6" y2="156"/><text x="170" y="172" text-anchor="middle">0</text><text x="4" y="25">閾値0、MPOR 10日</text><rect class="pt" x="170" y="13" width="18.9" height="18"/><text class="em" x="192.9" y="26">114.98</text><text x="4" y="55">閾値0、MPOR 20日</text><rect class="pt" x="170" y="43" width="25.8" height="18"/><text class="em" x="199.8" y="56">156.80</text><text x="4" y="85">閾値100、MPOR 10日</text><rect class="pt" x="170" y="73" width="41.9" height="18"/><text class="em" x="215.9" y="86">254.98</text><text x="4" y="115">閾値500、MPOR 10日</text><rect class="pt" x="170" y="103" width="61.0" height="18"/><rect fill="none" class="gd" x="170" y="103" width="134.0" height="18"/><text class="em" x="308.0" y="116">371.10</text><text x="4" y="145">担保なし（上限）</text><rect class="pt" opacity="0.4" x="170" y="133" width="61.0" height="18"/><text class="em" x="235.0" y="146">371.10</text></svg><figcaption>図　担保の条件ごとの SA-CCR の EAD。閾値が大きいほど RC の下限（閾値 ＋ 最低の受け渡し額）が上がり、EAD も上がる。閾値500では式のままなら 814.98（点線の枠）だが、担保なしの EAD 371.10 が上限になる。</figcaption></figure>
+<p>閾値が 100 なら、RC は 110 になり、EAD は 254.98 になる。担保ありの RC は、今の時価ではなく、閾値の大きさで決まるからである。閾値が 500 なら、式のままでは 814.98 になり、担保の契約がない場合の 371.10 を超えてしまう。今日の時価は −21.43 で、B社のエクスポージャが 500 に届くことは、近いうちには考えにくい。それでも2つ目の項は、倒れるときに時価が閾値の所にあると置く。</p>
+<p>そこで規制は、担保ありの EAD は、同じネッティングセットを担保なしとして計算した EAD を上限とする、と決めている。閾値が 500 なら、EAD は 371.10 になる。上限は、閾値の項が非現実的な値を出す場合の歯止めである。筆者の読み方では、担保の契約が、契約のない場合よりエクスポージャを常に小さくすることを示したものではない。双方向の契約で、銀行が差し入れた VM が戻らないこともあるからである。</p>
+<h2 id="s4"><span class="no">3</span>リスク・アセットと資本</h2>
+<h3>3.1 リスク・ウェイトを掛ける</h3>
+<p>EAD は、B社に貸したのと同じ重さの額である。⑧で、資本は、リスク・アセットの 8% と見た。EAD をリスク・アセットにするには、相手方の信用の重さを表すリスク・ウェイトを掛ける。リスク・ウェイトは、相手が国か、銀行か、事業会社か、格付けがあるかで決まる。この章では、B社を格付けのない事業会社とし、100% とした。単純化の1つで、表の全体には立ち入らない。</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>契約</th>
+<th style="text-align:right">EAD</th>
+<th style="text-align:right">リスク・アセット</th>
+<th style="text-align:right">最低の資本（8%）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>担保なし</td>
+<td style="text-align:right">371.10</td>
+<td style="text-align:right">371.10</td>
+<td style="text-align:right">29.69</td>
+</tr>
+<tr>
+<td>担保あり（閾値0、MPOR 10営業日）</td>
+<td style="text-align:right">114.98</td>
+<td style="text-align:right">114.98</td>
+<td style="text-align:right">9.20</td>
+</tr>
+</tbody>
+</table></div>
+<p>担保なしなら、銀行Aは B社との5取引に、少なくとも 29.69 の資本を持つ。これが、B社が倒れることへの備えである。</p>
+<p>資本の数が動いたときは、EAD とリスク・ウェイトのどちらが動いたかを、まず分ける。リスク・ウェイトを 100% のままにすれば、担保の契約を付けるだけで、資本は 29.69 から 9.20 に下がる。取引は1本も変わっていない。逆に、B社に格付けが付いたり、相手方の種類の記録が変わったりすれば、EAD が同じでも資本が動く。1、2節で見た、ネッティング、担保、MPOR、閾値、乗数は、どれも EAD の側から資本に効く。</p>
+<h3>3.2 CVA の資本</h3>
+<p>⑫で見たとおり、2008年の危機で、取引相手の信用リスクによる損の多くは、相手が実際に倒れたことではなく、CVA の悪化によるものだった。B社が倒れなくても、B社のスプレッドが広がれば、会計の CVA が増え、時価が下がって損が出る。3.1節の資本は、倒れたときの備えで、この損には備えていない。この損に備える資本を、<strong>CVA の資本</strong>と呼ぶ。</p>
+<p>CVA の資本の計算には、いくつかの形がある。ここでは、CVA のヘッジを認めない簡便な形（BA-CVA の簡便な形）を、B社だけを相手として当てる。⑫の 2.3節で、CVA は、およそ「EE × 信用スプレッド × 期間」と見た。式の形は、それに近い。記号を先に説明する。</p>
+<ul>
+<li>RW は、相手方の業種と格付けで決まる係数である。製造業などで格付けがなければ 7.0% である。</li>
+<li>M は、取引の残りの年数を、想定元本で重みを付けて平均したものである。5取引では 3.558年になる。</li>
+<li>DF は割引の係数で、DF = (1 − e^(−0.05M)) ÷ (0.05M) である。5取引では 0.9161 になる。</li>
+<li>EAD は、1節の SA-CCR の EAD である。</li>
+</ul>
+<blockquote>
+<p>SCVA = (1/α) × RW × M × EAD × DF</p>
+</blockquote>
+<p>1/α を掛けるのは、EAD に入っている α の 1.4 を外すためである。筆者の読み方では、CVA は EE から作るものなので、貸出相当に直す係数を外して、EE の大きさに戻すということである。5取引では、SCVA は 60.48 になる。相手が多ければ、相手ごとの SCVA をまとめて K とするが、相手が B社だけなら、K = SCVA である。CVA の資本は、これに 0.65 を掛けたものである。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th style="text-align:right">値</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SCVA（= K）</td>
+<td style="text-align:right">60.48</td>
+</tr>
+<tr>
+<td>CVA の資本（0.65 × K）</td>
+<td style="text-align:right">39.31</td>
+</tr>
+<tr>
+<td>リスク・アセット（× 12.5）</td>
+<td style="text-align:right">491.39</td>
+</tr>
+<tr>
+<td>取引相手の信用リスクの資本（3.1節）</td>
+<td style="text-align:right">29.69</td>
+</tr>
+<tr>
+<td>合計の資本</td>
+<td style="text-align:right">69.00</td>
+</tr>
+</tbody>
+</table></div>
+<p>CVA の資本の 39.31 は、B社が倒れることへの備えの 29.69 より大きい。⑫の会計の CVA は 11.17 だった。CVA そのものより、CVA が動きうる大きさへの備えの方が、ずっと大きい。</p>
+<p>式の形から、何が CVA の資本を動かすかが読める。EAD が入っているので、1、2節のネッティングや担保で EAD が下がれば、CVA の資本も下がる。M が入っているので、残りの長い取引ほど重い。5取引の M が 3.558年と長いのは、想定元本の大きい T1 が7年残っているからである。RW は、B社の業種や格付けの記録で決まる。⑫の CVA が、EE と信用スプレッドと期間の積に近かったのと、同じ並びである。筆者の読み方では、RW はスプレッドの代わりに、M は期間の代わりに、EAD は EE の代わりに入っている。</p>
+<p>小さな銀行には、別の道もある。清算機関を通さないデリバティブの想定元本の合計が、1,000億ユーロ以下の銀行は、CVA の資本を、取引相手の信用リスクの資本の 100% とすることを選べる。5取引なら、CVA の資本を 29.69 とすることになる。筆者の読み方では、デリバティブの少ない銀行に、CVA の計算の仕組みを持たせなくてよいようにするものである。</p>
+<h3>3.3 清算機関へのエクスポージャ</h3>
+<p>⑪で、銀行Aは、H1 と H2 を清算機関に持ち込んだ。清算機関へのエクスポージャには、2つの分があった。</p>
+<p>1つは、取引そのものの分である。適格と認められた清算機関への取引のエクスポージャには、低いリスク・ウェイトの 2% を使う。B社のような事業会社の 100% と比べると、ずっと軽い。</p>
+<p>もう1つは、清算基金への拠出の分である。⑪の 4.2節で、銀行Aは、D1 と取引していなくても、D1 が倒れた損の一部を清算基金から負担した。この負担に備えて、拠出には別の資本がかかる。計算の細部には、この章では入らない。筆者の読み方では、取引の分が軽いのは、⑪の4節の仕組みで清算機関が倒れにくく作られていることと、清算基金の分を別に数えることの、両方による。</p>
+<h3>3.4 KVA へ</h3>
+<p>⑫の 6.4節で、取引を持つ間は資本が要り、そのコストが KVA だと見た。この節の 69.00 が、その資本である。T1 が残る7年の間、資本は形を変えながら要り続ける。KVA は、この資本を7年持つ間に、株主が求める利益の分を、値段にしたものである。T2 や T3 が消えると EAD も M も変わるので、将来の資本の額は、⑩の EE と同じく、時点ごとに見積もることになる。</p>
+<h2 id="s5"><span class="no">4</span>レバレッジ比率</h2>
+<h3>4.1 重みを付けない物差し</h3>
+<div class="tw"><p>自己資本比率は、資本をリスク・アセットで割る。リスク・アセットは、リスク・ウェイトや担保で重みを付けた額である。重みの付け方が甘ければ、比率は高く見える。そこで、もう1つの物差しがある。リスクで重みを付けずに、銀行が抱える取引の大きさに対して、資本が十分かを見る。これを<strong>レバレッジ比率</strong>と呼ぶ。計算の方法は、バーゼル基準の LEV30 にある。</p><div class="terms"><details class="term" open><summary>レバレッジ比率とは</summary><div class="tb"><p>リスクで重みを付けずに、取引の大きさに対して資本が十分かを見る比率。</p>
+<ul>
+<li>デリバティブは SA-CCR と同じ 1.4 × (RC + PFE) の形で数えるが、乗数は1に固定する。</li>
+<li>担保は、条件を満たす現金の VM だけを認める。</li>
+</ul>
+<p>詳しくは4節。</p>
+</div></details></div></div>
+<p>大きさは、原則として、会計の総額で測る。担保で減らすことも、資産と負債を差し引くことも、原則として認めない。デリバティブには別の決まりがあり、SA-CCR と同じ 1.4 × (RC + PFE) の形を使う。ただし、中身が4つの所で違う。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>SA-CCR</th>
+<th>レバレッジ比率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>乗数</td>
+<td>V − C がマイナスなら1より小さい</td>
+<td>1に固定</td>
+</tr>
+<tr>
+<td>RC で数える担保</td>
+<td>VM、IM など。現金以外も入る</td>
+<td>条件を満たす現金の VM だけ</td>
+</tr>
+<tr>
+<td>RC の閾値の項</td>
+<td>TH + MTA − NICA がある</td>
+<td>ない</td>
+</tr>
+<tr>
+<td>担保ありの MF</td>
+<td>使う</td>
+<td>使ってよい</td>
+</tr>
+</tbody>
+</table></div>
+<h3>4.2 5取引で比べる</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>契約</th>
+<th style="text-align:right">SA-CCR の EAD</th>
+<th style="text-align:right">レバレッジ比率のエクスポージャ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>担保なし</td>
+<td style="text-align:right">371.10</td>
+<td style="text-align:right">385.80</td>
+</tr>
+<tr>
+<td>担保あり（閾値0、MPOR 10営業日）</td>
+<td style="text-align:right">114.98</td>
+<td style="text-align:right">100.98</td>
+</tr>
+</tbody>
+</table></div>
+<p>担保なしでは、レバレッジ比率の方が大きい。RC はどちらも0だが、レバレッジ比率は乗数を1に固定するので、時価の合計がマイナスでも PFE を割り引かない。1.4 × 275.57 = 385.80 になる。</p>
+<p>担保ありでは、逆にレバレッジ比率の方が小さい。銀行Aが差し入れた現金の VM 21.43 を時価に足すと0なので、RC は0である。SA-CCR の RC には、最低の受け渡し額の 10 が残ったが、レバレッジ比率には閾値の項がない。PFE は担保ありの MF を使ってよいので、1.4 × 72.13 = 100.98 になる。</p>
+<p>同じ取引でも、物差しによって、どちらが大きいかが入れ替わる。レバレッジ比率がいつも保守的なわけではない。</p>
+<p>2つの数が違うとき、その差は、4.1節の表の4つの違いのどれかで説明できるはずである。担保なしの 371.10 と 385.80 の差は、乗数だけから来ている。担保ありの 114.98 と 100.98 の差は、閾値の項だけから来ている。担保ありでは、PFE の側の MF は、どちらも担保ありのものを使っている。差の理由が表のどれにも当たらなければ、ネッティングセットか担保の記録が、2つの計算で食い違っているのを疑う。</p>
+<h3>4.3 担保を認めない理由</h3>
+<p>担保を差し引かない理由は、LEV30 自身が説明している。受け取った担保は、相手へのエクスポージャを減らす一方で、銀行が使える資源を増やす。銀行は、受け取った担保を使って、さらにポジションを膨らませられる。取引の大きさを測るなら、担保は資産の増加であって、取引を小さくするものではない。</p>
+<p>例外が、条件を満たす現金の VM である。受け取った側で分別管理されず、自分の現金として使え、毎日計算して時価の全額をやり取りする、などの条件がある。筆者の読み方では、この現金は、返す前提の預かり物ではなく、時価の一部を決済金として受け取ったものとみなされる。決済された分だけ、取引の債権そのものが減っている。だから RC から引ける。ただし、減らせるのは RC の部分だけで、PFE からは引けない。VM を毎日やり取りする効果は、担保ありの MF を通じて入るだけである。</p>
+<p>乗数を1に固定するのも、同じ考え方である。SA-CCR の乗数は、時価のマイナスや余った担保を、将来の備えとみなして PFE を割り引いた。レバレッジ比率は、そうした備えで取引の大きさを小さく見ることを認めない。</p>
+<p>筆者の読み方では、2つの比率は、測っているものが違う。自己資本比率は、相手が倒れたらいくら失うかを測る。レバレッジ比率は、銀行がどれだけの大きさのポジションを抱えているかを測る。2つを並べて求めるのは、片方の重みの付け方が外れていても、もう片方で歯止めをかけるためである。</p>
+<h2 id="s6"><span class="no">5</span>与信枠と大口信用供与</h2>
+<h3>5.1 与信枠の使用量を何で測るか</h3>
+<div class="tw"><p>ここまでは、資本の話だった。資本は、損が出たときの備えである。それとは別に、銀行は、相手方ごとに、取ってよいリスクの上限を決めて管理する。⑦で、市場リスクの限度を見た。相手方ごとの上限を、<strong>与信枠</strong>と呼ぶ。B社の与信枠が決まっていれば、新しい取引は、使用量がその枠に収まるかを見てから結ぶ。</p><div class="terms"><details class="term" open><summary>与信枠とは</summary><div class="tb"><p>銀行が相手方ごとに決める、取ってよいリスクの上限。</p>
+<ul>
+<li>使用量を何で測るか（今日の値、PFE、EAD など）で、数が大きく変わる。</li>
+<li>担保で数が小さく見えても、担保以外の管理を緩めてよいとは限らない。</li>
+</ul>
+<p>詳しくは5節。</p>
+</div></details></div></div>
+<p>使用量を何で測るかで、数は大きく変わる。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>物差し</th>
+<th style="text-align:right">B社との5取引の使用量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>今日のエクスポージャ（ネッティング後）</td>
+<td style="text-align:right">0.00</td>
+</tr>
+<tr>
+<td>今日のエクスポージャ（ネッティングなし）</td>
+<td style="text-align:right">340.18</td>
+</tr>
+<tr>
+<td>⑩の PFE（95%）の最大</td>
+<td style="text-align:right">505.21</td>
+</tr>
+<tr>
+<td>SA-CCR の EAD</td>
+<td style="text-align:right">371.10</td>
+</tr>
+</tbody>
+</table></div>
+<figure><svg class="chart" viewBox="0 0 360 150" role="img" aria-label="B社とのデリバティブの、与信枠の使用量の測り方ごとの値。今日（ネッティング後） 0.00、今日（ネッティングなし） 340.18、SA-CCR の EAD 371.10、⑩の PFE 95% の最大 505.21。"><line class="ax" x1="219.3" x2="219.3" y1="6" y2="126"/><text x="219.3" y="142" text-anchor="middle">200</text><line class="ax" x1="268.7" x2="268.7" y1="6" y2="126"/><text x="268.7" y="142" text-anchor="middle">400</text><line class="ax" x1="318.0" x2="318.0" y1="6" y2="126"/><text x="318.0" y="142" text-anchor="middle">600</text><line class="zr" x1="170" x2="170" y1="6" y2="126"/><text x="170" y="142" text-anchor="middle">0</text><text x="4" y="25">今日（ネッティング後）</text><text class="em" x="174.0" y="26">0.00</text><text x="4" y="55">今日（ネッティングなし）</text><rect class="pt" x="170" y="43" width="83.9" height="18"/><text class="em" x="257.9" y="56">340.18</text><text x="4" y="85">SA-CCR の EAD</text><rect class="pt" x="170" y="73" width="91.5" height="18"/><text class="em" x="265.5" y="86">371.10</text><text x="4" y="115">⑩の PFE 95% の最大</text><rect class="pt" x="170" y="103" width="124.6" height="18"/><text class="em" x="298.6" y="116">505.21</text></svg><figcaption>図　同じ B社との5取引でも、与信枠の使用量を何で測るかで、0 から 505.21 まで変わる。与信枠の限度を決めるときには、どの尺度で測るかを一緒に決めておく必要がある。</figcaption></figure>
+<p>今日のネッティング後で測れば、使用量は0で、枠はまったく使っていないように見える。ネッティングなしなら、プラスの T1 と T3 を足して 340.18 になる。⑩の PFE（95%）は、将来の時点ごとに出したもののうち、最も大きいものを取ると 505.21 になる。SA-CCR の EAD は、その間の 371.10 である。</p>
+<p>どれが正しいかは、規制が決めていない。バーゼルの SA-CCR とレバレッジ比率の章は、与信枠をどの尺度で管理すべきかを定めていない。銀行が、自分で決めることになる。筆者の読み方では、今日の値だけで測ると、⑩で見た、将来に膨らむ分が見えない。将来の分を見るなら、⑩の PFE か SA-CCR の EAD のような、これから増えうる分を含む物差しが要る。</p>
+<h3>5.2 担保と与信枠</h3>
+<p>取引相手の信用リスクの管理全体については、BCBS が指針を出している。2024年12月の最終版（d588）である。この指針は、相手方の審査を、取引を始めるときだけでなく、その後も続けて行うこと、リスクの計測、限度、ガバナンスを求める。とくに、レバレッジの大きいノンバンクのような、リスクの高い相手方を重く見る。指針は、6節の Archegos などの事例が、相手方の審査、リスクの計測、リスク管理、ガバナンスの広い弱さを示した、と書いている。</p>
+<p>担保と与信枠の関係について、日本銀行金融研究所の論文が、米国の倒産法学者の議論を紹介している。一括清算が法律で守られると、担保に頼りすぎたリスク管理になり、与信枠のような担保以外の管理が緩みやすい。相手方に問題の兆しが出ると、追加の担保の請求と担保の処分が連鎖する、という議論である。この議論は、日本の銀行の実務を評価したものではない。それでも、担保ありの EAD が 114.98 と小さいことだけを理由に、与信枠を大きく取ってよいのか、という問いにつながる。</p>
+<h3>5.3 大口信用供与：国際基準</h3>
+<div class="tw"><p>与信枠は、銀行が自分で決める上限である。それとは別に、規制が決める上限がある。1つの相手方とそのグループに、銀行の資本に比べて大きすぎる額を貸したり、取引したりしないようにする規制である。これを、<strong>大口信用供与</strong>の規制と呼ぶ。1社が倒れただけで、銀行の資本の大きな部分が失われることを防ぐ。</p><div class="terms"><details class="term" open><summary>大口信用供与の規制とは</summary><div class="tb"><p>1つの相手方とそのグループへの集中を、銀行の資本に対する割合で抑える規制。</p>
+<ul>
+<li>国際基準（LEX）は Tier1 の 25%（G-SIB どうしは 15%）が上限。</li>
+<li>日本の銀行法13条は、自己資本に政令の率（25%）を掛けた額が上限。</li>
+<li>支配や経済的な依存でつながった相手方は、1つにまとめて数える。</li>
+</ul>
+<p>詳しくは5節。</p>
+</div></details></div></div>
+<p>国際基準は、バーゼル基準の LEX にある。</p>
+<ul>
+<li>1つの相手方へのエクスポージャは、Tier1 の 25% が上限である。</li>
+<li>G-SIB（世界的にシステム上重要な銀行）どうしでは、15% が上限である。</li>
+<li>Tier1 の 10% 以上のエクスポージャは、大口として報告する。</li>
+<li>支配（議決権の過半を持つなど）や、経済的な依存でつながった相手方は、合わせて1つの相手方として数える。</li>
+<li>デリバティブは、SA-CCR の EAD で数える。</li>
+</ul>
+<p>4つ目が、システムには重い。B社に子会社があれば、B社と子会社を合わせて上限と比べる。親会社が倒れれば子会社も倒れやすく、ある会社の売上の大半が B社からなら、B社が倒れればその会社も危うい。資本でつながる関係も、商売でつながる関係も、1つの相手として数える。</p>
+<h3>5.4 日本の銀行法</h3>
+<p>日本では、銀行法13条が、同じことを定めている。銀行が同一人に対して行う信用の供与等の額は、自己資本の額に政令で定める率を掛けた額を超えてはならない。同一人には、その人と政令で定める特殊の関係のある者を含む。率は、銀行法施行令4条で 25%、銀行の主要株主に対しては 15% である。銀行が子会社等と合わせて行う信用の供与等にも、合算の限度がある。</p>
+<p>国際基準との違いは、物差しである。国際基準は Tier1 に対する割合で測るが、銀行法は自己資本に対する割合で測る。自己資本は Tier1 より大きいので、同じ 25% でも、上限の額は大きくなる。デリバティブをどう数えるかの細部は、内閣府令で決まっていて、この章では立ち入らない。</p>
+<h3>5.5 B社のグループで確かめる</h3>
+<p>B社への貸出 1,200 とデリバティブの EAD 371.10 を合わせると、B社へのエクスポージャは 1,571.10 になる。B社だけなら、国際基準の上限の 2,000 に収まる。ところが、B社の子会社 C社にも 500 を貸している。C社は B社に支配されているので、合わせて1つの相手方として数える。グループの合計は 2,071.10 になる。</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>物差し</th>
+<th style="text-align:right">資本</th>
+<th style="text-align:right">上限（25%）</th>
+<th style="text-align:right">グループの合計の割合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>国際基準（Tier1）</td>
+<td style="text-align:right">8,000</td>
+<td style="text-align:right">2,000</td>
+<td style="text-align:right">25.9%</td>
+</tr>
+<tr>
+<td>銀行法（自己資本）</td>
+<td style="text-align:right">10,000</td>
+<td style="text-align:right">2,500</td>
+<td style="text-align:right">20.7%</td>
+</tr>
+</tbody>
+</table></div>
+<p>国際基準の物差しでは、Tier1 の 25.9% で、上限の 2,000 を超える。報告の目安の 800（10%）は、大きく超えている。銀行法の物差しでは、自己資本の 20.7% で、上限の 2,500 に収まる。同じ相手でも、物差しが違うと、超えたり超えなかったりする。ただし、これは、日本の計算でもデリバティブを SA-CCR の EAD で数えた、仮の計算である。</p>
+<p>この例から、データの要件が2つ出る。1つは、貸出とデリバティブを、同じ相手方について合わせて数えることである。貸出のシステムとデリバティブのシステムが別々に相手方を持っていると、B社の 1,200 と 371.10 は、どこでも足されない。もう1つは、グループの範囲を決めることである。C社を B社のグループに入れるかどうかで、上限を超えるかどうかが変わる。B社と C社を別々の相手として管理していれば、どちらも上限に収まって見える。</p>
+<h3>5.6 システムに要るもの</h3>
+<p>ここまでの仕組みから逆算すると、システムには少なくとも次のデータが要る。これは要件とこの章の計算から筆者が導いたもので、実際の銀行のデータ設計を確かめたものではない。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>目的</th>
+<th>必要なデータ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SA-CCR（1、2節）</td>
+<td>ネッティングセットと、規制がネッティングを認める条件を満たすか／取引ごとの資産クラス、向き、想定元本、満期、オプションなら行使価格と予約の値段／担保の契約（担保ありか、閾値、最低の受け渡し額、MPOR の下限を延ばす理由）／担保の残高（VM と IM、分別管理の有無、現金か）</td>
+</tr>
+<tr>
+<td>資本（3節）</td>
+<td>相手方の種類、業種、格付け／清算機関なら、適格かどうかと清算基金への拠出</td>
+</tr>
+<tr>
+<td>レバレッジ比率（4節）</td>
+<td>現金の VM が条件を満たすか</td>
+</tr>
+<tr>
+<td>与信枠（5.1節）</td>
+<td>相手方ごとの与信枠と、どの物差しで測るか／物差しごとの使用量</td>
+</tr>
+<tr>
+<td>大口信用供与（5.3〜5.5節）</td>
+<td>相手方の法人とグループの関係（親会社、子会社、経済的な依存）／相手方ごとの貸出とデリバティブを同じ物差しで合わせる計算／Tier1 と自己資本</td>
+</tr>
+</tbody>
+</table></div>
+<p>1行目の担保の契約は、2節で見たとおり、EAD を 371.10 から 114.98 に変える。MPOR の下限を延ばす理由（取引の件数、売りにくい担保、担保の争い）が記録になければ、114.98 か 156.80 かを決められない。閾値が 0 か 100 かで、114.98 は 254.98 になる。⑩の6節で、取引と基本契約の対応の記録だけで EPE が動いたのと同じ形である。</p>
+<p>最後の行のグループの関係は、法人のデータとして持つ。⑫の 4.3節で、個別の誤方向リスクを見つけるために、相手方と担保の発行体が同じグループかを持つとした。同じデータが、ここでも使われる。</p>
+<h2 id="s7"><span class="no">6</span>第4部の事件：Archegos</h2>
+<h3>6.1 何が起きたか</h3>
+<p>Archegos は、Bill Hwang が率いるファミリー・オフィスである。Credit Suisse とは、トータル・リターン・スワップ（TRS）などで取引していた。TRS は、株を持たずに、株を持ったのと同じ損益を受け渡す、合成の取引である。Archegos は、少数の株に集中したポジションを持っていた。最大は ViacomCBS である。2019年末には、上位10の買いのポジションが総額の 75% を占めていた。</p>
+<p>2021年3月22日、ViacomCBS は 6.7% 下げた。3月24日、Credit Suisse は、翌日分として27億ドルの VM を求めた。3月25日、2回の請求は合わせて28億ドルを超え、Archegos は、もう払えないと伝えた。3月26日の朝、Credit Suisse は不履行の通知を出し、手じまいを始めた。</p>
+<p>Credit Suisse の損は、約55億ドルだった。BCBS の指針は、Archegos の破綻に関連して、多くの金融機関で合計100億ドルを超える損が出た、と書いている。以下、Credit Suisse の特別委員会の報告書（2021年7月）と、BCBS の指針に書かれたことを、第4部の各章とつないで読む。</p>
+<h3>6.2 担保：増えない証拠金</h3>
+<p>TRS の証拠金は、取引を始めたときの想定元本で決まる、ドルの額だった。ポジションの値が上がっても、証拠金は増えない。報告書は、これを「静的な」証拠金と呼んでいる。平均の証拠金率は、もとは約 20% だったが、2020年9月には 5.9% まで下がっていた。</p>
+<p>⑪の IM は、MPOR の間に起こりうる動きを覆う額として、今のポジションから計算し直された。ポジションが膨らめば、IM も増える。静的な証拠金では、ポジションの値が上がるほど、覆える割合が下がっていく。Credit Suisse は、ポジションに合わせて動く証拠金への切り替えを提案した。しかし、切り替えが終わらないうちに、不履行が来た。</p>
+<h3>6.3 限度：超えたまま続いた</h3>
+<p>Credit Suisse は、Archegos に、PE（潜在的エクスポージャ）の限度と、シナリオの限度を置いていた。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>限度</th>
+<th style="text-align:right">限度の額</th>
+<th style="text-align:right">そのときのエクスポージャ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PE の限度</td>
+<td style="text-align:right">2,000万ドル</td>
+<td style="text-align:right">2020年8月に5.3億ドル弱</td>
+</tr>
+<tr>
+<td>シナリオの限度</td>
+<td style="text-align:right">2.5億ドル</td>
+<td style="text-align:right">2020年7月22日に8.28億ドル（330%）</td>
+</tr>
+</tbody>
+</table></div>
+<p>PE は、2020年4月には、すでに限度の10倍を超えていた。シナリオの限度の超過は、2021年3月の不履行まで、ほぼ毎週続いた。2021年1月には、限度の方が、PE は5,000万ドル、シナリオは5億ドルに引き上げられた。</p>
+<p>PE は、名前のとおり、⑩の PFE と同じく、相手方へのエクスポージャが将来どこまで増えうるかを見る数である（筆者の読み方）。5.1節で、与信枠の使用量を何で測るかを見た。筆者の読み方では、Credit Suisse は、限度の超過を数として見ていた。問題は、超えた後に何が起きたかである。</p>
+<h3>6.4 誤方向と集中</h3>
+<p>BCBS の指針は、不履行のきっかけを、払われなかった巨額の VM の請求とし、それが少数の相関した技術株の大きな値の飛びから生じた、と書いている。少数の株が一緒に大きく下がると、Archegos の側の損が膨らみ、Credit Suisse が求める担保の不足が膨らむ。同時に、Archegos が払えなくなる見込みも高まる。</p>
+<p>⑫の4節で、相手が倒れやすいときにエクスポージャも大きくなるのを、誤方向リスクと呼んだ。筆者の読み方では、ここでは、エクスポージャを膨らませる株の下げそのものが、相手が払えなくなるきっかけになった。そのうえ、ポジションは少数の株に集まっていたので、値の飛びは打ち消し合わなかった。5.3節の大口信用供与は、銀行の側から見た、1つの相手への集中を抑える規制だった。Archegos では、相手の側の、少数の株への集中が、損を大きくした。</p>
+<p>報告書によると、Credit Suisse の信用リスク管理の部署は、ほかの証券会社にも同じ銘柄の集中したポジションがあることを、公開されていない情報で知っていた。しかし、追加の開示を求めなかった。</p>
+<h3>6.5 ガバナンス：超えたら、どう決めるか</h3>
+<p>報告書は、Credit Suisse の中の役割を書いている。業務の側の部署が証拠金率を決め、顧客に追加を求める役目を持っていた。信用リスク管理の部署が、PE とシナリオの限度を決めていた。そのうえで、報告書は、Archegos のリスクを減らすことは優先されていなかった、と書いた。業務の側は、Credit Suisse ではなく Archegos の側に立ちがちだった。リスク管理の側は、業務の側に押し返さず、期限も切らなかった。見出しには、上に上げることの失敗（Failure to Escalate）という言葉がある。</p>
+<p>⑦の5節で、限度は、超えたら知らせて、どうするかを決めるためにあると見た。⑨のロンドンの鯨では、限度の超過に対して、取引を減らすのではなく、モデルや限度の方が見直された。Archegos でも、超過は知られ、限度の方が引き上げられた。筆者の読み方では、数を測るシステムがあっても、超えた後の決め方が働かなければ、限度は損を防がない。5.6節のデータは、超過を見せるところまでである。</p>
+<h2 id="s8">まとめ</h2>
+<p>1つ目の問いへの答え。規制は、B社との5取引のエクスポージャを、SA-CCR の式で 371.10 と測る。ネッティングがなければ 1,372.85 で、まとめると 27% になる。担保ありなら 114.98 である。リスク・ウェイト 100% で、資本は 29.69 になる。CVA の資本の 39.31 を足すと 69.00 になり、これが⑫の KVA の元になる。</p>
+<p>2つ目の問いへの答え。レバレッジ比率は、乗数を1に固定し、担保をほとんど認めない。担保なしでは 385.80 で SA-CCR より大きく、担保ありでは 100.98 で小さい。物差しによって大小が入れ替わる。</p>
+<p>3つ目の問いへの答え。与信枠は銀行が決め、使用量の物差しで数が0から 505.21 まで変わる。大口信用供与は規制が決め、B社のグループの合計 2,071.10 は、Tier1 の物差しでは上限を超え、銀行法の物差しでは収まる。Archegos では、限度の超過が見えていたのに、限度の方が引き上げられた。</p>
+<p>第4部では、相手が倒れたら何を失うか（⑩）、清算機関と証拠金で何が変わるか（⑪）、それを値段にするとどうなるか（⑫）、規制はどう資本にし、相手ごとにどう抑えるか（⑬）を見た。この本では、同じ5取引に、時価、VaR、ES、規制の資本、EAD、CVA と、いくつもの数を出してきた。次の⑭では、それらがなぜ違い、銀行全体でどう集め、照合するかを見る。</p>
+<h2 id="s9">演習</h2>
+<ol>
+<li>
+<p>要件に「SA-CCR で EAD を計算する」とある。何を確認するか。</p>
+</li>
+<li>
+<p>B社との CSA の閾値を0から100に変えた。EAD はどう動くか。それはなぜか。</p>
+</li>
+<li>
+<p>B社と子会社 C社を、別々の相手として与信枠を管理していた。大口信用供与の判定では、何が変わるか。</p>
+</li>
+</ol>
+<h2 id="s10">解答例</h2>
+<ol>
+<li>
+<p>(1) ネッティングセット。どの取引が同じネッティングセットに入るか。規制がネッティングを認める条件を満たすか。5取引が1つなら 371.10、取引ごとなら合計 1,372.85 になる。(2) 取引の属性。資産クラス、向き、想定元本、満期、終わる日。金利は満期バケットに分けるので、終わる日が要る。T5 のようなオプションは、行使価格、予約の値段、売りか買いかが要り、監督上のデルタを出す。(3) 担保の契約。担保ありか（相手方が VM を差し入れる契約か。片方向で銀行だけが差し入れるなら担保なし）。閾値、最低の受け渡し額、MPOR。MPOR の下限を 20営業日にする理由（取引の件数、売りにくい担保）と、担保の争いで2倍にする理由があるか。(4) 担保の残高。VM と IM、分別管理の有無。NICA を出すのに要る。(5) 上限。担保ありなら、同じネッティングセットを担保なしとして計算した EAD も出し、上限として比べるか。(6) 時価。RC と乗数は、ネッティングセットの時価の合計 V で決まる。5取引の V −21.43 が正しく合計されていなければ、RC も乗数も変わる。</p>
+</li>
+<li>
+<p>閾値0、MPOR 10営業日では、EAD は 114.98 だった。閾値を100にすると、254.98 になる。担保ありの RC は、max(V − C, TH + MTA − NICA, 0) で、2つ目の項が 0 + 10 から 100 + 10 の 110 になるからである。今日の時価は −21.43 で、B社のエクスポージャは0なのに、RC は閾値の大きさで決まる。倒れるときの時価が、ちょうど担保を求める手前にある、と大きめに置くからである。アドオンの 72.13 は変わらない。さらに閾値を 500 にすると、式のままでは 814.98 になるが、担保なしの 371.10 が上限になる。</p>
+</li>
+<li>
+<p>国際基準では、支配でつながった B社と C社を、1つの相手方として数える。B社への貸出 1,200、デリバティブの EAD 371.10、C社への貸出 500 を合わせて 2,071.10 になる。別々なら、B社は 1,571.10、C社は 500 で、どちらも Tier1 8,000 の 25% の 2,000 に収まって見える。合わせると 25.9% で、上限を超える。銀行法の物差しでは、自己資本 10,000 の 20.7% で、上限の 2,500 に収まる（日本でもデリバティブを SA-CCR の EAD で数えた、仮の計算）。システムには、B社と C社の親子関係のデータと、貸出とデリバティブを相手方のグループごとに合わせる計算が要る。経済的な依存でつながる会社も、同じように合わせるかを決める。</p>
+</li>
+</ol>
+<h2 id="s11">さらに読むなら</h2>
+<ul>
+<li>バーゼル基準 CRE52。1、2節の SA-CCR の原文である。EAD の式、RC、ヘッジング・セット、満期バケット、監督上の係数、乗数、MPOR の下限、担保なしの EAD の上限がある。</li>
+<li>BCBS Working Paper 26「Foundations of the standardised approach for measuring counterparty credit risk exposures」。α と実効 EPE の関係、担保ありの RC の考え方、1.5 の導き方、乗数の形の理由を、式の側から説明している。</li>
+<li>バーゼル基準 LEV30。4節のレバレッジ比率の原文である。担保を認めない理由と、現金の VM の条件がある。</li>
+<li>バーゼル基準 MAR50。3.2節の CVA の資本の原文である。BA-CVA のほか、この章で扱わなかった標準的な形（SA-CVA）もある。</li>
+<li>バーゼル基準 LEX。5.3節の大口信用供与の国際基準である。グループの数え方の基準がある。</li>
+<li>銀行法13条と銀行法施行令4条。5.4節の日本の大口信用供与の規制である。</li>
+<li>BCBS「Guidelines for counterparty credit risk management」（d588、2024年）。5.2節と6節の、相手方の審査、限度、ガバナンスの指針である。</li>
+<li>Credit Suisse 特別委員会「Report on Archegos Capital Management」（2021年7月）。6節の事件の報告書である。証拠金、限度、役割の分担が詳しく書かれている。</li>
+</ul>
+<h2 id="s12">付録：この章の計算</h2>
+<p>次の Python は、標準ライブラリだけで、5取引の SA-CCR の EAD（担保なし）を出す。監督上のデュレーション、T5 の監督上のデルタ、満期バケットの式、乗数を、1節の順に計算する。T5 の予約の値段は、丸めた 152.18 を使うと最後の桁がずれるので、156.25 ÷ (1 + 0.036) ÷ 0.99108028 で出す。0.99108028 は、③の円の1年の割引の係数である。</p>
+<pre><code class="language-python">from math import erf, exp, log, sqrt
+
+ALPHA, F = 1.4, 0.05
+V = -21.43                                   # 5取引の時価の合計
+
+
+def sd(years):
+    &quot;&quot;&quot;監督上のデュレーション（開始済みのスワップ）&quot;&quot;&quot;
+    return (1 - exp(-0.05 * years)) / 0.05
+
+
+def ncdf(x):
+    return 0.5 * (1 + erf(x / sqrt(2)))
+
+
+# T5 の監督上のデルタ（売ったコールなので、向きはマイナス）
+fwd = 156.25 / (1 + 0.036) / 0.99108028     # 受渡日までの予約の値段
+K, SIGMA, T = 150.0, 0.15, 0.9890
+d1 = (log(fwd / K) + 0.5 * SIGMA ** 2 * T) / (SIGMA * sqrt(T))
+delta5 = -ncdf(d1)
+
+# 金利：d = 想定元本 × 監督上のデュレーション、δ、MF
+t1 = 10000 * sd(7) * -1 * 1.0                # 5年超のバケット
+t2 = 8000 * sd(3) * +1 * 1.0                 # 1〜5年のバケット
+b1, b2, b3 = 0.0, t2, t1                     # 1年未満、1〜5年、5年超
+ir = sqrt(b1**2 + b2**2 + b3**2
+          + 1.4 * b1 * b2 + 1.4 * b2 * b3 + 0.6 * b1 * b3)
+addon_ir = 0.005 * ir
+
+# 為替（ドル円）：d = 円換算の額、δ、MF = √(min(残り, 1年))
+fx = 5000 * +1 * 1.0 + 3000 * -1 * sqrt(0.5) + 3125 * delta5 * 1.0
+addon_fx = 0.04 * abs(fx)
+
+addon = addon_ir + addon_fx
+rc = max(V, 0)
+mult = min(1, F + (1 - F) * exp(V / (2 * (1 - F) * addon)))
+ead = ALPHA * (rc + mult * addon)
+
+print(f&quot;予約の値段 {fwd:.2f}、T5 の δ {delta5:.4f}&quot;)
+print(f&quot;円の金利: 実効想定元本 {ir:,.1f}、アドオン {addon_ir:.2f}&quot;)
+print(f&quot;ドル円: D の合計 {fx:+,.1f}、アドオン {addon_fx:.2f}&quot;)
+print(f&quot;合計アドオン {addon:.2f}、RC {rc:.2f}、乗数 {mult:.4f}&quot;)
+print(f&quot;EAD {ead:.2f}&quot;)
+</code></pre>
+<p>出力は次のとおりである。</p>
+<pre><code>予約の値段 152.18、T5 の δ -0.5680
+円の金利: 実効想定元本 46,284.3、アドオン 231.42
+ドル円: D の合計 +1,103.8、アドオン 44.15
+合計アドオン 275.57、RC 0.00、乗数 0.9619
+EAD 371.10
+</code></pre>
+<p>T5 の T（0.9890年）は、監督上のデルタに使う年数で、MF には、受渡日までの1年を使った。</p>
+</article></main>
+<script>
+{
+const root=document.documentElement, tbs=[...document.querySelectorAll('.theme button')];
+function setTheme(t,save){
+  if(t==='auto')delete root.dataset.theme; else root.dataset.theme=t;
+  if(save)try{t==='auto'?localStorage.removeItem('theme'):localStorage.setItem('theme',t)}catch(e){}
+  tbs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
+}
+setTheme(root.dataset.theme||'auto',false);
+tbs.forEach(b=>b.onclick=()=>setTheme(b.dataset.t,true));
+
+const links=[...document.querySelectorAll('nav .row a')];
+const heads=links.map(a=>document.getElementById(a.hash.slice(1)));
+const bar=document.querySelector('.prog');
+let cur=null;
+function onScroll(){
+  const h=document.documentElement, max=h.scrollHeight-innerHeight;
+  bar.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';
+  let k=-1; heads.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<120)k=i});
+  const a=links[k]||null;
+  if(a!==cur){cur&&cur.classList.remove('on');cur=a;if(a){a.classList.add('on');const r=a.parentElement;r.scrollTo({left:a.offsetLeft-r.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}}
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+document.querySelectorAll('pre').forEach((pre,i)=>{
+  const w=document.createElement('div');w.className='code';pre.before(w);
+  const b=document.createElement('button');b.type='button';b.id='copy'+i;b.textContent='コピー';
+  b.onclick=()=>navigator.clipboard.writeText(pre.innerText).then(()=>{b.textContent='コピーしました';setTimeout(()=>b.textContent='コピー',1600)});
+  w.append(b,pre);
+});
+
+let pop=null;
+function closePop(){if(pop){pop.remove();pop=null}}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('sup.footnote-ref a');
+  if(a){e.preventDefault(); closePop();
+    const li=document.getElementById(a.getAttribute('href').slice(1)); if(!li)return;
+    const c=li.cloneNode(true); c.querySelectorAll('.footnote-backref').forEach(x=>x.remove());
+    pop=document.createElement('div'); pop.className='pop'; pop.innerHTML=c.innerHTML; document.body.appendChild(pop);
+    const r=a.getBoundingClientRect(), w=pop.offsetWidth;
+    pop.style.top=(window.scrollY+r.bottom+6)+'px';
+    pop.style.left=Math.max(12,Math.min(window.scrollX+r.left-w/2,window.scrollX+document.documentElement.clientWidth-w-12))+'px';
+    return;}
+  if(pop&&!e.target.closest('.pop'))closePop();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+
+const wide=matchMedia('(min-width:1240px)');
+const terms=[...document.querySelectorAll('details.term')];
+function syncTerms(){terms.forEach(d=>d.open=wide.matches)}
+syncTerms();wide.addEventListener('change',syncTerms);
+document.addEventListener('click',e=>{if(wide.matches&&e.target.closest('.term summary'))e.preventDefault()});
+}
+</script>
+</body>
+</html>
