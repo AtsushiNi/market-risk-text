@@ -19,6 +19,7 @@
 | ⑨ バンキング勘定：金利リスクとヘッジ会計 | [読む](https://atsushini.github.io/market-risk-text/chapters/09/page.html) | [chapter.md](chapters/09/chapter.md) |
 | ⑩ エクスポージャ、ネッティング、担保 | [読む](https://atsushini.github.io/market-risk-text/chapters/10/page.html) | [chapter.md](chapters/10/chapter.md) |
 | ⑪ 中央清算と証拠金 | [読む](https://atsushini.github.io/market-risk-text/chapters/11/page.html) | [chapter.md](chapters/11/chapter.md) |
+| ⑫ CVA と xVA | [読む](https://atsushini.github.io/market-risk-text/chapters/12/page.html) | [chapter.md](chapters/12/chapter.md) |
 
 ⑤「感応度、ヘッジ、損益の説明」は準備中です。原稿を GitHub の画面で開いても読めますが、図と用語の枠は出ません。読むならページのほうです。
 
