@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>⑦ 検証、ストレステスト、限度</title>
+<meta name="claude:search" content="VaR が当たっていたかを確かめるバックテスト、VaR の外に備えるストレステスト、リスクの上限を決める限度、そしてモデルリスクと市場の流動性リスク。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Caslon+Text&family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e3e9ea);--mute:light-dark(#5b6266,#98a6a8);--acc:light-dark(#0b5d63,#6cc3c8);--blue:var(--acc);--rule:light-dark(#dcdfe1,#26393c);--zone:light-dark(#f1f5f5,#132023);--hero:light-dark(#0b5d63,#0f3b3f);
+--sans:"Inter","Noto Sans JP","Hiragino Sans",system-ui,sans-serif;--serif:"Libre Caslon Text","Noto Serif JP","Hiragino Mincho ProN",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 var(--sans);overflow-x:clip;font-feature-settings:"palt" 0}
+a{color:var(--acc)}
+.pad{padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
+.in{max-width:720px;margin:0 auto}
+
+header{position:relative;background:var(--hero);color:#fff;padding-top:clamp(56px,8vw,88px);padding-bottom:clamp(28px,5vw,48px)}
+header h1{font:600 clamp(30px,6.2vw,50px)/1.2 var(--serif);margin:0 0 .5em;letter-spacing:.01em}
+header p{margin:0;max-width:40em;font-size:16px;line-height:1.8;color:#d7ebec}
+header .meta{margin-top:1.4em;font-size:14px;color:#a9d3d6}
+.theme{position:absolute;top:10px;right:max(5vw,18px,env(safe-area-inset-right,0px));display:flex;border:1px solid rgb(255 255 255/.35);border-radius:999px;overflow:hidden}
+.theme button{font:13px/1 var(--sans);color:#d7ebec;background:none;border:0;padding:7px 11px;cursor:pointer}
+.theme button[aria-pressed=true]{background:rgb(255 255 255/.2);color:#fff;font-weight:600}
+
+nav{position:sticky;top:0;z-index:4;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:10px;max-width:1080px;margin:0 auto}
+nav .row::-webkit-scrollbar{display:none}
+nav a{flex:none;max-width:15em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;line-height:1;padding:10px 13px;border-radius:999px;color:var(--mute);text-decoration:none;border:1px solid var(--rule)}
+nav a .no{color:var(--acc);font-weight:600;margin-right:.35em}
+nav a.on{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+nav a.on .no{color:inherit}
+nav a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--acc);transform-origin:left;transform:scaleX(0)}
+
+main{padding-top:8px;padding-bottom:96px}
+h1,h2,h3{text-wrap:balance;word-break:auto-phrase}
+article>h1{display:none}
+h2{font:600 clamp(24px,3.6vw,31px)/1.35 var(--serif);margin:2.6em 0 .7em}
+h2 .no{display:block;font:400 clamp(40px,6vw,56px)/1 var(--serif);color:var(--acc);margin-bottom:.2em}
+h3{font-size:19px;line-height:1.5;margin:2.2em 0 .5em}
+p{margin:0 0 1.15em}
+ul,ol{padding-left:1.4em;margin:0 0 1.2em}
+li{margin:.25em 0}
+strong{font-weight:700}
+p.src{font-size:14px;line-height:1.75;color:var(--mute);border-top:1px solid var(--rule);padding-top:.9em;margin-top:1.6em}
+
+.steps{list-style:none;padding:0;margin:1.6em 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;counter-reset:s}
+.steps li{counter-increment:s;margin:0;background:var(--zone);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.6}
+.steps li::before{content:counter(s);display:block;font:400 22px/1 var(--serif);color:var(--acc);margin-bottom:6px}
+
+.scroll{overflow-x:auto;margin:1.5em 0}
+table{border-collapse:collapse;font-size:15px;line-height:1.6;width:100%}
+th,td{border-bottom:1px solid var(--rule);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-weight:700;font-size:13.5px;color:var(--mute);border-bottom:2px solid var(--ink);word-break:auto-phrase}
+th,td{min-width:4.2em}
+td:not(:first-child){font-variant-numeric:tabular-nums}
+
+code{font-size:.9em;background:var(--zone);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.code{margin:1.5em 0;border-radius:12px;background:var(--zone)}
+.code button{display:block;margin-left:auto;font:600 13px var(--sans);color:var(--acc);background:none;border:0;min-height:44px;padding:0 16px;cursor:pointer}
+pre{overflow-x:auto;margin:0;padding:0 18px 18px;font-size:13.5px;line-height:1.65}
+pre code{font-size:inherit;background:none;padding:0;overflow-wrap:normal}
+
+figure{margin:2em 0}
+figcaption{font-size:14px;line-height:1.75;color:var(--mute);margin-top:12px}
+.figsum{text-align:center;font-weight:700;margin:16px 0 0}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);align-items:center}
+.flow .box{border:1.5px solid var(--ink);border-radius:12px;padding:26px 6px;text-align:center;font-weight:700;line-height:1.5}
+.ar{display:grid;gap:22px;padding:0 6px}
+.ar span{position:relative;display:block;text-align:center;font-size:14px;line-height:1.4;padding-bottom:7px;border-bottom:2px solid}
+.ar .fx{color:var(--acc)}
+.ar .fl{color:var(--mute);border-bottom-style:dashed}
+.ar span::after{content:"";position:absolute;bottom:-7px;border:6px solid transparent}
+.ar .fx::after{right:-3px;border-left:10px solid currentColor;border-right:0}
+.ar .fl::after{left:-3px;border-right:10px solid currentColor;border-left:0}
+@media(max-width:600px){
+ .flow{grid-template-columns:minmax(0,1fr);justify-items:center}
+ .flow .box{width:min(100%,240px);padding:14px 6px}
+ .ar{grid-template-columns:auto auto;gap:28px;padding:10px 0}
+ .ar span{text-align:left;border:0;padding:14px 0 14px 14px;border-left:2px solid}
+ .ar .fl{border-left-style:dashed}
+ .ar span::after{left:-7px;right:auto}
+ .ar .fx::after{bottom:-3px;top:auto;border:6px solid transparent;border-top:10px solid currentColor;border-bottom:0}
+ .ar .fl::after{top:-3px;bottom:auto;border:6px solid transparent;border-bottom:10px solid currentColor;border-top:0}
+}
+.chart{display:block;width:100%;max-width:520px;margin:0 auto;overflow:visible}
+.chart text{fill:var(--mute);font:13px var(--sans)}.chart .em{fill:var(--acc);font-weight:700}
+.chart .ax{stroke:var(--rule);stroke-width:1}.chart .zr{stroke:var(--ink);stroke-width:1.2}
+.chart .ln{stroke:var(--acc);stroke-width:2.6;fill:none;stroke-linejoin:round}.chart .ln2{stroke:var(--ink);stroke-width:1.8;fill:none;stroke-dasharray:6 4}.chart .lg{fill:var(--ink)}.chart .pt{fill:var(--acc)}.chart .gd{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 3}
+.doc{border:1.5px solid var(--ink);border-radius:14px;padding:14px;display:grid;gap:10px}
+.doc .hd{font-weight:700;text-align:center}
+.doc .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.doc .part{background:var(--zone);border-radius:10px;padding:10px 12px;font-size:14.5px;line-height:1.6}
+.doc .part b{display:block;color:var(--acc);margin-bottom:2px}
+.doc .pr{display:block;margin-top:4px;font-size:13px;color:var(--mute)}
+.doc .confs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:6px}
+.doc .confs span{border:1.5px solid var(--acc);border-radius:8px;text-align:center;padding:4px 0;font-weight:700;font-size:14px;background:var(--bg)}
+@media(max-width:600px){.doc .two{grid-template-columns:minmax(0,1fr)}}
+.gantt{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:10px 14px;align-items:center}
+.gantt .lb{font-size:14px;line-height:1.45}.gantt .lb b{display:block}
+.gantt .tk{position:relative;height:36px;background:linear-gradient(var(--mute),var(--mute)) 50% 0/1px 100% no-repeat}
+.gantt .sc{height:22px;background:none;font-size:13px;color:var(--mute)}
+.gantt .sc span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}.gantt .sc span:first-child{transform:none}.gantt .sc span:last-child{transform:translateX(-100%)}
+.gantt .br{position:absolute;top:4px;bottom:4px;display:flex;align-items:center;padding:0 8px;border-radius:4px;font-size:14px;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
+.gantt .buy{background:var(--acc);color:var(--bg);font-weight:700}
+.gantt .sell{border:1.5px solid var(--ink);background:var(--bg)}
+.gantt .zero{border:1.5px dashed var(--mute);color:var(--mute);background:var(--bg)}
+.gantt .net{border-top:1px solid var(--rule);padding-top:10px}
+.tl{list-style:none;padding:0;margin:0}
+.tl li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:0 18px;margin:0}
+.tl .d{text-align:right;font-size:14px;color:var(--mute);padding:9px 0;font-variant-numeric:tabular-nums}
+.tl .e{position:relative;padding:9px 0 9px 20px;border-left:2px solid var(--rule);font-size:15px;line-height:1.6}
+.tl .e::before{content:"";position:absolute;left:-7px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.tl .hit .e{color:var(--acc);font-weight:700}
+.tl .hit .e::before{background:var(--acc)}
+.tl .bar{display:block;height:8px;min-width:3px;margin-top:6px;border-radius:2px;background:var(--acc)}
+@media(max-width:600px){
+ body{font-size:16px;line-height:1.85}
+ table{font-size:13.5px}
+ table:not(.stack) :is(th,td){padding:8px 6px;min-width:3.4em}
+ .tl li{grid-template-columns:5.6em minmax(0,1fr);gap:0 12px}
+ .tl .d{font-size:13px}
+ .gantt{grid-template-columns:minmax(0,1fr);gap:2px 0}.gantt .tk{margin-bottom:10px}.gantt .lb.sp{display:none}.gantt .lb b{display:inline;margin-right:.6em}.gantt .net{border-top:0;padding-top:0}.gantt .tk.net{border:0}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;min-width:0}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-size:12.5px;color:var(--mute)}.stack td:empty{display:none}
+}
+sup.footnote-ref a{color:var(--acc);text-decoration:none;font-size:12px;padding:0 2px;font-weight:700}
+.footnotes{font-size:14px;line-height:1.7;color:var(--mute);border-top:1px solid var(--rule);margin-top:3em}
+.footnotes-sep{display:none}
+.pop{position:absolute;z-index:5;max-width:min(420px,calc(100vw - 24px));background:var(--bg);color:var(--ink);border:1px solid var(--rule);box-shadow:0 8px 28px rgb(0 0 0/.18);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.7}
+.pop p{margin:0}
+.terms{margin:-.3em 0 1.5em}
+.term{background:var(--zone);border-radius:10px;font-size:14.5px;line-height:1.75;margin:0 0 8px}
+.term summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:.55em;min-height:44px;padding:8px 14px;font-weight:700;color:var(--acc)}
+.term summary::-webkit-details-marker{display:none}
+.term summary::before{content:"";flex:none;border:5px solid transparent;border-left:7px solid currentColor;border-right:0;transition:transform .15s}
+.term[open] summary::before{transform:rotate(90deg)}
+.term .tb{padding:0 14px 12px}
+.term .tb :is(p,ul){margin:0 0 .5em}.term .tb ul{padding-left:1.2em}.term .tb li{margin:.15em 0}.term .tb>:last-child{margin-bottom:0}
+@media(min-width:1240px){
+ header .in,article.in{margin-left:calc((100% - 1016px)/2)}
+ .tw{position:relative}
+ .terms{position:absolute;top:.35em;left:calc(100% + 36px);width:260px;margin:0}
+ .term{font-size:14px;line-height:1.7}
+ .term summary{cursor:default;min-height:0;padding:12px 14px 4px}
+ .term summary::before{display:none}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<script>try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="pad">
+<div class="theme" role="group" aria-label="表示の明るさ"><button type="button" data-t="auto">自動</button><button type="button" data-t="light">明るい</button><button type="button" data-t="dark">暗い</button></div>
+<div class="in">
+<h1>⑦ 検証、ストレステスト、限度</h1>
+<p>VaR が当たっていたかを確かめるバックテスト、VaR の外に備えるストレステスト、リスクの上限を決める限度、そしてモデルリスクと市場の流動性リスク。</p>
+<p class="meta">本文 約16,000字・読む時間の目安 約30分</p>
+</div></header>
+<nav class="pad" aria-label="この章の節"><div class="row"><a href="#s1">この章の位置</a><a href="#s2"><span class="no">1</span>VaR は当たっていたか：バックテスト</a><a href="#s3"><span class="no">2</span>超過の数をどう判定するか：信号の色</a><a href="#s4"><span class="no">3</span>VaR の外に備える：ストレステスト</a><a href="#s5"><span class="no">4</span>上限を決める：限度</a><a href="#s6"><span class="no">5</span>超えたら：報告と判断、損切り</a><a href="#s7"><span class="no">6</span>VaR の限界とモデルリスク</a><a href="#s8"><span class="no">7</span>手じまえるか：市場の流動性リスク</a><a href="#s9">まとめ</a><a href="#s10">演習</a><a href="#s11">解答例</a><a href="#s12">さらに読むなら</a><a href="#s13">付録：この章の計算</a></div><div class="prog"></div></nav>
+<main class="pad"><article class="in"><h1>⑦ 検証、ストレステスト、限度</h1>
+<h2 id="s1">この章の位置</h2>
+<p>この本は、取引のデータが処理されていく順番を地図として使う。</p>
+<ol class="steps"><li>取引を登録する</li><li>市場の金利や為替のデータを集める</li><li>今の価値（時価）を計算する</li><li>市場が少し動いたら時価がいくら変わるかを計算する</li><li>起こりうる損失の大きさを見積もる</li><li>決めた上限と比べる</li><li>規制で求められる資本を計算する</li><li>集計して報告する</li></ol>
+<p>この章は、地図の6つ目、「決めた上限と比べる」を扱う。⑥では、5取引の1日、99% の VaR を 25.03、荒れた1年を当てたストレス VaR を 49.63 と出した。この章では、その数をどこまで信じてよいかを確かめ、その数を使って取引に上限をかける。3つの問いに答える。</p>
+<ol>
+<li>VaR は当たっていたか。どう確かめるか（1、2節）。</li>
+<li>VaR の外、つまり過去にない大きな動きに、どう備えるか（3節）。</li>
+<li>上限をどう決め、超えたら何が起きるか。モデルそのものはどう確かめるか（4〜7節）。</li>
+</ol>
+<p><strong>市場の値と時点。</strong> 評価日は2026年12月14日（月）である。今日の市場の値と取引は、②〜⑥と同じ仮想のものを使う。<strong>過去の値動きも⑥と同じ仮想のもの</strong>で、この章では、⑥の500日の前に、落ち着いた250日（これも仮想）を足して使う。日付は、この仮想の値動きに付けたもので、その日に実際に起きたこととは関係がない。この章に出てくる限度の値とシナリオの大きさも、説明のために置いた仮のもので、実際の銀行の値ではない。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>取引</th>
+<th>中身</th>
+<th style="text-align:right">12-14 の時価</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>円金利スワップ。銀行が固定 1.826% を受け取る。想定元本 10,000、残り7年</td>
+<td style="text-align:right">+250.18</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>円金利スワップ。銀行が固定 1.866% を払う。想定元本 8,000、残り3年</td>
+<td style="text-align:right">−180.10</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>ドル円の為替予約。銀行がドルを買う。3,200万ドル、149.34円、受渡日 2027-12-14</td>
+<td style="text-align:right">+90.00</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>ドル円の為替予約。銀行がドルを売る。1,920万ドル、152.05円、受渡日 2027-06-14</td>
+<td style="text-align:right">−39.95</td>
+</tr>
+<tr>
+<td>T5</td>
+<td>銀行が B社に売ったドルのコール。2,000万ドル、行使価格 150円、満期 2027-12-10</td>
+<td style="text-align:right">−141.56</td>
+</tr>
+<tr>
+<td>合計</td>
+<td></td>
+<td style="text-align:right">−21.43</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>単位。</strong> 金額は、断りがなければ百万円である。計算には丸める前の数を使うので、表の値を足し引きしても、最後の桁が合わないことがある。</p>
+<h2 id="s2"><span class="no">1</span>VaR は当たっていたか：バックテスト</h2>
+<p>⑥の VaR 25.03 は、「100日に1日くらいは、25より大きく損をする日がある」という主張だった。主張であれば、確かめられる。明日の損はまだ分からないが、過去の日なら、その日の前に出していた VaR と、その日に出た損益の両方がそろっている。</p>
+<h3>1.1 前の日の VaR と、その日の損益を比べる</h3>
+<p>手順は単純である。毎日、前の日の夕方に出した VaR と、その日の損益を並べる。損が VaR より大きかった日を<strong>超過</strong>と呼び、その日数を数える。99% の VaR が正しければ、超過は100日に1日の割合で起きるはずなので、250日なら平均2.5日になる。</p>
+<div class="tw"><p>このように、過去に出した VaR を、その後に出た損益と比べて確かめることを、<strong>バックテスト</strong>と呼ぶ。</p><div class="terms"><details class="term" open><summary>バックテストとは</summary><div class="tb"><p>前の日に出した VaR と、その日の損益を並べ、損が VaR を超えた日（超過）を数えて、モデルを確かめること。</p>
+<ul>
+<li>99% の VaR が正しければ、250日で超過は平均2.5日。</li>
+<li>比べる損益は、取引を変えずに持っていたとしたときの「仮の損益」がまず基本。</li>
+<li>出した VaR をその日のうちに保存しておかないと、後からできない。</li>
+</ul>
+<p>詳しくは1節、2節。</p>
+</div></details></div></div>
+<p>ここで、比べる「その日の損益」が何かを決めておく必要がある。⑤の5節では、12月15日の5取引の時価の変化 −24.45 を、感応度で説明した。そこで計算し直したのは、12月14日の5取引をそのまま持っていたとして、12月15日の市場で時価がいくら変わるかだった。取引は1つも足していない。VaR が見積もっているのも、これと同じものである。⑥の VaR は、今日の取引を変えずに、明日の市場の動きを当てて作った。</p>
+<p>一方、銀行が実際に出す損益には、ほかのものも入る。その日に新しく結んだ取引の損益、受け取った手数料、日中に買って売った取引の損益である。⑤の5.5節で、その日に結んだ取引は市場の動きでは説明できないので、別の行として分けると書いた。それがここに入ってくる。</p>
+<p>そこで、比べる損益を2つ持つ。前の日の取引をそのまま持っていたとしたら、その日の市場の動きでいくら損益が出たかを、<strong>仮の損益</strong>と呼ぶ。新しい取引、手数料、日中の売り買いも入れた、その日に実際に出た損益を、<strong>実際の損益</strong>と呼ぶ。VaR が見積もっているのは仮の損益なので、モデルを確かめるには、まず仮の損益と比べる。実際の損益とも比べれば、2つの差から、日中の売り買いや新しい取引がどれだけ効いたかが分かる。仮の損益では超過が少ないのに、実際の損益では多いなら、目を向けるのはモデルではなく、日中の取引の仕方である。</p>
+<p>システムで言えば、毎日、日付ごとに次のものを残す必要がある。前の日に出した VaR とその条件（窓、方法、モデルの版）、仮の損益、実際の損益、超過したかどうか、超過したならその理由である。VaR は翌日には新しい値で置き換わる。出した値をその日のうちに保存しておかないと、後からバックテストができない。</p>
+<p>比べる2つの数は、同じ時点で切ったものでなければならない。例えば、VaR を東京の夕方の市場の値で出しているのに、損益をロンドンの夕方の値で出していれば、VaR が見積もった1日と、損益が測った1日がずれる。⑥の7.1節で、ファクターごとに値を取る時刻をそろえると書いたのと同じ理由である。ずれたまま数えると、モデルに誤りがなくても、超過が増えたり減ったりする。</p>
+<h3>1.2 この章の単純化</h3>
+<p>実際のバックテストでは、日ごとに取引も市場も違う。この章では仕組みを見るために、次のように単純化する。</p>
+<p>取引は12月14日の5取引のまま、ずっと持ち続けたとする。各日の VaR は、前の日までの250日の動きを12月14日の5取引に当てて出す。各日の損益は、その日の動きを12月14日の5取引に当てたもので、仮の損益にあたる。⑥の6.2節の窓ごとの VaR と同じ考え方で、その日に実際に出していた VaR ではない。実際の損益は、この章では数で示さない。</p>
+<h3>1.3 直近の1年：超過は0日</h3>
+<p>直近の1年（2025年12月30日〜2026年12月14日）で数えると、超過は0日だった。期待される数は2.5日である。</p>
+<p>一度も超えなかったのだから、よいモデルに見える。しかし、この1年の各日の VaR は、平均で 40.19 あった。⑥の今日の VaR 25.03 よりずっと大きい。⑥の6.2節で見たとおり、2026年9月ごろまでは、窓の中にまだ2025年の荒れた時期が残っていたからである。損益は落ち着いていたのに、VaR は荒れた時期の大きさのままだった。これでは、超えないのは当然である。</p>
+<p>こうしたことは、超過の数だけを見ていても分からない。毎日の VaR と損益を1つの図に並べると、損益の点がいつも VaR の線よりずっと内側にあることが、ひと目で分かる。バックテストの報告に、数と並べて図を付けることが多いのはそのためである。</p>
+<p>超過が少なすぎることも、問題のしるしになる。VaR が大きすぎれば、4節で見る限度や、⑧で見る資本を、実際のリスクより多く使う。取引の担当は、本当は取れるリスクを取れなくなる。超過0日は「よい」とは限らず、「VaR が大きすぎる」のかもしれない。</p>
+<p>信頼水準を変えて数えると、見え方が少し変わる。97.5% の VaR で同じように数えると、超過は3日だった。期待される数は6.25日で、こちらも少ないが、0日ではない。99% のように少ない日数を数えるときは、1日の差の重みが大きい。いくつかの水準で数えると、外れ方の向きが確かめやすい。</p>
+<h3>1.4 古い方の1年：超過は6日</h3>
+<p>今度は、荒れた時期を含む古い方の1年（2025年1月14日〜12月29日）を見る。この1年の初めのほうの VaR の窓には、この章で足した落ち着いた250日が入っている。超過は6日あった。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>日付</th>
+<th style="text-align:right">損益</th>
+<th style="text-align:right">その日の VaR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025-02-03</td>
+<td style="text-align:right">−49.63</td>
+<td style="text-align:right">24.25</td>
+</tr>
+<tr>
+<td>2025-04-28</td>
+<td style="text-align:right">−42.78</td>
+<td style="text-align:right">26.81</td>
+</tr>
+<tr>
+<td>2025-05-16</td>
+<td style="text-align:right">−38.03</td>
+<td style="text-align:right">37.07</td>
+</tr>
+<tr>
+<td>2025-07-03</td>
+<td style="text-align:right">−93.03</td>
+<td style="text-align:right">38.03</td>
+</tr>
+<tr>
+<td>2025-08-06</td>
+<td style="text-align:right">−47.23</td>
+<td style="text-align:right">42.78</td>
+</tr>
+<tr>
+<td>2025-09-08</td>
+<td style="text-align:right">−92.27</td>
+<td style="text-align:right">47.23</td>
+</tr>
+</tbody>
+</table></div>
+<figure><svg class="chart" viewBox="0 0 360 228" role="img" aria-label="横軸は2025年1月14日から12月29日までの250日、縦軸はその日の損益（百万円）。線はその日の VaR を負にしたもの。線より下に出た超過の日は6日で、うち5日が4月下旬から10月上旬の荒れた時期にある。最も大きい超過は 7月3日の −93.03。"><line class="ax" x1="44" x2="350" y1="181.4" y2="181.4"/><text x="4" y="185.4">−80</text><line class="ax" x1="44" x2="350" y1="144.2" y2="144.2"/><text x="4" y="148.2">−40</text><line class="ax" x1="44" x2="350" y1="69.8" y2="69.8"/><text x="4" y="73.8">40</text><line class="ax" x1="44" x2="350" y1="32.6" y2="32.6"/><text x="4" y="36.6">80</text><line class="zr" x1="44" x2="350" y1="107.0" y2="107.0"/><text x="4" y="111.0">0</text><text x="44.0" y="218" text-anchor="middle">1月</text><text x="111.6" y="218" text-anchor="middle">4月</text><text x="191.5" y="218" text-anchor="middle">7月</text><text x="272.6" y="218" text-anchor="middle">10月</text><rect x="131.3" y="14" width="146.2" height="186" fill="currentColor" opacity="0.06"/><text class="lg" x="204.4" y="28" text-anchor="middle">荒れた時期</text><circle class="lg" opacity="0.35" cx="44.0" cy="116.0" r="1.6"/><circle class="lg" opacity="0.35" cx="45.2" cy="101.4" r="1.6"/><circle class="lg" opacity="0.35" cx="46.5" cy="102.1" r="1.6"/><circle class="lg" opacity="0.35" cx="47.7" cy="111.3" r="1.6"/><circle class="lg" opacity="0.35" cx="48.9" cy="91.2" r="1.6"/><circle class="lg" opacity="0.35" cx="50.1" cy="106.8" r="1.6"/><circle class="lg" opacity="0.35" cx="51.4" cy="110.1" r="1.6"/><circle class="lg" opacity="0.35" cx="52.6" cy="107.4" r="1.6"/><circle class="lg" opacity="0.35" cx="53.8" cy="112.5" r="1.6"/><circle class="lg" opacity="0.35" cx="55.1" cy="105.7" r="1.6"/><circle class="lg" opacity="0.35" cx="56.3" cy="118.8" r="1.6"/><circle class="lg" opacity="0.35" cx="57.5" cy="112.6" r="1.6"/><circle class="lg" opacity="0.35" cx="58.7" cy="114.5" r="1.6"/><circle class="lg" opacity="0.35" cx="60.0" cy="105.9" r="1.6"/><circle class="lg" opacity="0.35" cx="62.4" cy="116.8" r="1.6"/><circle class="lg" opacity="0.35" cx="63.7" cy="96.0" r="1.6"/><circle class="lg" opacity="0.35" cx="64.9" cy="115.1" r="1.6"/><circle class="lg" opacity="0.35" cx="66.1" cy="108.3" r="1.6"/><circle class="lg" opacity="0.35" cx="67.3" cy="108.0" r="1.6"/><circle class="lg" opacity="0.35" cx="68.6" cy="113.1" r="1.6"/><circle class="lg" opacity="0.35" cx="69.8" cy="101.6" r="1.6"/><circle class="lg" opacity="0.35" cx="71.0" cy="88.4" r="1.6"/><circle class="lg" opacity="0.35" cx="72.3" cy="98.1" r="1.6"/><circle class="lg" opacity="0.35" cx="73.5" cy="107.5" r="1.6"/><circle class="lg" opacity="0.35" cx="74.7" cy="106.1" r="1.6"/><circle class="lg" opacity="0.35" cx="76.0" cy="109.4" r="1.6"/><circle class="lg" opacity="0.35" cx="77.2" cy="108.1" r="1.6"/><circle class="lg" opacity="0.35" cx="78.4" cy="100.0" r="1.6"/><circle class="lg" opacity="0.35" cx="79.6" cy="110.2" r="1.6"/><circle class="lg" opacity="0.35" cx="80.9" cy="104.7" r="1.6"/><circle class="lg" opacity="0.35" cx="82.1" cy="117.6" r="1.6"/><circle class="lg" opacity="0.35" cx="83.3" cy="110.9" r="1.6"/><circle class="lg" opacity="0.35" cx="84.6" cy="110.4" r="1.6"/><circle class="lg" opacity="0.35" cx="85.8" cy="112.6" r="1.6"/><circle class="lg" opacity="0.35" cx="87.0" cy="100.7" r="1.6"/><circle class="lg" opacity="0.35" cx="88.2" cy="109.5" r="1.6"/><circle class="lg" opacity="0.35" cx="89.5" cy="112.8" r="1.6"/><circle class="lg" opacity="0.35" cx="90.7" cy="103.0" r="1.6"/><circle class="lg" opacity="0.35" cx="91.9" cy="103.1" r="1.6"/><circle class="lg" opacity="0.35" cx="93.2" cy="117.6" r="1.6"/><circle class="lg" opacity="0.35" cx="94.4" cy="106.0" r="1.6"/><circle class="lg" opacity="0.35" cx="95.6" cy="131.4" r="1.6"/><circle class="lg" opacity="0.35" cx="96.8" cy="111.5" r="1.6"/><circle class="lg" opacity="0.35" cx="98.1" cy="107.7" r="1.6"/><circle class="lg" opacity="0.35" cx="99.3" cy="111.7" r="1.6"/><circle class="lg" opacity="0.35" cx="100.5" cy="99.1" r="1.6"/><circle class="lg" opacity="0.35" cx="101.8" cy="106.3" r="1.6"/><circle class="lg" opacity="0.35" cx="103.0" cy="117.2" r="1.6"/><circle class="lg" opacity="0.35" cx="104.2" cy="120.4" r="1.6"/><circle class="lg" opacity="0.35" cx="105.4" cy="94.4" r="1.6"/><circle class="lg" opacity="0.35" cx="106.7" cy="103.8" r="1.6"/><circle class="lg" opacity="0.35" cx="107.9" cy="104.3" r="1.6"/><circle class="lg" opacity="0.35" cx="109.1" cy="101.5" r="1.6"/><circle class="lg" opacity="0.35" cx="110.4" cy="111.2" r="1.6"/><circle class="lg" opacity="0.35" cx="111.6" cy="111.0" r="1.6"/><circle class="lg" opacity="0.35" cx="112.8" cy="115.1" r="1.6"/><circle class="lg" opacity="0.35" cx="114.0" cy="108.3" r="1.6"/><circle class="lg" opacity="0.35" cx="115.3" cy="111.7" r="1.6"/><circle class="lg" opacity="0.35" cx="116.5" cy="110.3" r="1.6"/><circle class="lg" opacity="0.35" cx="117.7" cy="102.5" r="1.6"/><circle class="lg" opacity="0.35" cx="119.0" cy="103.2" r="1.6"/><circle class="lg" opacity="0.35" cx="120.2" cy="130.8" r="1.6"/><circle class="lg" opacity="0.35" cx="121.4" cy="114.2" r="1.6"/><circle class="lg" opacity="0.35" cx="122.7" cy="106.6" r="1.6"/><circle class="lg" opacity="0.35" cx="123.9" cy="115.7" r="1.6"/><circle class="lg" opacity="0.35" cx="125.1" cy="106.8" r="1.6"/><circle class="lg" opacity="0.35" cx="126.3" cy="116.4" r="1.6"/><circle class="lg" opacity="0.35" cx="127.6" cy="99.1" r="1.6"/><circle class="lg" opacity="0.35" cx="128.8" cy="103.2" r="1.6"/><circle class="lg" opacity="0.35" cx="130.0" cy="89.2" r="1.6"/><circle class="lg" opacity="0.35" cx="131.3" cy="98.8" r="1.6"/><circle class="lg" opacity="0.35" cx="132.5" cy="95.9" r="1.6"/><circle class="lg" opacity="0.35" cx="133.7" cy="106.1" r="1.6"/><circle class="lg" opacity="0.35" cx="136.2" cy="135.3" r="1.6"/><circle class="lg" opacity="0.35" cx="137.4" cy="126.1" r="1.6"/><circle class="lg" opacity="0.35" cx="138.6" cy="110.1" r="1.6"/><circle class="lg" opacity="0.35" cx="139.9" cy="113.3" r="1.6"/><circle class="lg" opacity="0.35" cx="141.1" cy="115.6" r="1.6"/><circle class="lg" opacity="0.35" cx="142.3" cy="93.7" r="1.6"/><circle class="lg" opacity="0.35" cx="143.5" cy="110.9" r="1.6"/><circle class="lg" opacity="0.35" cx="144.8" cy="70.6" r="1.6"/><circle class="lg" opacity="0.35" cx="146.0" cy="127.3" r="1.6"/><circle class="lg" opacity="0.35" cx="147.2" cy="91.3" r="1.6"/><circle class="lg" opacity="0.35" cx="148.5" cy="131.2" r="1.6"/><circle class="lg" opacity="0.35" cx="149.7" cy="95.2" r="1.6"/><circle class="lg" opacity="0.35" cx="150.9" cy="111.5" r="1.6"/><circle class="lg" opacity="0.35" cx="153.4" cy="87.8" r="1.6"/><circle class="lg" opacity="0.35" cx="154.6" cy="125.5" r="1.6"/><circle class="lg" opacity="0.35" cx="155.8" cy="18.0" r="1.6"/><circle class="lg" opacity="0.35" cx="157.1" cy="131.2" r="1.6"/><circle class="lg" opacity="0.35" cx="158.3" cy="109.3" r="1.6"/><circle class="lg" opacity="0.35" cx="159.5" cy="67.9" r="1.6"/><circle class="lg" opacity="0.35" cx="160.7" cy="98.4" r="1.6"/><circle class="lg" opacity="0.35" cx="162.0" cy="110.1" r="1.6"/><circle class="lg" opacity="0.35" cx="163.2" cy="120.9" r="1.6"/><circle class="lg" opacity="0.35" cx="164.4" cy="124.8" r="1.6"/><circle class="lg" opacity="0.35" cx="165.7" cy="80.8" r="1.6"/><circle class="lg" opacity="0.35" cx="166.9" cy="133.6" r="1.6"/><circle class="lg" opacity="0.35" cx="168.1" cy="72.4" r="1.6"/><circle class="lg" opacity="0.35" cx="169.3" cy="87.2" r="1.6"/><circle class="lg" opacity="0.35" cx="170.6" cy="95.1" r="1.6"/><circle class="lg" opacity="0.35" cx="171.8" cy="66.3" r="1.6"/><circle class="lg" opacity="0.35" cx="173.0" cy="89.4" r="1.6"/><circle class="lg" opacity="0.35" cx="174.3" cy="83.3" r="1.6"/><circle class="lg" opacity="0.35" cx="175.5" cy="106.0" r="1.6"/><circle class="lg" opacity="0.35" cx="176.7" cy="104.0" r="1.6"/><circle class="lg" opacity="0.35" cx="178.0" cy="102.4" r="1.6"/><circle class="lg" opacity="0.35" cx="179.2" cy="115.9" r="1.6"/><circle class="lg" opacity="0.35" cx="180.4" cy="57.2" r="1.6"/><circle class="lg" opacity="0.35" cx="181.6" cy="119.7" r="1.6"/><circle class="lg" opacity="0.35" cx="182.9" cy="111.2" r="1.6"/><circle class="lg" opacity="0.35" cx="184.1" cy="65.3" r="1.6"/><circle class="lg" opacity="0.35" cx="185.3" cy="119.8" r="1.6"/><circle class="lg" opacity="0.35" cx="186.6" cy="96.1" r="1.6"/><circle class="lg" opacity="0.35" cx="187.8" cy="112.6" r="1.6"/><circle class="lg" opacity="0.35" cx="189.0" cy="50.3" r="1.6"/><circle class="lg" opacity="0.35" cx="190.2" cy="99.7" r="1.6"/><circle class="lg" opacity="0.35" cx="191.5" cy="103.6" r="1.6"/><circle class="lg" opacity="0.35" cx="192.7" cy="120.3" r="1.6"/><circle class="lg" opacity="0.35" cx="195.2" cy="115.6" r="1.6"/><circle class="lg" opacity="0.35" cx="196.4" cy="123.4" r="1.6"/><circle class="lg" opacity="0.35" cx="197.6" cy="124.3" r="1.6"/><circle class="lg" opacity="0.35" cx="198.8" cy="102.7" r="1.6"/><circle class="lg" opacity="0.35" cx="200.1" cy="110.5" r="1.6"/><circle class="lg" opacity="0.35" cx="201.3" cy="122.4" r="1.6"/><circle class="lg" opacity="0.35" cx="202.5" cy="99.2" r="1.6"/><circle class="lg" opacity="0.35" cx="203.8" cy="106.7" r="1.6"/><circle class="lg" opacity="0.35" cx="205.0" cy="98.2" r="1.6"/><circle class="lg" opacity="0.35" cx="206.2" cy="145.7" r="1.6"/><circle class="lg" opacity="0.35" cx="207.4" cy="99.9" r="1.6"/><circle class="lg" opacity="0.35" cx="208.7" cy="116.2" r="1.6"/><circle class="lg" opacity="0.35" cx="209.9" cy="80.8" r="1.6"/><circle class="lg" opacity="0.35" cx="211.1" cy="128.1" r="1.6"/><circle class="lg" opacity="0.35" cx="212.4" cy="121.9" r="1.6"/><circle class="lg" opacity="0.35" cx="213.6" cy="127.4" r="1.6"/><circle class="lg" opacity="0.35" cx="214.8" cy="62.9" r="1.6"/><circle class="lg" opacity="0.35" cx="216.0" cy="123.3" r="1.6"/><circle class="lg" opacity="0.35" cx="217.3" cy="116.8" r="1.6"/><circle class="lg" opacity="0.35" cx="218.5" cy="105.5" r="1.6"/><circle class="lg" opacity="0.35" cx="219.7" cy="129.0" r="1.6"/><circle class="lg" opacity="0.35" cx="221.0" cy="118.6" r="1.6"/><circle class="lg" opacity="0.35" cx="222.2" cy="138.6" r="1.6"/><circle class="lg" opacity="0.35" cx="224.7" cy="106.9" r="1.6"/><circle class="lg" opacity="0.35" cx="225.9" cy="109.9" r="1.6"/><circle class="lg" opacity="0.35" cx="227.1" cy="99.8" r="1.6"/><circle class="lg" opacity="0.35" cx="228.3" cy="114.1" r="1.6"/><circle class="lg" opacity="0.35" cx="229.6" cy="83.0" r="1.6"/><circle class="lg" opacity="0.35" cx="230.8" cy="95.8" r="1.6"/><circle class="lg" opacity="0.35" cx="232.0" cy="125.1" r="1.6"/><circle class="lg" opacity="0.35" cx="233.3" cy="130.3" r="1.6"/><circle class="lg" opacity="0.35" cx="234.5" cy="119.2" r="1.6"/><circle class="lg" opacity="0.35" cx="235.7" cy="122.8" r="1.6"/><circle class="lg" opacity="0.35" cx="236.9" cy="124.0" r="1.6"/><circle class="lg" opacity="0.35" cx="238.2" cy="101.7" r="1.6"/><circle class="lg" opacity="0.35" cx="239.4" cy="144.5" r="1.6"/><circle class="lg" opacity="0.35" cx="240.6" cy="88.9" r="1.6"/><circle class="lg" opacity="0.35" cx="241.9" cy="105.3" r="1.6"/><circle class="lg" opacity="0.35" cx="243.1" cy="105.2" r="1.6"/><circle class="lg" opacity="0.35" cx="244.3" cy="94.0" r="1.6"/><circle class="lg" opacity="0.35" cx="245.5" cy="89.2" r="1.6"/><circle class="lg" opacity="0.35" cx="246.8" cy="116.5" r="1.6"/><circle class="lg" opacity="0.35" cx="248.0" cy="116.3" r="1.6"/><circle class="lg" opacity="0.35" cx="249.2" cy="118.8" r="1.6"/><circle class="lg" opacity="0.35" cx="250.5" cy="112.1" r="1.6"/><circle class="lg" opacity="0.35" cx="252.9" cy="124.3" r="1.6"/><circle class="lg" opacity="0.35" cx="254.1" cy="79.6" r="1.6"/><circle class="lg" opacity="0.35" cx="255.4" cy="100.4" r="1.6"/><circle class="lg" opacity="0.35" cx="256.6" cy="98.9" r="1.6"/><circle class="lg" opacity="0.35" cx="257.8" cy="103.4" r="1.6"/><circle class="lg" opacity="0.35" cx="259.1" cy="101.1" r="1.6"/><circle class="lg" opacity="0.35" cx="260.3" cy="105.0" r="1.6"/><circle class="lg" opacity="0.35" cx="261.5" cy="101.0" r="1.6"/><circle class="lg" opacity="0.35" cx="262.7" cy="73.8" r="1.6"/><circle class="lg" opacity="0.35" cx="264.0" cy="125.6" r="1.6"/><circle class="lg" opacity="0.35" cx="265.2" cy="108.2" r="1.6"/><circle class="lg" opacity="0.35" cx="266.4" cy="96.2" r="1.6"/><circle class="lg" opacity="0.35" cx="267.7" cy="135.5" r="1.6"/><circle class="lg" opacity="0.35" cx="268.9" cy="98.5" r="1.6"/><circle class="lg" opacity="0.35" cx="270.1" cy="147.4" r="1.6"/><circle class="lg" opacity="0.35" cx="271.3" cy="104.1" r="1.6"/><circle class="lg" opacity="0.35" cx="272.6" cy="143.0" r="1.6"/><circle class="lg" opacity="0.35" cx="273.8" cy="49.6" r="1.6"/><circle class="lg" opacity="0.35" cx="275.0" cy="117.4" r="1.6"/><circle class="lg" opacity="0.35" cx="276.3" cy="134.6" r="1.6"/><circle class="lg" opacity="0.35" cx="277.5" cy="102.9" r="1.6"/><circle class="lg" opacity="0.35" cx="278.7" cy="106.1" r="1.6"/><circle class="lg" opacity="0.35" cx="280.0" cy="101.1" r="1.6"/><circle class="lg" opacity="0.35" cx="281.2" cy="100.0" r="1.6"/><circle class="lg" opacity="0.35" cx="282.4" cy="106.0" r="1.6"/><circle class="lg" opacity="0.35" cx="283.6" cy="123.9" r="1.6"/><circle class="lg" opacity="0.35" cx="284.9" cy="104.6" r="1.6"/><circle class="lg" opacity="0.35" cx="286.1" cy="105.8" r="1.6"/><circle class="lg" opacity="0.35" cx="287.3" cy="93.3" r="1.6"/><circle class="lg" opacity="0.35" cx="288.6" cy="112.2" r="1.6"/><circle class="lg" opacity="0.35" cx="289.8" cy="107.5" r="1.6"/><circle class="lg" opacity="0.35" cx="291.0" cy="108.3" r="1.6"/><circle class="lg" opacity="0.35" cx="292.2" cy="67.5" r="1.6"/><circle class="lg" opacity="0.35" cx="293.5" cy="112.6" r="1.6"/><circle class="lg" opacity="0.35" cx="294.7" cy="109.7" r="1.6"/><circle class="lg" opacity="0.35" cx="295.9" cy="105.4" r="1.6"/><circle class="lg" opacity="0.35" cx="297.2" cy="111.1" r="1.6"/><circle class="lg" opacity="0.35" cx="298.4" cy="116.7" r="1.6"/><circle class="lg" opacity="0.35" cx="299.6" cy="110.1" r="1.6"/><circle class="lg" opacity="0.35" cx="300.8" cy="103.7" r="1.6"/><circle class="lg" opacity="0.35" cx="302.1" cy="116.7" r="1.6"/><circle class="lg" opacity="0.35" cx="303.3" cy="107.9" r="1.6"/><circle class="lg" opacity="0.35" cx="304.5" cy="109.9" r="1.6"/><circle class="lg" opacity="0.35" cx="305.8" cy="103.8" r="1.6"/><circle class="lg" opacity="0.35" cx="307.0" cy="105.0" r="1.6"/><circle class="lg" opacity="0.35" cx="308.2" cy="99.3" r="1.6"/><circle class="lg" opacity="0.35" cx="309.4" cy="94.5" r="1.6"/><circle class="lg" opacity="0.35" cx="310.7" cy="108.8" r="1.6"/><circle class="lg" opacity="0.35" cx="311.9" cy="89.4" r="1.6"/><circle class="lg" opacity="0.35" cx="313.1" cy="93.7" r="1.6"/><circle class="lg" opacity="0.35" cx="314.4" cy="109.2" r="1.6"/><circle class="lg" opacity="0.35" cx="315.6" cy="103.3" r="1.6"/><circle class="lg" opacity="0.35" cx="316.8" cy="103.5" r="1.6"/><circle class="lg" opacity="0.35" cx="318.0" cy="106.6" r="1.6"/><circle class="lg" opacity="0.35" cx="319.3" cy="94.8" r="1.6"/><circle class="lg" opacity="0.35" cx="320.5" cy="105.9" r="1.6"/><circle class="lg" opacity="0.35" cx="321.7" cy="121.7" r="1.6"/><circle class="lg" opacity="0.35" cx="323.0" cy="98.4" r="1.6"/><circle class="lg" opacity="0.35" cx="324.2" cy="109.5" r="1.6"/><circle class="lg" opacity="0.35" cx="325.4" cy="115.5" r="1.6"/><circle class="lg" opacity="0.35" cx="326.7" cy="112.7" r="1.6"/><circle class="lg" opacity="0.35" cx="327.9" cy="116.9" r="1.6"/><circle class="lg" opacity="0.35" cx="329.1" cy="105.9" r="1.6"/><circle class="lg" opacity="0.35" cx="330.3" cy="88.3" r="1.6"/><circle class="lg" opacity="0.35" cx="331.6" cy="112.1" r="1.6"/><circle class="lg" opacity="0.35" cx="332.8" cy="112.0" r="1.6"/><circle class="lg" opacity="0.35" cx="334.0" cy="112.6" r="1.6"/><circle class="lg" opacity="0.35" cx="335.3" cy="102.1" r="1.6"/><circle class="lg" opacity="0.35" cx="336.5" cy="104.7" r="1.6"/><circle class="lg" opacity="0.35" cx="337.7" cy="114.5" r="1.6"/><circle class="lg" opacity="0.35" cx="338.9" cy="95.6" r="1.6"/><circle class="lg" opacity="0.35" cx="340.2" cy="98.6" r="1.6"/><circle class="lg" opacity="0.35" cx="341.4" cy="118.0" r="1.6"/><circle class="lg" opacity="0.35" cx="342.6" cy="106.6" r="1.6"/><circle class="lg" opacity="0.35" cx="343.9" cy="115.6" r="1.6"/><circle class="lg" opacity="0.35" cx="345.1" cy="104.0" r="1.6"/><circle class="lg" opacity="0.35" cx="346.3" cy="117.3" r="1.6"/><circle class="lg" opacity="0.35" cx="347.5" cy="106.7" r="1.6"/><circle class="lg" opacity="0.35" cx="348.8" cy="105.5" r="1.6"/><circle class="lg" opacity="0.35" cx="350.0" cy="103.3" r="1.6"/><polyline class="ln" points="44.0,129.6 45.2,129.6 46.5,129.6 47.7,129.6 48.9,129.6 50.1,129.6 51.4,129.6 52.6,129.6 53.8,129.6 55.1,129.6 56.3,129.6 57.5,129.6 58.7,129.6 60.0,129.6 61.2,129.6 62.4,131.9 63.7,131.9 64.9,131.9 66.1,131.9 67.3,131.9 68.6,131.9 69.8,131.9 71.0,131.9 72.3,131.9 73.5,131.9 74.7,131.9 76.0,131.9 77.2,131.9 78.4,131.9 79.6,131.9 80.9,131.9 82.1,131.9 83.3,131.9 84.6,131.9 85.8,131.9 87.0,131.9 88.2,131.9 89.5,131.9 90.7,131.9 91.9,131.9 93.2,131.9 94.4,131.9 95.6,131.9 96.8,131.9 98.1,131.9 99.3,131.9 100.5,131.9 101.8,131.9 103.0,131.9 104.2,131.9 105.4,131.9 106.7,131.9 107.9,131.9 109.1,131.9 110.4,131.9 111.6,131.9 112.8,131.9 114.0,131.9 115.3,131.9 116.5,131.9 117.7,131.9 119.0,131.9 120.2,131.9 121.4,131.9 122.7,131.9 123.9,131.9 125.1,131.9 126.3,131.9 127.6,131.9 128.8,131.9 130.0,131.9 131.3,131.9 132.5,131.9 133.7,131.9 134.9,131.9 136.2,141.5 137.4,141.5 138.6,141.5 139.9,141.5 141.1,141.5 142.3,141.5 143.5,141.5 144.8,141.5 146.0,141.5 147.2,141.5 148.5,141.5 149.7,141.5 150.9,141.5 152.1,141.5 153.4,142.4 154.6,142.4 155.8,142.4 157.1,142.4 158.3,142.4 159.5,142.4 160.7,142.4 162.0,142.4 163.2,142.4 164.4,142.4 165.7,142.4 166.9,142.4 168.1,142.4 169.3,142.4 170.6,142.4 171.8,142.4 173.0,142.4 174.3,142.4 175.5,142.4 176.7,142.4 178.0,142.4 179.2,142.4 180.4,142.4 181.6,142.4 182.9,142.4 184.1,142.4 185.3,142.4 186.6,142.4 187.8,142.4 189.0,142.4 190.2,142.4 191.5,142.4 192.7,142.4 193.9,142.4 195.2,146.8 196.4,146.8 197.6,146.8 198.8,146.8 200.1,146.8 201.3,146.8 202.5,146.8 203.8,146.8 205.0,146.8 206.2,146.8 207.4,146.8 208.7,146.8 209.9,146.8 211.1,146.8 212.4,146.8 213.6,146.8 214.8,146.8 216.0,146.8 217.3,146.8 218.5,146.8 219.7,146.8 221.0,146.8 222.2,146.8 223.4,146.8 224.7,150.9 225.9,150.9 227.1,150.9 228.3,150.9 229.6,150.9 230.8,150.9 232.0,150.9 233.3,150.9 234.5,150.9 235.7,150.9 236.9,150.9 238.2,150.9 239.4,150.9 240.6,150.9 241.9,150.9 243.1,150.9 244.3,150.9 245.5,150.9 246.8,150.9 248.0,150.9 249.2,150.9 250.5,150.9 251.7,150.9 252.9,153.2 254.1,153.2 255.4,153.2 256.6,153.2 257.8,153.2 259.1,153.2 260.3,153.2 261.5,153.2 262.7,153.2 264.0,153.2 265.2,153.2 266.4,153.2 267.7,153.2 268.9,153.2 270.1,153.2 271.3,153.2 272.6,153.2 273.8,153.2 275.0,153.2 276.3,153.2 277.5,153.2 278.7,153.2 280.0,153.2 281.2,153.2 282.4,153.2 283.6,153.2 284.9,153.2 286.1,153.2 287.3,153.2 288.6,153.2 289.8,153.2 291.0,153.2 292.2,153.2 293.5,153.2 294.7,153.2 295.9,153.2 297.2,153.2 298.4,153.2 299.6,153.2 300.8,153.2 302.1,153.2 303.3,153.2 304.5,153.2 305.8,153.2 307.0,153.2 308.2,153.2 309.4,153.2 310.7,153.2 311.9,153.2 313.1,153.2 314.4,153.2 315.6,153.2 316.8,153.2 318.0,153.2 319.3,153.2 320.5,153.2 321.7,153.2 323.0,153.2 324.2,153.2 325.4,153.2 326.7,153.2 327.9,153.2 329.1,153.2 330.3,153.2 331.6,153.2 332.8,153.2 334.0,153.2 335.3,153.2 336.5,153.2 337.7,153.2 338.9,153.2 340.2,153.2 341.4,153.2 342.6,153.2 343.9,153.2 345.1,153.2 346.3,153.2 347.5,153.2 348.8,153.2 350.0,153.2"/><circle class="pt" cx="61.2" cy="153.2" r="4"/><circle class="pt" cx="134.9" cy="146.8" r="4"/><circle class="pt" cx="152.1" cy="142.4" r="4"/><circle class="pt" cx="193.9" cy="193.5" r="4"/><circle class="pt" cx="223.4" cy="150.9" r="4"/><circle class="pt" cx="251.7" cy="192.8" r="4"/><text class="em" x="185.9" y="197.5" text-anchor="end">7月3日 −93.03</text><text class="em" x="53.8" y="147.6">−VaR の線</text></svg><figcaption>図　古い方の1年の、毎日の損益（点）と、その日の99%の VaR（線。損の側に描いた）。色の濃い点が、VaR を超えて損をした6日。荒れた時期に入ってから VaR が追いつくまでの間に、超過が続けて出ている。過去の値動きは仮想のもの。</figcaption></figure>
+<p>荒れた時期が始まった2025年4月22日の VaR は 26.81 で、落ち着いた時期の動きで決まっていた。荒れた時期に入ると、それから約3か月の間に、4月28日、5月16日、7月3日の3日超えた。7月3日には、損 −93.03 に対して、その日の VaR は 38.03 しかなかった。</p>
+<p>VaR が大きくなっていく様子も、表から読める。7月3日の VaR 38.03 は、5月16日の損と同じ大きさである。8月6日の VaR 42.78 は4月28日の損と、9月8日の VaR 47.23 は8月6日の損と同じである。⑥のヒストリカル法の VaR は、窓の中で悪い方から3番目の損なので、大きな損が実際に起きて窓に入ってから、初めて大きくなる。VaR は荒れ方に後から追いつくだけで、先回りはしない。</p>
+<p>6日のうち5日が、荒れた時期（2025年4月22日〜10月6日）に集まっていることにも注意する。残る1日は2月3日で、落ち着いた時期の中で、たまたま大きく動いた1日である。</p>
+<p>この2月3日の損も、窓に入った後は VaR を押し上げる。古い方の1年の最後の日（12月29日）の VaR は 49.63 で、⑥のストレス VaR と同じ値であり、2月3日の損と同じ大きさである。1つの大きな損は、250日の間窓に残り、その間ずっと VaR を押し上げうる。⑥の6.2節で、荒れた日が窓から抜けるたびに VaR が階段のように下がったのは、この裏返しである。</p>
+<h2 id="s3"><span class="no">2</span>超過の数をどう判定するか：信号の色</h2>
+<p>直近の1年は0日、古い方の1年は6日だった。期待される2.5日から、どれだけ離れたら、モデルがおかしいと言えるのか。</p>
+<h3>2.1 正しいモデルでも、数はぶれる</h3>
+<p>VaR が正しくても、超過の数は年によってぶれる。毎日1回、表が1%の確率で出るコインを投げると考えればよい。250回投げると、表の数は平均2.5回だが、0回の年もあれば、5回の年もある。それぞれの日の超過が、ほかの日と関係なく1%の確率で起きるとすれば、250日で k 日以上になる確率は計算できる（付録）。</p>
+<p>考え方は次のとおりである。250日のうち、ちょうど決まった k 日に超過が起き、残りの日には起きない確率は、0.01 を k 回、0.99 を 250 − k 回掛けたものになる。超過が起きる k 日の選び方は何通りもあるので、その通り数を掛ける。これを k 日、k + 1 日、…… と足していけば、k 日以上になる確率が出る。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:right">超過の数</th>
+<th style="text-align:right">正しいモデルでもその数以上になる確率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0</td>
+<td style="text-align:right">100.00%</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">71.42%</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right">24.19%</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td style="text-align:right">10.78%</td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td style="text-align:right">1.37%</td>
+</tr>
+<tr>
+<td style="text-align:right">9</td>
+<td style="text-align:right">0.11%</td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td style="text-align:right">0.03%</td>
+</tr>
+</tbody>
+</table></div>
+<p>正しいモデルでも、4日以上になる確率は 24.19% あり、4年に1度ほどは起きる。5日以上でも 10.78% ある。一方、10日以上は 0.03% で、正しいモデルではまず起きない。</p>
+<h3>2.2 緑、黄、赤</h3>
+<p>バーゼルの内部モデル方式（銀行が自分のモデルで規制の資本を計算するやり方。⑧）は、250日、99% の超過の数で、モデルを3つの色に分ける。この分け方を、信号の色と呼ぶ。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>超過の数</th>
+<th>色</th>
+<th>掛け目3への上乗せ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0〜4日</td>
+<td>緑</td>
+<td>なし（掛け目 3.00）</td>
+</tr>
+<tr>
+<td>5〜9日</td>
+<td>黄</td>
+<td>超過の数に応じて +0.40（5日）〜 +0.85（9日）。例えば7日なら +0.65</td>
+</tr>
+<tr>
+<td>10日以上</td>
+<td>赤</td>
+<td>+1.00（掛け目 4.00）</td>
+</tr>
+</tbody>
+</table></div>
+<p>規制の資本の計算では、VaR に掛け目を掛ける。掛け目はふだん3で、黄なら超過の数に応じて 0.40〜0.85、赤なら 1.00 が上乗せされる。超過が多いモデルを使う銀行は、それだけ多くの資本を持つことになる。ただし、この掛け目3と上乗せの値は、1996年に決まった枠組みのものである。今の規制（FRTB。日本では2024年3月末から）の内部モデル方式では、VaR の代わりに ES を使い、掛け目は1.5、上乗せは黄で +0.20〜+0.42、赤で +0.50 に変わった。緑、黄、赤の境目の日数（0〜4、5〜9、10以上）は同じである。今の規制での資本の計算は⑧で扱う。</p>
+<p>色によって、その後の扱いも違う。緑なら、モデルに問題があるとは言えないとして、そのまま使う。赤なら、モデルに問題があるとみなし、上乗せに加えて、モデルを直すことが求められる。黄は、その間の判断の幅である。銀行は、超過がなぜ起きたか（市場が急に荒れたのか、モデルに入っていないリスクがあったのか、データや計算の誤りだったのか）を調べて説明する。説明の中身によって、監督する側は上乗せの扱いを考える。だから、超過の日ごとに、何が動いて損が出たかを残しておく必要がある。</p>
+<p>この章の2つの1年を当てはめると、直近の1年は0日で緑、古い方の1年は6日で黄になる。</p>
+<h3>2.3 2つの間違い</h3>
+<p>色の境目を5日に置くと、2つの向きの間違いが起こりうる。</p>
+<p>1つ目は、正しいモデルが黄色以上になる間違いで、確率は 10.8% である（上の表の5日以上）。例えば、10の部門がそれぞれ正しいモデルを使い、それぞれを同じ基準で数えたとすると、毎年1つくらいは黄の数になる。</p>
+<p>2つ目は、悪いモデルが緑にとどまる間違いである。例えば、本当は2%の日に超える、つまり VaR が小さすぎるモデルを考える。250日の超過は平均5日になるはずだが、それでも4日以下で緑にとどまる確率は 43.9% ある。</p>
+<p>境目を下げれば1つ目の間違いが増え、上げれば2つ目が増える。システムの監視で、警報のしきい値を下げれば誤報が増え、上げれば見逃しが増えるのと同じである。250日では、よいモデルと悪いモデルを、超過の数だけで見分けるのは難しい。</p>
+<p>だから、数だけでなく、超過の中身も見る。1つは、いつ起きたか、続けて起きたかである。古い方の1年の6日は、5日が荒れた時期に集まり、4月末から7月初めの約3か月に3日起きた。毎日の超過が互いに関係なく起きるなら、こうは集まりにくい。荒れ方が変わったときに、VaR が追いつけなかったことを示している。もう1つは、どれだけ超えたかである。7月3日の損は、その日の VaR の2倍を超えていた。超過の数が同じでも、少しだけ超えた日が並ぶのと、大きく超えた日があるのとでは、意味が違う。</p>
+<p>日本の銀行も、規制で求められる開示の中で、バックテストの結果（超過の数や、毎日の損益と VaR を並べた図）を示している。要件を読むときは、何日の何%の VaR を、仮の損益と実際の損益のどちらと比べているかを確かめる。</p>
+<h2 id="s4"><span class="no">3</span>VaR の外に備える：ストレステスト</h2>
+<p>VaR は、「これからの1日は、過去250日のどれかの日と同じように動く」という前提に立つ（⑥の3.4節）。悪い方の1%の線を示すだけで、その先がどれだけ悪いかは言わない（⑥の5.3節）。過去250日にない動きは、そもそも出てこない。1節で、荒れた時期の7月3日の損 −93.03 に対して、VaR が 38.03 しかなかったのは、そのためである。</p>
+<div class="tw"><p>そこで VaR とは別に、大きな動きを決めて、今日の5取引に当ててみる。⑥と同じく、動きは今日の市場に一瞬で当て、時価を計算し直す。このように、決めた大きな動き（<strong>シナリオ</strong>）を今日の取引に当て、時価を計算し直して損を見ることを、<strong>ストレステスト</strong>と呼ぶ。</p><div class="terms"><details class="term" open><summary>ストレステストとは</summary><div class="tb"><p>過去の大きな動きや、人が決めた仮の動きを今日の取引に当て、損がいくらになるかを見ること。</p>
+<ul>
+<li>VaR が見ない「過去250日にない動き」と「その先の大きさ」を補う。</li>
+<li>大きな動きでは、感応度で見積もらず、時価を計算し直す。</li>
+<li>損の額から逆に、それを生む動きを探すやり方もある（逆のストレステスト）。</li>
+</ul>
+<p>詳しくは3節。</p>
+</div></details></div></div>
+<h3>3.1 過去のシナリオ：最も悪い10日間</h3>
+<p>まず、過去から取る。⑥の500日の中で、10日間の損益が最も悪かったのは、2025年7月2日〜7月15日の10日間である。この10日間に、3年の金利は +11.0bp、7年の金利は +24.0bp、為替は −2.92%、ボラティリティは +0.89ポイント、ドルの金利は +5.3bp 動いた。この動きを、今日の5取引にまとめて当てる。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>取引</th>
+<th style="text-align:right">損益</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td style="text-align:right">−160.48</td>
+</tr>
+<tr>
+<td>T2</td>
+<td style="text-align:right">+26.05</td>
+</tr>
+<tr>
+<td>T3</td>
+<td style="text-align:right">−138.58</td>
+</tr>
+<tr>
+<td>T4</td>
+<td style="text-align:right">+84.73</td>
+</tr>
+<tr>
+<td>T5</td>
+<td style="text-align:right">+34.76</td>
+</tr>
+<tr>
+<td>合計</td>
+<td style="text-align:right">−153.51</td>
+</tr>
+</tbody>
+</table></div>
+<p>損は −153.51 である。損の大部分は、7年の金利の上昇による T1 と、ドル安による T3 から来ていて、T2、T4、T5 の得が一部を打ち消している。500日で最も悪い1日（2025年7月3日、−93.03）も、この10日間の中にある。</p>
+<p>過去のシナリオの長所は、本当に起きた動きなので、ファクターどうしの連れ立ち方に説得力があることである。短所は、過去にあったことしか試せないことである。</p>
+<h3>3.2 仮のシナリオ</h3>
+<p>そこで、まだ起きていない動きを、人が決めて当てる。ここでは5つの仮のシナリオを置く。</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>シナリオ</th>
+<th style="text-align:right">T1</th>
+<th style="text-align:right">T2</th>
+<th style="text-align:right">T3</th>
+<th style="text-align:right">T4</th>
+<th style="text-align:right">T5</th>
+<th style="text-align:right">合計</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1 円の金利が平行に +100bp</td>
+<td style="text-align:right">−649.63</td>
+<td style="text-align:right">+234.05</td>
+<td style="text-align:right">+46.48</td>
+<td style="text-align:right">−14.40</td>
+<td style="text-align:right">−16.27</td>
+<td style="text-align:right">−399.76</td>
+</tr>
+<tr>
+<td>S2 短い期間ほど大きく上がる（半年 +50bp 〜 10年 +15bp）</td>
+<td style="text-align:right">−147.58</td>
+<td style="text-align:right">+90.07</td>
+<td style="text-align:right">+21.49</td>
+<td style="text-align:right">−7.22</td>
+<td style="text-align:right">−7.38</td>
+<td style="text-align:right">−50.62</td>
+</tr>
+<tr>
+<td>S3 急な円高（ドル円 −15%、ボラ +6ポイント、ドルの金利 −50bp）</td>
+<td style="text-align:right">0.00</td>
+<td style="text-align:right">0.00</td>
+<td style="text-align:right">−704.04</td>
+<td style="text-align:right">+435.88</td>
+<td style="text-align:right">+97.47</td>
+<td style="text-align:right">−170.70</td>
+</tr>
+<tr>
+<td>S4 急な円安（ドル円 +10%、ボラ +3ポイント）</td>
+<td style="text-align:right">0.00</td>
+<td style="text-align:right">0.00</td>
+<td style="text-align:right">+482.63</td>
+<td style="text-align:right">−294.70</td>
+<td style="text-align:right">−247.93</td>
+<td style="text-align:right">−60.00</td>
+</tr>
+<tr>
+<td>S5 S2 と S3 が同時に起きる</td>
+<td style="text-align:right">−147.58</td>
+<td style="text-align:right">+90.07</td>
+<td style="text-align:right">−682.55</td>
+<td style="text-align:right">+428.66</td>
+<td style="text-align:right">+95.22</td>
+<td style="text-align:right">−216.19</td>
+</tr>
+</tbody>
+</table></div>
+<figure><svg class="chart" viewBox="0 0 360 214" role="img" aria-label="シナリオごとの5取引の損益（百万円）。過去で最も悪い10日間 −153.51、S1 金利 平行 +100bp −399.76、S2 短い期間ほど上がる −50.62、S3 急な円高 −170.70、S4 急な円安 −60.00、S5 S2 と S3 が同時に −216.19、参考：VaR（99%、1日） −25.03。"><line class="ax" x1="222.9" x2="222.9" y1="8" y2="190"/><text x="222.9" y="206" text−anchor="middle">−400</text><line class="ax" x1="286.4" x2="286.4" y1="8" y2="190"/><text x="286.4" y="206" text−anchor="middle">−200</text><line class="zr" x1="350" x2="350" y1="8" y2="190"/><text x="350" y="206" text-anchor="middle">0</text><text x="4" y="25">過去で最も悪い10日間</text><rect class="lg" opacity="0.35" x="301.2" y="13" width="48.8" height="16"/><text class="em" x="297.2" y="25" text-anchor="end">−153.51</text><text x="4" y="51">S1 金利 平行 +100bp</text><rect class="pt" x="222.9" y="39" width="127.1" height="16"/><text class="em" x="218.9" y="51" text-anchor="end">−399.76</text><text x="4" y="77">S2 短い期間ほど上がる</text><rect class="pt" x="333.9" y="65" width="16.1" height="16"/><text class="em" x="329.9" y="77" text-anchor="end">−50.62</text><text x="4" y="103">S3 急な円高</text><rect class="pt" x="295.7" y="91" width="54.3" height="16"/><text class="em" x="291.7" y="103" text-anchor="end">−170.70</text><text x="4" y="129">S4 急な円安</text><rect class="pt" x="330.9" y="117" width="19.1" height="16"/><text class="em" x="326.9" y="129" text-anchor="end">−60.00</text><text x="4" y="155">S5 S2 と S3 が同時に</text><rect class="pt" x="281.3" y="143" width="68.7" height="16"/><text class="em" x="277.3" y="155" text-anchor="end">−216.19</text><text x="4" y="181">参考：VaR（99%、1日）</text><rect class="lg" opacity="0.35" x="342.0" y="169" width="8.0" height="16"/><text class="em" x="338.0" y="181" text-anchor="end">−25.03</text></svg><figcaption>図　今日の5取引に、過去の10日間と5つの仮のシナリオを当てた損益。一番下は比べるための1日の VaR。どれも VaR を大きく超え、とくに円の金利が平行に上がる S1 が最も大きい。シナリオはこの章で仮に置いたもの。</figcaption></figure>
+<p>S1 と S2 は、円の金利だけを動かすので、ドル円の3取引の損益は小さい。S3 と S4 は、ドル円が大きく動き、それに合わせてボラティリティも上がるシナリオで、円の金利は動かさない。大きく動く日にはボラティリティも上がることが多いので、為替だけを動かすより、そろえて動かすほうが実際に近い。S5 は、金利のシナリオと為替のシナリオが同じ時期に重なる場合で、損は2つの合計に近い −216.19 になる。</p>
+<p>S1 と S2 を比べる。どちらも円の金利が上がるシナリオだが、損は −399.76 と −50.62 で、8倍近く違う。S1 では3年も7年も100bp 上がる。T1 の損 −649.63 を、T2 の得 +234.05 は3分の1ほどしか打ち消さない。S2 は短い期間ほど大きく上がる形で、7年の上げは小さく、3年の上げは比べて大きい。T1 の損は −147.58 にとどまり、T2 の得 +90.07 がその半分以上を打ち消す。</p>
+<p>⑤の2.2節で見たとおり、この銀行は7年で固定を受け取り、3年で固定を払っている。上がり方の形が変わると、T1 と T2 の打ち消しの大きさが変わり、結果が大きく変わる。S2 は、日銀の利上げが市場の見込みを超えた場合を想定した仮の形である。金利のシナリオでは、上がる幅だけでなく、カーブの形まで決める必要がある。</p>
+<h3>3.3 大きな動きは計算し直す</h3>
+<p>S3 を、⑥の2.1節の感応度に動きを掛けて足すだけで見積もると、−83.54 になる。計算し直した −170.70 の半分ほどしかない。</p>
+<p>外れるのは、おもに T5 である。円高で、B社に売ったコールの値打ちは下がるので、T5 は得をする。S3 では T5 の時価は −141.56 から −44.09 になる。しかし、得はデルタから見込むほどには大きくならない。為替が下がるにつれて B社が行使する見込みが小さくなり、デルタも小さくなるからである（⑤の3.2節のガンマ）。5取引の為替のデルタはほとんど打ち消し合っているので、T5 の得が見込みより小さい分が、そのまま損として残る。</p>
+<p>逆向きの S4 でも、T5 が効く。為替が +10% で171.88円まで上がり、ボラティリティも13.00%に上がると、B社はほぼ行使しそうになり、T5 の時価は −141.56 から −389.49 になる。T3 の得を、T4 と T5 の損が上回る。</p>
+<p>⑥の4.4節では、為替の3%の動きでも、感応度だけの見積もりは外れた。10%や15%では、外れ方はずっと大きい。さらに、為替が大きく動けばベガの大きさも変わる（⑤の5.4節）。だからストレステストは、感応度を掛けて済ませず、時価を計算し直して行う。</p>
+<h3>3.4 逆のストレステスト</h3>
+<p>ここまでは、動きを決めて損を出した。逆に、損の大きさを決めて、それを生む動きを探すこともできる。これを<strong>逆のストレステスト</strong>（リバース・ストレステスト）と呼ぶ。1つのファクターだけを動かし、ほかを止めて、損が決めた大きさになる所を探すと、次のようになる。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:right">損の大きさ</th>
+<th>それを生む動き（ほかは止める）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">100</td>
+<td>円の金利が平行に +24.1bp</td>
+</tr>
+<tr>
+<td style="text-align:right">50</td>
+<td>円安 +11.7%（174.48円）</td>
+</tr>
+<tr>
+<td style="text-align:right">50</td>
+<td>円高 −8.0%（143.75円）</td>
+</tr>
+<tr>
+<td style="text-align:right">50</td>
+<td>ボラティリティ +4.25ポイント</td>
+</tr>
+</tbody>
+</table></div>
+<p>円の金利が平行に24.1bp 上がるだけで、損は100に達する。S1 の100bp に比べれば、ずっと小さな動きである。為替では、損が50になる動きが、円安なら11.7%、円高なら8.0%で、向きによって違う。5取引の為替のデルタはプラスなので（⑥の2.1節。1% あたり +1.38）、円安では、初めは得をして、大きく動いてから T5 の損が勝つ。円高では、初めからデルタの分も損に加わる。</p>
+<p>逆のストレステストは、人が思いつく前に、どの動きに弱いかを示してくれる。出てきた動きが起こりうるかを議論し、起こりうるなら、取引やヘッジを見直す。</p>
+<h3>3.5 シナリオを誰が決めるか</h3>
+<p>シナリオは、リスク管理の部署が作り、経営が承認する。取引の担当がシナリオを選べば、自分の取引に都合のよい動きを選びかねないからである。</p>
+<p>記録には、シナリオの名前だけでなく、なぜこの動きを選んだか（どの過去の時期か、どんな出来事を想定したか）と、各ファクターに当てた値を残す。「急な円高」とだけ書いてあっても、ボラティリティやドルの金利をどれだけ動かしたかが分からなければ、同じ計算を出し直せない。同じシナリオを毎月当て続けるなら、結果の推移も残す。シナリオは定期的に見直し、市場や取引の中身が変われば、足したり入れ替えたりする。</p>
+<p>結果の使い方も決めておく。ストレステストの損は、VaR と並べて経営に報告する。損が、銀行の決めた大きさを超えるなら、取引を減らすか、ヘッジを足すかを議論する。ストレステストの損そのものに、4節の限度を置く銀行もある。</p>
+<p>日本銀行も、金融システムレポートで、銀行全体に共通のシナリオを当てたストレステストの結果を公表している。</p>
+<h2 id="s5"><span class="no">4</span>上限を決める：限度</h2>
+<p>VaR とストレステストで、損の大きさの目安が分かった。次は、それに上限をかける。⑥の1.2節で、部門ごとに VaR の上限を決めて毎日比べる、と書いた。こうした上限を、<strong>限度</strong>（リミット）と呼ぶ。</p>
+<h3>4.1 限度の種類</h3>
+<p>限度には、いくつかの種類がある。</p>
+<ul>
+<li>VaR の限度：1日、99% の VaR の上限。</li>
+<li>感応度の限度：⑤の感応度の上限。円の金利の平行の感応度、期間ごとの感応度、為替のデルタ、ベガなど。</li>
+<li>損切りの限度：積み上がった損の上限（5節）。</li>
+<li>取引の量の限度：想定元本の合計や、取引の本数の上限。</li>
+</ul>
+<p>VaR は、いろいろなリスクを1つの数にまとめるので、全体の上限に向く。感応度の限度は、何に張っているかを直接縛るので、取引の担当にも分かりやすく、日中にも確かめやすい。</p>
+<p>種類ごとに、縛るものが違う。VaR は、過去250日の動きで重みを付けた全体の大きさを縛る。感応度の限度は、動きの大きさによらず、張っている量そのものを縛る。例えばベガの限度は、オプションを売りすぎることを直接止める。T5 のようなオプションを何本も売れば、ベガは本数に応じて大きくなるが、過去250日にボラティリティがあまり動いていなければ、VaR に占めるボラティリティの分は小さく、VaR の限度にはなかなか届かない。取引の量の限度は、新しい商品のように、感応度や VaR の計算がまだ十分に確かめられていないものに置くことが多い。</p>
+<h3>4.2 今日の使用量</h3>
+<p>今日の5取引を、仮に置いた限度と比べる。使っている量を限度で割った割合を、使用率と呼ぶ。感応度の限度は、符号によらず、大きさで比べる。</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>限度</th>
+<th style="text-align:right">今日の値</th>
+<th style="text-align:right">使用</th>
+<th style="text-align:right">限度</th>
+<th style="text-align:right">使用率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VaR（99%、1日）</td>
+<td style="text-align:right">25.03</td>
+<td style="text-align:right">25.03</td>
+<td style="text-align:right">40</td>
+<td style="text-align:right">63%</td>
+</tr>
+<tr>
+<td>円の金利の感応度（平行、1bp あたり）</td>
+<td style="text-align:right">−4.20</td>
+<td style="text-align:right">4.20</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">42%</td>
+</tr>
+<tr>
+<td>円の金利の感応度（期間ごと、1bp あたり、最も大きい点）</td>
+<td style="text-align:right">7年 −6.68</td>
+<td style="text-align:right">6.68</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">134%（超過）</td>
+</tr>
+<tr>
+<td>為替のデルタ（1% あたり）</td>
+<td style="text-align:right">+1.38</td>
+<td style="text-align:right">1.38</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">7%</td>
+</tr>
+<tr>
+<td>ベガ（1ポイントあたり）</td>
+<td style="text-align:right">−11.74</td>
+<td style="text-align:right">11.74</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">78%</td>
+</tr>
+</tbody>
+</table></div>
+<p>VaR は限度40の63%で、収まっている。円の金利の平行の感応度も、限度10の42%しか使っていない。ところが期間ごとに見ると、7年の感応度 −6.68 が限度5を超え、使用率は134%になる。</p>
+<p>平行では限度内なのに、期間ごとでは超えている。⑤の2.2節で見たとおり、T1 と T2 の平行の感応度が小さいのは、3年の +2.37 と7年の −6.68 という別々のリスクが、打ち消し合って見えるだけだからである。平行の数は、3年と7年が同じだけ動く日のことしか見ていない。期間ごとの限度がなければ、この超過は見えない。</p>
+<p>ここで使う平行の感応度は、⑤の2.2節の T1 + T2 の −4.36 ではなく、5取引の合計の −4.20 である。T3〜T5 も円の受け払いを割り引くので、円の金利に少し反応する（⑤の2.1節）。限度と比べる数は、その部門の取引をすべて合わせたものでなければならない。取引を1件登録し忘れれば、限度との比べは黙ってずれる。多くは甘くなる向きである。</p>
+<p>システムの側から見ると、限度との比べには、3つのデータが要る。取引がどの部門のものかの対応、部門ごとに合わせた VaR と感応度、そして限度の一覧である。部門は上下の階層になっていることが多く、例えば金利の部門の限度と、その上の市場部門全体の限度の両方と比べる。⑥の3.3節で見たとおり、VaR は足し上げられないので、上の階層の VaR は、その階層の取引を合わせて計算し直す。感応度は、同じファクターのものなら足せる。</p>
+<p>7年の超過を解くには、7年の感応度の大きさを1.68以上減らせばよい。例えば、7年で固定を払う金利スワップを足す。T1 と逆向きなので、7年の感応度を打ち消す。このスワップは、平行の感応度も同じだけ小さくするので、平行の限度にも余裕が増える。</p>
+<h3>4.3 VaR の限度と窓の入れ替わり</h3>
+<p>VaR の限度には、別の注意がいる。⑥の6.2節で、今日の取引に窓を変えて当てると、VaR が 49.63 から 25.03 まで動くのを見た。⑥の500日で窓を動かして限度40と比べると、窓の終わりが2025年12月29日から2026年8月7日までの160日は、VaR が限度を超えていた。1節で、直近の1年の VaR が平均40を超えていたのも、この時期を含むからである。</p>
+<p>取引は今日と同じなのに、窓に過去の荒れた日が入っていただけで、限度を超えたことになる。この限度40がその時期にあれば、取引の担当は、リスクを何も増やしていないのに、取引を減らすよう求められていた。逆に、荒れた日が窓から抜けて VaR が下がった今は、同じ限度のもとで、取引を増やす余地ができている。限度は、VaR が窓で動くという性質を知ったうえで決める必要がある。例えば、VaR の限度だけに頼らず、感応度の限度やストレステストの損と組み合わせる。VaR の限度を、窓の入れ替わりで超えたときと、取引を増やして超えたときとで、扱いを分ける（5節）。</p>
+<p>VaR の限度の値の大もとは、銀行が持つ資本を、部門ごとにどれだけのリスクに使ってよいかとして配ること（リスク資本の配賦。⑭）にある。</p>
+<h3>4.4 限度の手前の水準</h3>
+<p>限度を超えてから動くのでは、遅いこともある。そこで、限度の手前に、注意を促す水準を置くことがある。使用率がその水準を超えたら、取引の担当とリスク管理の部署に知らせ、超える前に手を打つかを話し合う。こうした水準を、アラーム・ポイントと呼ぶ銀行もある。今日の表なら、ベガの78%がそれに近い。</p>
+<h2 id="s6"><span class="no">5</span>超えたら：報告と判断、損切り</h2>
+<p>4節の、7年の感応度の超過は、どう見つかり、その後どうなるのか。</p>
+<h3>5.1 見つけて、知らせて、決める</h3>
+<p>超過を見つけるのは、ミドル・オフィス（リスク管理）である。①の7節で見たとおり、ミドル・オフィスは毎日リスクの数を見る。夜の計算で VaR と感応度を出した後、システムが限度と比べ、超えたものを一覧にする。</p>
+<p>超過が見つかったら、取引の担当と、その上の責任者、リスク管理の責任者に知らせる。判断は、おおむね次の3つのどれかになる。</p>
+<ol>
+<li>取引を減らすか、ヘッジを足して、限度内に戻す。4節の例なら、7年で固定を払うスワップを足す。</li>
+<li>期限を決めて、一時的に限度を上げることを承認する。誰が承認できるかは、前もって決めておく。</li>
+<li>何もしない。その場合は、なぜそれでよいかの理由を残す。</li>
+</ol>
+<p>どれを選ぶかは、超過がなぜ起きたかによる。取引の担当が新しい取引を結んで超えたのか、取引は変えていないのに市場の動きや窓の入れ替わりで超えたのか（4.3節）で、責任の所在も、取るべき手も違う。前者なら、取引を結ぶ前に限度を確かめる仕組みがなぜ働かなかったかも調べる。後者なら、すぐに取引を減らすより、限度の決め方を見直すほうが筋のこともある。だから、超過の記録には原因の区分も入れる。</p>
+<p>記録には、いつ、どの限度を、いくら超えたか、誰に知らせたか、誰が何を判断したか、いつ解けたかを残す。今日の例なら、12月14日に、円の金利の7年の感応度が、限度5に対して6.68で超えた、となる。限度そのものも、データとして持つ。値、対象の部門、決めた人、変えた日と前の値である。限度を後から変えたのに履歴がなければ、過去の超過の記録が読めなくなる。</p>
+<h3>5.2 損切りの限度</h3>
+<p>VaR や感応度の限度は、これから起こりうる損を縛る。これに対して、すでに出た損で縛る限度もある。積み上がった損が決めた額に達したら、取引を手じまう。これを<strong>損切りの限度</strong>と呼ぶ。日本では、ロスカットのルールとも呼ぶ。</p>
+<p>例えば、20営業日の損益の合計が −60 に達したら手じまう、と決めたとする。1節の単純化と同じく、12月14日の5取引を持ち続けたとして数えると、次のようになる。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>1年</th>
+<th style="text-align:right">20営業日の損益の合計の最悪</th>
+<th>−60 に達したか</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>直近の1年</td>
+<td style="text-align:right">−56.23（2026-07-03 まで）</td>
+<td>達しない</td>
+</tr>
+<tr>
+<td>古い方の1年</td>
+<td style="text-align:right">−236.31（2025-08-25 まで）</td>
+<td>達する。最初は 2025-02-10（−79.23）</td>
+</tr>
+</tbody>
+</table></div>
+<p>古い方の1年では、2月10日に初めて達する。荒れた時期よりも前で、1節の2月3日の大きな損を含む20日間である。直近の1年では、最悪でも −56.23 で、達しない。</p>
+<p>VaR が「明日の目安」なのに対し、損切りの限度は「すでに出た損」で決める。VaR は、荒れた日が窓に入るまで大きくならない（1節）。損切りは、損が積み上がれば、モデルにかかわらず働く。その代わり、損が出た後でしか働かない。2つは別の役目を持ち、並べて使う。</p>
+<p>損切りの限度の要件では、何日の合計で数えるか、どの損益で数えるか、達したときに誰が手じまいを指示し、誰が例外を認められるかを決める。損切りはすでに出た損を見るものなので、この章の仮の損益ではなく、実際の損益で数えるのが普通である。</p>
+<h2 id="s7"><span class="no">6</span>VaR の限界とモデルリスク</h2>
+<h3>6.1 VaR の限界</h3>
+<p>ここまでに見た VaR の限界を、まとめておく。</p>
+<ul>
+<li>過去にない動きは出てこない（⑥の3.4節）。1節の落ち着いた時期の VaR は、荒れた時期の損を見込めなかった。ストレステストで補う。</li>
+<li>悪い方の線の先がどれだけ悪いかを言わない（⑥の5.3節）。ES とストレステストで補う。</li>
+<li>窓の入れ替わりで動く（⑥の6.2節）。取引が同じでも、限度を超えたり下回ったりする（4.3節）。</li>
+<li>手じまいに時間がかかることを入れていない（7節）。</li>
+</ul>
+<h3>6.2 モデルリスク</h3>
+<div class="tw"><p>VaR も、③④の時価の計算も、現実を単純にした計算の決まり、つまり<strong>モデル</strong>である。モデルそのものの誤りや、前提に合わない使い方で損をするリスクを、<strong>モデルリスク</strong>と呼ぶ。</p><div class="terms"><details class="term" open><summary>モデルリスクとは</summary><div class="tb"><p>モデルそのものの誤りや、前提に合わない使い方で損をするリスク。</p>
+<ul>
+<li>管理の柱は、一覧、検証、変更の管理、使い始めた後の監視。</li>
+<li>検証は、モデルを作った人とは別の人が行う。</li>
+<li>誤りでなくても、選んだ前提（方法、何番目を取るか）で数は変わる。</li>
+</ul>
+<p>詳しくは6節。</p>
+</div></details></div></div>
+<p>モデルリスクの管理には、4つの柱がある。</p>
+<ol>
+<li><strong>モデルの一覧</strong>：何のモデルが、どのシステムで、何に使われているか。T5 の値段を出すブラックの式（④）、③のカーブの作り方、⑥のヒストリカル法の VaR も、それぞれ1つのモデルとして載る。一覧には、モデルの持ち主、使い道、版、最後に検証した日、検証で見つかった弱点と、使ってよい範囲も載せる。</li>
+<li><strong>検証</strong>：使い始める前と、その後も定期的に、モデルが正しく、目的に合っているかを確かめる。</li>
+<li><strong>変更の管理</strong>：誰が、いつ、何を変え、誰が承認したかを残す。</li>
+<li><strong>使い始めた後の監視</strong>：結果がおかしくなっていないかを見続ける。1節のバックテストは、その1つである。</li>
+</ol>
+<p>この本でも、モデルの選び方で数が変わる場面を何度も見た。⑥では、同じ5取引の VaR が、ヒストリカル法で 25.03、分散共分散法で 20.44 と違った。何番目を取るかで、VaR が9ほど動いた。④の T5 の値段は、スマイルを使わずに ATM のボラティリティ1つで出している。どれも誤りではないが、選んだ前提が合わない場面では、数が外れる。モデルリスクの管理は、こうした選択を一覧にし、確かめ、変えるときに記録することである。</p>
+<h3>6.3 別に組んで比べる</h3>
+<p>検証のやり方の例を、T5 で見る。④では、T5 の値段をブラックの式で出した（−141.56）。これを、式とは別の方法で計算し直して比べる。</p>
+<p>別の方法として、<strong>2項</strong>の木を使う。満期までを、例えば50の期間に分け、1期間ごとに為替が決まった割合だけ上がるか下がるかの、どちらかに動くとする。満期の為替ごとに B社の受け取りを出し、確率で重みを付けながら、今に向けて割り戻す。期間を細かくするほど、ブラックの式の値に近づくことが知られている。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th style="text-align:right">T5 の時価</th>
+<th style="text-align:right">式との差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ブラックの式（④）</td>
+<td style="text-align:right">−141.56</td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td>2項（50期間）</td>
+<td style="text-align:right">−142.14</td>
+<td style="text-align:right">−0.58</td>
+</tr>
+<tr>
+<td>2項（200期間）</td>
+<td style="text-align:right">−141.44</td>
+<td style="text-align:right">+0.12</td>
+</tr>
+<tr>
+<td>2項（1000期間）</td>
+<td style="text-align:right">−141.58</td>
+<td style="text-align:right">−0.02</td>
+</tr>
+</tbody>
+</table></div>
+<p>期間を増やすと差は小さくなり、1000期間では0.02である。別々に組んだ2つの計算が、ほぼ同じ値を出す。どちらにも大きな誤りはないと考えてよい。</p>
+<p>今度は、式の側に、ありがちな誤りを入れてみる。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>誤り</th>
+<th style="text-align:right">T5 の時価</th>
+<th style="text-align:right">正しい式との差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>フォワード 152.18円の代わりに、今の為替 156.25円を式に入れる</td>
+<td style="text-align:right">−192.27</td>
+<td style="text-align:right">−50.71</td>
+</tr>
+<tr>
+<td>1年を360日として、期間を 361/360 で数える</td>
+<td style="text-align:right">−142.37</td>
+<td style="text-align:right">−0.81</td>
+</tr>
+</tbody>
+</table></div>
+<p>1つ目の誤りは、差が50を超えるので、50期間の木と比べるだけで見つかる。2つ目の差 −0.81 は、50期間の木の差 −0.58 と同じくらいの大きさで、50期間では、誤りなのか木の粗さなのかを見分けにくい。1000期間なら木の差は0.02なので、0.81はくっきり外れて見える。比べる相手の精度は、見つけたい誤りより十分に細かくなければならない。</p>
+<p>別に組むことに意味がある。同じ人が同じ考えで2回組めば、同じ誤りを2回入れる。フォワードの代わりに今の為替を入れるのは、式の理解の誤りなので、同じ式をもう一度組んでも見つからない。2項の木は、為替の動きから組み立てるので、同じ誤りを持ちにくい。</p>
+<h3>6.4 何を、誰が検証するか</h3>
+<p>検証するのは、計算の手順だけではない。前提とデータも含む。T5 のボラティリティをどこから取るか（⑤の6.1節）、ヒストリカル法で悪い方から何番目を取るか（⑥の3.2節）、欠けた値をどう埋めるか（⑥の7.2節）は、どれも数を変える。1節のバックテストでも、計算に誤りがなくても、「過去250日のような日が来る」という前提が崩れると、VaR が外れた。</p>
+<p>検証は、モデルを作った人とは別の人が行う。⑤の6.1節の独立価格検証と同じ理由である。作った人は、自分の前提の誤りに気づきにくく、自分の作ったものを通したい立場にもある。</p>
+<p>検証で弱点が見つかっても、すぐに使うのをやめるとは限らない。例えば、T5 のブラックの式はスマイルを入れていないので、行使価格が今の為替から遠いオプションには使わない、という条件を付けて使い続けることがある。モデルの値に、不確かさの分の調整（⑤の6.2節の評価の調整の1つ）を加えることもある。見つかった弱点、付けた条件、いつまでに直すかを、一覧に残す。</p>
+<p>規制の指針もある。米国では、2011年の SR 11-7 が、モデルリスクの管理の考え方を示した。日本では、金融庁が2021年11月に「モデル・リスク管理に関する原則」を公表した。どちらも、モデルの一覧を持つこと、独立した検証、変更の管理、そして経営がモデルリスクの管理に関わることを求めている。</p>
+<p>モデルの変更がリスクの数を大きく変えた例は、⑨の終わりで見る。</p>
+<h2 id="s8"><span class="no">7</span>手じまえるか：市場の流動性リスク</h2>
+<h3>7.1 2つの流動性</h3>
+<p>流動性という言葉には、2つの意味がある。1つは、取引を、値段を大きく動かさずに手じまえるかという、<strong>市場の流動性</strong>である。もう1つは、払うべきお金を用意できるかという、資金の流動性で、⑪で扱う。この章で扱うのは前者である。</p>
+<h3>7.2 気配の幅と、手じまいの日数</h3>
+<p>⑤の6.2節では、手じまうときは真ん中の値では取引できないとして、気配の幅の半分で手じまう費用を、T5 で 2.94、T1 で 1.67 と見積もった。これは、ふだんの気配で、すぐに手じまえる場合の費用である。</p>
+<p>取引が市場で取引される量に比べて大きいときや、市場が薄いときは、一度に手じまおうとすると値段が不利に動く。そこで何日もかけて少しずつ手じまうことになるが、その間も市場は動き、損が広がりうる。1日の VaR は、明日1日のうちに手じまえることを前提にしている。</p>
+<p>しかも、気配の幅は、市場が荒れたときほど広がる。値段を出す相手が減り、出す値も慎重になるからである。⑤の6.2節の費用は、ふだんの幅で見積もったものなので、荒れた時期に手じまえば、費用は何倍にもなりうる。手じまいたいときほど手じまいにくいので、市場の動きによる損と、手じまいの費用による損は、同じ時期に重なって出やすい。</p>
+<p>T5 だけの1日の VaR は、⑥の3.3節で 19.95 だった。手じまいに何日もかかるなら、その日数で VaR を見る必要がある。⑥の5.1節と同じく、毎日の動きが互いに関係ないと仮定して、√（日数）倍で目安を出す。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:right">手じまいにかかる日数</th>
+<th style="text-align:right">T5 だけの VaR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1日</td>
+<td style="text-align:right">19.95</td>
+</tr>
+<tr>
+<td style="text-align:right">5日</td>
+<td style="text-align:right">44.60</td>
+</tr>
+<tr>
+<td style="text-align:right">10日</td>
+<td style="text-align:right">63.07</td>
+</tr>
+<tr>
+<td style="text-align:right">20日</td>
+<td style="text-align:right">89.20</td>
+</tr>
+</tbody>
+</table></div>
+<p>5日かかれば 44.60、10日なら 63.07 で、1日の3倍を超える。何日で手じまえると置くかで、同じ T5 の数がこれだけ違う。だから要件には、手じまいの日数を何日と置いたか、その日数を何から決めたかを書く。⑥の5.1節で見たとおり、√ 倍は目安で、T5 のようにガンマのある取引では、どちらの向きにも外れうる。</p>
+<p>規制の FRTB は、リスクファクターごとに、手じまいにかかる日数を決めている。これを<strong>流動性ホライズン</strong>と呼ぶ。⑧で扱う。</p>
+<p>システムに要るのは、商品と期間ごとの気配の幅のデータと、取引の量を、市場で1日に取引される量と比べるデータである。これがあれば、どの取引の手じまいに何日かかりそうかを見積もり、VaR と並べて報告できる。1つの銘柄や1つの期間に取引が集まりすぎないよう、4節の取引の量の限度を、市場の量と比べて置くこともある。</p>
+<h2 id="s9">まとめ</h2>
+<p>1つ目の問いへの答え。前の日に出した VaR と、その日の仮の損益を比べ、超過を数える。直近の1年は0日で、期待される2.5日より少なく、VaR が大きすぎた。古い方の1年は6日で、荒れた時期に集まり、VaR は後から追いついた。超過の数は正しいモデルでもぶれるので、信号の色（0〜4日は緑、5〜9日は黄、10日以上は赤）で判定し、いつ、どれだけ超えたかも見る。</p>
+<p>2つ目の問いへの答え。決めたシナリオを今日の取引に当て、時価を計算し直す。過去の最も悪い10日間で −153.51、円の金利の平行の +100bp で −399.76 になった。大きな動きでは、感応度を掛けるだけでは外れる。逆のストレステストで、どの動きに弱いかを探す。シナリオは、選んだ理由と当てた値を記録する。</p>
+<p>3つ目の問いへの答え。VaR、感応度、損切りの限度を置き、ミドル・オフィスが毎晩比べる。平行では限度内でも、期間ごとでは7年が134%で超えていた。超えたら知らせ、判断と理由を記録する。モデルは、作った人とは別の人が、別に組んだ計算と比べて確かめる。</p>
+<p>次の⑧では、地図の7つ目、規制で求められる資本を計算する。この章の信号の色と掛け目、流動性ホライズンが、そこでの計算に入ってくる。</p>
+<h2 id="s10">演習</h2>
+<ol>
+<li>
+<p>バックテストで、1年の超過が0日だった。このモデルはよいと言えるか。</p>
+</li>
+<li>
+<p>期間ごとの感応度の限度を超えたが、平行の感応度は限度内だった。どう判断し、何を記録するか。</p>
+</li>
+<li>
+<p>ストレステストのシナリオを1つ足したい。どう作り、何を記録するか。</p>
+</li>
+</ol>
+<h2 id="s11">解答例</h2>
+<ol>
+<li>
+<p>よいとは言い切れない。直近の1年は超過0日（期待2.5日）で緑だったが、その間の VaR は平均 40.19 と、今日の 25.03 よりずっと大きかった。窓に荒れた時期が残っていて、VaR が大きすぎたのである。大きすぎる VaR は、限度や資本を無駄に使う。確かめることは、(1) 毎日の VaR と損益を並べ、VaR が損益の幅に比べてどれだけ大きかったか、(2) 97.5% でも数える（3日、期待6.25日）、(3) 窓にどの時期が入っていたか、(4) 仮の損益で数えたか、である。また、緑は「悪いと言えない」ことで、「よい」ことの証明ではない。VaR が小さすぎて本当は2%の日に超えるモデルでも、43.9% の確率で緑にとどまる。</p>
+</li>
+<li>
+<p>平行の感応度が限度内でも、期間ごとの超過は本物のリスクである。この5取引では、平行は 4.20 で限度10の42%だが、7年は 6.68 で限度5の134%だった。平行が小さいのは、3年の +2.37 と7年の −6.68 が打ち消して見えるだけで、3年が下がり7年が上がる日（スティープ化）には、T1 と T2 がそろって損をする（⑤の2.2節）。判断は、(1) 7年の感応度を1.68以上減らす（7年で固定を払うスワップを足す）、(2) 期限を決めた一時的な引き上げを承認する、(3) 何もしないなら理由を残す、のどれかである。記録には、日付、限度の種類（円の金利、7年、1bp あたり）、使用と限度と使用率、平行の値と使用率、知らせた相手、判断と判断した人、期限、解けた日を残す。</p>
+</li>
+<li>
+<p>まず、何に備えるシナリオかを決める。過去の時期なら、その期間（2025年7月2日〜7月15日のように）を、仮のシナリオなら、想定する出来事と、各ファクターに当てる値を決める。金利なら幅だけでなくカーブの形まで決める。S1 と S2 は、どちらも金利の上昇だが、損は −399.76 と −50.62 で大きく違った。逆のストレステストで弱い動き（平行 +24.1bp で損100）を見つけ、そこからシナリオを作ってもよい。損は、感応度を掛けるのではなく、時価を計算し直して出す（S3 は感応度で −83.54、計算し直すと −170.70）。シナリオはリスク管理の部署が作り、経営が承認する。記録には、名前、選んだ理由、各ファクターに当てた値、承認した人と日、毎回の結果の推移、次に見直す時期を残す。</p>
+</li>
+</ol>
+<h2 id="s12">さらに読むなら</h2>
+<ul>
+<li>Hull『Risk Management and Financial Institutions』第6版。第11章のバックテストと、シナリオ分析とストレステストの章。1節〜3節の内容を、英語の言葉で読める。</li>
+<li>FRM の Market Risk Measurement and Management のうち、Jorion の Backtesting VaR。超過の数の検定と、信号の色の考え方に当たる。</li>
+<li>バーゼル委員会「Supervisory Framework for the Use of &quot;Backtesting&quot; in Conjunction with the Internal Models Approach to Market Risk Capital Requirements」（1996年）。2節の緑、黄、赤と掛け目の上乗せの原文である。</li>
+<li>金融庁「モデル・リスク管理に関する原則」（2021年11月）。6節のモデルの一覧、独立した検証、変更の管理の原文である。</li>
+</ul>
+<h2 id="s13">付録：この章の計算</h2>
+<p>次の Python は、標準ライブラリだけで、2節の計算をする。1日の超過の確率が1%（正しい99% の VaR）または2%（小さすぎる VaR）のとき、250日で超過が k 日以上になる確率を、コインを250回投げて表が k 回以上出る確率として出す。あわせて、超過の数から信号の色と、掛け目3への上乗せを出す。</p>
+<pre><code class="language-python">from math import comb
+
+DAYS = 250         # バックテストの日数
+P_TRUE = 0.01      # 99% の VaR が正しければ、1日に超過が起きる確率
+# バーゼルの信号の色。黄のときの、掛け目 3 への上乗せ（超過の数ごと）
+YELLOW = {5: 0.40, 6: 0.50, 7: 0.65, 8: 0.75, 9: 0.85}
+
+def color(k):
+    &quot;&quot;&quot;超過の数 k から、色と上乗せを返す&quot;&quot;&quot;
+    if k &lt;= 4:
+        return &quot;緑&quot;, 0.00
+    if k &lt;= 9:
+        return &quot;黄&quot;, YELLOW[k]
+    return &quot;赤&quot;, 1.00
+
+def at_least(k, p, n=DAYS):
+    &quot;&quot;&quot;1日の超過の確率が p のとき、n 日で超過が k 日以上になる確率&quot;&quot;&quot;
+    return sum(comb(n, i) * p**i * (1 - p)**(n - i) for i in range(k, n + 1))
+
+print(&quot;超過の数 | 色 | 上乗せ（掛け目） | 正しいモデルでもその数以上になる確率&quot;)
+for k in [0, 2, 4, 5, 7, 9, 10, 15]:
+    c, plus = color(k)
+    print(f&quot;{k:3d} | {c} | +{plus:.2f}（{3 + plus:.2f}） | {at_least(k, P_TRUE):.2%}&quot;)
+
+for name, k in [(&quot;直近の1年&quot;, 0), (&quot;古い方の1年&quot;, 6)]:
+    print(f&quot;{name}: 超過 {k} 日 -&gt; {color(k)[0]}&quot;)
+
+# 2つの間違い。5日以上なら黄色以上、4日以下なら緑
+print(f&quot;正しいモデル（1%）が黄色以上になる確率: {at_least(5, P_TRUE):.1%}&quot;)
+print(f&quot;本当は2%の日に超えるモデルが緑にとどまる確率: {1 - at_least(5, 0.02):.1%}&quot;)
+</code></pre>
+<p>出力は次のとおりである。</p>
+<pre><code>超過の数 | 色 | 上乗せ（掛け目） | 正しいモデルでもその数以上になる確率
+  0 | 緑 | +0.00（3.00） | 100.00%
+  2 | 緑 | +0.00（3.00） | 71.42%
+  4 | 緑 | +0.00（3.00） | 24.19%
+  5 | 黄 | +0.40（3.40） | 10.78%
+  7 | 黄 | +0.65（3.65） | 1.37%
+  9 | 黄 | +0.85（3.85） | 0.11%
+ 10 | 赤 | +1.00（4.00） | 0.03%
+ 15 | 赤 | +1.00（4.00） | 0.00%
+直近の1年: 超過 0 日 -&gt; 緑
+古い方の1年: 超過 6 日 -&gt; 黄
+正しいモデル（1%）が黄色以上になる確率: 10.8%
+本当は2%の日に超えるモデルが緑にとどまる確率: 43.9%
+</code></pre>
+<p>5日以上なら黄色以上なので、正しいモデルが黄色以上になる確率は、5日以上になる確率そのものである。小さすぎるモデルが緑にとどまる確率は、1から5日以上になる確率を引いて出す。上乗せの表には6日（+0.50）と8日（+0.75）も入れてあり、古い方の1年の6日は黄で、上乗せは +0.50 になる。</p>
+</article></main>
+<script>
+{
+const root=document.documentElement, tbs=[...document.querySelectorAll('.theme button')];
+function setTheme(t,save){
+  if(t==='auto')delete root.dataset.theme; else root.dataset.theme=t;
+  if(save)try{t==='auto'?localStorage.removeItem('theme'):localStorage.setItem('theme',t)}catch(e){}
+  tbs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
+}
+setTheme(root.dataset.theme||'auto',false);
+tbs.forEach(b=>b.onclick=()=>setTheme(b.dataset.t,true));
+
+const links=[...document.querySelectorAll('nav .row a')];
+const heads=links.map(a=>document.getElementById(a.hash.slice(1)));
+const bar=document.querySelector('.prog');
+let cur=null;
+function onScroll(){
+  const h=document.documentElement, max=h.scrollHeight-innerHeight;
+  bar.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';
+  let k=-1; heads.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<120)k=i});
+  const a=links[k]||null;
+  if(a!==cur){cur&&cur.classList.remove('on');cur=a;if(a){a.classList.add('on');const r=a.parentElement;r.scrollTo({left:a.offsetLeft-r.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}}
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+document.querySelectorAll('pre').forEach((pre,i)=>{
+  const w=document.createElement('div');w.className='code';pre.before(w);
+  const b=document.createElement('button');b.type='button';b.id='copy'+i;b.textContent='コピー';
+  b.onclick=()=>navigator.clipboard.writeText(pre.innerText).then(()=>{b.textContent='コピーしました';setTimeout(()=>b.textContent='コピー',1600)});
+  w.append(b,pre);
+});
+
+let pop=null;
+function closePop(){if(pop){pop.remove();pop=null}}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('sup.footnote-ref a');
+  if(a){e.preventDefault(); closePop();
+    const li=document.getElementById(a.getAttribute('href').slice(1)); if(!li)return;
+    const c=li.cloneNode(true); c.querySelectorAll('.footnote-backref').forEach(x=>x.remove());
+    pop=document.createElement('div'); pop.className='pop'; pop.innerHTML=c.innerHTML; document.body.appendChild(pop);
+    const r=a.getBoundingClientRect(), w=pop.offsetWidth;
+    pop.style.top=(window.scrollY+r.bottom+6)+'px';
+    pop.style.left=Math.max(12,Math.min(window.scrollX+r.left-w/2,window.scrollX+document.documentElement.clientWidth-w-12))+'px';
+    return;}
+  if(pop&&!e.target.closest('.pop'))closePop();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+
+const wide=matchMedia('(min-width:1240px)');
+const terms=[...document.querySelectorAll('details.term')];
+function syncTerms(){terms.forEach(d=>d.open=wide.matches)}
+syncTerms();wide.addEventListener('change',syncTerms);
+document.addEventListener('click',e=>{if(wide.matches&&e.target.closest('.term summary'))e.preventDefault()});
+}
+</script>
+</body>
+</html>
