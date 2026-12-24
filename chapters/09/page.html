@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>⑨ バンキング勘定：金利リスクとヘッジ会計</title>
+<meta name="claude:search" content="預金と貸出を持つ銀行の金利リスクを、価値（ΔEVE）と利息（ΔNII）で測る。スワップでヘッジしたときの会計を、IFRS と日本基準で並べる。第3部の終わりに、ロンドンの鯨を読み解く。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Caslon+Text&family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e3e9ea);--mute:light-dark(#5b6266,#98a6a8);--acc:light-dark(#0b5d63,#6cc3c8);--blue:var(--acc);--rule:light-dark(#dcdfe1,#26393c);--zone:light-dark(#f1f5f5,#132023);--hero:light-dark(#0b5d63,#0f3b3f);
+--sans:"Inter","Noto Sans JP","Hiragino Sans",system-ui,sans-serif;--serif:"Libre Caslon Text","Noto Serif JP","Hiragino Mincho ProN",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 var(--sans);overflow-x:clip;font-feature-settings:"palt" 0}
+a{color:var(--acc)}
+.pad{padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
+.in{max-width:720px;margin:0 auto}
+
+header{position:relative;background:var(--hero);color:#fff;padding-top:clamp(56px,8vw,88px);padding-bottom:clamp(28px,5vw,48px)}
+header h1{font:600 clamp(30px,6.2vw,50px)/1.2 var(--serif);margin:0 0 .5em;letter-spacing:.01em}
+header p{margin:0;max-width:40em;font-size:16px;line-height:1.8;color:#d7ebec}
+header .meta{margin-top:1.4em;font-size:14px;color:#a9d3d6}
+.theme{position:absolute;top:10px;right:max(5vw,18px,env(safe-area-inset-right,0px));display:flex;border:1px solid rgb(255 255 255/.35);border-radius:999px;overflow:hidden}
+.theme button{font:13px/1 var(--sans);color:#d7ebec;background:none;border:0;padding:7px 11px;cursor:pointer}
+.theme button[aria-pressed=true]{background:rgb(255 255 255/.2);color:#fff;font-weight:600}
+
+nav{position:sticky;top:0;z-index:4;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:10px;max-width:1080px;margin:0 auto}
+nav .row::-webkit-scrollbar{display:none}
+nav a{flex:none;max-width:15em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;line-height:1;padding:10px 13px;border-radius:999px;color:var(--mute);text-decoration:none;border:1px solid var(--rule)}
+nav a .no{color:var(--acc);font-weight:600;margin-right:.35em}
+nav a.on{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+nav a.on .no{color:inherit}
+nav a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--acc);transform-origin:left;transform:scaleX(0)}
+
+main{padding-top:8px;padding-bottom:96px}
+h1,h2,h3{text-wrap:balance;word-break:auto-phrase}
+article>h1{display:none}
+h2{font:600 clamp(24px,3.6vw,31px)/1.35 var(--serif);margin:2.6em 0 .7em}
+h2 .no{display:block;font:400 clamp(40px,6vw,56px)/1 var(--serif);color:var(--acc);margin-bottom:.2em}
+h3{font-size:19px;line-height:1.5;margin:2.2em 0 .5em}
+p{margin:0 0 1.15em}
+ul,ol{padding-left:1.4em;margin:0 0 1.2em}
+li{margin:.25em 0}
+strong{font-weight:700}
+p.src{font-size:14px;line-height:1.75;color:var(--mute);border-top:1px solid var(--rule);padding-top:.9em;margin-top:1.6em}
+
+.steps{list-style:none;padding:0;margin:1.6em 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;counter-reset:s}
+.steps li{counter-increment:s;margin:0;background:var(--zone);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.6}
+.steps li::before{content:counter(s);display:block;font:400 22px/1 var(--serif);color:var(--acc);margin-bottom:6px}
+
+.scroll{overflow-x:auto;margin:1.5em 0}
+table{border-collapse:collapse;font-size:15px;line-height:1.6;width:100%}
+th,td{border-bottom:1px solid var(--rule);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-weight:700;font-size:13.5px;color:var(--mute);border-bottom:2px solid var(--ink);word-break:auto-phrase}
+th,td{min-width:4.2em}
+td:not(:first-child){font-variant-numeric:tabular-nums}
+
+code{font-size:.9em;background:var(--zone);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.code{margin:1.5em 0;border-radius:12px;background:var(--zone)}
+.code button{display:block;margin-left:auto;font:600 13px var(--sans);color:var(--acc);background:none;border:0;min-height:44px;padding:0 16px;cursor:pointer}
+pre{overflow-x:auto;margin:0;padding:0 18px 18px;font-size:13.5px;line-height:1.65}
+pre code{font-size:inherit;background:none;padding:0;overflow-wrap:normal}
+
+figure{margin:2em 0}
+figcaption{font-size:14px;line-height:1.75;color:var(--mute);margin-top:12px}
+.figsum{text-align:center;font-weight:700;margin:16px 0 0}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);align-items:center}
+.flow .box{border:1.5px solid var(--ink);border-radius:12px;padding:26px 6px;text-align:center;font-weight:700;line-height:1.5}
+.ar{display:grid;gap:22px;padding:0 6px}
+.ar span{position:relative;display:block;text-align:center;font-size:14px;line-height:1.4;padding-bottom:7px;border-bottom:2px solid}
+.ar .fx{color:var(--acc)}
+.ar .fl{color:var(--mute);border-bottom-style:dashed}
+.ar span::after{content:"";position:absolute;bottom:-7px;border:6px solid transparent}
+.ar .fx::after{right:-3px;border-left:10px solid currentColor;border-right:0}
+.ar .fl::after{left:-3px;border-right:10px solid currentColor;border-left:0}
+@media(max-width:600px){
+ .flow{grid-template-columns:minmax(0,1fr);justify-items:center}
+ .flow .box{width:min(100%,240px);padding:14px 6px}
+ .ar{grid-template-columns:auto auto;gap:28px;padding:10px 0}
+ .ar span{text-align:left;border:0;padding:14px 0 14px 14px;border-left:2px solid}
+ .ar .fl{border-left-style:dashed}
+ .ar span::after{left:-7px;right:auto}
+ .ar .fx::after{bottom:-3px;top:auto;border:6px solid transparent;border-top:10px solid currentColor;border-bottom:0}
+ .ar .fl::after{top:-3px;bottom:auto;border:6px solid transparent;border-bottom:10px solid currentColor;border-top:0}
+}
+.chart{display:block;width:100%;max-width:520px;margin:0 auto;overflow:visible}
+.chart text{fill:var(--mute);font:13px var(--sans)}.chart .em{fill:var(--acc);font-weight:700}
+.chart .ax{stroke:var(--rule);stroke-width:1}.chart .zr{stroke:var(--ink);stroke-width:1.2}
+.chart .ln{stroke:var(--acc);stroke-width:2.6;fill:none;stroke-linejoin:round}.chart .ln2{stroke:var(--ink);stroke-width:1.8;fill:none;stroke-dasharray:6 4}.chart .lg{fill:var(--ink)}.chart .pt{fill:var(--acc)}.chart .gd{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 3}
+.doc{border:1.5px solid var(--ink);border-radius:14px;padding:14px;display:grid;gap:10px}
+.doc .hd{font-weight:700;text-align:center}
+.doc .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.doc .part{background:var(--zone);border-radius:10px;padding:10px 12px;font-size:14.5px;line-height:1.6}
+.doc .part b{display:block;color:var(--acc);margin-bottom:2px}
+.doc .pr{display:block;margin-top:4px;font-size:13px;color:var(--mute)}
+.doc .confs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:6px}
+.doc .confs span{border:1.5px solid var(--acc);border-radius:8px;text-align:center;padding:4px 0;font-weight:700;font-size:14px;background:var(--bg)}
+@media(max-width:600px){.doc .two{grid-template-columns:minmax(0,1fr)}}
+.gantt{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:10px 14px;align-items:center}
+.gantt .lb{font-size:14px;line-height:1.45}.gantt .lb b{display:block}
+.gantt .tk{position:relative;height:36px;background:linear-gradient(var(--mute),var(--mute)) 50% 0/1px 100% no-repeat}
+.gantt .sc{height:22px;background:none;font-size:13px;color:var(--mute)}
+.gantt .sc span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}.gantt .sc span:first-child{transform:none}.gantt .sc span:last-child{transform:translateX(-100%)}
+.gantt .br{position:absolute;top:4px;bottom:4px;display:flex;align-items:center;padding:0 8px;border-radius:4px;font-size:14px;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
+.gantt .buy{background:var(--acc);color:var(--bg);font-weight:700}
+.gantt .sell{border:1.5px solid var(--ink);background:var(--bg)}
+.gantt .zero{border:1.5px dashed var(--mute);color:var(--mute);background:var(--bg)}
+.gantt .net{border-top:1px solid var(--rule);padding-top:10px}
+.tl{list-style:none;padding:0;margin:0}
+.tl li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:0 18px;margin:0}
+.tl .d{text-align:right;font-size:14px;color:var(--mute);padding:9px 0;font-variant-numeric:tabular-nums}
+.tl .e{position:relative;padding:9px 0 9px 20px;border-left:2px solid var(--rule);font-size:15px;line-height:1.6}
+.tl .e::before{content:"";position:absolute;left:-7px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.tl .hit .e{color:var(--acc);font-weight:700}
+.tl .hit .e::before{background:var(--acc)}
+.tl .bar{display:block;height:8px;min-width:3px;margin-top:6px;border-radius:2px;background:var(--acc)}
+@media(max-width:600px){
+ body{font-size:16px;line-height:1.85}
+ table{font-size:13.5px}
+ table:not(.stack) :is(th,td){padding:8px 6px;min-width:3.4em}
+ .tl li{grid-template-columns:5.6em minmax(0,1fr);gap:0 12px}
+ .tl .d{font-size:13px}
+ .gantt{grid-template-columns:minmax(0,1fr);gap:2px 0}.gantt .tk{margin-bottom:10px}.gantt .lb.sp{display:none}.gantt .lb b{display:inline;margin-right:.6em}.gantt .net{border-top:0;padding-top:0}.gantt .tk.net{border:0}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;min-width:0}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-size:12.5px;color:var(--mute)}.stack td:empty{display:none}
+}
+sup.footnote-ref a{color:var(--acc);text-decoration:none;font-size:12px;padding:0 2px;font-weight:700}
+.footnotes{font-size:14px;line-height:1.7;color:var(--mute);border-top:1px solid var(--rule);margin-top:3em}
+.footnotes-sep{display:none}
+.pop{position:absolute;z-index:5;max-width:min(420px,calc(100vw - 24px));background:var(--bg);color:var(--ink);border:1px solid var(--rule);box-shadow:0 8px 28px rgb(0 0 0/.18);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.7}
+.pop p{margin:0}
+.terms{margin:-.3em 0 1.5em}
+.term{background:var(--zone);border-radius:10px;font-size:14.5px;line-height:1.75;margin:0 0 8px}
+.term summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:.55em;min-height:44px;padding:8px 14px;font-weight:700;color:var(--acc)}
+.term summary::-webkit-details-marker{display:none}
+.term summary::before{content:"";flex:none;border:5px solid transparent;border-left:7px solid currentColor;border-right:0;transition:transform .15s}
+.term[open] summary::before{transform:rotate(90deg)}
+.term .tb{padding:0 14px 12px}
+.term .tb :is(p,ul){margin:0 0 .5em}.term .tb ul{padding-left:1.2em}.term .tb li{margin:.15em 0}.term .tb>:last-child{margin-bottom:0}
+@media(min-width:1240px){
+ header .in,article.in{margin-left:calc((100% - 1016px)/2)}
+ .tw{position:relative}
+ .terms{position:absolute;top:.35em;left:calc(100% + 36px);width:260px;margin:0}
+ .term{font-size:14px;line-height:1.7}
+ .term summary{cursor:default;min-height:0;padding:12px 14px 4px}
+ .term summary::before{display:none}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<script>try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="pad">
+<div class="theme" role="group" aria-label="表示の明るさ"><button type="button" data-t="auto">自動</button><button type="button" data-t="light">明るい</button><button type="button" data-t="dark">暗い</button></div>
+<div class="in">
+<h1>⑨ バンキング勘定：金利リスクとヘッジ会計</h1>
+<p>預金と貸出を持つ銀行の金利リスクを、価値（ΔEVE）と利息（ΔNII）で測る。スワップでヘッジしたときの会計を、IFRS と日本基準で並べる。第3部の終わりに、ロンドンの鯨を読み解く。</p>
+<p class="meta">本文 約16,000字・読む時間の目安 約30分</p>
+</div></header>
+<nav class="pad" aria-label="この章の節"><div class="row"><a href="#s1">この章の位置</a><a href="#s2"><span class="no">1</span>バンキング勘定の金利のリスク</a><a href="#s3"><span class="no">2</span>価値で見る：ΔEVE</a><a href="#s4"><span class="no">3</span>デュレーション：価値の動きの目安</a><a href="#s5"><span class="no">4</span>利息で見る：ΔNII</a><a href="#s6"><span class="no">5</span>ヘッジ会計</a><a href="#s7"><span class="no">6</span>第3部の事件：ロンドンの鯨</a><a href="#s8">まとめ</a><a href="#s9">演習</a><a href="#s10">解答例</a><a href="#s11">さらに読むなら</a><a href="#s12">付録：この章の計算</a></div><div class="prog"></div></nav>
+<main class="pad"><article class="in"><h1>⑨ バンキング勘定：金利リスクとヘッジ会計</h1>
+<h2 id="s1">この章の位置</h2>
+<p>この本は、取引のデータが処理されていく順番を地図として使う。</p>
+<ol class="steps"><li>取引を登録する</li><li>市場の金利や為替のデータを集める</li><li>今の価値（時価）を計算する</li><li>市場が少し動いたら時価がいくら変わるかを計算する</li><li>起こりうる損失の大きさを見積もる</li><li>決めた上限と比べる</li><li>規制で求められる資本を計算する</li><li>集計して報告する</li></ol>
+<p>②〜⑧では、地図の3つ目から5つ目、つまり今の価値を計算し、市場が動いたときの変化を計算し、起こりうる損失の大きさを見積もる流れを、トレーディング勘定の5取引 T1〜T5 に当ててきた。⑧の2節では、トレーディング勘定とバンキング勘定の境界を引いた。この章は、同じ3つの段を、境界のもう一方のバンキング勘定に当てる。バンキング勘定の中心は預金と貸出なので、この章では T1〜T5 を使わず、仮想の銀行の預金と貸出を使う。3つの問いに答える。</p>
+<ol>
+<li>預金と貸出を持つ銀行は、金利が動くと何を失いうるか。それを、価値と利息の2つでどう測るか（1〜4節）。</li>
+<li>そのリスクを金利スワップでヘッジしたとき、会計の損益はどう見えるか（5節）。</li>
+<li>ヘッジのはずの取引が大きな損を生んだ事件から、第3部の何が学べるか（6節）。</li>
+</ol>
+<p><strong>残高と時点。</strong> 評価日は2026年12月14日（月）である。今日の円のカーブは、②〜⑧と同じ仮想のものを使う。<strong>この章の銀行の預金や貸出の残高は、この章のために置いた仮想のもの</strong>で、実際の銀行の値ではない。規制と会計の決まりは、2026年12月の時点のものを書く。</p>
+<p><strong>単位。</strong> 金額は、断りがなければ百万円である。計算には丸める前の数を使うので、表の値を足し引きしても、最後の桁が合わないことがある。</p>
+<h2 id="s2"><span class="no">1</span>バンキング勘定の金利のリスク</h2>
+<h3>1.1 仮想の銀行</h3>
+<p>⑧の1.1節で、銀行は預金で集めたお金と資本で、貸出や取引をしていると見た。この章の銀行の中身は、次のとおりである。</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>側</th>
+<th>項目</th>
+<th style="text-align:right">残高</th>
+<th>金利の決め方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>資産</td>
+<td>変動金利の貸出</td>
+<td style="text-align:right">40,000</td>
+<td>半年ごとに、市場の金利に合わせて見直す</td>
+</tr>
+<tr>
+<td>資産</td>
+<td>固定金利の貸出（5年）</td>
+<td style="text-align:right">30,000</td>
+<td>固定 1.50%</td>
+</tr>
+<tr>
+<td>資産</td>
+<td>国債（10年）</td>
+<td style="text-align:right">20,000</td>
+<td>固定 1.70%</td>
+</tr>
+<tr>
+<td>資産</td>
+<td>日銀の当座預金</td>
+<td style="text-align:right">10,000</td>
+<td>翌日ごとに変わる</td>
+</tr>
+<tr>
+<td>負債</td>
+<td>普通預金</td>
+<td style="text-align:right">60,000</td>
+<td>満期がない。金利は銀行が決め直す</td>
+</tr>
+<tr>
+<td>負債</td>
+<td>定期預金（1年）</td>
+<td style="text-align:right">30,000</td>
+<td>固定 0.40%</td>
+</tr>
+<tr>
+<td>資本</td>
+<td></td>
+<td style="text-align:right">10,000</td>
+<td></td>
+</tr>
+<tr>
+<td>合計</td>
+<td>資産 100,000 ＝ 負債 90,000 ＋ 資本 10,000</td>
+<td style="text-align:right"></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>このほかに、金利スワップを1本持つ。5年で、固定 1.30% を払い、TONA を受け取る。想定元本は 15,000 である。1.30% は、③で見た5年の釣り合う固定金利なので、今日の時価は0である。このスワップを結んだ理由は、1.4節で見る。</p>
+<h3>1.2 短く借りて、長く貸す</h3>
+<p>表の左右を見比べると、期間が違う。預金は短い。普通預金はいつでも引き出せるし、定期預金も1年で満期が来る。一方、固定金利の貸出は5年、国債は10年、同じ金利のまま続く。</p>
+<p>③のカーブは、期間が長いほど金利が高かった。ゼロレートは半年で 0.848%、10年で 1.657% である。短い預金で集めて長く貸せば、その差が利ざやになる。短く借りて長く貸すことは、銀行の本業であり、収益の源である。</p>
+<p>同じことが、リスクの源にもなる。市場の金利が上がったとする。預金の金利は、遅かれ早かれ上がる。定期預金は1年後の満期で、今の金利に合わせて預け直される。普通預金も、ほかの銀行に預金が逃げないよう、銀行が金利を上げることになる。ところが、固定金利の貸出と国債の利息は、5年や10年のあいだ変わらない。払う利息だけが増え、利ざやが縮む。</p>
+<p>価値で見ても同じである。③で見たとおり、将来の決まった受け取りは、金利が上がると、割り引いた今の価値が下がる。期間が長いほど、下がり方は大きい。資産が長く、負債が短いので、金利が上がると、資産の価値の方が大きく下がる。</p>
+<p>資産と負債の期間がずれていることを、<strong>期間のずれ</strong>（ミスマッチ）と呼ぶ。変動金利の貸出や日銀の当座預金は、金利がすぐに見直されるので、ずれをほとんど生まない。ずれを生むのは、固定の金利が長く続く項目である。</p>
+<h3>1.3 時価ではなく、価値と利息で見る</h3>
+<p>トレーディング勘定なら、5取引を毎日時価で測り、その動きを毎日の損益に出した（⑤）。バンキング勘定の貸出や預金は、そうではない。貸出は、取得したときの額を基にして帳簿に載せ、時価で測り直さない。預金も同じである。だから、金利が上がっても、その日の損益には何も出ない。国債は時価で測ることが多いが、その動きは毎日の損益ではなく純資産に置くのがふつうで、やはり毎日の損益には出ない。</p>
+<p>それでも、リスクは本物である。固定金利の貸出が、今の金利より低い金利のまま5年続けば、その分の利息を5年かけて取り損なう。毎日の損益に出ないからといって、測らなくてよいわけではない。</p>
+<p>そこで、バンキング勘定の金利のリスクは、2つの見方で測る。1つは、将来のすべての受け払いの今の価値が、金利でいくら変わるかを見る、<strong>価値</strong>の見方である（2、3節）。もう1つは、これから1年の利息の差し引きが、金利でいくら変わるかを見る、<strong>利息</strong>の見方である（4節）。この2つを合わせて、<strong>バンキング勘定の金利リスク</strong>（IRRBB）と呼ぶ。</p>
+<h3>1.4 規制と ALM</h3>
+<p>⑧の市場リスクの資本は、規制が決めた式で、最低限の資本の額を計算した。バーゼルの規制では、こうした決まった式で資本を求める部分を第1の柱と呼ぶ。IRRBB は、そうではなく、第2の柱で扱う。銀行が自分で測って管理し、当局がその管理を監督し、銀行が結果を開示する。銀行ごとに預金の性質が違い、1つの式で資本を決めにくいからである。</p>
+<p>国際的な基準は、2016年にバーゼル委員会（BCBS）が示した。日本では、金融庁が監督指針で取り入れ、国際統一基準行には2018年3月期から、国内基準行には2019年3月期から当てはめた。IRRBB の数を、経済資本や開示の全体にどう入れるかは、⑭で扱う。</p>
+<p>資産と負債をまとめて見て、金利のリスクや資金の過不足を管理することを、<strong>ALM</strong>（資産と負債の総合管理）と呼ぶ。多くの銀行は、経営の幹部が集まる ALM の委員会を持ち、どれだけの金利のリスクを持つか、ヘッジをどれだけするか、預金がどれだけ長く残ると見積もるかを決める。</p>
+<p>1.1節のスワップは、この銀行の ALM の委員会が、固定金利の貸出 30,000 のうち半分の 15,000 をヘッジするために結んだものである。固定を払い、変動を受け取るので、金利が上がると時価が増え、貸出の価値が下がる分を打ち消す。⑧の2.1節で見たとおり、T2 と同じ形のスワップでも、自分の貸出の金利のリスクを打ち消すために結んだものは、バンキング勘定に入る。トレーディングのデスクが市場で結び、バンキング勘定には内部の取引で移すなら、⑧の2.2節の記録が要る。</p>
+<p>この章の計算に要るデータは、ここまでで出そろう。項目ごとの残高、金利の決め方（固定か変動か、いつ見直すか）、満期と利払いの日、預金がどれだけ長く残るかの見積もり、そしてどのスワップが何をヘッジしているかの指定である。</p>
+<h2 id="s3"><span class="no">2</span>価値で見る：ΔEVE</h2>
+<h3>2.1 EVE：受け払いの今の価値の差</h3>
+<p>③では、スワップの将来の受け払いを、TONA のカーブで割り引いて足し、時価を出した。同じことを、銀行の資産と負債のすべてに行う。</p>
+<p>固定金利の貸出なら、毎年 1.50% の利息と、5年後の元本が受け取りである。国債も同じ形で、期間が10年になる。定期預金は、1年後に元本と 0.40% の利息を払う。変動金利の貸出は、半年後の見直しで金利が市場に合うので、半年後に元本が戻るものとみなす。日銀の当座預金は翌日に戻るとみなす。普通預金は、満期がないので見積もりが要る。これは2.5節で扱う。</p>
+<p>資産の受け払いの今の価値から、負債の受け払いの今の価値を引いたものを、<strong>EVE</strong>（経済的価値）と呼ぶ。資本は、返す約束のあるお金ではないので、負債の側に入れない。この銀行の EVE は 11,553.70 である。帳簿の資本 10,000 とは一致しない。貸出の金利とカーブの差や、普通預金の金利を0とみなしたことが、今の価値に入るからである。スワップの今日の時価は0なので、ヘッジがあってもなくても EVE は同じである。</p>
+<p>単純化を書いておく。割引には③〜⑧の円のカーブを使う。貸出の相手が倒れることや、期限の前に返されることは考えない。利払いは年1回とする。</p>
+<h3>2.2 6つのショック</h3>
+<div class="tw"><p>金利を動かして、EVE を計算し直す。動かす前との差を、<strong>ΔEVE</strong> と呼ぶ。⑦の3.2節では、5取引に仮のシナリオを当てて時価を計算し直した。やっていることは同じである。違うのは、シナリオを規制が決めていることである。</p><div class="terms"><details class="term" open><summary>ΔEVE とは</summary><div class="tb"><p>規制が決めた金利のショックを当てたときの、EVE（資産の受け払いの今の価値 − 負債の受け払いの今の価値）の変化。</p>
+<ul>
+<li>ショックは6つ（平行に上げ・下げ、スティープ化、フラット化、短期を上げ・下げ）。</li>
+<li>資本は負債に入れない。</li>
+<li>最も悪い減少を Tier1 資本と比べる（重要性テスト）。</li>
+</ul>
+<p>詳しくは2節。</p>
+</div></details></div></div>
+<p>規制は、6つの形のショックを決めている。平行に上げる、平行に下げる、短期を上げる、短期を下げる、短期を下げて長期を上げる（スティープ化）、短期を上げて長期を下げる（フラット化）である。どの銀行にも同じショックを当てるので、銀行どうしを比べられ、当局は2.6節の目安と比べられる。ショックは、連続複利のゼロレートに、期間ごとの幅を足して当てる。</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>ショック</th>
+<th style="text-align:right">0.5年</th>
+<th style="text-align:right">1年</th>
+<th style="text-align:right">3年</th>
+<th style="text-align:right">5年</th>
+<th style="text-align:right">10年</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平行に上げ</td>
+<td style="text-align:right">+100</td>
+<td style="text-align:right">+100</td>
+<td style="text-align:right">+100</td>
+<td style="text-align:right">+100</td>
+<td style="text-align:right">+100</td>
+</tr>
+<tr>
+<td>平行に下げ</td>
+<td style="text-align:right">−100</td>
+<td style="text-align:right">−100</td>
+<td style="text-align:right">−100</td>
+<td style="text-align:right">−100</td>
+<td style="text-align:right">−100</td>
+</tr>
+<tr>
+<td>スティープ化</td>
+<td style="text-align:right">−47</td>
+<td style="text-align:right">−31</td>
+<td style="text-align:right">+17</td>
+<td style="text-align:right">+46</td>
+<td style="text-align:right">+77</td>
+</tr>
+<tr>
+<td>フラット化</td>
+<td style="text-align:right">+64</td>
+<td style="text-align:right">+49</td>
+<td style="text-align:right">+6</td>
+<td style="text-align:right">−20</td>
+<td style="text-align:right">−49</td>
+</tr>
+<tr>
+<td>短期を上げ</td>
+<td style="text-align:right">+88</td>
+<td style="text-align:right">+78</td>
+<td style="text-align:right">+47</td>
+<td style="text-align:right">+29</td>
+<td style="text-align:right">+8</td>
+</tr>
+<tr>
+<td>短期を下げ</td>
+<td style="text-align:right">−88</td>
+<td style="text-align:right">−78</td>
+<td style="text-align:right">−47</td>
+<td style="text-align:right">−29</td>
+<td style="text-align:right">−8</td>
+</tr>
+</tbody>
+</table></div>
+<p>（単位は bp）</p>
+<figure><svg class="chart" viewBox="0 0 360 246" role="img" aria-label="横軸は期間（0〜10年）、縦軸は金利のショック（bp）。平行に上げ・下げは全期間で ±100bp。スティープ化は短期で下げ（半年 -47bp）、長期で上げ（10年 +77bp）。フラット化はその逆向き。短期を上げ・下げは、期間が長いほど小さくなる（10年 +8bp）。"><line class="ax" x1="40" x2="270" y1="210.6" y2="210.6"/><text x="4" y="214.6">−100</text><line class="ax" x1="40" x2="270" y1="163.8" y2="163.8"/><text x="4" y="167.8">−50</text><line class="ax" x1="40" x2="270" y1="70.2" y2="70.2"/><text x="4" y="74.2">+50</text><line class="ax" x1="40" x2="270" y1="23.4" y2="23.4"/><text x="4" y="27.4">+100</text><line class="zr" x1="40" x2="270" y1="117.0" y2="117.0"/><text x="4" y="121.0">0</text><text x="40.0" y="238" text-anchor="middle">0年</text><text x="86.0" y="238" text-anchor="middle">2年</text><text x="132.0" y="238" text-anchor="middle">4年</text><text x="178.0" y="238" text-anchor="middle">6年</text><text x="224.0" y="238" text-anchor="middle">8年</text><text x="270.0" y="238" text-anchor="middle">10年</text><polyline class="ln" points="40.0,23.4 42.3,23.4 44.6,23.4 46.9,23.4 49.2,23.4 51.5,23.4 53.8,23.4 56.1,23.4 58.4,23.4 60.7,23.4 63.0,23.4 65.3,23.4 67.6,23.4 69.9,23.4 72.2,23.4 74.5,23.4 76.8,23.4 79.1,23.4 81.4,23.4 83.7,23.4 86.0,23.4 88.3,23.4 90.6,23.4 92.9,23.4 95.2,23.4 97.5,23.4 99.8,23.4 102.1,23.4 104.4,23.4 106.7,23.4 109.0,23.4 111.3,23.4 113.6,23.4 115.9,23.4 118.2,23.4 120.5,23.4 122.8,23.4 125.1,23.4 127.4,23.4 129.7,23.4 132.0,23.4 134.3,23.4 136.6,23.4 138.9,23.4 141.2,23.4 143.5,23.4 145.8,23.4 148.1,23.4 150.4,23.4 152.7,23.4 155.0,23.4 157.3,23.4 159.6,23.4 161.9,23.4 164.2,23.4 166.5,23.4 168.8,23.4 171.1,23.4 173.4,23.4 175.7,23.4 178.0,23.4 180.3,23.4 182.6,23.4 184.9,23.4 187.2,23.4 189.5,23.4 191.8,23.4 194.1,23.4 196.4,23.4 198.7,23.4 201.0,23.4 203.3,23.4 205.6,23.4 207.9,23.4 210.2,23.4 212.5,23.4 214.8,23.4 217.1,23.4 219.4,23.4 221.7,23.4 224.0,23.4 226.3,23.4 228.6,23.4 230.9,23.4 233.2,23.4 235.5,23.4 237.8,23.4 240.1,23.4 242.4,23.4 244.7,23.4 247.0,23.4 249.3,23.4 251.6,23.4 253.9,23.4 256.2,23.4 258.5,23.4 260.8,23.4 263.1,23.4 265.4,23.4 267.7,23.4 270.0,23.4"/><text class="lg" x="276" y="19.4">平行に上げ</text><polyline class="ln" points="40.0,210.6 42.3,210.6 44.6,210.6 46.9,210.6 49.2,210.6 51.5,210.6 53.8,210.6 56.1,210.6 58.4,210.6 60.7,210.6 63.0,210.6 65.3,210.6 67.6,210.6 69.9,210.6 72.2,210.6 74.5,210.6 76.8,210.6 79.1,210.6 81.4,210.6 83.7,210.6 86.0,210.6 88.3,210.6 90.6,210.6 92.9,210.6 95.2,210.6 97.5,210.6 99.8,210.6 102.1,210.6 104.4,210.6 106.7,210.6 109.0,210.6 111.3,210.6 113.6,210.6 115.9,210.6 118.2,210.6 120.5,210.6 122.8,210.6 125.1,210.6 127.4,210.6 129.7,210.6 132.0,210.6 134.3,210.6 136.6,210.6 138.9,210.6 141.2,210.6 143.5,210.6 145.8,210.6 148.1,210.6 150.4,210.6 152.7,210.6 155.0,210.6 157.3,210.6 159.6,210.6 161.9,210.6 164.2,210.6 166.5,210.6 168.8,210.6 171.1,210.6 173.4,210.6 175.7,210.6 178.0,210.6 180.3,210.6 182.6,210.6 184.9,210.6 187.2,210.6 189.5,210.6 191.8,210.6 194.1,210.6 196.4,210.6 198.7,210.6 201.0,210.6 203.3,210.6 205.6,210.6 207.9,210.6 210.2,210.6 212.5,210.6 214.8,210.6 217.1,210.6 219.4,210.6 221.7,210.6 224.0,210.6 226.3,210.6 228.6,210.6 230.9,210.6 233.2,210.6 235.5,210.6 237.8,210.6 240.1,210.6 242.4,210.6 244.7,210.6 247.0,210.6 249.3,210.6 251.6,210.6 253.9,210.6 256.2,210.6 258.5,210.6 260.8,210.6 263.1,210.6 265.4,210.6 267.7,210.6 270.0,210.6"/><text class="lg" x="276" y="222.6">平行に下げ</text><polyline class="ln2" points="40.0,177.9 42.3,174.3 44.6,170.8 46.9,167.4 49.2,164.1 51.5,160.8 53.8,157.6 56.1,154.6 58.4,151.6 60.7,148.6 63.0,145.8 65.3,143.0 67.6,140.2 69.9,137.6 72.2,135.0 74.5,132.5 76.8,130.0 79.1,127.6 81.4,125.3 83.7,123.0 86.0,120.8 88.3,118.6 90.6,116.5 92.9,114.4 95.2,112.4 97.5,110.4 99.8,108.5 102.1,106.6 104.4,104.8 106.7,103.0 109.0,101.3 111.3,99.6 113.6,97.9 115.9,96.3 118.2,94.8 120.5,93.2 122.8,91.7 125.1,90.3 127.4,88.9 129.7,87.5 132.0,86.1 134.3,84.8 136.6,83.5 138.9,82.3 141.2,81.0 143.5,79.8 145.8,78.7 148.1,77.5 150.4,76.4 152.7,75.4 155.0,74.3 157.3,73.3 159.6,72.3 161.9,71.3 164.2,70.4 166.5,69.4 168.8,68.5 171.1,67.6 173.4,66.8 175.7,65.9 178.0,65.1 180.3,64.3 182.6,63.5 184.9,62.8 187.2,62.0 189.5,61.3 191.8,60.6 194.1,59.9 196.4,59.2 198.7,58.6 201.0,57.9 203.3,57.3 205.6,56.7 207.9,56.1 210.2,55.5 212.5,55.0 214.8,54.4 217.1,53.9 219.4,53.4 221.7,52.9 224.0,52.4 226.3,51.9 228.6,51.4 230.9,51.0 233.2,50.5 235.5,50.1 237.8,49.6 240.1,49.2 242.4,48.8 244.7,48.4 247.0,48.0 249.3,47.6 251.6,47.3 253.9,46.9 256.2,46.6 258.5,46.2 260.8,45.9 263.1,45.6 265.4,45.3 267.7,44.9 270.0,44.6"/><text class="lg" x="276" y="48.6">スティープ化</text><polyline class="ln2" points="40.0,42.1 42.3,45.3 44.6,48.5 46.9,51.6 49.2,54.6 51.5,57.5 53.8,60.4 56.1,63.1 58.4,65.9 60.7,68.5 63.0,71.1 65.3,73.6 67.6,76.1 69.9,78.5 72.2,80.8 74.5,83.1 76.8,85.3 79.1,87.5 81.4,89.6 83.7,91.7 86.0,93.7 88.3,95.6 90.6,97.5 92.9,99.4 95.2,101.2 97.5,103.0 99.8,104.7 102.1,106.4 104.4,108.1 106.7,109.7 109.0,111.3 111.3,112.8 113.6,114.3 115.9,115.7 118.2,117.2 120.5,118.5 122.8,119.9 125.1,121.2 127.4,122.5 129.7,123.7 132.0,125.0 134.3,126.1 136.6,127.3 138.9,128.4 141.2,129.5 143.5,130.6 145.8,131.7 148.1,132.7 150.4,133.7 152.7,134.7 155.0,135.6 157.3,136.6 159.6,137.5 161.9,138.3 164.2,139.2 166.5,140.0 168.8,140.9 171.1,141.7 173.4,142.4 175.7,143.2 178.0,143.9 180.3,144.7 182.6,145.4 184.9,146.0 187.2,146.7 189.5,147.4 191.8,148.0 194.1,148.6 196.4,149.2 198.7,149.8 201.0,150.4 203.3,151.0 205.6,151.5 207.9,152.0 210.2,152.6 212.5,153.1 214.8,153.6 217.1,154.1 219.4,154.5 221.7,155.0 224.0,155.4 226.3,155.9 228.6,156.3 230.9,156.7 233.2,157.1 235.5,157.5 237.8,157.9 240.1,158.3 242.4,158.7 244.7,159.0 247.0,159.4 249.3,159.7 251.6,160.0 253.9,160.4 256.2,160.7 258.5,161.0 260.8,161.3 263.1,161.6 265.4,161.9 267.7,162.1 270.0,162.4"/><text class="lg" x="276" y="166.4">フラット化</text><polyline class="ln" opacity="0.45" points="40.0,23.4 42.3,25.7 44.6,27.9 46.9,30.1 49.2,32.3 51.5,34.4 53.8,36.4 56.1,38.4 58.4,40.3 60.7,42.2 63.0,44.1 65.3,45.9 67.6,47.6 69.9,49.3 72.2,51.0 74.5,52.6 76.8,54.2 79.1,55.8 81.4,57.3 83.7,58.8 86.0,60.2 88.3,61.6 90.6,63.0 92.9,64.3 95.2,65.6 97.5,66.9 99.8,68.1 102.1,69.3 104.4,70.5 106.7,71.6 109.0,72.8 111.3,73.9 113.6,74.9 115.9,76.0 118.2,77.0 120.5,78.0 122.8,78.9 125.1,79.9 127.4,80.8 129.7,81.7 132.0,82.6 134.3,83.4 136.6,84.2 138.9,85.0 141.2,85.8 143.5,86.6 145.8,87.4 148.1,88.1 150.4,88.8 152.7,89.5 155.0,90.2 157.3,90.8 159.6,91.5 161.9,92.1 164.2,92.7 166.5,93.3 168.8,93.9 171.1,94.5 173.4,95.0 175.7,95.6 178.0,96.1 180.3,96.6 182.6,97.1 184.9,97.6 187.2,98.1 189.5,98.6 191.8,99.0 194.1,99.5 196.4,99.9 198.7,100.3 201.0,100.7 203.3,101.1 205.6,101.5 207.9,101.9 210.2,102.3 212.5,102.6 214.8,103.0 217.1,103.3 219.4,103.7 221.7,104.0 224.0,104.3 226.3,104.6 228.6,104.9 230.9,105.2 233.2,105.5 235.5,105.8 237.8,106.1 240.1,106.4 242.4,106.6 244.7,106.9 247.0,107.1 249.3,107.4 251.6,107.6 253.9,107.8 256.2,108.1 258.5,108.3 260.8,108.5 263.1,108.7 265.4,108.9 267.7,109.1 270.0,109.3"/><text class="lg" x="276" y="113.3">短期を上げ</text><polyline class="ln" opacity="0.45" points="40.0,210.6 42.3,208.3 44.6,206.1 46.9,203.9 49.2,201.7 51.5,199.6 53.8,197.6 56.1,195.6 58.4,193.7 60.7,191.8 63.0,189.9 65.3,188.1 67.6,186.4 69.9,184.7 72.2,183.0 74.5,181.4 76.8,179.8 79.1,178.2 81.4,176.7 83.7,175.2 86.0,173.8 88.3,172.4 90.6,171.0 92.9,169.7 95.2,168.4 97.5,167.1 99.8,165.9 102.1,164.7 104.4,163.5 106.7,162.4 109.0,161.2 111.3,160.1 113.6,159.1 115.9,158.0 118.2,157.0 120.5,156.0 122.8,155.1 125.1,154.1 127.4,153.2 129.7,152.3 132.0,151.4 134.3,150.6 136.6,149.8 138.9,149.0 141.2,148.2 143.5,147.4 145.8,146.6 148.1,145.9 150.4,145.2 152.7,144.5 155.0,143.8 157.3,143.2 159.6,142.5 161.9,141.9 164.2,141.3 166.5,140.7 168.8,140.1 171.1,139.5 173.4,139.0 175.7,138.4 178.0,137.9 180.3,137.4 182.6,136.9 184.9,136.4 187.2,135.9 189.5,135.4 191.8,135.0 194.1,134.5 196.4,134.1 198.7,133.7 201.0,133.3 203.3,132.9 205.6,132.5 207.9,132.1 210.2,131.7 212.5,131.4 214.8,131.0 217.1,130.7 219.4,130.3 221.7,130.0 224.0,129.7 226.3,129.4 228.6,129.1 230.9,128.8 233.2,128.5 235.5,128.2 237.8,127.9 240.1,127.6 242.4,127.4 244.7,127.1 247.0,126.9 249.3,126.6 251.6,126.4 253.9,126.2 256.2,125.9 258.5,125.7 260.8,125.5 263.1,125.3 265.4,125.1 267.7,124.9 270.0,124.7"/><text class="lg" x="276" y="128.7">短期を下げ</text></svg><figcaption>図　ΔEVE を測る6つのショック（円、2016年の基準の大きさ：平行、短期、長期とも100bp）。短期の動きは期間とともに小さくなり、長期の動きは期間とともに大きくなる形で、スティープ化とフラット化はその2つを組み合わせる。</figcaption></figure>
+<p>ショックの大きさは、通貨ごとに決まっている。2016年の基準では、円は、平行、短期、長期のどれも 100bp だった。スティープ化とフラット化は、短期と長期のショックを組み合わせて作るので、期間ごとに幅が変わる。短期のショックは、期間が長くなるほど小さくなる。</p>
+<p>2024年に、BCBS はショックの大きさを見直し、2026年1月から各国で適用することにした。この章では、計算の形を見るために、2016年の値を使う。</p>
+<h3>2.3 結果</h3>
+<p>6つのショックを当てた結果を、スワップのヘッジがある場合とない場合で並べる。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ショック</th>
+<th style="text-align:right">ΔEVE（ヘッジあり）</th>
+<th style="text-align:right">ΔEVE（ヘッジなし）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平行に上げ</td>
+<td style="text-align:right">−1,553.81</td>
+<td style="text-align:right">−2,266.92</td>
+</tr>
+<tr>
+<td>平行に下げ</td>
+<td style="text-align:right">+1,738.14</td>
+<td style="text-align:right">+2,487.43</td>
+</tr>
+<tr>
+<td>スティープ化</td>
+<td style="text-align:right">−1,468.01</td>
+<td style="text-align:right">−1,791.61</td>
+</tr>
+<tr>
+<td>フラット化</td>
+<td style="text-align:right">+1,045.73</td>
+<td style="text-align:right">+1,186.45</td>
+</tr>
+<tr>
+<td>短期を上げ</td>
+<td style="text-align:right">+27.08</td>
+<td style="text-align:right">−184.65</td>
+</tr>
+<tr>
+<td>短期を下げ</td>
+<td style="text-align:right">−28.21</td>
+<td style="text-align:right">+186.56</td>
+</tr>
+</tbody>
+</table></div>
+<p>最も悪いのは、どちらの場合も、平行に上げるショックである。1.2節で見たとおり、資産が長く負債が短いので、金利が上がると価値を失い、下がると価値を得る。長期が上がるスティープ化も、それに次いで悪い。</p>
+<p>ヘッジは、両方の向きで動きを小さくしている。平行に上げたときの減り方は小さくなるが、平行に下げたときの増え方も小さくなる。ヘッジは、損を減らすと同時に、得も手放す。</p>
+<p>短期だけを動かすと、ヘッジありでは ΔEVE がほとんど0になる。ヘッジなしでは、短期を上げると価値を失う。スワップは、5年の固定を払い、変動を受け取る取引なので、短期から5年までの金利に効く。ヘッジがあると、短期の動きにはほぼ釣り合い、長期の動きが残る形になっている。</p>
+<h3>2.4 どの項目が効いているか</h3>
+<p>平行に上げたときの ΔEVE（ヘッジあり）を、項目ごとに分けると、次のようになる。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th style="text-align:right">ΔEVE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>変動金利の貸出</td>
+<td style="text-align:right">−199.50</td>
+</tr>
+<tr>
+<td>固定金利の貸出（5年）</td>
+<td style="text-align:right">−1,434.69</td>
+</tr>
+<tr>
+<td>国債（10年）</td>
+<td style="text-align:right">−1,775.51</td>
+</tr>
+<tr>
+<td>普通預金（コア預金）</td>
+<td style="text-align:right">+845.75</td>
+</tr>
+<tr>
+<td>定期預金（1年）</td>
+<td style="text-align:right">+297.03</td>
+</tr>
+<tr>
+<td>金利スワップ（固定を払う）</td>
+<td style="text-align:right">+713.12</td>
+</tr>
+</tbody>
+</table></div>
+<figure><svg class="chart" viewBox="0 0 360 214" role="img" aria-label="金利が平行に100bp上がったときの、項目ごとの価値の変化。変動金利の貸出 −199.50、固定金利の貸出（5年） −1,434.69、国債（10年） −1,775.51、普通預金（コア預金） +845.75、定期預金（1年） +297.03、金利スワップ（固定を払う） +713.12、合計（ΔEVE） −1,553.81。"><line class="ax" x1="168.0" x2="168.0" y1="8" y2="190"/><text x="168.0" y="206" text−anchor="middle">−2,000</text><line class="ax" x1="228.7" x2="228.7" y1="8" y2="190"/><text x="228.7" y="206" text−anchor="middle">−1,000</text><line class="ax" x1="350.0" x2="350.0" y1="8" y2="190"/><text x="350.0" y="206" text−anchor="middle">+1,000</text><line class="zr" x1="289.3" x2="289.3" y1="8" y2="190"/><text x="289.3" y="206" text-anchor="middle">0</text><text x="4" y="25">変動金利の貸出</text><rect class="pt" x="277.2" y="13" width="12.1" height="16"/><text class="em" x="293.3" y="25">−199.50</text><text x="4" y="51">固定金利の貸出（5年）</text><rect class="pt" x="202.3" y="39" width="87.0" height="16"/><text class="em" x="293.3" y="51">−1,434.69</text><text x="4" y="77">国債（10年）</text><rect class="pt" x="181.6" y="65" width="107.7" height="16"/><text class="em" x="293.3" y="77">−1,775.51</text><text x="4" y="103">普通預金（コア預金）</text><rect class="pt" x="289.3" y="91" width="51.3" height="16"/><text class="em" x="344.6" y="103">+845.75</text><text x="4" y="129">定期預金（1年）</text><rect class="pt" x="289.3" y="117" width="18.0" height="16"/><text class="em" x="311.4" y="129">+297.03</text><text x="4" y="155">金利スワップ（固定を払う）</text><rect class="pt" x="289.3" y="143" width="43.3" height="16"/><text class="em" x="336.6" y="155">+713.12</text><text x="4" y="181">合計（ΔEVE）</text><rect class="lg" opacity="0.4" x="195.1" y="169" width="94.3" height="16"/><text class="em" x="293.3" y="181">−1,553.81</text></svg><figcaption>図　金利が平行に100bp上がったときの、項目ごとの価値の変化（ヘッジあり、コア預金50%）。資産（貸出と国債）は価値が下がり、負債（預金）とスワップ（固定を払う）は、銀行から見て価値が上がる。期間の長い国債と固定金利の貸出が大きい。</figcaption></figure>
+<p>最も大きく効くのは、国債である。残高は固定金利の貸出より小さいが、期間が10年と長いので、価値の下がり方が大きい。変動金利の貸出は、残高が最も大きいのに、減り方は小さい。半年後に金利が見直されるので、半年分しか効かない。</p>
+<p>負債の側は、プラスである。金利が上がると、将来払うお金の今の価値が下がる。払う側から見れば、その分だけ得をしたことになる。スワップも、固定を払う側なので、金利が上がると時価が増える（③、⑤の T2 と同じ向き）。資産の減りを、負債とスワップの増えが一部打ち消し、合計が −1,553.81 になる。</p>
+<h3>2.5 満期のない預金をどう扱うか：コア預金</h3>
+<p>表の中で、普通預金の行だけは、契約からは決まらない。普通預金には満期がなく、預けた人はいつでも引き出せる。契約どおりに扱えば、すべて翌日に返すお金で、金利が動いても今の価値はほとんど動かない。</p>
+<div class="tw"><p>しかし実際には、普通預金の多くは、金利が上がってもすぐには出ていかない。給料の振り込みや、毎月の引き落としに使う口座のお金は、何年も残る。その間、金利もほとんど上がらない。この長く残る部分を、<strong>コア預金</strong>と呼ぶ。コア預金は、長い期間、低い金利で借りているのと同じなので、長い負債として扱う。</p><div class="terms"><details class="term" open><summary>コア預金とは</summary><div class="tb"><p>満期のない普通預金のうち、金利が上がってもすぐには出ていかず、長く残ると見込む部分。</p>
+<ul>
+<li>割合と期間は銀行が見積もる。この章は50%を1〜5年に配った。</li>
+<li>見積もりで ΔEVE が大きく動くので、モデルとして管理する（⑦）。</li>
+</ul>
+<p>詳しくは2節。</p>
+</div></details></div></div>
+<p>コア預金の割合と期間は、銀行が過去の預金の動きから見積もる。この章では単純化して、普通預金の50%をコア預金とし、1〜5年に等しく配った。残りの50%は翌日に金利が変わるとみなした。EVE を計算するときは、普通預金の金利を0とみなした。</p>
+<p>この割合を変えると、ΔEVE は大きく動く。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:right">コア預金の割合</th>
+<th style="text-align:right">平行に上げの ΔEVE（ヘッジあり）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0%</td>
+<td style="text-align:right">−2,399.56</td>
+</tr>
+<tr>
+<td style="text-align:right">50%（この章）</td>
+<td style="text-align:right">−1,553.81</td>
+</tr>
+<tr>
+<td style="text-align:right">80%</td>
+<td style="text-align:right">−1,046.36</td>
+</tr>
+</tbody>
+</table></div>
+<p>コア預金を多く見積もるほど、長い負債が増えて資産の長さと釣り合い、減り方は小さく見える。0% と 80% の間で、減り方は倍以上違う。銀行の資産や負債は1つも変わっていない。変わったのは、預金がどれだけ残るかという見積もりだけである。</p>
+<p>この見積もりは、⑦の6.2節の意味での<strong>モデル</strong>である。しかも、結果を最も大きく動かすモデルの1つである。だから、モデルの一覧に載せ、作った人とは別の人が検証し、割合や期間を変えるときは、誰がなぜ変えたかを記録して承認を受ける。見積もりの根拠になる過去のデータが、どんな金利の時期のものかも確かめる。4.3節で見るとおり、日本では長く金利がほぼ0だったので、金利が上がったときの預金の動きのデータが少ない。</p>
+<h3>2.6 重要性テスト</h3>
+<p>ΔEVE がどれだけ大きければ問題なのかを見る目安が、<strong>重要性テスト</strong>である。6つのショックのうち最も悪い ΔEVE の減少を、資本と比べる。国際統一基準行では、Tier1 資本の15%を超えると、当局が注意して見る銀行になる。国内基準行では、自己資本の20%を目安とし、平行に上げ、平行に下げ、スティープ化の3つのショックで判定する。</p>
+<p>この銀行の Tier1 資本を、仮に 8,000 と置く。最も悪い ΔEVE は、どちらも平行に上げたときである。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align:right">最も悪い ΔEVE</th>
+<th style="text-align:right">Tier1 との比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ヘッジあり</td>
+<td style="text-align:right">−1,553.81</td>
+<td style="text-align:right">19.4%</td>
+</tr>
+<tr>
+<td>ヘッジなし</td>
+<td style="text-align:right">−2,266.92</td>
+<td style="text-align:right">28.3%</td>
+</tr>
+</tbody>
+</table></div>
+<p>ヘッジがあっても、15%を超えている。超えたからといって、⑧の資本のように、決まった額の資本を自動で積むわけではない。第2の柱なので、当局がその銀行の管理を詳しく見ることになる。ALM の委員会は、ヘッジを増やすか、預金の見積もりの根拠を説明できるようにするかを考える。2.5節で見たとおり、コア預金の割合を上げれば比は下がるが、それはリスクを減らしたことにはならない。</p>
+<h2 id="s4"><span class="no">3</span>デュレーション：価値の動きの目安</h2>
+<h3>3.1 BPV を1つの数で表す</h3>
+<p>⑤では、金利を1bp 動かして時価を計算し直し、その差を BPV（DV01）と呼んだ。同じことを、2.4節の国債（10年、1.70%、額面 20,000）で行う。</p>
+<p>国債の受け取りは、1〜10年の毎年の利息と、10年後の元本である。それぞれを今日のゼロレートで割り引いて足すと、今の価値は 20,092.54 になる。</p>
+<p>ここで、受け取りが来る時点の平均を取る。ただし、単純な平均ではなく、それぞれの受け取りの今の価値で重みを付ける。この国債では、価値の大部分が10年後の元本にあるので、平均は10年に近い 9.273年になる。この重み付けの平均を、<strong>デュレーション</strong>と呼ぶ。</p>
+<p>利息がなく、10年後に元本だけを受け取る債券なら、受け取りは1回なので、デュレーションはちょうど10年である。利息があると、早い時点の受け取りにも重みが乗るので、満期より短くなる。変動金利の貸出は、この章の単純化では半年後に元本が戻るので、デュレーションは半年である。実際の契約の満期が何年先でも、金利の見直しが早ければ、デュレーションは短い。デュレーションは、契約の長さではなく、金利が固定されている長さを表す。</p>
+<p>デュレーションが分かると、価値の動きの目安が、掛け算で出る。金利が1bp 上がると、価値はおよそ「価値 × デュレーション × 0.0001」だけ下がる。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align:right">目安（掛け算）</th>
+<th style="text-align:right">計算し直した値</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1bp 上げ</td>
+<td style="text-align:right">−18.631</td>
+<td style="text-align:right">−18.622</td>
+</tr>
+<tr>
+<td>100bp 上げ</td>
+<td style="text-align:right">−1,863.15</td>
+<td style="text-align:right">−1,775.51</td>
+</tr>
+</tbody>
+</table></div>
+<p>1bp なら、目安と計算し直した値は、ほとんど同じである。デュレーションは、⑤の BPV と同じものを、価値の大きさによらない1つの数（年）で表したものと言える。年で表すので、残高の違う項目どうしでも、どれが金利に敏感かを比べられる。</p>
+<h3>3.2 大きく動くと曲がる</h3>
+<p>100bp では、目安の −1,863.15 に対して、計算し直すと −1,775.51 で、差が開く。国債の価値は、金利に対してまっすぐではなく、曲がっているからである。金利が上がるほど、価値の下がり方は緩やかになる。目安は、今日の点で引いた直線なので、大きく上がると損を大きめに見る。金利が下がる向きでは、逆に得を小さめに見る。この曲がりを、<strong>コンベクシティ</strong>と呼ぶ。⑤のガンマが、為替に対する時価の曲がりだったのと似ている。</p>
+<p>⑦の3.3節で、大きな動きは感応度を掛けるのではなく、計算し直すと書いた。2節の ΔEVE も、計算し直した値である。デュレーションは、どの項目がどれだけ効くかをつかむための目安として使う。</p>
+<h3>3.3 資産と負債のデュレーション</h3>
+<p>同じ計算を、資産の全体と負債の全体で行う。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align:right">今の価値</th>
+<th style="text-align:right">デュレーション</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>資産</td>
+<td style="text-align:right">100,382</td>
+<td style="text-align:right">3.520年</td>
+</tr>
+<tr>
+<td>負債</td>
+<td style="text-align:right">88,829</td>
+<td style="text-align:right">1.306年</td>
+</tr>
+</tbody>
+</table></div>
+<p>資産のデュレーションは、負債よりずっと長い。しかも、資産の価値の方が大きい。だから、金利が上がると、資産の価値の減り方が、負債の価値の減り方を上回る。これが、2節で平行に上げたときの ΔEVE がマイナスになる理由である。</p>
+<p>この見方で、2節の結果を読み直せる。コア預金を多く見積もると、負債のデュレーションが長くなり、資産との差が縮む。固定を払うスワップは、資産の側を短くするのと同じ働きをする。どちらも ΔEVE の減り方を小さくするが、前者は見積もりを変えただけで、後者は実際に取引をした結果である。</p>
+<p>システムでは、項目ごとのデュレーションを、2.4節の ΔEVE の内訳と並べて出しておくとよい。ΔEVE が前の月から大きく動いたとき、残高が変わったのか、期間が変わったのか、預金の見積もりが変わったのかを、項目ごとに切り分けて説明できるからである。</p>
+<h2 id="s5"><span class="no">4</span>利息で見る：ΔNII</h2>
+<h3>4.1 NII と ΔNII</h3>
+<p>銀行の決算で毎期出てくるのは、価値ではなく利息である。受け取る利息から、払う利息を引いたものを、<strong>NII</strong>（純金利収入）と呼ぶ。この銀行なら、貸出、国債、日銀の当座預金から利息を受け取り、預金に利息を払う。スワップの受け払いの差も入る。</p>
+<div class="tw"><p><strong>ΔNII</strong> は、金利が動いたら、これから1年の NII がいくら変わるかである。この章では単純化して、残高を変えずに1年間を見る。満期が来た貸出や預金は、同じ額で、新しい金利で入れ替わるとみなす。実際の管理では、貸出の伸びや、預金が別の商品に移る動きを見込んで計算することもあるが、見込みが増えるほど、結果は仮定に左右される。残高を変えない計算は、金利の見直しの時期だけの効き方を見る、基本の形である。</p><div class="terms"><details class="term" open><summary>ΔNII とは</summary><div class="tb"><p>金利が動いたとき、これから1年の NII（受け取る利息 − 払う利息）がいくら変わるか。</p>
+<ul>
+<li>金利がいつ見直されるかと、預金の金利の追随率で決まる。</li>
+<li>ΔEVE と向きが逆に出ることがあるので、2つを並べて見る。</li>
+</ul>
+<p>詳しくは4節。</p>
+</div></details></div></div>
+<p>NII は、決算で毎期出る数で、銀行の利益の中心である。2節の ΔEVE が大きくても、すぐに決算の数が変わるわけではない。一方、ΔNII は、来期の決算がどう動くかに直接つながるので、経営は ΔNII にも強い関心を持つ。</p>
+<h3>4.2 いつ金利が見直されるか</h3>
+<p>ΔNII を決めるのは、それぞれの項目の金利が、いつ見直されるかである。金利が 100bp 上がったとき、1年の利息の差は次のようになる。普通預金の金利が市場の金利の何割だけ上がるかを<strong>追随率</strong>と呼び、30% と 100% の2通りを置く。</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>項目</th>
+<th>見直しの時期</th>
+<th style="text-align:right">追随率 30%</th>
+<th style="text-align:right">追随率 100%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>変動金利の貸出</td>
+<td>半年後から</td>
+<td style="text-align:right">+200.00</td>
+<td style="text-align:right">+200.00</td>
+</tr>
+<tr>
+<td>日銀の当座預金</td>
+<td>すぐ</td>
+<td style="text-align:right">+100.00</td>
+<td style="text-align:right">+100.00</td>
+</tr>
+<tr>
+<td>普通預金</td>
+<td>すぐ（追随率を掛ける）</td>
+<td style="text-align:right">−180.00</td>
+<td style="text-align:right">−600.00</td>
+</tr>
+<tr>
+<td>定期預金</td>
+<td>1年後（1年の内には効かない）</td>
+<td style="text-align:right">0.00</td>
+<td style="text-align:right">0.00</td>
+</tr>
+<tr>
+<td>固定金利の貸出、国債</td>
+<td>変わらない</td>
+<td style="text-align:right">0.00</td>
+<td style="text-align:right">0.00</td>
+</tr>
+<tr>
+<td>スワップの変動の側</td>
+<td>すぐ（毎日の TONA）</td>
+<td style="text-align:right">+150.00</td>
+<td style="text-align:right">+150.00</td>
+</tr>
+<tr>
+<td>合計（ΔNII）</td>
+<td></td>
+<td style="text-align:right">+270.00</td>
+<td style="text-align:right">−150.00</td>
+</tr>
+</tbody>
+</table></div>
+<p>変動金利の貸出は、残高が大きいが、見直しが半年後なので、1年のうち半分しか効かない。定期預金は、1年後の満期まで 0.40% のままなので、この1年には効かない。固定金利の貸出と国債は、金利が上がっても利息は変わらない。スワップは、固定の側は 1.30% のままで、変動の側の受け取りが TONA に合わせてすぐに増える。</p>
+<h3>4.3 追随率という仮定</h3>
+<p>表の2つの列で違うのは、普通預金の1行だけである。それなのに、合計の符号が逆になる。追随率が30%なら、金利が上がると利息は増える。100%なら減る。</p>
+<p>追随率は、契約で決まっているものではない。銀行が普通預金の金利をどれだけ上げるかは、ほかの銀行との競争や、預金した人が定期預金やほかの運用に移るかどうかで決まる。だから、2.5節のコア預金と同じく、過去の動きから見積もる仮定で、モデルとして管理する。</p>
+<p>日本では、長い間、預金の金利がほぼ0で、市場の金利が動いても、預金の金利はほとんど動かなかった。その期間のデータからは、金利が上がったときの追随率を見積もれない。金利が上がり始めてから、預金の金利が実際にどれだけ付いていくかが、銀行にとって大きな論点になった。コア預金の割合と追随率は、どちらも「預金した人がどう動くか」の見積もりで、金利が上がる局面では一緒に外れうる。</p>
+<h3>4.4 下げる向きと、0の下限</h3>
+<p>金利が 100bp 下がった場合も見る。追随率 30% のままなら、表のプラスとマイナスがそのまま入れ替わり、ΔNII は −270.00 になる。</p>
+<p>しかし、普通預金の金利はもともと0に近い。そこから 30bp 下げることは、実際にはできない。普通預金の金利を0より下げられないとすると、預金の利息は減らず、受け取る利息だけが減る。ΔNII は −450.00 になる。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>金利の動き</th>
+<th>普通預金の扱い</th>
+<th style="text-align:right">ΔNII</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+100bp</td>
+<td>追随率 30%</td>
+<td style="text-align:right">+270.00</td>
+</tr>
+<tr>
+<td>−100bp</td>
+<td>追随率 30%（0より下げられるとする）</td>
+<td style="text-align:right">−270.00</td>
+</tr>
+<tr>
+<td>−100bp</td>
+<td>0より下げられない</td>
+<td style="text-align:right">−450.00</td>
+</tr>
+</tbody>
+</table></div>
+<p>下げる向きの損の方が大きくなり、上げと下げで形が釣り合わない。0の下限を入れるかどうかも、要件に書いておくべき仮定である。</p>
+<h3>4.5 価値と利息は、逆に見えることがある</h3>
+<p>2つの見方を並べる。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align:right">ΔEVE（平行に上げ）</th>
+<th style="text-align:right">ΔNII（+100bp、追随率 30%）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ヘッジあり</td>
+<td style="text-align:right">−1,553.81</td>
+<td style="text-align:right">+270.00</td>
+</tr>
+<tr>
+<td>ヘッジなし</td>
+<td style="text-align:right">−2,266.92</td>
+<td style="text-align:right">+120.00</td>
+</tr>
+</tbody>
+</table></div>
+<p>この銀行は、金利が上がると価値を失うが、これから1年の利息は増える。向きが逆である。</p>
+<p>矛盾ではない。ΔNII が見るのは、最初の1年だけである。その1年には、変動金利の貸出や日銀の当座預金の利息がすぐに上がり、普通預金の利息は追随率の分しか上がらない。一方、ΔEVE は、将来のすべての年を見る。2年目以降、定期預金は新しい金利で預け直され、固定金利の貸出と国債は、市場より低い金利のまま何年も続く。その取り損ないを、今の価値で全部数えたのが ΔEVE である。</p>
+<p>だから、片方だけでは足りない。ΔNII だけを見れば、金利が上がるのは良い知らせに見える。ΔEVE だけを見れば、来期の決算の利息がどう動くかが分からない。規制も、2つを並べて測ることを求めている。</p>
+<p>スワップのヘッジは、2つを別々の向きに動かす。価値の減り方は小さくなる。利息では、変動の側の受け取りがすぐに増えるので、金利が上がったときの増え方が大きくなり、下がったときの減り方も大きくなる。ヘッジの量を決める ALM の委員会は、2つの数を並べて見て、どちらをどれだけ受け入れるかを決める。</p>
+<h2 id="s6"><span class="no">5</span>ヘッジ会計</h2>
+<h3>5.1 経済的にはヘッジできているのに、損益が揺れる</h3>
+<p>1.4節のスワップに戻る。固定金利の貸出のうち 15,000 を、5年で固定 1.30% を払うスワップでヘッジしている。ここで、金利が一瞬で、平行に 50bp 上がったとする（時間の経過は考えない）。</p>
+<p>スワップの時価は、+360.97 増える。ヘッジした貸出の価値は下がる。貸出の金利 1.50% には、市場の金利の部分と、借り手が倒れるリスクの分の上乗せが入っている。スワップでヘッジしているのは、市場の金利の部分だけである。その部分の価値の動きは −360.97 で、スワップとちょうど打ち消し合う。貸出の全体で見ると −363.10 になる。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>+50bp のとき</th>
+<th style="text-align:right">価値の動き</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>スワップ</td>
+<td style="text-align:right">+360.97</td>
+</tr>
+<tr>
+<td>貸出のうち、ヘッジした金利の部分</td>
+<td style="text-align:right">−360.97</td>
+</tr>
+<tr>
+<td>貸出の全体（上乗せの部分を含む）</td>
+<td style="text-align:right">−363.10</td>
+</tr>
+</tbody>
+</table></div>
+<p>経済的には、ヘッジはできている。ところが、会計ではそう見えない。スワップはデリバティブなので、時価で測り、時価の動きを損益に出す。貸出は、1.3節で見たとおり、取得したときの額を基にして帳簿に載せ、時価で測らない。だから、スワップの +360.97 は損益に出るが、反対向きの −360.97 は出ない。金利が 50bp 下がれば、逆に −370.01 が損益に出る。</p>
+<div class="tw"><p>リスクを減らすために結んだスワップのせいで、損益が金利に合わせて揺れる。これでは、ヘッジをしない方が、決算の数が安定して見える。この食い違いを直し、ヘッジの対象とヘッジの手段の損益を、同じ時期に出すようにする会計の決まりを、<strong>ヘッジ会計</strong>と呼ぶ。ヘッジ会計は、決まった条件を満たしたときだけ使える特別な扱いである。</p><div class="terms"><details class="term" open><summary>ヘッジ会計とは</summary><div class="tb"><p>ヘッジの対象とヘッジの手段の損益を、同じ時期に出すようにする会計の決まり。</p>
+<ul>
+<li>IFRS：公正価値ヘッジ、キャッシュ・フロー・ヘッジ。</li>
+<li>日本基準：原則は繰延ヘッジ。例外に時価ヘッジ。金利スワップの特例処理。</li>
+<li>始めるときに、何を何でヘッジするかを文書にする。</li>
+</ul>
+<p>詳しくは5節。</p>
+</div></details></div></div>
+<h3>5.2 2つの合わせ方</h3>
+<p>合わせ方は、大きく2つある。1つは、ヘッジの対象の動きも損益に出して、スワップに合わせるやり方である。もう1つは、スワップの動きを損益に出さずに取っておき、対象の損益が出るときに合わせるやり方である。IFRS は、ヘッジするものの種類で、この2つを使い分ける。日本基準は、後者を原則とし、前者を例外として認める。</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>基準</th>
+<th>方式</th>
+<th>主に何に使うか</th>
+<th>スワップの時価の動きの置き場所</th>
+<th>この例（+50bp）の損益</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IFRS 第9号</td>
+<td>公正価値ヘッジ</td>
+<td>固定金利の項目の価値の動き</td>
+<td>損益。対象の帳簿の額も、ヘッジした部分だけ直して損益に出す</td>
+<td>0（+360.97 と −360.97）</td>
+</tr>
+<tr>
+<td>IFRS 第9号</td>
+<td>キャッシュ・フロー・ヘッジ</td>
+<td>変動金利の項目の将来の利息</td>
+<td>その他の包括利益。利息が出たときに損益へ移す</td>
+<td>この例には使わない</td>
+</tr>
+<tr>
+<td>日本基準</td>
+<td>繰延ヘッジ（原則）</td>
+<td>価値のヘッジにも、利息のヘッジにも</td>
+<td>純資産の繰延ヘッジ損益。対象の損益が出るときに損益へ移す</td>
+<td>0（純資産に +360.97）</td>
+</tr>
+<tr>
+<td>日本基準</td>
+<td>時価ヘッジ（例外）</td>
+<td>時価で測るが、動きを純資産に置く項目</td>
+<td>損益。対象の時価の動きも損益に出す</td>
+<td>（貸出には使わない）</td>
+</tr>
+<tr>
+<td>日本基準</td>
+<td>金利スワップの特例処理</td>
+<td>条件を満たす貸出や借入れ</td>
+<td>時価で測らない</td>
+<td>0（変動金利 + 20bp の貸出として扱う）</td>
+</tr>
+</tbody>
+</table></div>
+<figure><svg class="chart" viewBox="0 0 360 238" role="img" aria-label="金利が平行に50bp上がったとき。ヘッジ会計なしでは、スワップの時価の変化 +360.97 がそのまま損益に出る。公正価値ヘッジでは、貸出の帳簿の額を −360.97 直すので、損益は +0.00。繰延ヘッジでは、損益は0で、純資産に +360.97 が出る。"><text class="lg" x="4" y="20">ヘッジ会計なし</text><text x="102" y="41" text-anchor="end">損益</text><rect class="pt" x="110.0" y="30" width="198.5" height="14"/><text class="em" x="312.5" y="41">+360.97</text><text x="102" y="63" text-anchor="end">純資産</text><text class="em" x="114.0" y="63">0</text><line class="zr" x1="110" x2="110" y1="28" y2="72"/><text class="lg" x="4" y="96">公正価値ヘッジ（IFRS）</text><text x="102" y="117" text-anchor="end">損益</text><text class="em" x="114.0" y="117">0（+360.97 と −360.97）</text><text x="102" y="139" text-anchor="end">純資産</text><text class="em" x="114.0" y="139">0</text><line class="zr" x1="110" x2="110" y1="104" y2="148"/><text class="lg" x="4" y="172">繰延ヘッジ（日本基準）</text><text x="102" y="193" text-anchor="end">損益</text><text class="em" x="114.0" y="193">0</text><text x="102" y="215" text-anchor="end">純資産</text><rect class="pt" opacity="0.45" x="110.0" y="204" width="198.5" height="14"/><text class="em" x="312.5" y="215">+360.97</text><line class="zr" x1="110" x2="110" y1="180" y2="224"/></svg><figcaption>図　固定金利の貸出 15,000 を、5年で固定を払うスワップでヘッジし、金利が平行に50bp上がったとき。どの方式でもスワップの時価は +360.97 動く。違うのは、それをどこに出すか。IFRS のキャッシュ・フロー・ヘッジと、日本基準の特例処理は図に入れていない。</figcaption></figure>
+<p><strong>IFRS 第9号の公正価値ヘッジ。</strong> 貸出の帳簿の額を、ヘッジした金利の部分の動きだけ直す。この例では、貸出の帳簿の額を 360.97 下げ、その分を損益に出す。スワップの +360.97 と合わせて、損益は0になる。貸出の全体を時価に直すのではなく、ヘッジしたリスクの分だけを直すことに注意する。上乗せの部分の動きは、帳簿に入らない。</p>
+<p><strong>IFRS 第9号のキャッシュ・フロー・ヘッジ。</strong> 変動金利の資産や負債の将来の利息を、スワップで固定にするときに使う。例えば、変動金利の借入れに、固定を払うスワップを付ける場合である。スワップの時価の動きは、損益ではなく、純資産の一部である<strong>その他の包括利益</strong>に置く。そして、ヘッジした利息が損益に出る期に、その分を損益に移す。</p>
+<p><strong>日本基準の繰延ヘッジ。</strong> 日本基準の原則である。スワップの時価の動きを、純資産の<strong>繰延ヘッジ損益</strong>に置き、ヘッジした項目の損益が出るときまで繰り延べる。この例では、+360.97 は損益に出ず、純資産に置かれる。貸出の帳簿の額は直さない。仕組みは IFRS のキャッシュ・フロー・ヘッジに似ているが、日本基準では、この例のような固定金利の貸出の価値のヘッジにも、この方式を使う。</p>
+<p><strong>日本基準の時価ヘッジ。</strong> 例外として認められる方式で、ヘッジの対象の時価の動きを損益に出して、スワップと合わせる。考え方は IFRS の公正価値ヘッジに近い。時価で測りながら、その動きを損益ではなく純資産に置く有価証券などを対象とするもので、時価で測らない貸出には使わない。</p>
+<p><strong>日本基準の金利スワップの特例処理。</strong> 日本基準には、もう1つの扱いがある。スワップの条件が貸出とほぼ同じであるなどの条件を満たせば、スワップを時価で測らなくてよい。代わりに、貸出の利息とスワップの受け払いを合わせて1つのものとして扱う。この例なら、貸出から 1.50% を受け取り、スワップで 1.30% を払って TONA を受け取るので、合わせると「TONA ＋ 0.20%」を受け取る、変動金利 + 20bp の貸出のように扱う。IFRS には、この扱いはない。</p>
+<p>特例処理では、会計の帳簿にスワップの時価が出てこない。それでも、スワップは存在し、2節の ΔEVE の +713.12 のように、金利のリスクを動かしている。リスクのシステムは、会計の扱いと関係なく、スワップを取り込む必要がある。会計のデータだけから IRRBB を組もうとすると、こうしたスワップが抜けうる。</p>
+<h3>5.3 ヘッジが効いているかを確かめる</h3>
+<p>ヘッジ会計を使うには、ヘッジが実際に効いていることを示す必要がある。これを<strong>有効性の判定</strong>と呼ぶ。</p>
+<p>基本の物差しは、スワップの動きと、ヘッジの対象の動き（向きを逆にしたもの）の比である。5.1節の例なら、スワップの +360.97 を、ヘッジした金利の部分の 360.97 で割って、100.0% になる。貸出の全体の動きと比べると、上乗せの部分が入る分だけずれて、99.4% になる。</p>
+<p>ヘッジの期間をずらすと、比は大きく外れる。同じ 15,000 の貸出（5年）を、7年で固定 1.45% を払うスワップでヘッジしたとする。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>+50bp のとき</th>
+<th style="text-align:right">5年のスワップ</th>
+<th style="text-align:right">7年のスワップ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>スワップの時価の動き</td>
+<td style="text-align:right">+360.97</td>
+<td style="text-align:right">+494.29</td>
+</tr>
+<tr>
+<td>ヘッジした金利の部分</td>
+<td style="text-align:right">−360.97</td>
+<td style="text-align:right">−360.97</td>
+</tr>
+<tr>
+<td>比</td>
+<td style="text-align:right">100.0%</td>
+<td style="text-align:right">136.9%</td>
+</tr>
+<tr>
+<td>IFRS の公正価値ヘッジで、損益に残る額</td>
+<td style="text-align:right">0.00</td>
+<td style="text-align:right">+133.32</td>
+</tr>
+</tbody>
+</table></div>
+<p>7年のスワップは、貸出より長いので、同じ金利の動きでも時価が大きく動く。比は 136.9% になる。</p>
+<p><strong>日本基準</strong>は、比が 80%〜125% の範囲に入っていれば、ヘッジが有効だとみなす目安を置いている。7年の例は範囲の外なので、ヘッジ会計を続けられない。その後のスワップの時価の動きは、そのまま損益に出る。この例なら、+494.29 がすべて損益に出る。</p>
+<p><strong>IFRS 第9号</strong>は、決まった範囲を使わない。代わりに3つを求める。ヘッジの対象と手段の間に経済的な関係があること、その関係の中で信用リスクが支配的でないこと、ヘッジの比率が実際のリスクの管理で使っている比率と合っていることである。以前の IAS 第39号は、日本基準と同じく 80%〜125% の範囲を使っていた。IFRS 第9号に変わって、数の範囲で機械的に落とすのではなく、ヘッジの実態を説明することが求められるようになった。</p>
+<p>IFRS では、ヘッジが完全でなければ、効かない部分が損益に出る。公正価値ヘッジでは、スワップと対象の動きをどちらも損益に出すので、差がそのまま損益に残る。7年の例では +133.32 である。キャッシュ・フロー・ヘッジでも、効かない部分は損益に出る。日本基準の繰延ヘッジでは、比が範囲の中にあれば、効かない部分も含めて繰り延べることが認められている。</p>
+<h3>5.4 始める前に文書にする</h3>
+<p>どちらの基準でも、ヘッジ会計は、後から選べない。ヘッジを始めるときに、何を何でヘッジするか、どのリスクをヘッジするか、どの方式を使い、有効性をどう判定するかを文書にしておく必要がある。損益の都合のよい取引だけを、後からヘッジと呼ぶことを防ぐためである。</p>
+<p>銀行では、預金や貸出は件数が多く、1件ずつスワップを付けることはしない。期間ごとに束ねて、束にまとめてスワップを当てることが多い。これを<strong>包括ヘッジ</strong>と呼ぶ。日本では、日本公認会計士協会の業種別委員会実務指針第24号が、銀行業でのこうしたヘッジの扱いを示している。束で見るので、有効性の判定も束の単位で行う。</p>
+<h3>5.5 システムに要るもの</h3>
+<p>ヘッジ会計のために、システムには次のものが要る。</p>
+<ul>
+<li><strong>ヘッジの関係</strong>：どの取引（スワップ）が、どの項目（貸出や、その束）を、いつから、どの方式でヘッジしているか。ヘッジするリスク（金利の部分だけか）と比率も持つ。</li>
+<li><strong>毎期の有効性の判定の結果</strong>：比と、範囲に入ったかどうか、効かない部分の額。</li>
+<li><strong>指定をやめた記録</strong>：いつ、なぜヘッジの関係を終えたか。判定に落ちたのか、スワップを解約したのか。</li>
+</ul>
+<p>ヘッジの関係は、取引の属性の1つの欄ではなく、取引と項目を結ぶ別のデータとして持つ。1本のスワップが、時期によって別の束をヘッジすることも、指定をやめた後もしばらく繰延ヘッジ損益が残ることもあるからである。⑧の2.3節で、会計の区分と規制の区分は同じとは限らないので別の欄に持つと書いた。ヘッジ会計の指定も同じで、IRRBB の計算でヘッジとして数えるスワップと、会計でヘッジに指定したスワップは、一致するとは限らない。</p>
+<h2 id="s7"><span class="no">6</span>第3部の事件：ロンドンの鯨</h2>
+<h3>6.1 何が起きたか</h3>
+<p>第3部の最後に、2012年の事件を見る。ここでは、2つの公開の報告書に書かれた範囲で述べる。米国上院の常設調査小委員会の報告書（2013年3月）と、JPモルガン自身の調査報告書（2013年1月）である。前者は議会の調査、後者は銀行が自分で行った調査で、書いた立場が違う。この節では、どちらかの報告書に書かれたことだけを使い、誰がなぜそうしたかには立ち入らない。</p>
+<p>JPモルガンの CIO（最高投資責任者の部署）は、銀行の余った預金を運用し、銀行全体のリスクをヘッジする役目を持っていた。この章の言葉でいえば、ALM に近い仕事である。その中に、合成クレジットの取引、つまり企業の信用リスクに賭けるデリバティブの取引があった。この取引が大きくなり、2012年に少なくとも62億ドルの損を出した。</p>
+<p>取引の中身には深入りしない。この事件が第3部の教材になるのは、⑤から⑧で見た仕組みの多くが、同じ時期に、同じ部署で働かなかったからである。</p>
+<h3>6.2 第3部の各章とのつながり</h3>
+<p><strong>(a) ヘッジと賭けの線引き（①、⑧）。</strong> ヘッジとして始まった取引が、いつのまにか大きな賭けになっていた。①では、ヘッジと自己勘定の取引の線引きを見た。⑧では、トレーディング勘定とバンキング勘定の境界を引いた。どちらの線も、取引を持つ目的で引く。目的は外から見えないので、5.4節のヘッジ会計の文書と同じく、何のどのリスクを打ち消すのかを書いておき、取引がそれに合っているかを確かめ続ける必要がある。打ち消す相手を言えない取引は、ヘッジと呼んでも、リスクを足しているだけかもしれない。</p>
+<p><strong>(b) VaR のモデルの変更（⑥、⑦）。</strong> 2012年1月に、その部署は新しい VaR のモデルを入れた。新しいモデルは、表計算ソフトでの手作業に頼っていた。そして、値の変化の割合を出すときに、前後の2つの値の平均で割るべきところを、合計で割るといった誤りがあった。合計は平均の2倍なので、変化は半分に出る。こうした誤りで、値動きは約半分に小さく見えた。5月に、元のモデルに戻した。</p>
+<p>手作業の表計算は、⑦の6.2節のモデルの一覧や変更の管理の外に置かれやすい。計算の手順がシステムの外にあると、誰がいつどこを変えたかが残らず、別の人が同じ計算をやり直して確かめることも難しい。</p>
+<p>本の例で大きさを見る。⑥の分散共分散法では、5取引の VaR は 20.44 だった。分散共分散法の VaR は、標準偏差に比例する。標準偏差を半分に見誤ると、VaR は 10.22 に見える。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>⑥の分散共分散法</th>
+<th style="text-align:right">VaR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正しい標準偏差</td>
+<td style="text-align:right">20.44</td>
+</tr>
+<tr>
+<td>標準偏差を半分に見誤る</td>
+<td style="text-align:right">10.22</td>
+</tr>
+</tbody>
+</table></div>
+<p>取引は1つも変わっていない。それでも、リスクの数は半分になる。</p>
+<p><strong>(c) 限度（⑦）。</strong> モデルを替えた頃、その部署は VaR の限度を超えていた。⑦の5.1節で、限度を超えたら、取引を減らすか、期限を決めて一時的に限度を上げるかを決め、理由を記録すると書いた。この事件では、限度の超過に対して、取引を減らすのではなく、モデルや限度の方が見直された。新しいモデルの数は小さいので、超過は見えなくなる。</p>
+<p><strong>(d) 時価の付け方（⑤）。</strong> 上院の報告書は、損を小さく見せる時価の付け方があったと指摘した。⑤の6.1節の独立価格検証（IPV）は、取引をする人とは別の人が、時価を外の値段と比べて確かめる仕組みだった。時価が小さく見えれば、損益も VaR も、すべての数が小さく見える。</p>
+<p><strong>(e) モデルの検証（⑦）。</strong> 新しいモデルは、十分に検証されないまま使われた。⑦の6.3節では、別に組んだ計算と比べて誤りを見つけた。⑦の6.2節では、モデルの変更を、誰が、いつ、何を変え、誰が承認したかとともに残すと書いた。変更の前後で数を並べていれば、リスクの数が半分になったことに気づける。数が大きく変わったのに取引が変わっていなければ、まずモデルを疑う。</p>
+<h3>6.3 この章への教訓</h3>
+<p>この事件は、トレーディングの話に見えるが、この章の IRRBB にもそのまま当てはまる。2.5節で、コア預金の割合を 50% から 80% に変えると、平行に上げたときの ΔEVE は −1,553.81 から −1,046.36 に小さくなった。2.6節の重要性テストの比も下がる。銀行の預金と貸出は1つも変わっていない。</p>
+<p>預金の見積もりも、VaR のモデルと同じく、変えれば数が良く見えるモデルである。だから、見積もりを変えるときは、変更の前後で ΔEVE と ΔNII を並べ、根拠のデータと承認を記録する。重要性テストの目安を超えそうな時期に、見積もりが変わったなら、なおさらである。</p>
+<p>システムの側でできることもある。ΔEVE や ΔNII を保存するときに、どの版のモデルと、どの見積もり（コア預金の割合と期間、追随率、0の下限の有無）で出したかを、数と一緒に残す。そうしておけば、数が大きく動いた月に、取引が変わったのか、見積もりが変わったのかを後から切り分けられる。</p>
+<h2 id="s8">まとめ</h2>
+<p>1つ目の問いへの答え。短い預金で集めて長く貸すので、金利が上がると、固定の貸出や国債の価値が下がり、利ざやが縮む。価値では ΔEVE で測り、平行に上げたときに −1,553.81（ヘッジなしで −2,266.92）で、Tier1 の 19.4% だった。利息では ΔNII で測り、+100bp で +270.00 と、向きが逆に見えた。どちらも、コア預金の割合と追随率という、預金した人の動きの見積もりで大きく変わる。</p>
+<p>2つ目の問いへの答え。スワップは時価で測り、貸出は測らないので、ヘッジ会計がなければ、スワップの +360.97 だけが損益に出る。IFRS 第9号の公正価値ヘッジは貸出の帳簿の額を直して損益を合わせ、日本基準の繰延ヘッジはスワップの動きを純資産に置いて繰り延べる。期間をずらしたヘッジは比が 136.9% になり、効かない部分が損益に残る。</p>
+<p>3つ目の問いへの答え。ロンドンの鯨では、ヘッジと賭けの線、VaR のモデルの変更、限度、時価の付け方、モデルの検証が、同じ部署で同時に働かなかった。数を小さく見せる変更は、取引を変えずにできる。</p>
+<p>これで第3部を終える。次の第4部（⑩）では、取引の相手が倒れたら何が起きるかを扱う。</p>
+<h2 id="s9">演習</h2>
+<ol>
+<li>
+<p>要件に「IRRBB の ΔEVE を計算する」とある。何を確認するか。</p>
+</li>
+<li>
+<p>普通預金の金利がほぼ0のまま、市場の金利が上がった。ΔNII はどう動くか。どの仮定が効くか。</p>
+</li>
+<li>
+<p>ヘッジに使ったスワップの期間を、貸出とずらした。会計と ΔEVE で、それぞれ何が起きるか。</p>
+</li>
+</ol>
+<h2 id="s10">解答例</h2>
+<ol>
+<li>
+<p>(1) 項目ごとの残高と、金利の決め方（固定か変動か、見直しの時期）、満期と利払いの日。変動金利の貸出のように、見直しの時期で効き方が大きく違う（平行に上げで −199.50 に対し、5年の固定の貸出は −1,434.69）。(2) 満期のない預金の扱い。コア預金の割合と期間を何から見積もったか。割合を 0%、50%、80% と変えると、ΔEVE は −2,399.56、−1,553.81、−1,046.36 と動くので、モデルとして一覧に載せ、検証と変更の記録があるかを確かめる。(3) ショック。6つすべてを当てるか、どの年の基準の大きさを使うか（2016年の値か、2024年の見直しの値か）。国内基準行なら判定に使う3つを分ける。(4) 割引のカーブと、ショックをどの形のレートに足すか。(5) スワップを含めるか。会計で特例処理を使っていても、リスクには入れる（平行に上げで +713.12）。(6) 資本を EVE に入れないこと。(7) 重要性テストの分母（国際統一基準行なら Tier1、国内基準行なら自己資本）と目安の 15% と 20%。この銀行は 19.4% で、15%を超える。</p>
+</li>
+<li>
+<p>追随率がどう実現するかで、符号まで変わる。普通預金の金利が本当に0のままなら追随率は0で、受け取る利息だけが増えるので、ΔNII は大きくプラスになる。この章の仮定の追随率 30% では、+100bp で +270.00 である。しかし、預金の金利が後から一気に追いつけば、100% の場合の −150.00 に近づく。効く仮定は、(1) 追随率（普通預金の −180.00 が −600.00 まで動く）、(2) 預金が定期預金やほかの銀行に移るかどうか（この章では残高を変えないと置いたが、移れば残高そのものが変わる）、(3) 変動金利の貸出の見直しの時期（半年後からなので +200.00 にとどまる）。日本では長く金利がほぼ0だったので、追随率を見積もる過去のデータが少ないことにも注意する。逆に金利が下がる向きでは、預金の金利を0より下げられないので、ΔNII は −450.00 になる。</p>
+</li>
+<li>
+<p>会計では、有効性の比が外れる。5年の貸出を5年のスワップでヘッジすれば、+50bp で比は 100.0% だが、7年のスワップ（固定 1.45%）では、スワップが +494.29 動いて比は 136.9% になる。日本基準では 80%〜125% の目安の外なので、ヘッジ会計を続けられず、スワップの時価の動きが損益に出る。IFRS 第9号は決まった範囲を使わないが、ヘッジの比率が実際の管理と合っているかを問われる。公正価値ヘッジで扱えば、効かない部分の +133.32 が損益に残る。ΔEVE では、7年のスワップは5年より金利に敏感なので、平行に上げたときの減り方はより小さくなる。しかし、スワップは貸出の満期より先の5〜7年の金利にも反応するので、その期間の金利が動くと、打ち消す相手のない損益が生まれる。スティープ化のような形のショックで、効き方を確かめる。期間をずらすなら、ALM の委員会で意図を決め、ヘッジの文書に比率と期間を書いておく。</p>
+</li>
+</ol>
+<h2 id="s11">さらに読むなら</h2>
+<ul>
+<li>BCBS「Interest rate risk in the banking book」（2016年）。2節の6つのショック、コア預金の扱い、重要性テストの原文である。</li>
+<li>金融庁「主要行等向けの総合的な監督指針」の金利リスクの部分。日本での当てはめ方と、国際統一基準行と国内基準行の違いを確かめられる。</li>
+<li>IFRS 第9号「金融商品」のヘッジ会計の章。公正価値ヘッジ、キャッシュ・フロー・ヘッジ、有効性の要件の原文である。</li>
+<li>企業会計基準第10号「金融商品に関する会計基準」と、日本公認会計士協会の「金融商品会計に関する実務指針」。繰延ヘッジ、時価ヘッジ、金利スワップの特例処理、有効性の判定を、日本基準で読める。</li>
+<li>米国上院の常設調査小委員会の報告書「JPMorgan Chase Whale Trades: A Case History of Derivatives Risks and Abuses」（2013年）。6節の事件の経過を、VaR のモデル、限度、時価の付け方の順に詳しく追える。</li>
+<li>Hull『Risk Management and Financial Institutions』第6版の金利リスクの章。デュレーション、コンベクシティ、銀行の金利リスクの管理を、英語の言葉で読める。</li>
+</ul>
+<h2 id="s12">付録：この章の計算</h2>
+<p>次の Python は、標準ライブラリだけで、3節の国債の計算をする。今日の円のゼロレート（連続複利、1〜10年）で、国債（10年、1.70%、額面 20,000）の受け取りを割り引き、今の価値とデュレーションを出す。そして、ゼロレートに 1bp と 100bp を足して計算し直した変化と、デュレーションの掛け算の目安を並べる。</p>
+<pre><code class="language-python">from math import exp
+
+# 今日の円のゼロレート（連続複利）。1年〜10年
+ZERO = [0.00895974, 0.00995529, 0.01095452, 0.01195849, 0.01296832,
+        0.01377970, 0.01449368, 0.01521371, 0.01583424, 0.01656823]
+FACE, COUPON = 20_000, 0.017   # 国債（10年）。額面 20,000、年 1.70%
+
+
+def cash_flows():
+    &quot;&quot;&quot;年1回の利払いと、10年後の元本。（時点, 額）の並び&quot;&quot;&quot;
+    flows = [(t, FACE * COUPON) for t in range(1, 11)]
+    flows[-1] = (10, FACE * COUPON + FACE)
+    return flows
+
+
+def value(shift=0.0):
+    &quot;&quot;&quot;ゼロレートに shift を足して割り引いた今の価値&quot;&quot;&quot;
+    return sum(cf * exp(-(ZERO[t - 1] + shift) * t) for t, cf in cash_flows())
+
+
+def duration():
+    &quot;&quot;&quot;受け取りの時点を、その今の価値で重み付けした平均&quot;&quot;&quot;
+    pv = value()
+    return sum(t * cf * exp(-ZERO[t - 1] * t) for t, cf in cash_flows()) / pv
+
+
+pv, d = value(), duration()
+print(f&quot;今の価値: {pv:,.2f}&quot;)
+print(f&quot;デュレーション: {d:.3f}年&quot;)
+for bp, digits in ((1, 3), (100, 2)):
+    shift = bp / 10_000
+    exact = value(shift) - pv          # 計算し直した変化
+    approx = -pv * d * shift           # 目安：−価値 × デュレーション × 変化
+    print(f&quot;+{bp}bp 計算し直すと {exact:,.{digits}f}、目安 {approx:,.{digits}f}&quot;)
+</code></pre>
+<p>出力は次のとおりである。</p>
+<pre><code>今の価値: 20,092.54
+デュレーション: 9.273年
++1bp 計算し直すと -18.622、目安 -18.631
++100bp 計算し直すと -1,775.51、目安 -1,863.15
+</code></pre>
+<p>1bp では、計算し直した値と目安がほぼ一致する。100bp では、目安が損を大きめに見る。これが3.2節の曲がり（コンベクシティ）である。</p>
+</article></main>
+<script>
+{
+const root=document.documentElement, tbs=[...document.querySelectorAll('.theme button')];
+function setTheme(t,save){
+  if(t==='auto')delete root.dataset.theme; else root.dataset.theme=t;
+  if(save)try{t==='auto'?localStorage.removeItem('theme'):localStorage.setItem('theme',t)}catch(e){}
+  tbs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
+}
+setTheme(root.dataset.theme||'auto',false);
+tbs.forEach(b=>b.onclick=()=>setTheme(b.dataset.t,true));
+
+const links=[...document.querySelectorAll('nav .row a')];
+const heads=links.map(a=>document.getElementById(a.hash.slice(1)));
+const bar=document.querySelector('.prog');
+let cur=null;
+function onScroll(){
+  const h=document.documentElement, max=h.scrollHeight-innerHeight;
+  bar.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';
+  let k=-1; heads.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<120)k=i});
+  const a=links[k]||null;
+  if(a!==cur){cur&&cur.classList.remove('on');cur=a;if(a){a.classList.add('on');const r=a.parentElement;r.scrollTo({left:a.offsetLeft-r.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}}
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+document.querySelectorAll('pre').forEach((pre,i)=>{
+  const w=document.createElement('div');w.className='code';pre.before(w);
+  const b=document.createElement('button');b.type='button';b.id='copy'+i;b.textContent='コピー';
+  b.onclick=()=>navigator.clipboard.writeText(pre.innerText).then(()=>{b.textContent='コピーしました';setTimeout(()=>b.textContent='コピー',1600)});
+  w.append(b,pre);
+});
+
+let pop=null;
+function closePop(){if(pop){pop.remove();pop=null}}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('sup.footnote-ref a');
+  if(a){e.preventDefault(); closePop();
+    const li=document.getElementById(a.getAttribute('href').slice(1)); if(!li)return;
+    const c=li.cloneNode(true); c.querySelectorAll('.footnote-backref').forEach(x=>x.remove());
+    pop=document.createElement('div'); pop.className='pop'; pop.innerHTML=c.innerHTML; document.body.appendChild(pop);
+    const r=a.getBoundingClientRect(), w=pop.offsetWidth;
+    pop.style.top=(window.scrollY+r.bottom+6)+'px';
+    pop.style.left=Math.max(12,Math.min(window.scrollX+r.left-w/2,window.scrollX+document.documentElement.clientWidth-w-12))+'px';
+    return;}
+  if(pop&&!e.target.closest('.pop'))closePop();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+
+const wide=matchMedia('(min-width:1240px)');
+const terms=[...document.querySelectorAll('details.term')];
+function syncTerms(){terms.forEach(d=>d.open=wide.matches)}
+syncTerms();wide.addEventListener('change',syncTerms);
+document.addEventListener('click',e=>{if(wide.matches&&e.target.closest('.term summary'))e.preventDefault()});
+}
+</script>
+</body>
+</html>
