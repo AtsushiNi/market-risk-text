@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>⑥ VaR と ES</title>
+<meta name="claude:search" content="明日どれだけ損をしうるかを1つの数で表す方法、3つの計算方法の違い、計算に使う過去のデータの集め方と確かめ方">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Caslon+Text&family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e3e9ea);--mute:light-dark(#5b6266,#98a6a8);--acc:light-dark(#0b5d63,#6cc3c8);--blue:var(--acc);--rule:light-dark(#dcdfe1,#26393c);--zone:light-dark(#f1f5f5,#132023);--hero:light-dark(#0b5d63,#0f3b3f);
+--sans:"Inter","Noto Sans JP","Hiragino Sans",system-ui,sans-serif;--serif:"Libre Caslon Text","Noto Serif JP","Hiragino Mincho ProN",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 var(--sans);overflow-x:clip;font-feature-settings:"palt" 0}
+a{color:var(--acc)}
+.pad{padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
+.in{max-width:720px;margin:0 auto}
+
+header{position:relative;background:var(--hero);color:#fff;padding-top:clamp(56px,8vw,88px);padding-bottom:clamp(28px,5vw,48px)}
+header h1{font:600 clamp(30px,6.2vw,50px)/1.2 var(--serif);margin:0 0 .5em;letter-spacing:.01em}
+header p{margin:0;max-width:40em;font-size:16px;line-height:1.8;color:#d7ebec}
+header .meta{margin-top:1.4em;font-size:14px;color:#a9d3d6}
+.theme{position:absolute;top:10px;right:max(5vw,18px,env(safe-area-inset-right,0px));display:flex;border:1px solid rgb(255 255 255/.35);border-radius:999px;overflow:hidden}
+.theme button{font:13px/1 var(--sans);color:#d7ebec;background:none;border:0;padding:7px 11px;cursor:pointer}
+.theme button[aria-pressed=true]{background:rgb(255 255 255/.2);color:#fff;font-weight:600}
+
+nav{position:sticky;top:0;z-index:4;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:10px;max-width:1080px;margin:0 auto}
+nav .row::-webkit-scrollbar{display:none}
+nav a{flex:none;max-width:15em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;line-height:1;padding:10px 13px;border-radius:999px;color:var(--mute);text-decoration:none;border:1px solid var(--rule)}
+nav a .no{color:var(--acc);font-weight:600;margin-right:.35em}
+nav a.on{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+nav a.on .no{color:inherit}
+nav a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--acc);transform-origin:left;transform:scaleX(0)}
+
+main{padding-top:8px;padding-bottom:96px}
+h1,h2,h3{text-wrap:balance;word-break:auto-phrase}
+article>h1{display:none}
+h2{font:600 clamp(24px,3.6vw,31px)/1.35 var(--serif);margin:2.6em 0 .7em}
+h2 .no{display:block;font:400 clamp(40px,6vw,56px)/1 var(--serif);color:var(--acc);margin-bottom:.2em}
+h3{font-size:19px;line-height:1.5;margin:2.2em 0 .5em}
+p{margin:0 0 1.15em}
+ul,ol{padding-left:1.4em;margin:0 0 1.2em}
+li{margin:.25em 0}
+strong{font-weight:700}
+p.src{font-size:14px;line-height:1.75;color:var(--mute);border-top:1px solid var(--rule);padding-top:.9em;margin-top:1.6em}
+
+.steps{list-style:none;padding:0;margin:1.6em 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;counter-reset:s}
+.steps li{counter-increment:s;margin:0;background:var(--zone);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.6}
+.steps li::before{content:counter(s);display:block;font:400 22px/1 var(--serif);color:var(--acc);margin-bottom:6px}
+
+.scroll{overflow-x:auto;margin:1.5em 0}
+table{border-collapse:collapse;font-size:15px;line-height:1.6;width:100%}
+th,td{border-bottom:1px solid var(--rule);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-weight:700;font-size:13.5px;color:var(--mute);border-bottom:2px solid var(--ink);word-break:auto-phrase}
+th,td{min-width:4.2em}
+td:not(:first-child){font-variant-numeric:tabular-nums}
+
+code{font-size:.9em;background:var(--zone);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.code{margin:1.5em 0;border-radius:12px;background:var(--zone)}
+.code button{display:block;margin-left:auto;font:600 13px var(--sans);color:var(--acc);background:none;border:0;min-height:44px;padding:0 16px;cursor:pointer}
+pre{overflow-x:auto;margin:0;padding:0 18px 18px;font-size:13.5px;line-height:1.65}
+pre code{font-size:inherit;background:none;padding:0;overflow-wrap:normal}
+
+figure{margin:2em 0}
+figcaption{font-size:14px;line-height:1.75;color:var(--mute);margin-top:12px}
+.figsum{text-align:center;font-weight:700;margin:16px 0 0}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);align-items:center}
+.flow .box{border:1.5px solid var(--ink);border-radius:12px;padding:26px 6px;text-align:center;font-weight:700;line-height:1.5}
+.ar{display:grid;gap:22px;padding:0 6px}
+.ar span{position:relative;display:block;text-align:center;font-size:14px;line-height:1.4;padding-bottom:7px;border-bottom:2px solid}
+.ar .fx{color:var(--acc)}
+.ar .fl{color:var(--mute);border-bottom-style:dashed}
+.ar span::after{content:"";position:absolute;bottom:-7px;border:6px solid transparent}
+.ar .fx::after{right:-3px;border-left:10px solid currentColor;border-right:0}
+.ar .fl::after{left:-3px;border-right:10px solid currentColor;border-left:0}
+@media(max-width:600px){
+ .flow{grid-template-columns:minmax(0,1fr);justify-items:center}
+ .flow .box{width:min(100%,240px);padding:14px 6px}
+ .ar{grid-template-columns:auto auto;gap:28px;padding:10px 0}
+ .ar span{text-align:left;border:0;padding:14px 0 14px 14px;border-left:2px solid}
+ .ar .fl{border-left-style:dashed}
+ .ar span::after{left:-7px;right:auto}
+ .ar .fx::after{bottom:-3px;top:auto;border:6px solid transparent;border-top:10px solid currentColor;border-bottom:0}
+ .ar .fl::after{top:-3px;bottom:auto;border:6px solid transparent;border-bottom:10px solid currentColor;border-top:0}
+}
+.chart{display:block;width:100%;max-width:520px;margin:0 auto;overflow:visible}
+.chart text{fill:var(--mute);font:13px var(--sans)}.chart .em{fill:var(--acc);font-weight:700}
+.chart .ax{stroke:var(--rule);stroke-width:1}.chart .zr{stroke:var(--ink);stroke-width:1.2}
+.chart .ln{stroke:var(--acc);stroke-width:2.6;fill:none;stroke-linejoin:round}.chart .ln2{stroke:var(--ink);stroke-width:1.8;fill:none;stroke-dasharray:6 4}.chart .lg{fill:var(--ink)}.chart .pt{fill:var(--acc)}.chart .gd{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 3}
+.doc{border:1.5px solid var(--ink);border-radius:14px;padding:14px;display:grid;gap:10px}
+.doc .hd{font-weight:700;text-align:center}
+.doc .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.doc .part{background:var(--zone);border-radius:10px;padding:10px 12px;font-size:14.5px;line-height:1.6}
+.doc .part b{display:block;color:var(--acc);margin-bottom:2px}
+.doc .pr{display:block;margin-top:4px;font-size:13px;color:var(--mute)}
+.doc .confs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:6px}
+.doc .confs span{border:1.5px solid var(--acc);border-radius:8px;text-align:center;padding:4px 0;font-weight:700;font-size:14px;background:var(--bg)}
+@media(max-width:600px){.doc .two{grid-template-columns:minmax(0,1fr)}}
+.gantt{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:10px 14px;align-items:center}
+.gantt .lb{font-size:14px;line-height:1.45}.gantt .lb b{display:block}
+.gantt .tk{position:relative;height:36px;background:linear-gradient(var(--mute),var(--mute)) 50% 0/1px 100% no-repeat}
+.gantt .sc{height:22px;background:none;font-size:13px;color:var(--mute)}
+.gantt .sc span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}.gantt .sc span:first-child{transform:none}.gantt .sc span:last-child{transform:translateX(-100%)}
+.gantt .br{position:absolute;top:4px;bottom:4px;display:flex;align-items:center;padding:0 8px;border-radius:4px;font-size:14px;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
+.gantt .buy{background:var(--acc);color:var(--bg);font-weight:700}
+.gantt .sell{border:1.5px solid var(--ink);background:var(--bg)}
+.gantt .zero{border:1.5px dashed var(--mute);color:var(--mute);background:var(--bg)}
+.gantt .net{border-top:1px solid var(--rule);padding-top:10px}
+.tl{list-style:none;padding:0;margin:0}
+.tl li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:0 18px;margin:0}
+.tl .d{text-align:right;font-size:14px;color:var(--mute);padding:9px 0;font-variant-numeric:tabular-nums}
+.tl .e{position:relative;padding:9px 0 9px 20px;border-left:2px solid var(--rule);font-size:15px;line-height:1.6}
+.tl .e::before{content:"";position:absolute;left:-7px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.tl .hit .e{color:var(--acc);font-weight:700}
+.tl .hit .e::before{background:var(--acc)}
+.tl .bar{display:block;height:8px;min-width:3px;margin-top:6px;border-radius:2px;background:var(--acc)}
+@media(max-width:600px){
+ body{font-size:16px;line-height:1.85}
+ table{font-size:13.5px}
+ table:not(.stack) :is(th,td){padding:8px 6px;min-width:3.4em}
+ .tl li{grid-template-columns:5.6em minmax(0,1fr);gap:0 12px}
+ .tl .d{font-size:13px}
+ .gantt{grid-template-columns:minmax(0,1fr);gap:2px 0}.gantt .tk{margin-bottom:10px}.gantt .lb.sp{display:none}.gantt .lb b{display:inline;margin-right:.6em}.gantt .net{border-top:0;padding-top:0}.gantt .tk.net{border:0}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;min-width:0}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-size:12.5px;color:var(--mute)}.stack td:empty{display:none}
+}
+sup.footnote-ref a{color:var(--acc);text-decoration:none;font-size:12px;padding:0 2px;font-weight:700}
+.footnotes{font-size:14px;line-height:1.7;color:var(--mute);border-top:1px solid var(--rule);margin-top:3em}
+.footnotes-sep{display:none}
+.pop{position:absolute;z-index:5;max-width:min(420px,calc(100vw - 24px));background:var(--bg);color:var(--ink);border:1px solid var(--rule);box-shadow:0 8px 28px rgb(0 0 0/.18);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.7}
+.pop p{margin:0}
+.terms{margin:-.3em 0 1.5em}
+.term{background:var(--zone);border-radius:10px;font-size:14.5px;line-height:1.75;margin:0 0 8px}
+.term summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:.55em;min-height:44px;padding:8px 14px;font-weight:700;color:var(--acc)}
+.term summary::-webkit-details-marker{display:none}
+.term summary::before{content:"";flex:none;border:5px solid transparent;border-left:7px solid currentColor;border-right:0;transition:transform .15s}
+.term[open] summary::before{transform:rotate(90deg)}
+.term .tb{padding:0 14px 12px}
+.term .tb :is(p,ul){margin:0 0 .5em}.term .tb ul{padding-left:1.2em}.term .tb li{margin:.15em 0}.term .tb>:last-child{margin-bottom:0}
+@media(min-width:1240px){
+ header .in,article.in{margin-left:calc((100% - 1016px)/2)}
+ .tw{position:relative}
+ .terms{position:absolute;top:.35em;left:calc(100% + 36px);width:260px;margin:0}
+ .term{font-size:14px;line-height:1.7}
+ .term summary{cursor:default;min-height:0;padding:12px 14px 4px}
+ .term summary::before{display:none}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<script>try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="pad">
+<div class="theme" role="group" aria-label="表示の明るさ"><button type="button" data-t="auto">自動</button><button type="button" data-t="light">明るい</button><button type="button" data-t="dark">暗い</button></div>
+<div class="in">
+<h1>⑥ VaR と ES</h1>
+<p>明日どれだけ損をしうるかを1つの数で表す方法、3つの計算方法の違い、計算に使う過去のデータの集め方と確かめ方</p>
+<p class="meta">本文 約17,000字・読む時間の目安 約30分</p>
+</div></header>
+<nav class="pad" aria-label="この章の節"><div class="row"><a href="#s1">この章の位置</a><a href="#s2"><span class="no">1</span>VaR とは：明日の損益の「悪い方の目安」</a><a href="#s3"><span class="no">2</span>何を動かすか：リスクファクター</a><a href="#s4"><span class="no">3</span>ヒストリカル法：過去の250日を今日に当てる</a><a href="#s5"><span class="no">4</span>分散共分散法とモンテカルロ法</a><a href="#s6"><span class="no">5</span>保有期間、信頼水準、ES</a><a href="#s7"><span class="no">6</span>ストレス VaR：荒れた1年を当てる</a><a href="#s8"><span class="no">7</span>市場データの管理：VaR はデータで決まる</a><a href="#s9">まとめ</a><a href="#s10">演習</a><a href="#s11">解答例</a><a href="#s12">さらに読むなら</a><a href="#s13">付録：この章の計算</a></div><div class="prog"></div></nav>
+<main class="pad"><article class="in"><h1>⑥ VaR と ES</h1>
+<h2 id="s1">この章の位置</h2>
+<p>この本は、取引のデータが処理されていく順番を地図として使う。</p>
+<ol class="steps"><li>取引を登録する</li><li>市場の金利や為替のデータを集める</li><li>今の価値（時価）を計算する</li><li>市場が少し動いたら時価がいくら変わるかを計算する</li><li>起こりうる損失の大きさを見積もる</li><li>決めた上限と比べる</li><li>規制で求められる資本を計算する</li><li>集計して報告する</li></ol>
+<p>この章は、地図の5つ目、「起こりうる損失の大きさを見積もる」を扱う。⑤では「市場が少し動いたら、時価はいくら変わるか」を計算した。この章では「明日、どれだけ悪いことが起こりうるか」を考える。⑤の感応度と点の決め方を使って、3つの問いに答える。</p>
+<ol>
+<li>明日の損の大きさを、1つの数でどう表すか（1節、5節）。</li>
+<li>その数をどう計算し、方法によって何が違うか（2〜4節、6節）。</li>
+<li>計算に使う過去のデータを、どう集めて確かめるか（7節）。</li>
+</ol>
+<p><strong>市場の値と時点。</strong> 評価日は2026年12月14日（月）である。今日の市場の値と取引は、②〜⑤と同じ仮想のものを使う。この章では、それに加えて過去2年分の値動きを使う。<strong>この過去の値動きも仮想のもの</strong>で、計算のために作った値であり、実際の市場の値ではない。2025年1月から2026年12月までの日付は、この仮想の値動きに付けた日付で、その日に実際に起きたこととは関係がない。営業日は月曜から金曜とし、祝日は除かない。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>取引</th>
+<th>中身</th>
+<th style="text-align:right">12-14 の時価</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>円金利スワップ。銀行が固定 1.826% を受け取る。想定元本 10,000、残り7年</td>
+<td style="text-align:right">+250.18</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>円金利スワップ。銀行が固定 1.866% を払う。想定元本 8,000、残り3年</td>
+<td style="text-align:right">−180.10</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>ドル円の為替予約。銀行がドルを買う。3,200万ドル、149.34円、受渡日 2027-12-14</td>
+<td style="text-align:right">+90.00</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>ドル円の為替予約。銀行がドルを売る。1,920万ドル、152.05円、受渡日 2027-06-14</td>
+<td style="text-align:right">−39.95</td>
+</tr>
+<tr>
+<td>T5</td>
+<td>銀行が B社に売ったドルのコール。2,000万ドル、行使価格 150円、満期 2027-12-10</td>
+<td style="text-align:right">−141.56</td>
+</tr>
+<tr>
+<td>合計</td>
+<td></td>
+<td style="text-align:right">−21.43</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>単位。</strong> 金額は、断りがなければ百万円である。計算には丸める前の数を使うので、表の値を足し引きしても、最後の桁が合わないことがある。⑤の4節のデルタヘッジの為替予約は、この章の5取引には入れない。</p>
+<h2 id="s2"><span class="no">1</span>VaR とは：明日の損益の「悪い方の目安」</h2>
+<p>⑤の5節では、12月15日に5取引の時価が合計で −24.45 動いたのを、感応度で説明した。これは、起こった1日の結果である。起こった後なら、何がいくら動かしたかを説明できる。</p>
+<p>では、12月14日の夕方に「明日はいくら損をしうるか」と聞かれたら、どう答えるか。明日はまだ起きていないので、答えは1つに決まらない。金利が上がる日も下がる日もあり、為替が大きく動く日もある。起こりうる明日の損益は、たくさんある。</p>
+<p>そこで、起こりうる明日の損益をたくさん作り、悪い順に並べる。作り方は3節以降で見るが、例えば「過去のある日と同じ動きが明日起きたら」と考えて、過去の日の数だけ作る。並べた中で、悪い方から1%の所にある損を、<strong>VaR</strong>（バリュー・アット・リスク）と呼ぶ。この章の答えを先に言うと、5取引の1日、99% の VaR は 25.03 になる。</p>
+<p>ここでいう明日の損益は、⑤の5.1節と同じく、5取引の時価の合計が今日から明日までにいくら変わるかである。</p>
+<p>「99%、1日の VaR が 25」とは、「明日の損が25を超えないことが、99% の確からしさで見込める」という意味である。言い換えると、「100日に1日くらいは、25より大きく損をする日がある」。システムの応答時間を p99 で測るのと同じ考え方である。p99 の応答時間は「100回に1回は、これより遅い」という線で、いちばん遅い1回の時間ではない。VaR も同じで、最大の損ではない。100日に1日の悪い日に、損が25で止まる保証はなく、もっと大きくなりうる。VaR は、悪い方の端がどこから始まるかを示す線で、その先がどれだけ悪いかは言わない。その先を見る数は5節で扱う。</p>
+<h3>1.1 決めないと1つに決まらないこと</h3>
+<p>「VaR を出す」とだけ言っても、数は1つに決まらない。少なくとも次の3つを決める。</p>
+<ul>
+<li><strong>保有期間</strong>：明日1日の損か、10日間の損か。取引をすぐには手じまえないなら、長い期間を見る。</li>
+<li><strong>信頼水準</strong>：悪い方から1%の所か（99%）、2.5%の所か（97.5%）。</li>
+<li><strong>観測期間</strong>：起こりうる明日を、どの期間の過去から作るか。直近の1年か、荒れた時期を含む1年か。</li>
+</ul>
+<div class="tw"><p>この章では、断りがなければ、保有期間は1日、信頼水準は99%、観測期間は直近の250営業日（約1年）とする。ほかにも、何番目の値を取るか（3節）、動きをどう測るか（2節）、データをどう扱うか（7節）で、数は変わる。要件を読むときは、これらが書いてあるかを確かめる。</p><div class="terms"><details class="term" open><summary>VaR とは</summary><div class="tb"><p>起こりうる明日の損益を並べ、悪い方から決めた割合（99% なら1%）の所にある損。最大の損ではない。</p>
+<ul>
+<li>保有期間、信頼水準、観測期間を添えないと、意味が読めない。</li>
+<li>過去の日の数が少ないと、何番目を取るかでも値が変わる。</li>
+<li>部門ごとの VaR を足しても、全体の VaR にはならない。</li>
+</ul>
+<p>詳しくは1節、3節。</p>
+</div></details></div></div>
+<p>符号の約束も記録する。損益は得をプラス、損をマイナスで書くが、VaR は損の大きさをプラスの数で書くことが多い。この章でも、損益が −25.03 の日にあたる VaR を 25.03 と書く。⑤の1.2節の感応度と同じく、あるシステムが −25.03、別のシステムが 25.03 と出していれば、照合で食い違って見える。</p>
+<h3>1.2 何に使うか</h3>
+<p>VaR の使い道は、大きく3つある。</p>
+<p>1つ目は、毎日の管理である。①の7節で、ミドル・オフィスが毎日見る数の1つとして挙げた「起こりうる損失の統計的な目安」が VaR である。部門ごとに VaR の上限（限度）を決め、毎日比べる。限度との比べ方と、VaR が当たっているかの確かめ方は⑦で扱う。</p>
+<p>2つ目は、規制の資本である。銀行が持つべき資本を、VaR などのリスク量から計算する（⑧）。</p>
+<p>3つ目は、開示である。日本の大手行も、有価証券報告書などで、トレーディングの VaR を開示している。そこには、手法、保有期間、信頼水準、観測期間が添えてある。条件がなければ、数の意味が読めないからである。</p>
+<h2 id="s3"><span class="no">2</span>何を動かすか：リスクファクター</h2>
+<p>明日の T1 の時価を変えるのは何か。⑤の2節で見たとおり、T1 の時価は、円のカーブを作る点、つまり半年の金利と1〜10年の釣り合う固定金利で決まる。T5 なら、今の為替、円とドルの金利、ボラティリティで決まる。明日の損益を作るには、これらの値が明日どれだけ動くかを決めればよい。</p>
+<h3>2.1 14個の市場の値</h3>
+<p>時価を決める市場の値のうち、動くと時価が変わるものを、<strong>リスクファクター</strong>と呼ぶ。この章のリスクファクターは、次の14個である。</p>
+<ul>
+<li>円の金利：半年の金利と、1〜10年の釣り合う固定金利。合わせて11個。</li>
+<li>ドル円の為替（今の為替）。</li>
+<li>ドルの金利。⑤では動かさなかったが、この章では期間によらない1つの値として動かす。</li>
+<li>ボラティリティ。1年の ATM の値1つで代表し、T5 のボラティリティもそれと同じ幅だけ動くとする。スマイルは使わない。</li>
+</ul>
+<p>円の11個は、⑤で期間ごとの感応度を出したときの点と同じである。⑤の2.3節で「点の決め方は、⑥で起こりうる損失を見積もるときにも使う」と書いた。感応度を出した点が、そのままリスクファクターの点になる。</p>
+<p>取引ごとに、どのファクターに反応するかを表にすると、次のようになる。値は、ファクターを1単位動かして計算し直したときの時価の変化である。</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>ファクター</th>
+<th>1単位</th>
+<th style="text-align:right">T1</th>
+<th style="text-align:right">T2</th>
+<th style="text-align:right">T3</th>
+<th style="text-align:right">T4</th>
+<th style="text-align:right">T5</th>
+<th style="text-align:right">合計</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>円 半年</td>
+<td>1bp</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">−0.145</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">−0.145</td>
+</tr>
+<tr>
+<td>円 1年</td>
+<td>1bp</td>
+<td style="text-align:right">−0.003</td>
+<td style="text-align:right">+0.006</td>
+<td style="text-align:right">+0.469</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">−0.159</td>
+<td style="text-align:right">+0.313</td>
+</tr>
+<tr>
+<td>円 2年</td>
+<td>1bp</td>
+<td style="text-align:right">−0.007</td>
+<td style="text-align:right">+0.012</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">+0.005</td>
+</tr>
+<tr>
+<td>円 3年</td>
+<td>1bp</td>
+<td style="text-align:right">−0.010</td>
+<td style="text-align:right">+2.369</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">+2.359</td>
+</tr>
+<tr>
+<td>円 4年</td>
+<td>1bp</td>
+<td style="text-align:right">−0.014</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">−0.014</td>
+</tr>
+<tr>
+<td>円 5年</td>
+<td>1bp</td>
+<td style="text-align:right">−0.017</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">−0.017</td>
+</tr>
+<tr>
+<td>円 6年</td>
+<td>1bp</td>
+<td style="text-align:right">−0.021</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">−0.021</td>
+</tr>
+<tr>
+<td>円 7年</td>
+<td>1bp</td>
+<td style="text-align:right">−6.678</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">−6.678</td>
+</tr>
+<tr>
+<td>円 8〜10年</td>
+<td>1bp</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">0.000</td>
+</tr>
+<tr>
+<td>ドル円の為替</td>
+<td>1%</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">+48.263</td>
+<td style="text-align:right">−29.470</td>
+<td style="text-align:right">−17.411</td>
+<td style="text-align:right">+1.383</td>
+</tr>
+<tr>
+<td>ドルの金利</td>
+<td>1bp</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">−0.466</td>
+<td style="text-align:right">+0.145</td>
+<td style="text-align:right">+0.168</td>
+<td style="text-align:right">−0.153</td>
+</tr>
+<tr>
+<td>ボラティリティ</td>
+<td>1ポイント</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">−11.742</td>
+<td style="text-align:right">−11.742</td>
+</tr>
+</tbody>
+</table></div>
+<p>T1 は7年に −6.678、T2 は3年に +2.369 と、⑤と同じ数が並ぶ。為替は、⑤では1円あたりのデルタで表したが、ここでは為替が1%動いたときの変化で表す。この章では為替の動きを比で測るからである（2.2節）。1%あたりで T3 は +48.26、T4 は −29.47、T5 は −17.41 で、合計は +1.38 と小さい。3つの取引の為替のリスクは、ほとんど打ち消し合っている。ボラティリティには T5 だけが反応し、1ポイントで −11.74 である。</p>
+<h3>2.2 動きをどう測るか</h3>
+<p>過去の動きを今日に当てるには、「動き」の測り方を決める必要がある。前日との差を取るか、前日との比を取るかである。</p>
+<p>この章では、金利は差（bp）、為替は比（④の1.3節と同じ、対数で測った変化率）、ボラティリティは差（ポイント）で測る。為替を比で測るのは、為替が100円のときの1円と200円のときの1円では重みが違い、比のほうが時期によらずに比べやすいからである。</p>
+<p>円の金利を差で測るのには、日本ならではの理由がある。日本では2016年から2024年3月まで、マイナス金利の時期があった。例えば、半年の金利が 0.05% から 0.06% に上がった日を考える。差で測れば +1bp である。比で測ると +20% になる。この +20% を今日の 0.85% に当てると、+17bp の上昇になってしまう。1bp 動いただけの日が、今日の市場では大きく動いた日に化ける。金利が0やマイナスなら、比はそもそも計算できないか、向きが逆になる。だから円の金利は、差で測るのが普通である。④の7.1節で、円の金利のオプションのボラティリティが、マイナス金利をきっかけに変化の幅で示されるようになったのと同じ理由である。</p>
+<h3>2.3 損益の出し方と、実際のシステム</h3>
+<p>ファクターの動きが決まれば、損益の出し方は2通りある。1つは、動かした市場で取引の時価を計算し直し、今日の時価との差を取る方法で、⑤で感応度を出したのと同じやり方である。もう1つは、感応度に動きを掛けて足し、損益を見積もる方法で、⑤の5節の損益の説明を、起こりうる明日に向けて使うものにあたる。前者は正確だが計算が重い。後者は軽いが、⑤の5.4節で見たように、大きな動きでは外れる。3節では前者を、4節の初めでは後者を使う。</p>
+<p>どちらの場合も、過去の動きは今日の市場に一瞬で当てる。1日たつ分（⑤のセータ）は入れず、取引も今日のまま変えない。</p>
+<p>この章のファクターは14個だが、実際の銀行のシステムでは数千になる。通貨ごとに金利のカーブがあり、カーブごとに期間の点がある。ボラティリティは、④の5節で見たとおり、行使価格と期間ごとに違う面なので、面の点ごとにファクターを持つ。そのためシステムは、どの取引がどのファクターに反応するかの対応（マッピング）を持つ。新しい通貨の取引を登録したのに、その通貨の金利がファクターにないと、その取引のリスクは VaR に入らない。こうした抜けは、VaR を黙って小さくする。</p>
+<h2 id="s4"><span class="no">3</span>ヒストリカル法：過去の250日を今日に当てる</h2>
+<h3>3.1 250通りの明日</h3>
+<p>1節の「過去のある日と同じ動きが明日起きたら」を、手順にする。</p>
+<ol>
+<li>直近250営業日（2025年12月30日〜2026年12月14日）の各日について、14個のファクターが前日からどれだけ動いたかを取り出す。</li>
+<li>その動きを、今日の市場に足す。例えば2026年6月8日に7年の金利が +7.9bp 動いたなら、今日の7年の金利に +7.9bp を足す。</li>
+<li>足した市場で5取引の時価を計算し直し、今日の時価との差を取る。</li>
+</ol>
+<p>これで、250個の「ありうる明日」の損益ができる。日付は、どの日の動きを借りたかを示すだけで、損益は今日の取引にその動きを当てたものである。</p>
+<p>過去の値そのものではなく、前日からの動きを取り出すのには理由がある。1年前の7年の金利は 1.568% で、今日は 1.450% である。明日の金利は、1年前の水準からではなく、今日の水準から動く。だから過去の日からは「その日にどれだけ動いたか」だけを借りて、今日の値に足す。</p>
+<p>3の計算し直しは、⑤の1.1節の4つの手順と同じである。動かした入力でカーブを作り直し、5取引の時価を計算し、差を取る。これを250日分繰り返すので、時価の計算は250 × 5回になる。実際の銀行では、取引が数万件あれば、毎晩その250倍の時価の計算を、決まった時刻までに終える必要がある。</p>
+<p>250個の損益の平均は +0.36 で、ほぼ0である。最も悪いのは −39.52、最も良いのは +25.00 である。並べると、0の近くに多くの日が集まり、悪い側に数日が離れて並ぶ。</p>
+<figure><svg class="chart" viewBox="0 0 360 228" role="img" aria-label="横軸は今日の取引に過去の1日の動きを当てた損益（百万円、5刻み）、縦軸は日数。250日のうち、0の近くに多くが集まり、損の側に長く伸びる。最も悪い日は −39.52。悪い方から3番目の −25.03 を VaR とした。"><line class="ax" x1="40" x2="350" y1="146.9" y2="146.9"/><text x="4" y="150.9">20</text><line class="ax" x1="40" x2="350" y1="93.7" y2="93.7"/><text x="4" y="97.7">40</text><line class="ax" x1="40" x2="350" y1="40.6" y2="40.6"/><text x="4" y="44.6">60</text><line class="zr" x1="40" x2="350" y1="200" y2="200"/><rect class="pt" x="61.7" y="197.3" width="18.7" height="2.7"/><text class="em" x="71.0" y="192.3" text-anchor="middle">1</text><rect class="pt" x="82.3" y="197.3" width="18.7" height="2.7"/><text class="em" x="91.7" y="192.3" text-anchor="middle">1</text><rect class="pt" x="103.0" y="197.3" width="18.7" height="2.7"/><text class="em" x="112.3" y="192.3" text-anchor="middle">1</text><rect class="lg" opacity="0.35" x="123.7" y="197.3" width="18.7" height="2.7"/><rect class="lg" opacity="0.35" x="144.3" y="189.4" width="18.7" height="10.6"/><rect class="lg" opacity="0.35" x="165.0" y="152.2" width="18.7" height="47.8"/><rect class="lg" opacity="0.35" x="185.7" y="99.0" width="18.7" height="101.0"/><rect class="lg" opacity="0.35" x="206.3" y="40.6" width="18.7" height="159.4"/><rect class="lg" opacity="0.35" x="227.0" y="48.5" width="18.7" height="151.5"/><rect class="lg" opacity="0.35" x="247.7" y="112.3" width="18.7" height="87.7"/><rect class="lg" opacity="0.35" x="268.3" y="130.9" width="18.7" height="69.1"/><rect class="lg" opacity="0.35" x="289.0" y="184.1" width="18.7" height="15.9"/><rect class="lg" opacity="0.35" x="309.7" y="192.0" width="18.7" height="8.0"/><rect class="lg" opacity="0.35" x="330.3" y="197.3" width="18.7" height="2.7"/><text x="60.7" y="218" text-anchor="middle">−40</text><text x="143.3" y="218" text-anchor="middle">−20</text><text x="226.0" y="218" text-anchor="middle">0</text><text x="308.7" y="218" text-anchor="middle">20</text><line class="gd" x1="122.5" x2="122.5" y1="32" y2="200"/><text class="em" x="126.5" y="44">VaR 25.03</text><text class="lg" x="117.5" y="154.8" text-anchor="end">悪い方</text><text class="lg" x="117.5" y="170.8" text-anchor="end">から3日</text></svg><figcaption>図　ヒストリカル法の250日分の損益。過去250営業日の各日の動きを、12月14日の5取引に当てて計算し直した。色を付けた3本が悪い方から3日（−39.52, −34.18, −25.03）で、3番目の損 25.03 を99%の VaR とした。97.5%の ES（悪い方から6.25日分の平均）は 25.00。過去の値動きは仮想のもの。</figcaption></figure>
+<p>悪い方から10日を表にする。</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th style="text-align:right">順位</th>
+<th>日付</th>
+<th style="text-align:right">損益</th>
+<th style="text-align:right">T1</th>
+<th style="text-align:right">T2</th>
+<th style="text-align:right">ドル円の3取引</th>
+<th style="text-align:right">3年（bp）</th>
+<th style="text-align:right">7年（bp）</th>
+<th style="text-align:right">為替（%）</th>
+<th style="text-align:right">ボラ（pt）</th>
+<th style="text-align:right">ドル金利（bp）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>2026-06-08</td>
+<td style="text-align:right">−39.52</td>
+<td style="text-align:right">−52.98</td>
+<td style="text-align:right">+14.41</td>
+<td style="text-align:right">−0.94</td>
+<td style="text-align:right">+6.1</td>
+<td style="text-align:right">+7.9</td>
+<td style="text-align:right">−0.29</td>
+<td style="text-align:right">+0.10</td>
+<td style="text-align:right">+1.0</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>2026-02-27</td>
+<td style="text-align:right">−34.18</td>
+<td style="text-align:right">−41.55</td>
+<td style="text-align:right">+9.55</td>
+<td style="text-align:right">−2.18</td>
+<td style="text-align:right">+4.0</td>
+<td style="text-align:right">+6.2</td>
+<td style="text-align:right">−1.36</td>
+<td style="text-align:right">+0.03</td>
+<td style="text-align:right">−2.3</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>2026-05-21</td>
+<td style="text-align:right">−25.03</td>
+<td style="text-align:right">−25.65</td>
+<td style="text-align:right">+5.27</td>
+<td style="text-align:right">−4.64</td>
+<td style="text-align:right">+2.2</td>
+<td style="text-align:right">+3.8</td>
+<td style="text-align:right">−0.92</td>
+<td style="text-align:right">+0.33</td>
+<td style="text-align:right">−1.7</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>2026-07-10</td>
+<td style="text-align:right">−20.77</td>
+<td style="text-align:right">−24.74</td>
+<td style="text-align:right">+4.89</td>
+<td style="text-align:right">−0.93</td>
+<td style="text-align:right">+2.1</td>
+<td style="text-align:right">+3.7</td>
+<td style="text-align:right">−0.55</td>
+<td style="text-align:right">+0.04</td>
+<td style="text-align:right">−1.3</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>2026-03-03</td>
+<td style="text-align:right">−16.42</td>
+<td style="text-align:right">−18.82</td>
+<td style="text-align:right">+2.49</td>
+<td style="text-align:right">−0.10</td>
+<td style="text-align:right">+1.0</td>
+<td style="text-align:right">+2.8</td>
+<td style="text-align:right">+0.06</td>
+<td style="text-align:right">+0.02</td>
+<td style="text-align:right">+0.2</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td>2026-10-21</td>
+<td style="text-align:right">−16.30</td>
+<td style="text-align:right">−23.74</td>
+<td style="text-align:right">+5.52</td>
+<td style="text-align:right">+1.92</td>
+<td style="text-align:right">+2.3</td>
+<td style="text-align:right">+3.5</td>
+<td style="text-align:right">+0.07</td>
+<td style="text-align:right">−0.15</td>
+<td style="text-align:right">+1.4</td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td>2026-11-05</td>
+<td style="text-align:right">−16.01</td>
+<td style="text-align:right">−19.69</td>
+<td style="text-align:right">+4.49</td>
+<td style="text-align:right">−0.81</td>
+<td style="text-align:right">+1.9</td>
+<td style="text-align:right">+2.9</td>
+<td style="text-align:right">−0.71</td>
+<td style="text-align:right">+0.00</td>
+<td style="text-align:right">−1.1</td>
+</tr>
+<tr>
+<td style="text-align:right">8</td>
+<td>2026-08-17</td>
+<td style="text-align:right">−15.08</td>
+<td style="text-align:right">−13.09</td>
+<td style="text-align:right">−3.52</td>
+<td style="text-align:right">+1.52</td>
+<td style="text-align:right">−1.5</td>
+<td style="text-align:right">+2.0</td>
+<td style="text-align:right">+0.53</td>
+<td style="text-align:right">−0.09</td>
+<td style="text-align:right">−1.4</td>
+</tr>
+<tr>
+<td style="text-align:right">9</td>
+<td>2026-02-02</td>
+<td style="text-align:right">−14.46</td>
+<td style="text-align:right">−15.47</td>
+<td style="text-align:right">+2.96</td>
+<td style="text-align:right">−1.95</td>
+<td style="text-align:right">+1.2</td>
+<td style="text-align:right">+2.3</td>
+<td style="text-align:right">−0.53</td>
+<td style="text-align:right">+0.10</td>
+<td style="text-align:right">+2.4</td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td>2026-11-12</td>
+<td style="text-align:right">−13.89</td>
+<td style="text-align:right">−19.86</td>
+<td style="text-align:right">+5.71</td>
+<td style="text-align:right">+0.26</td>
+<td style="text-align:right">+2.4</td>
+<td style="text-align:right">+2.9</td>
+<td style="text-align:right">−0.41</td>
+<td style="text-align:right">−0.03</td>
+<td style="text-align:right">−2.7</td>
+</tr>
+</tbody>
+</table></div>
+<p>悪い日は、ほとんどが円の金利が上がった日である。7年の金利が上がると、7年で固定を受け取る T1 が損をする。3年の金利も上がれば、3年で固定を払う T2 が得をして、T1 の損の一部を打ち消す。1位の2026年6月8日では、T1 の −52.98 を T2 の +14.41 が打ち消している。</p>
+<p>8位の2026年8月17日だけは、3年が下がり7年が上がったので、T1 と T2 がそろって損をした。⑤の2.2節で見たスティープ化の日である。3位の2026年5月21日では、為替の下げとボラティリティの上げが重なり、ドル円の3取引も損をしている。</p>
+<h3>3.2 2.5番目をどう決めるか</h3>
+<p>99% の VaR は、250日のうち悪い方から1%、つまり2.5番目にあたる。2.5番目という日はないので、決め方が要る。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>決め方</th>
+<th style="text-align:right">VaR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>悪い方から2番目</td>
+<td style="text-align:right">34.18</td>
+</tr>
+<tr>
+<td>悪い方から3番目</td>
+<td style="text-align:right">25.03</td>
+</tr>
+<tr>
+<td>2番目と3番目の間を補間</td>
+<td style="text-align:right">29.61</td>
+</tr>
+</tbody>
+</table></div>
+<p>決め方1つで、VaR は 9 も違う。同じデータ、同じ取引でも、システムによって数が合わない原因になる。2番目を取れば大きめに、3番目を取れば小さめに出るが、どれが正しいということはない。250日のうち悪い方の2〜3日にどの日が入るかは、偶然に大きく左右されるからである。だから要件には、何番目を取るか、補間するならどう補間するかまで書く必要がある。この章では、悪い方から3番目を取り、VaR を 25.03 とする。</p>
+<p>3番目を取ると、VaR は過去のある1日の損益そのものになる。25.03 は、2026年5月21日の動きを今日の取引に当てた損益である。VaR がなぜこの値なのかと聞かれたら、まず、どの日が3番目にあり、その日に何が動いたかを答えられる。表の3位の行を見れば、7年の金利が +3.8bp、為替が −0.92% 動いた日だと分かる。</p>
+<p>このように、過去の動きを今日の取引に当て、計算し直した損益を並べて VaR を出す方法を、<strong>ヒストリカル法</strong>（ヒストリカル・シミュレーション法）と呼ぶ。</p>
+<h3>3.3 合わせると小さくなる</h3>
+<p>5取引をそれぞれ単独で、同じ方法で測ると、次のようになる。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>対象</th>
+<th style="text-align:right">VaR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1 だけ</td>
+<td style="text-align:right">25.65</td>
+</tr>
+<tr>
+<td>T2 だけ</td>
+<td style="text-align:right">5.86</td>
+</tr>
+<tr>
+<td>T3 だけ</td>
+<td style="text-align:right">69.74</td>
+</tr>
+<tr>
+<td>T4 だけ</td>
+<td style="text-align:right">34.54</td>
+</tr>
+<tr>
+<td>T5 だけ</td>
+<td style="text-align:right">19.95</td>
+</tr>
+<tr>
+<td>単独の合計</td>
+<td style="text-align:right">155.75</td>
+</tr>
+<tr>
+<td>T1 + T2（円の金利スワップ）</td>
+<td style="text-align:right">20.38</td>
+</tr>
+<tr>
+<td>T3 + T4 + T5（ドル円の3取引）</td>
+<td style="text-align:right">5.97</td>
+</tr>
+<tr>
+<td>5取引を合わせる</td>
+<td style="text-align:right">25.03</td>
+</tr>
+</tbody>
+</table></div>
+<p>単独の VaR を足すと 155.75 だが、5取引を合わせると 25.03 である。T3 はドルを買い、T4 はドルを売るので、為替の動きに対して向きが逆で、打ち消し合う。T3 だけなら 69.74 あるが、ドル円の3取引を合わせると 5.97 にまで小さくなる。T1 と T2 も、3年と7年の金利が同じ向きに動く日には、一部を打ち消し合う。</p>
+<p>単独の VaR は、取引ごとに別の日を見ていることにも注意する。T1 の悪い日は7年の金利が上がった日で、T3 の悪い日はドルが下がった日である。単独の VaR を足すと、別々の日の悪いことを、同じ1日に起きたかのように重ねることになる。</p>
+<p>リスクの種類ごとに分けても、同じことが起きる。ほかのファクターを止め、1つの種類だけを動かして VaR を測る。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>動かすもの</th>
+<th style="text-align:right">VaR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>円の金利だけ</td>
+<td style="text-align:right">19.67</td>
+</tr>
+<tr>
+<td>為替だけ</td>
+<td style="text-align:right">3.36</td>
+</tr>
+<tr>
+<td>ドルの金利だけ</td>
+<td style="text-align:right">0.99</td>
+</tr>
+<tr>
+<td>ボラティリティだけ</td>
+<td style="text-align:right">5.14</td>
+</tr>
+<tr>
+<td>種類ごとの合計</td>
+<td style="text-align:right">29.16</td>
+</tr>
+<tr>
+<td>すべて同時</td>
+<td style="text-align:right">25.03</td>
+</tr>
+</tbody>
+</table></div>
+<p>種類ごとの合計 29.16 に対し、同時に動かすと 25.03 である。円の金利で悪い日と、ボラティリティで悪い日は、同じ日とは限らない。種類ごとの VaR を足すと、実際には一度に起きなかった悪いことを重ねてしまう。合わせると小さくなるこの効果を、<strong>分散の効果</strong>と呼ぶ。</p>
+<p>報告では、全体の VaR と並べて、種類ごとや部門ごとの VaR を出すことが多い。そのとき、部門ごとの VaR を足しても全体の VaR にならないことを、受け取る人に伝えておく必要がある。集計のシステムで VaR を足し上げると、数は大きくなりすぎる。全体の VaR は、全体の損益を並べ直して出す。</p>
+<h3>3.4 この方法の前提</h3>
+<p>ヒストリカル法の前提は、「これからの1日は、過去250日のどれかの日と同じように動く」ということである。</p>
+<p>長所は、動きの形を仮定しないことである。ファクターどうしがどう連れ立って動くか（4節の相関）も、まれに大きく動く日がどれだけあるか（4節の太い裾）も、過去の日にそのまま入っている。取引の時価を計算し直すので、T5 の曲がった損益（⑤のガンマ）もそのまま入る。</p>
+<p>短所は、過去にない動きは出てこないことである。直近250日が落ち着いていれば、VaR も小さく出る。これは6節で見る。また、悪い方の数日で VaR が決まるので、1日のデータが入れ替わるだけで VaR が動く。</p>
+<p>観測期間の長さにも、両方の向きがある。長くすれば、まれな悪い日が入りやすいが、今とは違う市場の昔の動きも混ざる。短くすれば最近の市場を映すが、悪い方の日の数が少なくなり、1日の入れ替わりに揺れやすい。250日は、その間を取った長さとしてよく使われる。</p>
+<h2 id="s5"><span class="no">4</span>分散共分散法とモンテカルロ法</h2>
+<p>ヒストリカル法では、5取引の時価を250回計算し直した。一方、⑤の5節では、感応度に動きを掛けるだけで、1日の損益をよく説明できた。それなら、感応度と、動きの大きさの見当だけから、VaR を出せないか。</p>
+<h3>4.1 ばらつきと連れ立ち</h3>
+<p>動きの大きさは、<strong>標準偏差</strong>（④の1.3節）で表す。1日の動きが平均からどれだけ散らばるかの目安である。直近250日の1日の動きの標準偏差は、例えば7年の金利で 1.61bp、為替で 0.540% である。</p>
+<p>2つのファクターが同じ向きに動きやすいかを表す数を、<strong>相関</strong>と呼ぶ。+1 ならいつも同じ向きにそろって動き、−1 ならいつも逆向きに動き、0 なら向きに関係がない。直近250日では、円の3年と7年の相関は +0.85 で、ほとんど同じ向きに動く。</p>
+<p>T1 と T2 を例に、仕組みを見る。3年の金利が標準偏差1つ分動いたときの損益は、3年の感応度に3年の標準偏差を掛けたもので、これを「3年の分」と呼ぶ。7年の分も同じように作る。2つの損益を足したもののばらつきは、次の式で出る。</p>
+<blockquote>
+<p>損益の標準偏差² ＝（3年の分）² ＋（7年の分）² ＋ 2 × 相関 ×（3年の分）×（7年の分）</p>
+</blockquote>
+<p>3年の分はプラス（T2）、7年の分はマイナス（T1）なので、相関がプラスなら最後の項はマイナスになり、ばらつきは小さくなる。3年と7年がそろって動けば、T1 の損を T2 の得が打ち消すからである。この2つのファクターだけで計算すると、損益の標準偏差は 8.68、99% の VaR は 20.19 になる（付録）。</p>
+<p>14個のファクターでも考え方は同じで、すべての組の相関を使う。5取引の1日の損益の標準偏差は 8.79 になる。</p>
+<h3>4.2 正規分布を仮定する</h3>
+<p>標準偏差から VaR に移るには、損益の形を仮定する。損益が正規分布（④の3.1節。平均の近くに集まり、左右対称の釣り鐘の形）に従うなら、平均から標準偏差の 2.326倍より悪い側に、ちょうど1%が入る。④の3.2節の記号で書けば、N(−2.326) が 0.01 である。平均を0とすれば、99% の VaR は標準偏差の 2.326倍で、20.44 になる。250個の損益の平均 +0.36 のように、1日の平均は標準偏差に比べて小さいので、0と置くことが多い。</p>
+<p>このように、感応度と、動きの標準偏差と相関から、正規分布を仮定して VaR を出す方法を、<strong>分散共分散法</strong>と呼ぶ。時価を計算し直さないので、速い。</p>
+<p>ところが、結果の 20.44 は、ヒストリカル法の 25.03 より小さい。理由は2つある。</p>
+<h3>4.3 理由1：太い裾</h3>
+<p>1つ目は、実際の損益の悪い側が、正規分布より遠くまで伸びていることである。3節の250個の損益の標準偏差は 8.78 で、分散共分散法の 8.79 とほぼ同じである。ばらつきの大きさは合っている。違うのは、端のほうである。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>標準偏差の何倍を超えて損をした日か</th>
+<th style="text-align:right">実際（250日）</th>
+<th style="text-align:right">正規分布なら</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.326倍</td>
+<td style="text-align:right">4日</td>
+<td style="text-align:right">2.5日</td>
+</tr>
+<tr>
+<td>3倍</td>
+<td style="text-align:right">2日</td>
+<td style="text-align:right">0.3日</td>
+</tr>
+</tbody>
+</table></div>
+<p>正規分布なら250日に0.3日しかないはずの、標準偏差の3倍を超える損が、2日あった。ふだんは正規分布に近くても、まれに大きく動く日が、正規分布の見込みより多い。こうした分布を、<strong>裾が太い</strong>という。市場の値動きによく見られる形である。</p>
+<h3>4.4 理由2：ガンマ</h3>
+<p>2つ目は、感応度を掛けるだけでは、曲がった損益を表せないことである。⑤の4節で見たとおり、売ったオプションの T5 は、為替が大きく動くとどちらの向きでも損をする。為替だけを動かして、ドル円の3取引の損益を比べる。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>為替の動き</th>
+<th style="text-align:right">デルタだけの見積もり</th>
+<th style="text-align:right">計算し直し</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>−3%（151.56円）</td>
+<td style="text-align:right">−4.15</td>
+<td style="text-align:right">−9.61</td>
+</tr>
+<tr>
+<td>−2%（153.12円）</td>
+<td style="text-align:right">−2.77</td>
+<td style="text-align:right">−5.18</td>
+</tr>
+<tr>
+<td>−1%（154.69円）</td>
+<td style="text-align:right">−1.38</td>
+<td style="text-align:right">−1.98</td>
+</tr>
+<tr>
+<td>+1%（157.81円）</td>
+<td style="text-align:right">+1.38</td>
+<td style="text-align:right">+0.80</td>
+</tr>
+<tr>
+<td>+2%（159.38円）</td>
+<td style="text-align:right">+2.77</td>
+<td style="text-align:right">+0.44</td>
+</tr>
+<tr>
+<td>+3%（160.94円）</td>
+<td style="text-align:right">+4.15</td>
+<td style="text-align:right">−1.01</td>
+</tr>
+</tbody>
+</table></div>
+<figure><svg class="chart" viewBox="0 0 360 226" role="img" aria-label="横軸は為替の動き（−3%〜+3%）、縦軸はドル円の3取引（T3、T4、T5）の損益（百万円）。デルタだけの見積もりは右上がりの直線で、−3%で−4.15、+3%で+4.15。計算し直した損益は下に曲がり、−3%で−9.61、+3%で−1.01。"><line class="ax" x1="46" x2="350" y1="166.6" y2="166.6"/><text x="4" y="170.6">−8</text><line class="ax" x1="46" x2="350" y1="119.7" y2="119.7"/><text x="4" y="123.7">−4</text><line class="ax" x1="46" x2="350" y1="25.7" y2="25.7"/><text x="4" y="29.7">4</text><line class="zr" x1="46" x2="350" y1="72.7" y2="72.7"/><text x="4" y="76.7">0</text><text x="46.0" y="214" text-anchor="middle">−3%</text><text x="96.7" y="214" text-anchor="middle">−2%</text><text x="147.3" y="214" text-anchor="middle">−1%</text><text x="198.0" y="214" text-anchor="middle">0%</text><text x="248.7" y="214" text-anchor="middle">+1%</text><text x="299.3" y="214" text-anchor="middle">+2%</text><text x="350.0" y="214" text-anchor="middle">+3%</text><polyline class="ln" points="46.0,185.6 58.7,171.2 71.3,157.7 84.0,145.2 96.7,133.5 109.3,122.8 122.0,113.0 134.7,104.0 147.3,96.0 160.0,88.8 172.7,82.6 185.3,77.2 198.0,72.7 210.7,69.1 223.3,66.3 236.0,64.4 248.7,63.4 261.3,63.2 274.0,63.8 286.7,65.2 299.3,67.5 312.0,70.6 324.7,74.4 337.3,79.1 350.0,84.5"/><polyline class="ln2" points="46.0,121.4 350.0,24.0"/><circle class="pt" cx="46.0" cy="185.6" r="4"/><circle class="pt" cx="350.0" cy="84.5" r="4"/><text class="em" x="54.0" y="189.6">計算し直し −9.61</text><text class="em" x="344.0" y="102.5" text-anchor="end">−1.01</text><text class="lg" x="344.0" y="16.0" text-anchor="end">デルタだけ +4.15</text><text class="lg" x="50.0" y="139.4">−4.15</text></svg><figcaption>図　為替だけを動かしたときの、ドル円の3取引（T3、T4、T5）の損益。点線は感応度（デルタ、1%あたり +1.38）を掛けただけの見積もり、実線は時価を計算し直した値。T5 のガンマで下に曲がり、大きく動くとどちら向きでも見積もりより悪くなる。分散共分散法は点線の側で計算している。</figcaption></figure>
+<p>デルタだけの見積もりは、為替に対してまっすぐで、上がれば得、下がれば損になる。計算し直すと、−3% では −9.61 と、見積もりの −4.15 の倍を超える損になる。+3% では、見積もりどおりの得ではなく、−1.01 の損になる。為替だけの VaR は、分散共分散法で 1.74、ヒストリカル法で 3.36 である。分散共分散法は、為替のリスクを半分ほどに見ている。</p>
+<h3>4.5 相関の効き方</h3>
+<p>分散共分散法では、相関の推定が VaR をどれだけ動かすかも見やすい。相関を変えて計算し直すと、次のようになる。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>相関の置き方</th>
+<th style="text-align:right">VaR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>過去250日から推定した値</td>
+<td style="text-align:right">20.44</td>
+</tr>
+<tr>
+<td>すべて0</td>
+<td style="text-align:right">26.32</td>
+</tr>
+<tr>
+<td>すべて +1</td>
+<td style="text-align:right">23.60</td>
+</tr>
+<tr>
+<td>打ち消しをまったく認めない</td>
+<td style="text-align:right">40.53</td>
+</tr>
+</tbody>
+</table></div>
+<p>相関をすべて0とすると、VaR は 26.32 と大きくなる。直観に反するようだが、T1 と T2 は向きが逆なので、3年と7年の相関 +0.85 が打ち消しを生んでいた。相関を0にすると、その打ち消しが消える。逆に、すべて +1 とすると、3年と7年の打ち消しは強まる。しかし同時に、7年の金利の上昇とボラティリティの上昇のように、どちらも損になる動きが、いつもそろって起きることになる。この5取引では後者が効いて、23.60 と推定値より大きくなる。最後に、打ち消しをまったく認めない（どのファクターも、それぞれ損の出る向きにそろって動く。どんな相関の値でも表せない、最も悪い置き方）とすると、40.53 になる。</p>
+<p>相関が高いほど VaR が大きくなるとは限らず、取引の向きによる。相関は過去250日から推定した数なので、推定する期間や方法を変えれば変わり、VaR もそれだけ動く。</p>
+<p>標準偏差や相関の推定では、最近の日ほど重く見る方法もある。例えば EWMA（指数加重移動平均）は、古い日の重みを1日ごとに一定の割合で小さくして、最近の荒れ方を早く映す。</p>
+<h3>4.6 モンテカルロ法</h3>
+<p>ガンマを入れるには、時価を計算し直せばよい。ただし、過去の250日に限らず、もっと多くの明日を作りたい。そこで、分散共分散法と同じ標準偏差と相関を持ち、正規分布に従う14個のファクターの動きを、乱数で1万通り作る。それぞれで5取引の時価を計算し直し、ヒストリカル法と同じように並べて、悪い方から100番目を VaR とする。乱数で多くの場合を作るこのやり方は、④の6節で T5 の値段を見積もった<strong>モンテカルロ法</strong>と同じである。</p>
+<p>1万通りあれば、1%の所は悪い方から100番目で、3節のように2.5番目をどう決めるかに悩まずに済む。1日の入れ替わりで VaR が跳ぶこともない。過去の日数に縛られずに、悪い側の形を細かく見られるのが、この方法の利点である。</p>
+<p>結果は 20.61 である。計算し直すのでガンマは入るが、動きを正規分布で作るので、太い裾は入らない。分散共分散法の 20.44 に近く、ヒストリカル法の 25.03 よりは小さい。</p>
+<p>乱数の種を変えると、20.15 になる。乱数のぶれで、それだけ動く。④の6.2節と同じく、種と本数を記録しないと、同じ数を出し直せない。計算し直しの回数は、ヒストリカル法の250回に対して1万回で、40倍になる。</p>
+<h3>4.7 3つの方法の比較</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th></th>
+<th>ヒストリカル法</th>
+<th>分散共分散法</th>
+<th>モンテカルロ法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>明日の動きの作り方</td>
+<td>過去250日の動きそのもの</td>
+<td>標準偏差と相関から、正規分布を仮定</td>
+<td>標準偏差と相関から、正規分布で乱数を作る</td>
+</tr>
+<tr>
+<td>損益の出し方</td>
+<td>計算し直す</td>
+<td>感応度を掛ける</td>
+<td>計算し直す</td>
+</tr>
+<tr>
+<td>ガンマ</td>
+<td>入る</td>
+<td>入らない</td>
+<td>入る</td>
+</tr>
+<tr>
+<td>太い裾</td>
+<td>入る（過去にあった分だけ）</td>
+<td>入らない</td>
+<td>入らない</td>
+</tr>
+<tr>
+<td>計算し直しの回数</td>
+<td>250回</td>
+<td>なし（感応度の計算だけ）</td>
+<td>1万回</td>
+</tr>
+<tr>
+<td>5取引の VaR</td>
+<td>25.03</td>
+<td>20.44</td>
+<td>20.61（種を変えると 20.15）</td>
+</tr>
+<tr>
+<td>T5 だけの VaR</td>
+<td>19.95</td>
+<td>19.30</td>
+<td>19.99</td>
+</tr>
+</tbody>
+</table></div>
+<p>5取引では、分散共分散法とモンテカルロ法の差は小さい。5取引の損益の多くは円の金利から来ていて、金利スワップの損益は、⑤の1.2節で見たとおり、1日の動きの幅ではほとんど曲がらないからである。T5 だけで見ると、分散共分散法の 19.30 に対し、計算し直す2つの方法は 19.95 と 19.99 で、おもにガンマの分だけ大きい（ヒストリカル法には太い裾の分も入る）。</p>
+<h2 id="s6"><span class="no">5</span>保有期間、信頼水準、ES</h2>
+<p>ここまでは、1日、99% の VaR を見てきた。1.1節の3つの決めごとのうち、保有期間と信頼水準を変えるとどうなるか。そして、VaR が言わない「その先」をどう見るか。</p>
+<h3>5.1 10日の VaR</h3>
+<p>規制は長く、10日の保有期間を使ってきた。10日の VaR の出し方は2通りある。</p>
+<p><strong>(a) 1日の VaR に √10 を掛ける。</strong> 10日の動きは、1日の動きを10個足したものである。毎日の動きが互いに無関係（独立）で、同じ大きさのばらつきなら、10日の分散は1日の10倍、標準偏差は √10 倍（3.16倍）になる。④の4.3節で、1日のボラティリティを年あたりに直したのと同じ考え方である。分散共分散法の 20.44 に √10 を掛けると、64.63 になる。</p>
+<p><strong>(b) 過去の10日間の動きを当てる。</strong> 直近250日から、10日間の動きを1日ずつずらして作ると、241個できる。これをヒストリカル法で今日の取引に当てると、悪い方から3番目で 52.01 になる。</p>
+<p>(b) には注意がいる。1日ずつずらした10日は、隣どうしで9日分の動きを共有するので、互いに独立ではない。241個あっても、別々の241通りの明日があるわけではない。重ならないように区切れば独立に近づくが、250日では25個しか作れず、悪い方から1%の所を決められない。</p>
+<p>ヒストリカル法の1日の VaR 25.03 に √10 を掛けると 79.15 で、(b) の 52.01 とかなり違う。√10 倍は、毎日の動きが独立であること、毎日同じ大きさであること、損益が動きに対してまっすぐであること、の3つを仮定した目安である。仮定が崩れれば、どちらの向きにも外れる。</p>
+<p>まっすぐでない例を、T5 のガンマで見る。為替が1日に −1% 動くと、5取引の損益は −1.98 である。10日で同じ向きに √10 倍の −3.16% 動いたとき、損益を √10 倍すると −6.27 だが、計算し直すと −10.45 になる。損益が曲がっているので、動きを √10 倍にしても、損益は √10 倍では済まない。</p>
+<h3>5.2 信頼水準</h3>
+<p>信頼水準を変えると、見ている日が変わる。99% なら250日のうち悪い方から3番目（25.03）を、97.5% なら7番目（16.01）を見る。99% の VaR は、ごく少ない悪い日で決まる。</p>
+<p>信頼水準を上げると、過去の日数が足りなくなる。99.9% を250日で求めようとすると、悪い方から0.25番目になり、過去の日からは決められない。高い水準を求めるなら、もっと長い観測期間を使うか、4節のように分布の形を仮定することになる。どの信頼水準を使うかは、何のための数か（毎日の管理か、資本か）で決まり、要件に書いておく。</p>
+<h3>5.3 VaR の先を見る：ES</h3>
+<p>VaR は、悪い方の端が「どこから始まるか」の線である。その先の日がどれだけ悪いかは言わない。悪い方の1番目と2番目の日の損がどれだけ大きくなっても、3番目が変わらなければ、VaR は同じである。</p>
+<div class="tw"><p>そこで、VaR を超えた悪い日の損の平均を取る。これを <strong>ES</strong>（期待ショートフォール）と呼ぶ。97.5% の ES は、250日の悪い方から2.5%、つまり6.25日分の損の平均で、25.00 になる（7番目の日は4分の1だけ数える）。99% の ES は、悪い方から2.5日分の平均で、34.49 である。</p><div class="terms"><details class="term" open><summary>ES（期待ショートフォール）とは</summary><div class="tb"><p>VaR を超えた悪い日の損の平均。VaR が言わない「その先の大きさ」を映す。</p>
+<ul>
+<li>97.5% の ES は、正規分布なら 99% の VaR とほぼ同じ大きさになる。</li>
+<li>合わせた ES は、別々に測った ES の合計を超えない（劣加法性）。</li>
+<li>FRTB の規制の資本は、97.5% の ES で測る（⑧）。</li>
+</ul>
+<p>詳しくは5.3節。</p>
+</div></details></div></div>
+<p>97.5% の ES の 25.00 は、99% の VaR の 25.03 とほぼ同じ大きさである。これは偶然ではない。正規分布なら、97.5% の ES は標準偏差の 2.338倍で、99% の VaR の 2.326倍とほぼ等しい。97.5% の ES は、99% の VaR と同じくらいの大きさを保ちながら、その先の悪い日の大きさまで映す数になる。</p>
+<p>ES には、VaR にない性質がもう1つある。2つの部門を合わせた ES は、別々に測った ES の合計より大きくならない。3.3節の分散の効果が、いつも成り立つということである。VaR は、この性質を持たないことがある。この性質を、<strong>劣加法性</strong>と呼ぶ。</p>
+<h3>5.4 規制が使ってきたもの</h3>
+<p>規制は、バーゼルの内部モデル方式で、長く10日、99% の VaR を使ってきた。その後の見直し（FRTB）で、97.5% の ES に移った。規制の資本の計算は⑧で扱う。</p>
+<h2 id="s7"><span class="no">6</span>ストレス VaR：荒れた1年を当てる</h2>
+<p>3節の VaR 25.03 は、直近250日の動きで決まった。では、その前の1年を使うとどうなるか。</p>
+<h3>6.1 荒れた1年</h3>
+<p>仮想の値動きでは、直近250日の前の1年（2025年1月14日〜12月29日）に、荒れた時期（2025年4月22日〜10月6日）がある。1日の動きの標準偏差を比べると、2倍以上ある。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>1日の動きの標準偏差</th>
+<th style="text-align:right">直近の250日</th>
+<th style="text-align:right">その前の250日</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>円 7年の金利</td>
+<td style="text-align:right">1.61bp</td>
+<td style="text-align:right">3.59bp</td>
+</tr>
+<tr>
+<td>ドル円の為替</td>
+<td style="text-align:right">0.540%</td>
+<td style="text-align:right">1.255%</td>
+</tr>
+</tbody>
+</table></div>
+<p>この1年の動きを今日の取引に当てると、VaR は 49.63、97.5% の ES は 60.61 で、直近の倍になる。今日の取引は同じなのに、どの1年を使うかで、VaR が倍違う。</p>
+<div class="tw"><p>250日の窓を1日ずつずらして、VaR が最も大きくなる1年を探すと、この1年（2025年12月29日に終わる窓）が選ばれる。どの1年が選ばれるかは取引によって変わりうるので、探し直しは定期的に行う。そのためシステムは、直近の1年だけでなく、荒れた時期を含む長い過去のデータを持ち続ける必要がある。このように、過去で最も荒れた1年の動きを今日の取引に当てた VaR を、<strong>ストレス VaR</strong> と呼ぶ。</p><div class="terms"><details class="term" open><summary>ストレス VaR とは</summary><div class="tb"><p>過去で最も荒れた1年の動きを、今日の取引に当てた VaR。</p>
+<ul>
+<li>2009年のバーゼル2.5で、ふだんの VaR に加えて資本の計算に入った。</li>
+<li>どの1年を使うかは、窓をずらして探し、定期的に探し直す。</li>
+<li>そのため、直近の1年より長い過去のデータを持ち続ける。</li>
+</ul>
+<p>詳しくは6.1節。</p>
+</div></details></div></div>
+<p>ストレス VaR は、2008年の金融危機の反省から生まれた。危機の前の落ち着いた時期には、直近の1年から測る VaR が小さく出ていて、危機で実際に出た損に比べて小さすぎた。そこで規制は、2009年のバーゼル2.5で、ふだんの VaR にストレス VaR を加えて資本を計算するようにした。FRTB では、ES をストレスの時期で測る形に変わった（⑧）。</p>
+<h3>6.2 窓が入れ替わると VaR が動く</h3>
+<p>窓を1日ずつ進めると、荒れた日が1日ずつ窓から抜けていく。窓の終わりの日ごとに、今日の取引に当てた VaR を見る。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>窓の終わりの日</th>
+<th style="text-align:right">VaR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025-12-29（その前の250日）</td>
+<td style="text-align:right">49.63</td>
+</tr>
+<tr>
+<td>2026-03-09</td>
+<td style="text-align:right">47.23</td>
+</tr>
+<tr>
+<td>2026-06-15</td>
+<td style="text-align:right">47.23</td>
+</tr>
+<tr>
+<td>2026-06-29</td>
+<td style="text-align:right">43.48</td>
+</tr>
+<tr>
+<td>2026-07-27</td>
+<td style="text-align:right">40.29</td>
+</tr>
+<tr>
+<td>2026-08-10</td>
+<td style="text-align:right">39.52</td>
+</tr>
+<tr>
+<td>2026-09-07</td>
+<td style="text-align:right">38.74</td>
+</tr>
+<tr>
+<td>2026-09-21</td>
+<td style="text-align:right">25.03</td>
+</tr>
+<tr>
+<td>2026-12-14（直近の250日）</td>
+<td style="text-align:right">25.03</td>
+</tr>
+</tbody>
+</table></div>
+<figure><svg class="chart" viewBox="0 0 360 226" role="img" aria-label="横軸は250日の窓の終わりの日（2025年12月29日〜2026年12月14日）、縦軸はその窓の動きを今日の取引に当てた99%の VaR（百万円）。荒れた1年の 49.63 から、荒れた日が窓から抜けるにつれて階段のように下がり、2026年9月21日に 25.03 になって、今日まで変わらない。"><line class="ax" x1="40" x2="350" y1="173.2" y2="173.2"/><text x="4" y="177.2">20</text><line class="ax" x1="40" x2="350" y1="127.8" y2="127.8"/><text x="4" y="131.8">30</text><line class="ax" x1="40" x2="350" y1="82.2" y2="82.2"/><text x="4" y="86.2">40</text><line class="ax" x1="40" x2="350" y1="36.8" y2="36.8"/><text x="4" y="40.8">50</text><text x="43.7" y="214" text-anchor="middle">26年1月</text><text x="123.1" y="214" text-anchor="middle">26年4月</text><text x="203.7" y="214" text-anchor="middle">26年7月</text><text x="285.5" y="214" text-anchor="middle">26年10月</text><polyline class="ln" points="40.0,38.4 41.2,38.4 42.5,38.4 43.7,38.4 45.0,38.4 46.2,38.4 47.4,38.4 48.7,38.4 49.9,38.4 51.2,38.4 52.4,38.4 53.6,38.4 54.9,38.4 56.1,38.4 57.4,38.4 58.6,49.3 59.8,49.3 61.1,49.3 62.3,49.3 63.6,49.3 64.8,49.3 66.0,49.3 67.3,49.3 68.5,49.3 69.8,49.3 71.0,49.3 72.2,49.3 73.5,49.3 74.7,49.3 76.0,49.3 77.2,49.3 78.4,49.3 79.7,49.3 80.9,49.3 82.2,49.3 83.4,49.3 84.6,49.3 85.9,49.3 87.1,49.3 88.4,49.3 89.6,49.3 90.8,49.3 92.1,49.3 93.3,49.3 94.6,49.3 95.8,49.3 97.0,49.3 98.3,49.3 99.5,49.3 100.8,49.3 102.0,49.3 103.2,49.3 104.5,49.3 105.7,49.3 107.0,49.3 108.2,49.3 109.4,49.3 110.7,49.3 111.9,49.3 113.2,49.3 114.4,49.3 115.6,49.3 116.9,49.3 118.1,49.3 119.4,49.3 120.6,49.3 121.8,49.3 123.1,49.3 124.3,49.3 125.6,49.3 126.8,49.3 128.0,49.3 129.3,49.3 130.5,49.3 131.8,49.3 133.0,49.3 134.2,49.3 135.5,49.3 136.7,49.3 138.0,49.3 139.2,49.3 140.4,49.3 141.7,49.3 142.9,49.3 144.2,49.3 145.4,49.3 146.6,49.3 147.9,49.3 149.1,49.3 150.4,49.3 151.6,49.3 152.8,49.3 154.1,49.3 155.3,49.3 156.6,49.3 157.8,49.3 159.0,49.3 160.3,49.3 161.5,49.3 162.8,49.3 164.0,49.3 165.2,49.3 166.5,49.3 167.7,49.3 169.0,49.3 170.2,49.3 171.4,49.3 172.7,49.3 173.9,49.3 175.2,49.3 176.4,49.3 177.6,49.3 178.9,49.3 180.1,49.3 181.4,49.3 182.6,49.3 183.8,49.3 185.1,49.3 186.3,49.3 187.6,49.3 188.8,49.3 190.0,49.3 191.3,49.3 192.5,66.4 193.8,66.4 195.0,66.4 196.2,66.4 197.5,66.4 198.7,66.4 200.0,66.4 201.2,66.4 202.4,66.4 203.7,66.4 204.9,66.4 206.2,66.4 207.4,66.4 208.6,66.4 209.9,66.4 211.1,66.4 212.4,66.4 213.6,66.4 214.8,66.4 216.1,66.4 217.3,66.4 218.6,66.4 219.8,66.4 221.0,66.4 222.3,80.9 223.5,80.9 224.8,80.9 226.0,80.9 227.2,80.9 228.5,80.9 229.7,80.9 231.0,80.9 232.2,80.9 233.4,80.9 234.7,80.9 235.9,80.9 237.2,80.9 238.4,84.5 239.6,84.5 240.9,84.5 242.1,84.5 243.4,84.5 244.6,84.5 245.8,84.5 247.1,84.5 248.3,84.5 249.6,84.5 250.8,88.0 252.0,88.0 253.3,88.0 254.5,88.0 255.8,88.0 257.0,88.0 258.2,88.0 259.5,88.0 260.7,88.0 262.0,88.0 263.2,88.0 264.4,88.0 265.7,88.0 266.9,88.0 268.2,88.0 269.4,108.7 270.6,108.7 271.9,129.2 273.1,129.2 274.4,129.2 275.6,150.4 276.8,150.4 278.1,150.4 279.3,150.4 280.6,150.4 281.8,150.4 283.0,150.4 284.3,150.4 285.5,150.4 286.8,150.4 288.0,150.4 289.2,150.4 290.5,150.4 291.7,150.4 293.0,150.4 294.2,150.4 295.4,150.4 296.7,150.4 297.9,150.4 299.2,150.4 300.4,150.4 301.6,150.4 302.9,150.4 304.1,150.4 305.4,150.4 306.6,150.4 307.8,150.4 309.1,150.4 310.3,150.4 311.6,150.4 312.8,150.4 314.0,150.4 315.3,150.4 316.5,150.4 317.8,150.4 319.0,150.4 320.2,150.4 321.5,150.4 322.7,150.4 324.0,150.4 325.2,150.4 326.4,150.4 327.7,150.4 328.9,150.4 330.2,150.4 331.4,150.4 332.6,150.4 333.9,150.4 335.1,150.4 336.4,150.4 337.6,150.4 338.8,150.4 340.1,150.4 341.3,150.4 342.6,150.4 343.8,150.4 345.0,150.4 346.3,150.4 347.5,150.4 348.8,150.4 350.0,150.4"/><circle class="pt" cx="40.0" cy="38.4" r="4"/><text class="em" x="48.0" y="32.4">49.63（荒れた1年）</text><circle class="pt" cx="350.0" cy="150.4" r="4"/><text class="em" x="344.0" y="170.4" text-anchor="end">今日の窓 25.03</text><text class="lg" x="263.6" y="121.2" text-anchor="end">荒れた日が抜けて下がる</text></svg><figcaption>図　250日の窓を1日ずつずらし、それぞれの窓の動きを12月14日の5取引に当てた99%の VaR。取引も今日の市場も同じで、変わるのは窓だけ。荒れた日が窓から抜けるたびに、階段のように下がる。9月21日には、1日で 29.67 から 25.03 に下がった。その日に実際に出していた VaR ではない。過去の値動きは仮想のもの。</figcaption></figure>
+<p><strong>ここに注意。</strong> 表の値は、今日の取引に、窓を変えて当てた値である。その日に実際に出していた VaR ではない。その日の取引も市場も、今日とは違うからである。</p>
+<p>VaR は、荒れた日が窓から抜けるたびに、階段のように下がる。とくに、窓の終わりが2026年9月21日になったとき、VaR は1日で 29.67 から 25.03 に下がった。この日に窓から抜けたのは、荒れた時期の最後の日、2025年10月6日である。この日の動きを今日の取引に当てると −29.67 で、それまでは悪い方から3番目にあった。それが抜けて、4番目だった −25.03 が3番目に上がった。代わりに入った2026年9月21日の損益は +7.47 で、悪い方には関係しない。</p>
+<p>今日の市場は何も変わっていないのに、1年前の荒れた日が窓から抜けただけで、VaR は下がる。逆に、直近で最も悪い2026年6月8日（−39.52）も、115営業日後には窓から抜け、そのとき VaR は動きうる。VaR が前日から動いたら、取引が変わったのか、今日の市場が動いたのかと並べて、窓に新しく入った日と抜けた日を見る。</p>
+<h2 id="s8"><span class="no">7</span>市場データの管理：VaR はデータで決まる</h2>
+<p>ヒストリカル法では、過去の値動きのデータが、そのまま250個の明日になる。1日のデータの誤りは、1つの明日の誤りになり、それが悪い方の数日に入れば、VaR が変わる。</p>
+<h3>7.1 集める</h3>
+<p>ファクターごとに、どこから、何時の値を取るかを決める。例えば、円の金利を東京の夕方の値で、ドル円をロンドンの夕方の値で取ると、同じ「1日の動き」でも、測っている時間がずれる。東京の夕方より後に起きた動きは、為替にはその日の動きとして入るが、円の金利には翌日の動きとして入る。本当は同じ時に起きた動きが別々の日に分かれるので、相関が変わってしまう。</p>
+<p>祝日にも注意する。日本の祝日には円の金利の値が出ず、米国の祝日にはドルの金利の値が出ない。その日をどう扱うか（その日を飛ばすか、前の日の値を使うか）を決めておく。この章の仮想の値動きでは、祝日を除いていない。</p>
+<h3>7.2 欠けを埋める</h3>
+<p>値が取れない日は、何かで埋める必要がある。埋め方で VaR や ES が変わる例を見る。</p>
+<p>7年の金利が、2026年6月2日〜6月15日の10営業日、取れなかったとする。前の日の値で埋めると、その10日は、7年の金利が動かなかったことになる。この10日の中には、直近で最も悪い2026年6月8日がある。本当はこの日の損益は −39.52 だが、7年の動きが0になるので、3年の上昇で T2 が得をする分がおもに残り、+13.01 という得の日に変わる。</p>
+<p>値が取れるようになった日には、止めていた10日分の動きが、その日の動きと合わせて +10.7bp として、1日にまとめて出る。その日の損益は、本当は −8.73 なのに、−65.51 という、実際にはなかった損になる。</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>埋め方</th>
+<th>悪い方から3日の損益</th>
+<th style="text-align:right">VaR</th>
+<th style="text-align:right">97.5% の ES</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>本当の値</td>
+<td>−39.52、−34.18、−25.03</td>
+<td style="text-align:right">25.03</td>
+<td style="text-align:right">25.00</td>
+</tr>
+<tr>
+<td>前の日の値で埋める</td>
+<td>−65.51、−34.18、−25.03</td>
+<td style="text-align:right">25.03</td>
+<td style="text-align:right">29.16</td>
+</tr>
+<tr>
+<td>隣の6年と8年の平均で埋める</td>
+<td>−34.88、−34.18、−25.03</td>
+<td style="text-align:right">25.03</td>
+<td style="text-align:right">24.25</td>
+</tr>
+</tbody>
+</table></div>
+<p>VaR（3番目）は、たまたまどの埋め方でも変わらない。しかし ES は、前の日の値で埋めると 25.00 から 29.16 に増える。悪い方の1番目が、本当の悪い日から作り物の悪い日に入れ替わったからである。VaR が変わらないから問題がない、とは言えない。</p>
+<p>隣の6年と8年の金利の平均で埋めると、最も悪い日は −34.88 で、本当の −39.52 に近い。7年の金利は6年や8年と連れ立って動くので、その動きで代わりにできるからである。どの埋め方がよいかは、ファクターによる。大事なのは、どの日のどのファクターを、何で埋めたかを記録しておくことである。</p>
+<h3>7.3 誤りを見つける</h3>
+<p>今度は、打ち間違いの例を見る。2026年11月3日のドル円の終値 161.97 を、10の位を間違えて 171.97 と記録したとする。その日の動きは +5.90% になり、翌日は元の水準に戻るので −7.55% になる。存在しない大きな動きが2つできる。</p>
+<p>この2つを今日の取引に当てると、損益は −7.78 と −42.37 になる。上げの日にも損が出るのは、為替が大きく動くと、T5 がどちらの向きでも損をするからである（⑤の4節）。−42.37 は最も悪い日になり、VaR は 25.03 から 34.18 に上がる。取引も今日の市場も変わっていないのに、過去の1つの打ち間違いで、VaR がこれだけ増える。</p>
+<p>この誤りは、機械的に見つけられる。直近250日の為替の1日の動きの標準偏差は 0.54% で、+5.90% はその10倍を超える。前日からの動きが、ふだんの標準偏差の何倍かを毎日計算し、決めた倍率を超えたら、人が確かめる。同じ値が何日も続いていないか（古い値が送られ続けていないか）も、同じように調べられる。</p>
+<p>ただし、本当に大きく動いた日もある。この仮想の値動きでも、500日の中で、為替の1日の最大の下げは −6.47% だった。だから、外れた値を自動で消すのではなく、確かめて、残すか直すかを決め、その判断を記録する。</p>
+<h3>7.4 代わりのデータと、記録</h3>
+<p>歴史の短いファクターもある。新しく扱い始めた通貨や、新しく取引が始まった期間の金利には、250日分の過去がない。そうしたファクターは、似たファクターの動きで代わりにする。例えば新しい期間の金利なら、隣の期間の金利の動きを使う。こうした代わりのデータを、代用データ（プロキシ）と呼ぶ。代わりのものは本物と同じには動かないので、何で代えたかを記録し、本物の過去がたまったら置き換える。</p>
+<p>最後に、どのデータで、どの窓で計算したかを残す。取引、今日の市場の値、過去の動き、埋めた値と埋め方、代用データ、何番目を取ったか。これがそろっていれば、同じ入力から同じ VaR を出し直せる。VaR が前日から動いた理由を後で聞かれたとき、そして⑦で VaR を検証するときに、この記録が要る。</p>
+<h2 id="s9">まとめ</h2>
+<p>1つ目の問いへの答え。起こりうる明日の損益をたくさん作って並べ、悪い方から1%の所の損を VaR とする。5取引の1日、99% の VaR は 25.03 で、最大の損ではない。その先の大きさは ES で見る（97.5% で 25.00）。保有期間、信頼水準、観測期間、何番目を取るかを決めないと、数は1つに決まらない。</p>
+<p>2つ目の問いへの答え。ヒストリカル法は、過去の動きを今日の取引に当てて計算し直す。分散共分散法は、感応度と標準偏差と相関から正規分布で出し、20.44 と小さく出た。太い裾とガンマが入らないからである。モンテカルロ法はガンマを入れるが、太い裾は入らない。荒れた1年を当てると VaR は 49.63 になり、窓の入れ替わりだけでも VaR は動く。</p>
+<p>3つ目の問いへの答え。VaR はデータで決まる。入手先と時刻をそろえ、欠けの埋め方と代用データを記録し、ふだんの何倍もの動きを機械的に拾って確かめる。同じ入力から同じ VaR を出し直せるようにしておく。</p>
+<p>次の⑦では、地図の6つ目、決めた上限と比べることを扱う。この VaR は当たっているのか、どこまで信じてよいのか、限度をどう決めるのかを考える。</p>
+<h2 id="s10">演習</h2>
+<ol>
+<li>
+<p>要件に「VaR（99%）を毎日出す」とだけある。何を確認するか。</p>
+</li>
+<li>
+<p>取引は何も変わっていないのに、VaR が前日より大きく増えた。どこから調べるか。</p>
+</li>
+<li>
+<p>分散共分散法の VaR が、ヒストリカル法の VaR よりかなり小さく出た。なぜか。どちらかが誤っているのか。</p>
+</li>
+</ol>
+<h2 id="s11">解答例</h2>
+<ol>
+<li>
+<p>1.1節の3つと、3節と7節の決めごとを聞く。(1) 保有期間：1日か10日か。10日なら、√10 倍で出すのか、10日の動きを当てるのか（この章では分散共分散法の √10 倍で 64.63、10日の動きで 52.01）。(2) 方法：ヒストリカル法、分散共分散法、モンテカルロ法のどれか（1日で 25.03、20.44、20.61）。モンテカルロ法なら本数と種。(3) 観測期間：直近の250日か、ほかの期間か。ストレス VaR も要るか（49.63）。(4) 何番目を取るか（2番目 34.18、3番目 25.03、補間 29.61）。(5) 動きの測り方：金利は差か比か。円の金利を比で測ると、マイナス金利の時期の 0.05% から 0.06% への動きが、今日の市場で +17bp になる。(6) データ：入手先と時刻、祝日、欠けの埋め方、代用データ。(7) 符号の約束：損をプラスで書くか。(8) ES も要るか。部門ごとにも出すなら、足し上げてはいけないこと。</p>
+</li>
+<li>
+<p>取引が変わっていないので、残るのは今日の市場の動き、窓の入れ替わり、データの誤りである。まず、悪い方から数日の日付と損益を前日と並べる。窓に新しく入った日が悪い方に入ったなら、その日の動きが本物かを確かめる。7.3節の打ち間違いなら、為替の動き +5.90% はふだんの標準偏差 0.54% の10倍を超えるので、動きの大きさで見つかる。欠けを埋めた値が戻った日なら、7.2節のように、まとめて出た動き（+10.7bp で −65.51）が疑わしい。日が抜けるだけなら、VaR は下がるか変わらない（6.2節）。VaR が増えたのなら、悪い日が入ったか、すべての日の損益が変わったかである。新しく入った日に怪しい点がなければ、今日の市場が動いて感応度が変わったか（T5 のガンマ）を見る。最後に、データと窓を記録から出し直して、同じ VaR になるかを確かめる。</p>
+</li>
+<li>
+<p>4節の2つの理由による。(1) 太い裾：分散共分散法は正規分布を仮定するが、実際の損益は、標準偏差の 2.326倍を超える損が4日（正規分布なら2.5日）、3倍を超える損が2日（同じく0.3日）あった。(2) ガンマ：感応度を掛けるだけなので、T5 の曲がりが入らない。為替が −3% 動いたとき、デルタだけなら −4.15 だが、計算し直すと −9.61 になる。為替だけの VaR は 1.74 と 3.36 で違う。このほか、相関の推定も効く（相関をすべて0にすると 26.32）。どちらかの誤りとは限らず、仮定の違いである。モンテカルロ法（20.61）と比べれば、ガンマの分と太い裾の分を分けて見られる。</p>
+</li>
+</ol>
+<h2 id="s12">さらに読むなら</h2>
+<ul>
+<li>Hull『Risk Management and Financial Institutions』第6版の第11〜13章。VaR と ES の定義、ヒストリカル法、分散共分散法とモンテカルロ法を、英語の言葉で読める。</li>
+<li>FRM の Market Risk Measurement and Management のうち、Dowd の Estimating Market Risk Measures と Non-Parametric Approaches。3節の何番目を取るかや、5節の ES の出し方、ヒストリカル法の工夫に当たる。</li>
+<li>Jorion『Value at Risk』第3版。VaR の考え方と計算の方法を、通して読める。</li>
+</ul>
+<h2 id="s13">付録：この章の計算</h2>
+<p>次の Python は、標準ライブラリだけで、2つの計算をする。1つ目は、3節の悪い方から10日の損益から、99% の VaR（悪い方から3番目と、2番目と3番目の間の補間）と、97.5% の ES を出す。全体は250日なので、11日目より良い日は VaR にも ES にも効かない。2つ目は、T1 + T2 の円の3年と7年の2つのファクターだけで、4.1節の式で分散共分散法の VaR を出す。感応度、標準偏差、相関は、丸めた値を入力にしている。</p>
+<pre><code class="language-python">from math import ceil, floor, sqrt
+from statistics import NormalDist
+
+# 3節の、悪い方から10日の損益。全体は250日で、11日目より良い日は VaR と ES に効かない
+WORST = [-39.52, -34.18, -25.03, -20.77, -16.42, -16.30, -16.01, -15.08, -14.46, -13.89]
+DAYS = 250
+
+def var_es(level, worst=WORST, days=DAYS):
+    &quot;&quot;&quot;信頼水準 level の VaR（切り上げた番目、補間）と ES。損をプラスの数で返す&quot;&quot;&quot;
+    loss = [-x for x in worst]          # 損をプラスの数にする
+    k = round(days * (1 - level), 9)    # 悪い方から何日分か。99% なら 2.5
+    lo = floor(k)
+    w = k - lo                          # 補間の重み
+    var_up = loss[ceil(k) - 1]          # 2.5 なら3番目（この章の決め方）
+    var_mid = (1 - w) * loss[lo - 1] + w * loss[lo]
+    es = (sum(loss[:lo]) + w * loss[lo]) / k
+    return var_up, var_mid, es
+
+v99, m99, _ = var_es(0.99)
+_, _, es975 = var_es(0.975)
+print(f&quot;VaR（3番目）{v99:.2f}、VaR（補間）{m99:.2f}、97.5% の ES {es975:.2f}&quot;)
+
+# 4節：T1 + T2 の、円の3年と7年の2つのファクターだけの分散共分散法
+SENS = (2.3587, -6.6784)    # 1bp あたりの時価の変化（3年、7年）
+SD = (1.0930, 1.6127)       # 1日の動きの標準偏差（bp）
+CORR = 0.8524               # 3年と7年の相関
+Z99 = NormalDist().inv_cdf(0.99)   # 2.326
+
+def var_cov(corr):
+    &quot;&quot;&quot;損益の標準偏差と、99% の VaR&quot;&quot;&quot;
+    a, b = SENS[0] * SD[0], SENS[1] * SD[1]   # 1標準偏差の動きでの損益
+    sd = sqrt(a * a + b * b + 2 * corr * a * b)
+    return sd, Z99 * sd
+
+sd, var = var_cov(CORR)
+print(f&quot;標準偏差 {sd:.2f}、99% の VaR {var:.2f}&quot;)
+print(f&quot;相関を 0 にすると {var_cov(0)[1]:.2f}&quot;)
+</code></pre>
+<p>出力は次のとおりである。</p>
+<pre><code>VaR（3番目）25.03、VaR（補間）29.61、97.5% の ES 25.00
+標準偏差 8.68、99% の VaR 20.19
+相関を 0 にすると 25.76
+</code></pre>
+<p>2つのファクターだけの VaR 20.19 は、14個のファクターすべてを使った T1 + T2 の分散共分散法の VaR 20.32 に近い。T1 と T2 のリスクは、ほとんど3年と7年の2つの点にあるからである。</p>
+</article></main>
+<script>
+{
+const root=document.documentElement, tbs=[...document.querySelectorAll('.theme button')];
+function setTheme(t,save){
+  if(t==='auto')delete root.dataset.theme; else root.dataset.theme=t;
+  if(save)try{t==='auto'?localStorage.removeItem('theme'):localStorage.setItem('theme',t)}catch(e){}
+  tbs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
+}
+setTheme(root.dataset.theme||'auto',false);
+tbs.forEach(b=>b.onclick=()=>setTheme(b.dataset.t,true));
+
+const links=[...document.querySelectorAll('nav .row a')];
+const heads=links.map(a=>document.getElementById(a.hash.slice(1)));
+const bar=document.querySelector('.prog');
+let cur=null;
+function onScroll(){
+  const h=document.documentElement, max=h.scrollHeight-innerHeight;
+  bar.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';
+  let k=-1; heads.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<120)k=i});
+  const a=links[k]||null;
+  if(a!==cur){cur&&cur.classList.remove('on');cur=a;if(a){a.classList.add('on');const r=a.parentElement;r.scrollTo({left:a.offsetLeft-r.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}}
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+document.querySelectorAll('pre').forEach((pre,i)=>{
+  const w=document.createElement('div');w.className='code';pre.before(w);
+  const b=document.createElement('button');b.type='button';b.id='copy'+i;b.textContent='コピー';
+  b.onclick=()=>navigator.clipboard.writeText(pre.innerText).then(()=>{b.textContent='コピーしました';setTimeout(()=>b.textContent='コピー',1600)});
+  w.append(b,pre);
+});
+
+let pop=null;
+function closePop(){if(pop){pop.remove();pop=null}}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('sup.footnote-ref a');
+  if(a){e.preventDefault(); closePop();
+    const li=document.getElementById(a.getAttribute('href').slice(1)); if(!li)return;
+    const c=li.cloneNode(true); c.querySelectorAll('.footnote-backref').forEach(x=>x.remove());
+    pop=document.createElement('div'); pop.className='pop'; pop.innerHTML=c.innerHTML; document.body.appendChild(pop);
+    const r=a.getBoundingClientRect(), w=pop.offsetWidth;
+    pop.style.top=(window.scrollY+r.bottom+6)+'px';
+    pop.style.left=Math.max(12,Math.min(window.scrollX+r.left-w/2,window.scrollX+document.documentElement.clientWidth-w-12))+'px';
+    return;}
+  if(pop&&!e.target.closest('.pop'))closePop();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+
+const wide=matchMedia('(min-width:1240px)');
+const terms=[...document.querySelectorAll('details.term')];
+function syncTerms(){terms.forEach(d=>d.open=wide.matches)}
+syncTerms();wide.addEventListener('change',syncTerms);
+document.addEventListener('click',e=>{if(wide.matches&&e.target.closest('.term summary'))e.preventDefault()});
+}
+</script>
+</body>
+</html>

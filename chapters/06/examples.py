@@ -373,7 +373,9 @@ print(f"  97.5% の ES（正規分布なら 2.338 x 標準偏差）= {NormalDist
 # 相関を無視したら
 indep = math.sqrt(sum((S[i] ** 2) * COV[i][i] for i in range(NF)))
 sumabs = sum(abs(S[i]) * math.sqrt(COV[i][i]) for i in range(NF))
-print(f"  相関をすべて 0 とした場合: {Z99 * indep:.2f}、相関をすべて 1（打ち消しなし、絶対値の和）: {Z99 * sumabs:.2f}")
+signed = abs(sum(S[i] * math.sqrt(COV[i][i]) for i in range(NF)))
+print(f"  相関をすべて 0 とした場合: {Z99 * indep:.2f}、相関をすべて +1 とした場合: {Z99 * signed:.2f}、"
+      f"打ち消しをまったく認めない場合（感応度 x 標準偏差の絶対値の和）: {Z99 * sumabs:.2f}")
 # T1 + T2 の金利の部分
 def sub_var(idx_set, trades):
     s = [sum(SENS[i][t] for t in trades) if i in idx_set else 0.0 for i in range(NF)]
@@ -503,7 +505,7 @@ print(f"    そのとき窓から抜けた日 {DATES[left + 1]}（荒れた時�
       f"入った日 {DATES[di + 250]}（損益 {HS[di + 249]:+.2f}）")
 # 窓から抜ける日：直近の窓で最も悪い日が、窓から抜けたら
 kw = srt[0]
-print(f"  直近250日で最も悪い日 {DATES[kw + 1]}（損益 {HS[kw]:+.2f}）は、{250 - (kw - RECENT[0])} 営業日後に窓から抜ける")
+print(f"  直近250日で最も悪い日 {DATES[kw + 1]}（損益 {HS[kw]:+.2f}）は、{kw - RECENT[0] + 1} 営業日後に窓から抜ける（今日まで {ND - 1 - kw} 営業日たった）")
 
 # ---------------------------------------------------------------
 header("8. 市場データの管理：欠損の埋め方と、打ち間違い")
