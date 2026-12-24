@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>⑫ CVA と xVA</title>
+<meta name="claude:search" content="相手の倒産のリスクを値段にする。信用スプレッドから倒産の確率、CVA の計算と増分、誤方向リスク、DVA、FVA と MVA、システムに要るもの。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Caslon+Text&family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e3e9ea);--mute:light-dark(#5b6266,#98a6a8);--acc:light-dark(#0b5d63,#6cc3c8);--blue:var(--acc);--rule:light-dark(#dcdfe1,#26393c);--zone:light-dark(#f1f5f5,#132023);--hero:light-dark(#0b5d63,#0f3b3f);
+--sans:"Inter","Noto Sans JP","Hiragino Sans",system-ui,sans-serif;--serif:"Libre Caslon Text","Noto Serif JP","Hiragino Mincho ProN",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 var(--sans);overflow-x:clip;font-feature-settings:"palt" 0}
+a{color:var(--acc)}
+.pad{padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
+.in{max-width:720px;margin:0 auto}
+
+header{position:relative;background:var(--hero);color:#fff;padding-top:clamp(56px,8vw,88px);padding-bottom:clamp(28px,5vw,48px)}
+header h1{font:600 clamp(30px,6.2vw,50px)/1.2 var(--serif);margin:0 0 .5em;letter-spacing:.01em}
+header p{margin:0;max-width:40em;font-size:16px;line-height:1.8;color:#d7ebec}
+header .meta{margin-top:1.4em;font-size:14px;color:#a9d3d6}
+.theme{position:absolute;top:10px;right:max(5vw,18px,env(safe-area-inset-right,0px));display:flex;border:1px solid rgb(255 255 255/.35);border-radius:999px;overflow:hidden}
+.theme button{font:13px/1 var(--sans);color:#d7ebec;background:none;border:0;padding:7px 11px;cursor:pointer}
+.theme button[aria-pressed=true]{background:rgb(255 255 255/.2);color:#fff;font-weight:600}
+
+nav{position:sticky;top:0;z-index:4;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:10px;max-width:1080px;margin:0 auto}
+nav .row::-webkit-scrollbar{display:none}
+nav a{flex:none;max-width:15em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;line-height:1;padding:10px 13px;border-radius:999px;color:var(--mute);text-decoration:none;border:1px solid var(--rule)}
+nav a .no{color:var(--acc);font-weight:600;margin-right:.35em}
+nav a.on{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+nav a.on .no{color:inherit}
+nav a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--acc);transform-origin:left;transform:scaleX(0)}
+
+main{padding-top:8px;padding-bottom:96px}
+h1,h2,h3{text-wrap:balance;word-break:auto-phrase}
+article>h1{display:none}
+h2{font:600 clamp(24px,3.6vw,31px)/1.35 var(--serif);margin:2.6em 0 .7em}
+h2 .no{display:block;font:400 clamp(40px,6vw,56px)/1 var(--serif);color:var(--acc);margin-bottom:.2em}
+h3{font-size:19px;line-height:1.5;margin:2.2em 0 .5em}
+p{margin:0 0 1.15em}
+ul,ol{padding-left:1.4em;margin:0 0 1.2em}
+li{margin:.25em 0}
+strong{font-weight:700}
+p.src{font-size:14px;line-height:1.75;color:var(--mute);border-top:1px solid var(--rule);padding-top:.9em;margin-top:1.6em}
+
+.steps{list-style:none;padding:0;margin:1.6em 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;counter-reset:s}
+.steps li{counter-increment:s;margin:0;background:var(--zone);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.6}
+.steps li::before{content:counter(s);display:block;font:400 22px/1 var(--serif);color:var(--acc);margin-bottom:6px}
+
+.scroll{overflow-x:auto;margin:1.5em 0}
+table{border-collapse:collapse;font-size:15px;line-height:1.6;width:100%}
+th,td{border-bottom:1px solid var(--rule);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-weight:700;font-size:13.5px;color:var(--mute);border-bottom:2px solid var(--ink);word-break:auto-phrase}
+th,td{min-width:4.2em}
+td:not(:first-child){font-variant-numeric:tabular-nums}
+
+code{font-size:.9em;background:var(--zone);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.code{margin:1.5em 0;border-radius:12px;background:var(--zone)}
+.code button{display:block;margin-left:auto;font:600 13px var(--sans);color:var(--acc);background:none;border:0;min-height:44px;padding:0 16px;cursor:pointer}
+pre{overflow-x:auto;margin:0;padding:0 18px 18px;font-size:13.5px;line-height:1.65}
+pre code{font-size:inherit;background:none;padding:0;overflow-wrap:normal}
+
+figure{margin:2em 0}
+figcaption{font-size:14px;line-height:1.75;color:var(--mute);margin-top:12px}
+.figsum{text-align:center;font-weight:700;margin:16px 0 0}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);align-items:center}
+.flow .box{border:1.5px solid var(--ink);border-radius:12px;padding:26px 6px;text-align:center;font-weight:700;line-height:1.5}
+.ar{display:grid;gap:22px;padding:0 6px}
+.ar span{position:relative;display:block;text-align:center;font-size:14px;line-height:1.4;padding-bottom:7px;border-bottom:2px solid}
+.ar .fx{color:var(--acc)}
+.ar .fl{color:var(--mute);border-bottom-style:dashed}
+.ar span::after{content:"";position:absolute;bottom:-7px;border:6px solid transparent}
+.ar .fx::after{right:-3px;border-left:10px solid currentColor;border-right:0}
+.ar .fl::after{left:-3px;border-right:10px solid currentColor;border-left:0}
+@media(max-width:600px){
+ .flow{grid-template-columns:minmax(0,1fr);justify-items:center}
+ .flow .box{width:min(100%,240px);padding:14px 6px}
+ .ar{grid-template-columns:auto auto;gap:28px;padding:10px 0}
+ .ar span{text-align:left;border:0;padding:14px 0 14px 14px;border-left:2px solid}
+ .ar .fl{border-left-style:dashed}
+ .ar span::after{left:-7px;right:auto}
+ .ar .fx::after{bottom:-3px;top:auto;border:6px solid transparent;border-top:10px solid currentColor;border-bottom:0}
+ .ar .fl::after{top:-3px;bottom:auto;border:6px solid transparent;border-bottom:10px solid currentColor;border-top:0}
+}
+.chart{display:block;width:100%;max-width:520px;margin:0 auto;overflow:visible}
+.chart text{fill:var(--mute);font:13px var(--sans)}.chart .em{fill:var(--acc);font-weight:700}
+.chart .ax{stroke:var(--rule);stroke-width:1}.chart .zr{stroke:var(--ink);stroke-width:1.2}
+.chart .ln{stroke:var(--acc);stroke-width:2.6;fill:none;stroke-linejoin:round}.chart .ln2{stroke:var(--ink);stroke-width:1.8;fill:none;stroke-dasharray:6 4}.chart .lg{fill:var(--ink)}.chart .pt{fill:var(--acc)}.chart .gd{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 3}
+.doc{border:1.5px solid var(--ink);border-radius:14px;padding:14px;display:grid;gap:10px}
+.doc .hd{font-weight:700;text-align:center}
+.doc .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.doc .part{background:var(--zone);border-radius:10px;padding:10px 12px;font-size:14.5px;line-height:1.6}
+.doc .part b{display:block;color:var(--acc);margin-bottom:2px}
+.doc .pr{display:block;margin-top:4px;font-size:13px;color:var(--mute)}
+.doc .confs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:6px}
+.doc .confs span{border:1.5px solid var(--acc);border-radius:8px;text-align:center;padding:4px 0;font-weight:700;font-size:14px;background:var(--bg)}
+@media(max-width:600px){.doc .two{grid-template-columns:minmax(0,1fr)}}
+.gantt{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:10px 14px;align-items:center}
+.gantt .lb{font-size:14px;line-height:1.45}.gantt .lb b{display:block}
+.gantt .tk{position:relative;height:36px;background:linear-gradient(var(--mute),var(--mute)) 50% 0/1px 100% no-repeat}
+.gantt .sc{height:22px;background:none;font-size:13px;color:var(--mute)}
+.gantt .sc span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}.gantt .sc span:first-child{transform:none}.gantt .sc span:last-child{transform:translateX(-100%)}
+.gantt .br{position:absolute;top:4px;bottom:4px;display:flex;align-items:center;padding:0 8px;border-radius:4px;font-size:14px;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
+.gantt .buy{background:var(--acc);color:var(--bg);font-weight:700}
+.gantt .sell{border:1.5px solid var(--ink);background:var(--bg)}
+.gantt .zero{border:1.5px dashed var(--mute);color:var(--mute);background:var(--bg)}
+.gantt .net{border-top:1px solid var(--rule);padding-top:10px}
+.tl{list-style:none;padding:0;margin:0}
+.tl li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:0 18px;margin:0}
+.tl .d{text-align:right;font-size:14px;color:var(--mute);padding:9px 0;font-variant-numeric:tabular-nums}
+.tl .e{position:relative;padding:9px 0 9px 20px;border-left:2px solid var(--rule);font-size:15px;line-height:1.6}
+.tl .e::before{content:"";position:absolute;left:-7px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.tl .hit .e{color:var(--acc);font-weight:700}
+.tl .hit .e::before{background:var(--acc)}
+.tl .bar{display:block;height:8px;min-width:3px;margin-top:6px;border-radius:2px;background:var(--acc)}
+@media(max-width:600px){
+ body{font-size:16px;line-height:1.85}
+ table{font-size:13.5px}
+ table:not(.stack) :is(th,td){padding:8px 6px;min-width:3.4em}
+ .tl li{grid-template-columns:5.6em minmax(0,1fr);gap:0 12px}
+ .tl .d{font-size:13px}
+ .gantt{grid-template-columns:minmax(0,1fr);gap:2px 0}.gantt .tk{margin-bottom:10px}.gantt .lb.sp{display:none}.gantt .lb b{display:inline;margin-right:.6em}.gantt .net{border-top:0;padding-top:0}.gantt .tk.net{border:0}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;min-width:0}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-size:12.5px;color:var(--mute)}.stack td:empty{display:none}
+}
+sup.footnote-ref a{color:var(--acc);text-decoration:none;font-size:12px;padding:0 2px;font-weight:700}
+.footnotes{font-size:14px;line-height:1.7;color:var(--mute);border-top:1px solid var(--rule);margin-top:3em}
+.footnotes-sep{display:none}
+.pop{position:absolute;z-index:5;max-width:min(420px,calc(100vw - 24px));background:var(--bg);color:var(--ink);border:1px solid var(--rule);box-shadow:0 8px 28px rgb(0 0 0/.18);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.7}
+.pop p{margin:0}
+.terms{margin:-.3em 0 1.5em}
+.term{background:var(--zone);border-radius:10px;font-size:14.5px;line-height:1.75;margin:0 0 8px}
+.term summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:.55em;min-height:44px;padding:8px 14px;font-weight:700;color:var(--acc)}
+.term summary::-webkit-details-marker{display:none}
+.term summary::before{content:"";flex:none;border:5px solid transparent;border-left:7px solid currentColor;border-right:0;transition:transform .15s}
+.term[open] summary::before{transform:rotate(90deg)}
+.term .tb{padding:0 14px 12px}
+.term .tb :is(p,ul){margin:0 0 .5em}.term .tb ul{padding-left:1.2em}.term .tb li{margin:.15em 0}.term .tb>:last-child{margin-bottom:0}
+@media(min-width:1240px){
+ header .in,article.in{margin-left:calc((100% - 1016px)/2)}
+ .tw{position:relative}
+ .terms{position:absolute;top:.35em;left:calc(100% + 36px);width:260px;margin:0}
+ .term{font-size:14px;line-height:1.7}
+ .term summary{cursor:default;min-height:0;padding:12px 14px 4px}
+ .term summary::before{display:none}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<script>try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="pad">
+<div class="theme" role="group" aria-label="表示の明るさ"><button type="button" data-t="auto">自動</button><button type="button" data-t="light">明るい</button><button type="button" data-t="dark">暗い</button></div>
+<div class="in">
+<h1>⑫ CVA と xVA</h1>
+<p>相手の倒産のリスクを値段にする。信用スプレッドから倒産の確率、CVA の計算と増分、誤方向リスク、DVA、FVA と MVA、システムに要るもの。</p>
+<p class="meta">本文 約16,000字・読む時間の目安 約30分</p>
+</div></header>
+<nav class="pad" aria-label="この章の節"><div class="row"><a href="#s1">この章の位置</a><a href="#s2"><span class="no">1</span>倒産の確率と信用スプレッド</a><a href="#s3"><span class="no">2</span>CVA を計算する</a><a href="#s4"><span class="no">3</span>CVA を動かすもの：担保、新しい取引、市場</a><a href="#s5"><span class="no">4</span>誤方向リスク</a><a href="#s6"><span class="no">5</span>DVA：自分が倒れる側</a><a href="#s7"><span class="no">6</span>資金と資本のコスト：FVA、MVA、KVA</a><a href="#s8"><span class="no">7</span>システムに要るもの</a><a href="#s9">まとめ</a><a href="#s10">演習</a><a href="#s11">解答例</a><a href="#s12">さらに読むなら</a><a href="#s13">付録：この章の計算</a></div><div class="prog"></div></nav>
+<main class="pad"><article class="in"><h1>⑫ CVA と xVA</h1>
+<h2 id="s1">この章の位置</h2>
+<p>この本は、取引のデータが処理されていく順番を地図として使う。</p>
+<ol class="steps"><li>取引を登録する</li><li>市場の金利や為替のデータを集める</li><li>今の価値（時価）を計算する</li><li>市場が少し動いたら時価がいくら変わるかを計算する</li><li>起こりうる損失の大きさを見積もる</li><li>決めた上限と比べる</li><li>規制で求められる資本を計算する</li><li>集計して報告する</li></ol>
+<p>この章は、第4部「相手が倒れたら」の3つ目の章である。⑩では、B社が倒れたら失いうる額、つまりエクスポージャを、将来の月ごとに測った。⑪では、清算機関と証拠金で、それをどこまで覆えるかを見た。どちらの章でも、B社が倒れる確率は使わなかった。</p>
+<p>この章では、地図の3つ目の「時価を計算する」に戻る。エクスポージャに、倒れる確率を掛け合わせると、値段になる。その値段を、時価そのものに入れる。さらに、⑪の5節で見た資金のコストも、同じように時価に入れる。3つの問いに答える。</p>
+<ol>
+<li>B社が倒れるかもしれないことは、取引の値段をいくら下げるか（1〜3節）。</li>
+<li>その値段を、何が大きくしたり小さくしたりするか（3、4節）。</li>
+<li>相手の倒産のほかに、値段に入れるものは何か（5、6節）。</li>
+</ol>
+<p><strong>取引と時点。</strong> 評価日は2026年12月14日（月）である。今日の市場の値と5取引は、②〜⑪と同じ仮想のものを使う。将来のエクスポージャは、⑩の計算そのものである。<strong>B社と銀行Aの信用スプレッド、回収率、資金の調達コストは、この章で置いた仮の値</strong>で、実際の会社の値ではない。3節で足す新しい取引と、4節の誤方向リスクの置き方も、この章で置いたものである。会計と規制は、2026年12月の時点のものを書く。</p>
+<p><strong>単位。</strong> 金額は、断りがなければ百万円である。計算には丸める前の数を使うので、表の値を足し引きしても、最後の桁が合わないことがある。</p>
+<h2 id="s2"><span class="no">1</span>倒産の確率と信用スプレッド</h2>
+<h3>1.1 上乗せの金利から確率を出す</h3>
+<p>B社が倒れる確率は、どこから取るか。手がかりは市場にある。B社のような会社が社債を出してお金を借りるとき、その金利は、基準の金利に上乗せされる。倒れるかもしれない会社に貸す人は、その分だけ高い金利を求めるからである。この上乗せを、<strong>信用スプレッド</strong>と呼ぶ。この章では、B社の信用スプレッドを年 1.00% とする。仮の値である。実際は期間ごとに違い、カーブとして持つが、ここでは期間によらず一定とした。</p>
+<p>上乗せは、倒れたときの損の埋め合わせと考えられる。B社に 100 を貸し、B社が1年の間に倒れる確率を、およそ λ とする。倒れても、一部は戻る。戻る割合を<strong>回収率</strong>と呼び、この章では 40%（仮の値）とする。倒れたら失うのは 1 − 0.4 = 0.6、つまり貸した額の6割である。1年あたりに見込む損は、倒れる確率と失う割合の積で、λ × 0.6 になる。貸す人がこの分を上乗せの金利で受け取っているなら、スプレッド = λ × (1 − 回収率) である。これを λ について解く。</p>
+<blockquote>
+<p>倒産の強さ λ = 信用スプレッド ÷ (1 − 回収率)</p>
+</blockquote>
+<div class="tw"><p>λ は、まだ倒れていない会社が、1年あたりに倒れる割合である。これを<strong>倒産の強さ</strong>と呼ぶ。B社なら 1.00% ÷ 0.6 で、1.6667% になる。</p><div class="terms"><details class="term" open><summary>信用スプレッドと倒産の強さとは</summary><div class="tb"><p>信用スプレッドは、倒れるかもしれない会社に貸すときに、基準の金利に上乗せされる金利。</p>
+<ul>
+<li>倒産の強さ λ = 信用スプレッド ÷ (1 − 回収率)。まだ倒れていない会社が、1年あたりに倒れる割合。</li>
+<li>t 年以内に倒れる確率は 1 − e^(−λt)。</li>
+<li>市場のスプレッドの源の1つが CDS。</li>
+</ul>
+<p>詳しくは1節。</p>
+</div></details></div></div>
+<p>t 年以内に倒れる確率は、1 − e^(−λt) で出す。e^(−λt) は、t 年後まで倒れずに残る確率である。B社の1年以内に倒れる確率が、λ の 1.6667% より少し小さい 1.65% になるのは、倒れずに残っている会社だけが、次に倒れうるからである。④の割引の係数と同じ形をしている。割引の係数が、金利の分だけ毎年少しずつ小さくなったのと同じく、倒れずに残る確率も、毎年 λ の割合で少しずつ減っていく。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>期間</th>
+<th style="text-align:right">B社がその期間のうちに倒れる確率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1年</td>
+<td style="text-align:right">1.65%</td>
+</tr>
+<tr>
+<td>3年</td>
+<td style="text-align:right">4.88%</td>
+</tr>
+<tr>
+<td>5年</td>
+<td style="text-align:right">8.00%</td>
+</tr>
+<tr>
+<td>7年</td>
+<td style="text-align:right">11.01%</td>
+</tr>
+</tbody>
+</table></div>
+<p>T1 の残りの7年のうちに B社が倒れる確率は、およそ1割になる。⑩で、5取引の EE は3〜4年後に山を作った。その頃までに倒れる確率も、小さくはない。</p>
+<p>5節では、銀行A自身が倒れる確率も使う。銀行Aの信用スプレッドは 0.50%、回収率は同じ 40% とする。これも仮の値である。λ は 0.8333% で、7年以内に倒れる確率は 5.67% になる。</p>
+<h3>1.2 市場の確率と、過去に倒れた割合</h3>
+<p>倒れる確率なら、格付け会社が、過去に同じ格付けの会社が実際に何%倒れたかの統計を出している。それを使ってはいけないのか。</p>
+<p>市場のスプレッドから出した確率は、過去に実際に倒れた割合と違い、ふつう大きめに出る。社債を買う人は、平均の損の埋め合わせだけでなく、損が出るかもしれないこと自体を嫌って、その分の上乗せも求めるからである。スプレッドには、平均の損の分と、リスクを嫌う分の両方が入っている。</p>
+<p>値段に使うのは、市場から出した方である。⑤で、時価は、今日の市場の値段に合わせて付けると見た。B社が倒れるリスクを市場で打ち消すなら、打ち消す相手には市場の値段を払う。過去の統計から出した確率で値段を付ければ、打ち消す費用より安い値段を付けることになる。筆者の読み方では、市場の確率を使うのは、⑤の時価の考え方を、倒産のリスクに当てたものである。</p>
+<h3>1.3 CDS</h3>
+<p>市場のスプレッドの源の1つに、<strong>CDS</strong> がある。倒産に備える保険のような取引である。買い手は、決まった料率を、想定元本に対して定期的に払う。その代わりに、決めた会社が倒れたら、(1 − 回収率) × 想定元本を受け取る。B社を対象にした想定元本 100 の CDS を買っておけば、B社が倒れたとき、回収率 40% なら 60 を受け取る。</p>
+<p>CDS の料率は、市場で決まる。倒れたときに受け取る額の見込みと釣り合う料率なので、1.1節と同じ考え方で、料率から倒産の強さが出る。CDS の料率は、信用スプレッドの源になる。</p>
+<p>CDS は、この章に2つの場面で出てくる。1つは、ここで見た、倒れる確率を市場から取る場面である。もう1つは、3節で見る、倒産のリスクを打ち消す場面である。B社が倒れたら銀行Aは損をするが、B社の CDS を買っておけば、そのとき受け取る額で損を埋められる。</p>
+<h3>1.4 代わりのスプレッド</h3>
+<p>困るのは、B社のような会社には、CDS も、取引の多い社債もないことが多い点である。銀行の顧客の事業会社の多くは、市場で信用の値段が付いていない。</p>
+<p>そのときは、業種や格付けが近い会社の CDS の指数などから、代わりのスプレッドを当てる。例えば、B社が国内の製造業で、ある格付けなら、同じ業種と格付けの会社のスプレッドをまとめた値を使う。これを、<strong>代わりのスプレッド</strong>と呼ぶ。</p>
+<p>どの代わりを当てるかは、2節の CVA の数を、ほぼそのまま決める。2節で見るとおり、CVA はスプレッドにほぼ比例するので、1.00% を当てるか 2.00% を当てるかで、CVA は2倍近く変わる。どの相手方に、どの代わりを、どんな理由で当てたかの記録がなければ、CVA の数が動いたときに説明できない。筆者の読み方では、代わりのスプレッドの当て方は、⑤の独立価格検証で確かめた時価の入力と同じく、取引をした部署とは別の目で確かめる対象である。</p>
+<h2 id="s3"><span class="no">2</span>CVA を計算する</h2>
+<h3>2.1 月ごとに足す</h3>
+<p>⑩の3節で、5取引を1つのネッティングセットにし、担保なしで、将来の月ごとの EE を出した。EE は、その月に B社が倒れたら、平均して失いうる額である。値段にするには、これに、B社がその月に倒れる確率を合わせればよい。</p>
+<p>ある月に B社が倒れたとする。銀行Aはその月の EE を失いうるが、回収率の分は戻るので、失うのは (1 − 回収率) × EE である。これに、その月に倒れる確率を掛け、今日の値に割り引けば、その月の分の損の値段になる。これを、今日から7年後まで、月ごとに足す。</p>
+<blockquote>
+<p>CVA = (1 − 回収率) × Σ（その月の EE × B社がその月に倒れる確率 × 割引の係数）</p>
+</blockquote>
+<p>その月に倒れる確率は、「月の初めまで倒れずに残る確率 − 月の終わりまで倒れずに残る確率」で出す。割引の係数は、③の円の今日のカーブから取る。</p>
+<p>月ごとに足すのは、⑩の EE が月ごとに出してあるからである。⑩で見たとおり、EE は、T4 が満期を迎える半年後や、T3 と T5 が消える1年後、T1 と T2 の支払日ごとに、段差を作る。刻みを年ごとに粗くすると、この段差を取りこぼす。刻みを細かくするほど正確になるが、⑩の計算の量も増える。</p>
+<p>⑩の EE に当てると、11.17 になる。</p>
+<h3>2.2 どの年に集まるか</h3>
+<p>年ごとに分けると、次のとおりである。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>年</th>
+<th style="text-align:right">その年の分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1年目</td>
+<td style="text-align:right">0.92</td>
+</tr>
+<tr>
+<td>2年目</td>
+<td style="text-align:right">1.61</td>
+</tr>
+<tr>
+<td>3年目</td>
+<td style="text-align:right">2.11</td>
+</tr>
+<tr>
+<td>4年目</td>
+<td style="text-align:right">2.45</td>
+</tr>
+<tr>
+<td>5年目</td>
+<td style="text-align:right">1.99</td>
+</tr>
+<tr>
+<td>6年目</td>
+<td style="text-align:right">1.40</td>
+</tr>
+<tr>
+<td>7年目</td>
+<td style="text-align:right">0.69</td>
+</tr>
+<tr>
+<td>合計</td>
+<td style="text-align:right">11.17</td>
+</tr>
+</tbody>
+</table></div>
+<figure><svg class="chart" viewBox="0 0 360 306" role="img" aria-label="上は⑩の担保なしの EE の月ごとの線、下は年ごとの CVA の棒。1年目 0.92、2年目 1.61、3年目 2.11、4年目 2.45、5年目 1.99、6年目 1.40、7年目 0.69。合計 11.17。EE が大きい3〜5年目の分が大きい。"><text class="lg" x="4" y="10">EE（⑩、担保なし）</text><line class="ax" x1="44" x2="350" y1="96.7" y2="96.7"/><text x="4" y="100.7">100</text><line class="ax" x1="44" x2="350" y1="63.3" y2="63.3"/><text x="4" y="67.3">200</text><line class="ax" x1="44" x2="350" y1="30.0" y2="30.0"/><text x="4" y="34.0">300</text><line class="zr" x1="44" x2="350" y1="130" y2="130"/><polyline class="ln" points="44.0,130.0 47.6,126.7 51.3,124.1 54.9,121.5 58.6,118.9 62.2,116.5 65.9,90.4 69.5,87.3 73.1,83.8 76.8,79.6 80.4,76.4 84.1,72.5 87.7,86.0 91.4,84.1 95.0,82.5 98.6,80.3 102.3,78.6 105.9,76.8 109.6,75.2 113.2,73.2 116.9,71.3 120.5,69.2 124.1,67.2 127.8,64.9 131.4,67.6 135.1,65.6 138.7,63.5 142.4,61.6 146.0,59.3 149.6,57.4 153.3,55.4 156.9,53.2 160.6,51.2 164.2,48.8 167.9,46.4 171.5,44.1 175.1,46.9 178.8,45.6 182.4,44.4 186.1,42.9 189.7,41.4 193.4,39.9 197.0,38.3 200.6,36.3 204.3,34.7 207.9,32.9 211.6,31.1 215.2,29.4 218.9,58.6 222.5,57.6 226.1,56.6 229.8,55.7 233.4,54.7 237.1,53.6 240.7,52.6 244.4,51.4 248.0,50.1 251.6,48.8 255.3,47.4 258.9,46.2 262.6,75.6 266.2,75.2 269.9,74.8 273.5,74.4 277.1,74.0 280.8,73.6 284.4,73.2 288.1,72.5 291.7,71.8 295.4,71.1 299.0,70.4 302.6,69.7 306.3,99.7 309.9,99.7 313.6,99.6 317.2,99.6 320.9,99.6 324.5,99.6 328.1,99.6 331.8,99.5 335.4,99.5 339.1,99.5 342.7,99.5 346.4,99.5 350.0,130.0"/><text class="lg" x="4" y="162">年ごとの CVA（合計 11.17）</text><line class="ax" x1="44" x2="350" y1="245.3" y2="245.3"/><text x="4" y="249.3">1</text><line class="ax" x1="44" x2="350" y1="210.7" y2="210.7"/><text x="4" y="214.7">2</text><line class="ax" x1="44" x2="350" y1="176.0" y2="176.0"/><text x="4" y="180.0">3</text><line class="zr" x1="44" x2="350" y1="280" y2="280"/><text x="4" y="284">0</text><rect class="pt" x="48.0" y="248.0" width="35.7" height="32.0"/><text class="em" x="65.9" y="244.0" text-anchor="middle">0.92</text><rect class="pt" x="91.7" y="224.3" width="35.7" height="55.7"/><text class="em" x="109.6" y="220.3" text-anchor="middle">1.61</text><rect class="pt" x="135.4" y="206.7" width="35.7" height="73.3"/><text class="em" x="153.3" y="202.7" text-anchor="middle">2.11</text><rect class="pt" x="179.1" y="194.9" width="35.7" height="85.1"/><text class="em" x="197.0" y="190.9" text-anchor="middle">2.45</text><rect class="pt" x="222.9" y="210.9" width="35.7" height="69.1"/><text class="em" x="240.7" y="206.9" text-anchor="middle">1.99</text><rect class="pt" x="266.6" y="231.6" width="35.7" height="48.4"/><text class="em" x="284.4" y="227.6" text-anchor="middle">1.40</text><rect class="pt" x="310.3" y="256.2" width="35.7" height="23.8"/><text class="em" x="328.1" y="252.2" text-anchor="middle">0.69</text><text x="44.0" y="298" text-anchor="middle">0年</text><text x="87.7" y="298" text-anchor="middle">1年</text><text x="131.4" y="298" text-anchor="middle">2年</text><text x="175.1" y="298" text-anchor="middle">3年</text><text x="218.9" y="298" text-anchor="middle">4年</text><text x="262.6" y="298" text-anchor="middle">5年</text><text x="306.3" y="298" text-anchor="middle">6年</text><text x="350.0" y="298" text-anchor="middle">7年</text></svg><figcaption>図　⑩の EE（上）と、年ごとの CVA（下）。CVA は、EE にその月に倒れる確率と割引を掛けて足したもの。EE が大きい4年目の分が最も大きく、1年目の分は全体の 8% にとどまる。</figcaption></figure>
+<p>最も大きいのは4年目の 2.45 で、3〜5年目に集まる。⑩で、EE は、先の時点ほど金利が大きく動いている可能性が高まって上がり、T1 の支払いが進むにつれて下がる、山の形だった。CVA の年ごとの分は、この山をなぞる。</p>
+<p>月ごとに倒れる確率は、λ が一定なのでほぼ一定である。後の月ほど、それまでに倒れた分だけ残りが減るので、わずかに小さくなるだけである。だから、年ごとの形は、ほとんど EE の形で決まる。</p>
+<p>1年目の分は 0.92 で、全体の8%しかない。⑩の1年間の EPE 94.06 は、1年目だけを見た数だった。値段にとっては、それより先の年の方がずっと効く。EE を何年先まで、どれだけ正しく出すかが、CVA の数を決める。</p>
+<h3>2.3 目安の式：保険料と見る</h3>
+<p>式を単純にすると、意味が見える。1か月に倒れる確率は、およそ λ ÷ 12 である。(1 − 回収率) × λ は、1.1節の式から信用スプレッドそのものである。だから CVA は、およそ次の形になる。</p>
+<blockquote>
+<p>CVA ≒ 割り引いた EE の平均 × 信用スプレッド × 期間</p>
+</blockquote>
+<p>5取引では、割り引いた EE の7年の平均は 169.02 で、169.02 × 1.00% × 7年 = 11.83 になる。月ごとに足した 11.17 に近い。</p>
+<p>この形から、CVA は、EE に対して、B社のスプレッドを保険料のように毎年払い続けたもの、と読める。1.3節の CDS で言えば、想定元本を毎月の EE に合わせた B社の CDS を、買い続ける費用に近い。目安の方が少し大きいのは、早い年に倒れてしまえば後の年には倒れようがない、という分を無視しているからである。</p>
+<h3>2.4 名前を付ける</h3>
+<div class="tw"><p>ここで名前を付ける。相手の倒産のリスクを入れて、時価から差し引く調整を、<strong>CVA</strong> と呼ぶ。英語の Credit Valuation Adjustment の頭文字である。</p><div class="terms"><details class="term" open><summary>CVA とは</summary><div class="tb"><p>相手の倒産のリスクを入れて、取引の時価から差し引く調整（Credit Valuation Adjustment）。</p>
+<ul>
+<li>(1 − 回収率) × 将来の各時点の EE × その時点に倒れる確率 × 割引、を足して出す。</li>
+<li>目安は、EE の平均 × 信用スプレッド × 期間。</li>
+<li>新しい取引の値段に入れるのは、取引全体の差（増分の CVA）。</li>
+</ul>
+<p>詳しくは2、3節。</p>
+</div></details></div></div>
+<p>④までの時価は、相手が倒れないとして付けていた。5取引の時価の合計は −21.43 だった。B社が倒れうることを入れると、銀行Aから見た時価は、そこから CVA の 11.17 を引いたものになる。</p>
+<p>引くのは、取引1本ずつの時価からではなく、ネッティングセット全体の時価からである。CVA は、5取引をまとめた EE から出したので、5取引のどれか1本に属するものではない。取引ごとの時価を足し上げる④までの計算に、ネッティングセットごとの調整が1行加わる、という形になる。</p>
+<p>5取引の時価は −21.43 で、今日は銀行Aが B社に払う側である。今日 B社が倒れても、銀行Aは何も失わない。それでも CVA は0にならない。⑩の3節で見たとおり、今日のエクスポージャが0でも、将来の EE は0ではないからである。CVA は、今日の時価ではなく、将来の EE で決まる。</p>
+<p>大きさを、①の T1 と比べる。①で、T1 で銀行が得る利ざやは、7年分で 14.0 だった。そのとき、利ざやの小ささと、相手が倒れたときに失う額の大きさの違いを見た。CVA の 11.17 は、その2つを、倒れる確率でつないだ値段である。利ざやと比べて、小さくはない。</p>
+<h3>2.5 スプレッドを変えると</h3>
+<p>B社のスプレッドだけを変えて、計算し直す。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:right">B社のスプレッド</th>
+<th style="text-align:right">CVA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0.5%</td>
+<td style="text-align:right">5.75</td>
+</tr>
+<tr>
+<td style="text-align:right">1.0%</td>
+<td style="text-align:right">11.17</td>
+</tr>
+<tr>
+<td style="text-align:right">2.0%</td>
+<td style="text-align:right">21.12</td>
+</tr>
+<tr>
+<td style="text-align:right">5.0%</td>
+<td style="text-align:right">44.79</td>
+</tr>
+</tbody>
+</table></div>
+<p>CVA は、ほぼスプレッドに比例する。2.3節の目安の式のとおりである。ただし、比例より少し小さい。5.0% は 1.0% の5倍だが、CVA の 44.79 は 11.17 の5倍に届かない。倒れる確率が大きいと、早い年に倒れてしまう分が増え、後の年まで残ってから倒れる確率が、その分だけ食われるからである。CVA が集まる3〜5年目は、その前の年に倒れた分の影響を受ける。</p>
+<h3>2.6 ネッティング</h3>
+<p>5取引を、取引ごとに別のネッティングセットにすると、次のとおりである。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ネッティングセット</th>
+<th style="text-align:right">CVA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1 だけ</td>
+<td style="text-align:right">15.12</td>
+</tr>
+<tr>
+<td>T2 だけ</td>
+<td style="text-align:right">0.00</td>
+</tr>
+<tr>
+<td>T3 だけ</td>
+<td style="text-align:right">1.43</td>
+</tr>
+<tr>
+<td>T4 だけ</td>
+<td style="text-align:right">0.13</td>
+</tr>
+<tr>
+<td>T5 だけ</td>
+<td style="text-align:right">0.00</td>
+</tr>
+<tr>
+<td>取引ごとの合計</td>
+<td style="text-align:right">16.68</td>
+</tr>
+<tr>
+<td>5取引で1つ</td>
+<td style="text-align:right">11.17</td>
+</tr>
+</tbody>
+</table></div>
+<p>T2 と T5 は、⑩で見たとおり、単独では EE がほぼ0なので、CVA も0である。5取引をまとめると、払う側の T2 や T5 が T1 と T3 のプラスを打ち消し、11.17 になる。⑩でネッティングがエクスポージャを減らしたのと同じ形で、CVA も減る。</p>
+<p>T1 だけの行は、とくに目を引く。T1 だけなら CVA は 15.12 で、①の利ざや 14.0 を超える。B社と T1 だけを結び、ほかの取引がなかったとすれば、利ざやを全部 CVA に充てても足りない。T1 の値段が利ざやに見合うかどうかは、B社とほかにどんな取引があり、それが同じネッティングセットに入るかで変わる。この見方は、3.2節の増分の CVA につながる。</p>
+<h2 id="s4"><span class="no">3</span>CVA を動かすもの：担保、新しい取引、市場</h2>
+<h3>3.1 担保</h3>
+<p>⑩の4節では、VM を受け渡すと、EE が大きく下がった。閾値0、MPOR 10日では、1年間の EPE は 94.06 から 19.04 になった。CVA は EE から作るので、同じように下がる。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>担保</th>
+<th style="text-align:right">CVA</th>
+<th style="text-align:right">担保なしに対する割合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>なし</td>
+<td style="text-align:right">11.17</td>
+<td style="text-align:right">100%</td>
+</tr>
+<tr>
+<td>閾値0、MPOR 10日</td>
+<td style="text-align:right">0.46</td>
+<td style="text-align:right">4%</td>
+</tr>
+<tr>
+<td>閾値100、MPOR 10日</td>
+<td style="text-align:right">5.25</td>
+<td style="text-align:right">47%</td>
+</tr>
+</tbody>
+</table></div>
+<p>閾値0なら、CVA は 0.46 で、担保なしの 4% まで下がる。担保があれば、何年先でも、残るのは直前の10日分の動きだけで、EE は積み上がらない。2.2節で CVA が集まっていた3〜5年目の山が、ほとんど消える。閾値100 では、CVA は 5.25 で、47% が残る。100 までの分は担保で覆われないからである。</p>
+<p>担保の契約は、CVA を通じて、取引の値段に効く。B社と担保をやり取りする契約を結べば、銀行Aは B社に良い値段を出せる。閾値を 100 から0に下げる交渉は、CVA で言えば 5.25 と 0.46 の差をめぐる交渉である。</p>
+<p>それでも、この章の B社は担保をやり取りしない。⑪の3節で見たとおり、B社のようなシステム上重要でない事業会社は、証拠金の規制の対象にならない。事業会社にとって、相場が動くたびに担保を出し入れするのは、資金繰りの負担になる。だから担保なしを選ぶ。その代わり、銀行Aは CVA を値段に乗せる。筆者の読み方では、担保を出すか、CVA を払うかは、B社にとっての選び方の問題である。</p>
+<p>閾値0の 0.46 が0にならないのは、⑩で見たとおり、MPOR の10日の間の動きが残るからである。差し入れた担保が B社の倒産で戻らない分も、ここに入っている。⑩の4.2節の (d) で、担保があると1か月後の EE がかえって大きくなる時期があった。</p>
+<h3>3.2 新しい取引：増分の CVA</h3>
+<p>B社が、新しい取引を申し込んできたとする。銀行Aが固定 1.30% を払い、変動を受け取る5年の円金利スワップで、想定元本は 5,000 である。1.30% は、今日の時価が0になる固定金利とする。⑩の演習2で考えたのと同じ形の取引である。</p>
+<p>この取引だけで CVA を計算すると、0.13 になる。時価は0から始まるが、金利が上がる経路では銀行Aが受け取る側になり、EE が生まれるからである。</p>
+<p>5取引と同じネッティングセットに入れると、話が変わる。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>取引</th>
+<th style="text-align:right">CVA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>新しい取引だけ</td>
+<td style="text-align:right">0.13</td>
+</tr>
+<tr>
+<td>5取引</td>
+<td style="text-align:right">11.17</td>
+</tr>
+<tr>
+<td>5取引と新しい取引（同じネッティングセット）</td>
+<td style="text-align:right">9.81</td>
+</tr>
+<tr>
+<td>新しい取引を足したことによる差</td>
+<td style="text-align:right">−1.36</td>
+</tr>
+</tbody>
+</table></div>
+<figure><svg class="chart" viewBox="0 0 360 150" role="img" aria-label="B社との取引の CVA。担保なし（5取引） 11.17、閾値100、MPOR 10日 5.25、閾値0、MPOR 10日 0.46、新しい取引を足す（6取引） 9.81。"><line class="ax" x1="220.0" x2="220.0" y1="6" y2="126"/><text x="220.0" y="142" text-anchor="middle">4</text><line class="ax" x1="270.0" x2="270.0" y1="6" y2="126"/><text x="270.0" y="142" text-anchor="middle">8</text><line class="ax" x1="320.0" x2="320.0" y1="6" y2="126"/><text x="320.0" y="142" text-anchor="middle">12</text><line class="zr" x1="170" x2="170" y1="6" y2="126"/><text x="170" y="142" text-anchor="middle">0</text><text x="4" y="25">担保なし（5取引）</text><rect class="pt" x="170" y="13" width="139.7" height="18"/><text class="em" x="313.7" y="26">11.17</text><text x="4" y="55">閾値100、MPOR 10日</text><rect class="pt" opacity="0.55" x="170" y="43" width="65.6" height="18"/><text class="em" x="239.6" y="56">5.25</text><text x="4" y="85">閾値0、MPOR 10日</text><rect class="pt" opacity="0.55" x="170" y="73" width="5.8" height="18"/><text class="em" x="179.8" y="86">0.46</text><text x="4" y="115">新しい取引を足す（6取引）</text><rect class="pt" opacity="0.55" x="170" y="103" width="122.6" height="18"/><text class="em" x="296.6" y="116">9.81</text></svg><figcaption>図　B社との取引の CVA。担保を受け渡すと、EE が下がる分だけ CVA も下がる。新しい取引（銀行Aが固定を払う5年のスワップ）は、それだけなら CVA 0.13 だが、5取引に足すと、打ち消しが効いて、全体の CVA は 11.17 から 9.81 に下がる（−1.36）。</figcaption></figure>
+<p>新しい取引を足したのに、CVA は 11.17 から 9.81 に下がる。理由は取引の向きである。T1 は銀行Aが固定を受け取る7年のスワップで、金利が下がると時価が上がる。5取引の EE は、T1 の時価が上がる経路から大きく生まれている。新しい取引は、銀行Aが固定を払うので、金利が下がると時価が下がる。T1 が大きくプラスになる経路で、新しい取引はマイナスになり、差し引きのプラスを削る。新しい取引は、T1 の金利のリスクを打ち消す向きにある。</p>
+<p>新しい取引の CVA は、その取引だけでは決まらない。同じ相手との取引全体の CVA が、足す前と後でいくら変わるかで決まる。この差を、<strong>増分の CVA</strong> と呼ぶ。取引を結ぶときに値段に入れるのは、この増分である。この例では、0.13 ではなく −1.36 で、銀行Aは、CVA の分だけ B社に有利な値段を出せる。</p>
+<p>ここから、システムへの要件が出る。取引の値段を出すシステムは、取引を結ぶ時点で、同じネッティングセットの取引全体の EE を、新しい取引を入れて計算し直す必要がある。⑩の EE は、2000本の経路それぞれで、毎月7年分の時価を計算し直したものだった。それを、顧客に値段を答えるまでの間に行う。</p>
+<h3>3.3 市場が動くと</h3>
+<p>CVA は、2つの道を通って、市場とともに動く。1つは EE である。EE は、今日の金利や為替から始まる将来の動きで作るので、今日の金利や為替が動けば、EE も動く。もう1つは、B社のスプレッドである。スプレッドが広がれば、2.5節の表のとおり、CVA は増える。</p>
+<p>CVA は時価から差し引く調整なので、CVA が増えれば、銀行Aの時価はその分下がり、損になる。だから CVA にも、⑤の感応度がある。金利が 1bp 動いたら、B社のスプレッドが 1bp 動いたら、CVA はいくら動くか。CVA は、それ自体が市場リスクを持つ持ち高である。</p>
+<p>例で見る。円の金利が大きく下がったとする。T1 の時価は上がるが、⑪の H1 の時価が同じだけ下がるので、取引の時価の損益は打ち消し合う。しかし、T1 の時価が上がれば、B社へのエクスポージャも大きくなり、将来の EE が上がって、CVA が増える。CVA の分だけ、銀行Aは損をする。H1 は T1 の時価を打ち消すが、CVA の動きまでは打ち消さない。同じく、B社のスプレッドが 1.00% から 2.00% に広がれば、CVA は 11.17 から 21.12 に増え、その差が損になる。取引のリスクを打ち消しても、CVA のリスクは別に残る。</p>
+<p>この損益を管理し、CDS や金利スワップで打ち消す部署を、<strong>CVA デスク</strong>や <strong>xVA デスク</strong>と呼ぶ。銀行によって形は違う。スプレッドが動いた分は CDS で、EE を通じて金利や為替が動いた分は金利スワップなどで打ち消す。B社の CDS がなければ、B社のスプレッドそのものの動きは打ち消せない。筆者の読み方では、そのときは、代わりのスプレッドに使った指数のような、近い動きをするもので打ち消すことになる。</p>
+<h3>3.4 会計と規制</h3>
+<p>CVA は、銀行の中だけの値付けの工夫ではない。会計の基準が、時価に入れることを求めている。国際的な会計基準の IFRS 第13号は、時価に、相手方の不履行のリスクと、自分の不履行のリスクを入れることを求める。日本でも、企業会計基準第30号「時価の算定に関する会計基準」が、2021年4月1日以後に始まる年度から適用された。時価は、市場の参加者の間で資産を売るとき、または負債を移すときの価格で測る。相手方の不履行のリスクは、この価格を通じて時価に入る。負債の時価に自分の不履行のリスクを入れることは、基準に明記されている。自分の不履行のリスクの側は、5節で見る。</p>
+<p>規制も、CVA を重く見る。2008年の金融危機で、取引相手の信用リスクによる損の約3分の2は、相手が実際に倒れたことによるものではなく、CVA の悪化による時価の損だった、と、バーゼル委員会は2011年に述べた。相手のスプレッドが広がると、相手がまだ倒れていなくても、CVA が増えて損が出る。危機のときは、多くの相手のスプレッドが同時に広がり、同時に相場も大きく動いて EE も変わる。3.3節の2つの道が、一度に開く。これが、CVA に資本を求める理由である。計算は⑬で扱う。</p>
+<h2 id="s5"><span class="no">4</span>誤方向リスク</h2>
+<h3>4.1 2節が置いていたこと</h3>
+<p>2節の式は、月ごとに、EE と倒れる確率を掛けた。これは、B社が倒れるかどうかと、そのときのエクスポージャの大きさは関係ない、と置いていたことになる。B社が倒れる経路でも倒れない経路でも、エクスポージャの平均は同じ EE だとみなしたからである。</p>
+<div class="tw"><p>実際には、関係することがある。B社が倒れやすいときに、銀行Aの B社へのエクスポージャも大きくなるなら、損は2節の計算より大きくなる。倒れるときに限って、失う額が大きいからである。これを、<strong>誤方向リスク</strong>と呼ぶ。逆に、B社が倒れやすいときにエクスポージャが小さくなるなら、損は小さくなる。こちらを正方向と呼ぶ。</p><div class="terms"><details class="term" open><summary>誤方向リスクとは</summary><div class="tb"><p>相手が倒れやすいときに、その相手へのエクスポージャも大きくなること。</p>
+<ul>
+<li>倒れるときに限って失う額が大きいので、CVA は大きくなる。</li>
+<li>逆に、倒れやすいときにエクスポージャが小さくなるのが正方向。</li>
+<li>相手がどんな商売をしているかで決まる。</li>
+</ul>
+<p>詳しくは4節。</p>
+</div></details></div></div>
+<h3>4.2 金利が下がると業績が悪くなる会社</h3>
+<p>この章の例えで考える。B社が、円の金利が下がる局面で業績が悪くなる会社だとする。例えば、景気が悪くなると金利が下がり、同時に B社の売上も落ちる、という会社である。</p>
+<p>T1 は、銀行Aが固定を受け取るスワップなので、金利が下がると時価が上がる。すると、T1 の時価が上がって銀行Aのエクスポージャが大きくなるときに、B社は倒れやすくなる。誤方向である。</p>
+<p>これを計算に入れる。⑩の2000本の経路それぞれで、1年後の5取引の時価を見る。時価が高い経路ほど、B社の倒れる確率を高くし、低い経路ほど低くする。ただし、2000本で平均した倒れる確率は、1節の値にそろえる。B社のスプレッドは同じままで、どの経路で倒れやすいかだけを変える。逆に、時価が高い経路ほど倒れにくくしたものが、正方向である。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>倒れやすさと時価の関係</th>
+<th style="text-align:right">CVA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>関係なし（2節）</td>
+<td style="text-align:right">11.17</td>
+</tr>
+<tr>
+<td>誤方向（時価が高い経路ほど倒れやすい）</td>
+<td style="text-align:right">12.79</td>
+</tr>
+<tr>
+<td>正方向（時価が高い経路ほど倒れにくい）</td>
+<td style="text-align:right">9.66</td>
+</tr>
+</tbody>
+</table></div>
+<p>同じスプレッドでも、関係の向きで CVA が変わる。誤方向では 12.79 で、2節より大きい。エクスポージャの大きい経路に、倒れる確率が寄るからである。平均の倒れる確率はそろえてあるので、この差は、EE の大きさからでもスプレッドの大きさからでもなく、2つの重なり方から来ている。</p>
+<p>正方向の 9.66 は、逆の会社に当たる。例えば、B社が、金利が下がる局面で業績が良くなりやすい会社なら、金利が下がって T1 の時価が上がる経路で、B社は倒れにくくなる。同じ5取引、同じスプレッドでも、B社がどんな商売をしている会社かで、CVA は 9.66 から 12.79 まで動きうる。2節の 11.17 は、そのどちらでもないと置いた場合の数である。</p>
+<p>関係の強さを、データから決めるのは難しい。B社のように CDS がなければ、B社の倒れやすさと金利が過去にどう一緒に動いたかを、市場で観測できない。筆者の読み方では、この表は、関係の向きで CVA がどれほど変わりうるかを見るためのもので、B社の正しい CVA を示すものではない。</p>
+<h3>4.3 一般的なものと個別のもの</h3>
+<p>バーゼルの基準は、誤方向リスクを2種類に分ける。</p>
+<p>1つは、<strong>一般的な誤方向リスク</strong>で、市場全体の動きを通じて生じる。4.2節の例は、金利と景気という市場全体の動きを通じて、B社の倒れやすさとエクスポージャがつながっていた。</p>
+<p>もう1つは、<strong>個別の誤方向リスク</strong>で、取引の仕組みそのものから生じる。例えば、相手が自分の会社の株を担保に差し出す場合である。相手が倒れるときには、その株の値段も大きく下がっているはずなので、担保は、最も要るときに価値を失う。相手の親会社を対象にした CDS を、その相手から買う場合も同じである。親会社が倒れるときには、同じグループの相手も倒れやすく、CDS で受け取るはずの額を、相手から受け取れないおそれが高い。</p>
+<p>個別の誤方向リスクは、モデルで測るより、取引の段階で避ける。関係が仕組みから明らかなので、測るまでもなく危うい。相手の株を担保に受け取らない、相手の親会社の CDS を相手から買わない、といった決めごとにする。</p>
+<p>そのために、システムには、相手方と、取引の対象や担保の発行体との関係が要る。取引の対象とは、株や債券の取引なら、その株や債券を出した会社をいう。相手方と、取引の対象や担保の株、債券を出した会社が、同じ企業グループかどうかが分かれば、個別の誤方向リスクのある取引を、結ぶ前に見つけられる。</p>
+<h2 id="s6"><span class="no">5</span>DVA：自分が倒れる側</h2>
+<h3>5.1 逆から見る</h3>
+<p>2節までは、B社が倒れる側だけを見た。B社から見れば、銀行Aも倒れうる相手である。銀行Aが倒れたら、B社は、銀行Aに対するエクスポージャを失う。</p>
+<p>銀行Aから見て5取引の時価がマイナスの経路では、銀行Aが払う側で、B社の側にエクスポージャがある。⑩の EE と逆に、マイナスの経路はそのまま、プラスの経路は0として平均したものを、<strong>負のエクスポージャ</strong>（ENE）と呼ぶ。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>時点</th>
+<th style="text-align:right">ENE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1か月</td>
+<td style="text-align:right">−24.40</td>
+</tr>
+<tr>
+<td>6か月</td>
+<td style="text-align:right">−60.81</td>
+</tr>
+<tr>
+<td>1年</td>
+<td style="text-align:right">−7.12</td>
+</tr>
+<tr>
+<td>3年</td>
+<td style="text-align:right">−1.18</td>
+</tr>
+</tbody>
+</table></div>
+<p>ENE は、最初の1年に大きく、その後は小さい。今日の時価は −21.43 で、銀行Aが払う側から始まり、払う側の T5 も残っている。1年で T3 と T5 が消え、T1 と T2 が残ると、ほとんどの経路で銀行Aが受け取る側になり、ENE は小さくなる。</p>
+<h3>5.2 払わずに済む分</h3>
+<p>銀行Aが倒れたとき、B社は、銀行Aが払うはずだった額の一部しか受け取れない。銀行Aの側から見ると、払うはずだった額の一部を、払わずに済むことになる。これは、銀行Aにとって値段のプラスになる。</p>
+<div class="tw"><p>2節の CVA と同じ式を、向きを逆にして当てる。ENE の大きさに、銀行Aがその月に倒れる確率と、(1 − 銀行Aの回収率) と、割引の係数を掛けて足す。この値を、<strong>DVA</strong> と呼ぶ。英語の Debit Valuation Adjustment の頭文字である。</p><div class="terms"><details class="term" open><summary>DVA とは</summary><div class="tb"><p>銀行自身が倒れるリスクを、相手の側から見た CVA として入れる調整（Debit Valuation Adjustment）。</p>
+<ul>
+<li>負のエクスポージャ（ENE）に、自分が倒れる確率などを掛けて足す。</li>
+<li>自分の信用が悪くなると、DVA が増えて利益が出る形になる。</li>
+</ul>
+<p>詳しくは5節。</p>
+</div></details></div></div>
+<p>この章の数では、DVA は 0.28 になる。CVA の 11.17 よりずっと小さい。ENE が大きいのは最初の1年だけで、銀行Aのスプレッドも B社の半分だからである。CVA と DVA を合わせた双方向の調整は、銀行Aから見て −CVA + DVA = −10.90 である。</p>
+<p>B社の側から見ると、同じことが逆になる。銀行Aの DVA は、B社が銀行Aに対して計算する CVA に当たる。銀行Aの CVA は、B社の DVA に当たる。筆者の読み方では、双方が CVA と DVA の両方を時価に入れれば、同じ取引の時価を、両者が同じ額の表と裏として見ることになる。片方だけを入れれば、銀行Aは B社が倒れる分を値段から引くのに、B社は銀行Aが倒れる分を引けず、値段が合いにくい。</p>
+<p>ここで単純化を1つ書いておく。B社が先に倒れれば、その後に銀行Aが倒れても、取引はもう残っていない。この章の DVA は、B社が先に倒れる場合を除かずに計算した。どちらが先に倒れるかを考えると、少し小さくなる。</p>
+<h3>5.3 自分の信用が悪くなると、利益が出る</h3>
+<p>DVA には、奇妙な性質がある。銀行Aのスプレッドが 0.50% から 1.00% に広がったとする。銀行Aの信用が悪くなったということである。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:right">銀行Aのスプレッド</th>
+<th style="text-align:right">DVA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0.50%</td>
+<td style="text-align:right">0.28</td>
+</tr>
+<tr>
+<td style="text-align:right">1.00%</td>
+<td style="text-align:right">0.55</td>
+</tr>
+<tr>
+<td style="text-align:right">差</td>
+<td style="text-align:right">+0.27</td>
+</tr>
+</tbody>
+</table></div>
+<p>DVA は 0.28 から 0.55 に増え、銀行Aに +0.27 の利益が出る。スプレッドが2倍になり、DVA もほぼ2倍になった。2.5節の CVA と同じく、DVA もスプレッドにほぼ比例する。自分が倒れやすくなると、払わずに済む見込みが増えるので、時価が上がる。自分の信用が悪くなると、利益が出る。</p>
+<p>この章の DVA は小さいので、利益も小さい。しかし、銀行全体では、払う側の取引も、相手の数も多い。銀行の信用が大きく悪くなった時期に、DVA の利益が決算の数を押し上げる、ということが起こりうる。</p>
+<p>この利益は、実現しにくい。払わずに済むのは、銀行Aが実際に倒れたときだけである。倒れずに取引を続ければ、銀行Aは全額を払う。</p>
+<p>だから規制の資本では、自分の信用の悪化による利益を、資本から差し引く。信用が悪くなるほど資本が厚く見える、ということがないようにするためである。一方、会計では、IFRS 第13号で、DVA も時価に入る。3.4節で見たとおり、時価には自分の不履行のリスクも入れるからである。同じ DVA が、会計の時価には入り、規制の資本からは除かれる。</p>
+<h2 id="s7"><span class="no">6</span>資金と資本のコスト：FVA、MVA、KVA</h2>
+<h3>6.1 ⑪の5節の続き</h3>
+<p>⑪の5節で、B社とは担保がなく、打ち消しの取引には担保がある形だと、お金が先に出ていくのを見た。金利が動いて B社との取引の時価が上がると、打ち消しの取引の時価は下がり、その分の VM を払わなければならない。B社からは、お金が入らない。</p>
+<p>この章では、5取引のリスクを、⑪の H1、H2 のように担保をやり取りする取引で打ち消しているとみなす。すると、B社に対する時価がプラスの間は、その分を、打ち消しの側で担保として差し入れている。そのお金を、銀行Aは借りてくる。銀行Aが担保なしでお金を借りるときの金利は、基準の金利に上乗せが付く。この章では、その上乗せを 0.40% とする。仮の値である。これを、資金の調達コストと呼ぶ。</p>
+<h3>6.2 FVA</h3>
+<p>借りる額の見込みは、B社に対する時価のプラスの部分の平均、つまり EE である。EE に、上乗せの 0.40% を期間の分だけ掛け、割り引いて足す。これが資金のコストで、<strong>FCA</strong> と呼ぶ。⑩の EE に当てると 4.73 になる。形は、2.3節の CVA の目安の式に近い。CVA は EE に B社のスプレッドを掛けたもので、FCA は EE に銀行Aの資金の上乗せを掛けたものである。</p>
+<p>逆向きもある。B社に対する時価がマイナスの間、つまり銀行Aが払う側の間は、打ち消しの側で担保を受け取っている。そのお金は使えるので、その分だけ借りずに済む。ENE に同じ上乗せを掛けて足したものが、資金の便益で、<strong>FBA</strong> と呼ぶ。0.22 である。ENE が最初の1年にしか大きくないので、小さい。</p>
+<p>2つの差を、<strong>FVA</strong> と呼ぶ。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th style="text-align:right">額</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>資金のコスト（FCA）</td>
+<td style="text-align:right">4.73</td>
+</tr>
+<tr>
+<td>資金の便益（FBA）</td>
+<td style="text-align:right">0.22</td>
+</tr>
+<tr>
+<td>FVA（コスト − 便益）</td>
+<td style="text-align:right">4.51</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><p>⑪の5節の数と、つなげて読む。⑪では、1か月で 304.31 の VM を払う場合があった。それは悪い場合の1か月のお金の出入りで、いくら用意しておくかの目安だった。FVA は、平均の EE に上乗せの金利を掛けたもので、7年の間に平均していくら借りる費用がかかるかの値段である。同じお金の出入りを、⑪は資金繰りの側から、⑫は値段の側から見ている。</p><div class="terms"><details class="term" open><summary>FVA と MVA とは</summary><div class="tb"><p>担保をやり取りしない取引で、お金を借りたり預けたりする費用と便益を、時価に入れる調整。</p>
+<ul>
+<li>FVA：VM の立て替えにかかる資金の費用（FCA）から便益（FBA）を引いたもの。</li>
+<li>MVA：IM を預けるために借りるお金の費用。</li>
+<li>CVA、DVA、FVA、MVA、KVA をまとめて xVA と呼ぶ。</li>
+</ul>
+<p>詳しくは6節。</p>
+</div></details></div></div>
+<p>FVA は、B社の倒産とは関係がない。B社が倒れなくても、時価がプラスの間は、銀行Aはお金を借り続ける。CVA が相手の倒産の値段なら、FVA は、担保の差を立て替える費用の値段である。</p>
+<h3>6.3 MVA</h3>
+<p>⑪で、銀行Aは清算機関に IM 103.78 を預けた。IM は、預けたまま使えない。そのお金も借りてくる。この借りるコストを、<strong>MVA</strong> と呼ぶ。</p>
+<p>IM の額は、取引の残りの期間が短くなるにつれて減っていく。この章では単純に、103.78 が7年でまっすぐ0まで減るとした。各時点の IM に、上乗せの 0.40% を期間の分だけ掛け、割り引いて足すと、MVA は 1.40 になる。</p>
+<p>実際の IM は、まっすぐには減らない。⑪で見たとおり、IM は、ネッティングの範囲、MPOR、データの期間に荒れた時期が入るかで動く。H2 が3年で消えると、H1 と打ち消し合っていた分がなくなり、IM はかえって増えうる。将来の IM を見積もるには、⑩の経路それぞれで、⑪の IM の計算を将来の時点ごとにやり直すことになる。筆者の読み方では、MVA の数は、IM の見込みの置き方で大きく変わる。</p>
+<h3>6.4 KVA</h3>
+<p>取引を持つ間は、⑧で見た資本も要る。資本は株主から集めたお金で、株主は、それに見合う利益を求める。取引のために資本を積めば、その分の利益を上げなければならず、それがコストになる。これを、<strong>KVA</strong> と呼ぶ。KVA は⑬の資本の計算を使うので、この章では考え方だけにとどめる。</p>
+<h3>6.5 xVA をまとめる</h3>
+<p>CVA、DVA、FVA、MVA、KVA のように、時価に入れる調整をまとめて、<strong>xVA</strong> と呼ぶ。x の所に、C や D や F が入る、という意味である。B社との5取引の値段に乗る調整を、銀行Aから見て、時価から引く額をプラスにして並べる。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>調整</th>
+<th style="text-align:right">時価から引く額</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CVA</td>
+<td style="text-align:right">+11.17</td>
+</tr>
+<tr>
+<td>DVA</td>
+<td style="text-align:right">−0.28</td>
+</tr>
+<tr>
+<td>FVA</td>
+<td style="text-align:right">+4.51</td>
+</tr>
+<tr>
+<td>MVA</td>
+<td style="text-align:right">+1.40</td>
+</tr>
+<tr>
+<td>合計</td>
+<td style="text-align:right">+16.80</td>
+</tr>
+<tr>
+<td>KVA</td>
+<td style="text-align:right">⑬の資本を使うので、ここでは出さない</td>
+</tr>
+</tbody>
+</table></div>
+<p>DVA と FBA は、どちらも銀行A自身の信用（借りるときの上乗せの金利）から来る便益なので、両方を足すと同じものを二度数える、という議論がある。どちらを入れるかは銀行の方針で決まる。この表では、どちらも小さいので両方を並べた。</p>
+<figure><svg class="chart" viewBox="0 0 360 212" role="img" aria-label="xVA の内訳の積み上げ。CVA +11.17、DVA（差し引く） −0.28、FVA +4.51、MVA +1.40、合計 16.80。①の T1 の利ざや 14.0 より大きい。"><rect class="pt" x="96.0" y="40" width="125.2" height="20"/><text x="4" y="55">CVA +11.17</text><rect class="lg" opacity="0.5" x="218.0" y="70" width="3.1" height="20"/><text x="4" y="85">DVA −0.28</text><line class="gd" x1="221.2" x2="221.2" y1="60" y2="70"/><rect class="pt" opacity="0.6" x="218.0" y="100" width="50.5" height="20"/><text x="4" y="115">FVA +4.51</text><line class="gd" x1="218.0" x2="218.0" y1="90" y2="100"/><rect class="pt" opacity="0.35" x="268.5" y="130" width="15.7" height="20"/><text x="4" y="145">MVA +1.40</text><line class="gd" x1="268.5" x2="268.5" y1="120" y2="130"/><rect class="pt" x="96" y="160" width="188.2" height="20"/><text class="em" x="4" y="175">合計 16.80</text><line class="zr" x1="96" x2="96" y1="34" y2="186"/><line class="ln2" x1="252.8" x2="252.8" y1="24" y2="186"/><text x="252.8" y="18" text-anchor="middle">①の T1 の利ざや 14.0</text><text x="96.0" y="204" text-anchor="middle">0</text><text x="152.0" y="204" text-anchor="middle">5</text><text x="208.0" y="204" text-anchor="middle">10</text><text x="264.0" y="204" text-anchor="middle">15</text><text x="320.0" y="204" text-anchor="middle">20</text></svg><figcaption>図　B社との5取引の値段に乗る調整（銀行Aから見て引く額）。CVA が最も大きく、DVA はわずかに差し引く側。合計 16.80 は、①の T1 の利ざや 14.0（7年分、点線）を超える。5取引全体と T1 1本の比べなので、大きさの目安として見る。</figcaption></figure>
+<p>合計は 16.80 である。①の T1 の利ざや 14.0（7年分）より大きい。5取引全体と T1 1本を比べているので、そのまま差し引きはできないが、大きさの感じは分かる。相手の倒産のリスクと資金のコストを値段に入れなければ、利ざやと思っていた分が、それらのコストで消えうる。xVA は、利ざやより大きくなりうる。</p>
+<p>だから、取引の値段を決める前に、xVA を出す。3.2節の増分の CVA と同じく、筆者の読み方では、FVA と MVA も、新しい取引を入れる前と後の差で値段に入れることになる。</p>
+<h3>6.6 FVA をめぐる議論</h3>
+<p>FVA には、会計や理論の上で議論がある。中心は、どの金利で割り引くべきか、という問いである。筆者の読み方では、議論の芯は次のところにある。銀行ごとの資金の調達コストを入れて割り引けば、同じ取引でも、銀行によって時価が違うことになる。時価は市場の値段であるべきだという考え方からは、これは受け入れにくい。一方で、銀行が実際に払う資金のコストを入れなければ、値段は実際の費用を表さない。</p>
+<p>一般によく知られた例を1つ挙げる。JPモルガンは、2013年10〜12月期の決算（2014年1月に発表）で、FVA を時価に入れる枠組みを取り入れ、約15億ドルの損を計上した。FVA は、考え方の上の調整ではなく、決算の数を動かす大きさになりうる。</p>
+<h2 id="s8"><span class="no">7</span>システムに要るもの</h2>
+<p>ここまでの仕組みから逆算すると、システムには少なくとも次のデータが要る。これは要件とこの章の計算から筆者が導いたもので、実際の銀行のデータ設計を確かめたものではない。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>目的</th>
+<th>必要なデータ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>倒れる確率（1節）</td>
+<td>相手方ごとの信用スプレッドと、その源（CDS、社債、代わりのスプレッド）／代わりのスプレッドの対応表（相手方、業種、格付け、当てた指数）と、当てた理由、見直した日／回収率</td>
+</tr>
+<tr>
+<td>EE（2節）</td>
+<td>⑩の EE の計算そのもの（同じ経路、同じ担保の条件、同じネッティングセット）／EE の計算と CVA の計算が、同じ取引と同じ担保の記録を見ていることの確認</td>
+</tr>
+<tr>
+<td>増分の CVA（3節）</td>
+<td>取引を結ぶ時点で、新しい取引を入れてネッティングセット全体の EE を計算し直す仕組み／すぐに答えるための計算の速さ</td>
+</tr>
+<tr>
+<td>感応度と損益（3節）</td>
+<td>CVA の金利、為替、スプレッドへの感応度／CVA の損益の説明</td>
+</tr>
+<tr>
+<td>誤方向リスク（4節）</td>
+<td>相手方と、取引の対象や担保の発行体が、同じ企業グループか</td>
+</tr>
+<tr>
+<td>資金（6節）</td>
+<td>資金の調達コスト／IM の見込み</td>
+</tr>
+</tbody>
+</table></div>
+<p>1行目では、代わりのスプレッドの対応表が要になる。1.4節で見たとおり、どの代わりを当てるかで、CVA はほぼ比例して動く。B社の代わりを、ある日から別の指数に替えたら、取引も市場も変わらないのに CVA が動く。その日と理由が残っていなければ、動いた理由を説明できない。</p>
+<p>2行目は、⑩と⑫が同じ記録を見ていることの確認である。CVA の計算が、⑩とは別に、取引とネッティングセットの記録を持っていたとする。片方では5取引が1つのネッティングセットで、もう片方では取引ごとに別々になっていれば、CVA は 11.17 と 16.68 の間で食い違う。担保の契約の記録が片方にしかなければ、11.17 と 0.46 ほどの違いが出うる。⑩の6節で、取引と基本契約の対応の記録だけで EPE が動いたのと同じ形である。</p>
+<p>3行目は、3.2節の要件である。⑩の EE の計算は重い。取引を結ぶときに、すぐに増分の CVA を答えるには、計算を速くする工夫か、近い値で答えて後で計算し直す決めごとが要る。</p>
+<p>4行目の感応度も、計算を重くする。⑤では、金利のカーブの点を 1bp ずつ動かして、時価を計算し直した。CVA で同じことをするなら、動かした市場ごとに、⑩の2000本の経路と7年分の EE を計算し直す。金利の点、為替、B社のスプレッドの数だけ、計算が増える。どの感応度を毎日出し、どれを週に1回にするかも、要件として決める。</p>
+<p>損益の説明は、⑤の5節の考え方を CVA に当てるものである。CVA が前の日から動いたら、要因に分ける。B社のスプレッドが動いたか（2.5節）。金利や為替が動いて EE が動いたか（3.3節）。担保の契約が変わったか（3.1節）。新しい取引が入ったか、満期で取引が消えたか（3.2節）。誤方向リスクの置き方を変えたか（4節）。どれも変わっていなければ、1日たったことによる動きである。要因ごとの数が出せれば、CVA デスクは、どの動きを打ち消すべきかが分かる。</p>
+<p>5行目と6行目は、4節と6節のためのものである。企業グループの関係は、相手方の法人のデータに持たせる。資金の調達コストは、資金の部署が決める値で、どの日の、どの期間の値を使ったかを残す。IM の見込みは、⑪の IM の計算から、将来の額を見積もる。</p>
+<h2 id="s9">まとめ</h2>
+<p>1つ目の問いへの答え。B社の信用スプレッド 1.00% と回収率 40% から倒れる確率を出し、⑩の EE に掛けて割り引いて足すと、CVA は 11.17 になる。今日の時価は −21.43 で払う側なのに、将来の EE があるので、CVA は0にならない。①の T1 の利ざや 14.0 と比べて、小さくない。</p>
+<p>2つ目の問いへの答え。CVA は、B社のスプレッドにほぼ比例する。ネッティングで、取引ごとの 16.68 が 11.17 に下がり、閾値0の担保で 0.46 まで下がる。T1 を打ち消す向きの新しい取引は、増分の CVA が −1.36 で、CVA を下げる。倒れやすさとエクスポージャが一緒に動く誤方向リスクでは、12.79 に上がる。</p>
+<p>3つ目の問いへの答え。自分が倒れる側の DVA、資金のコストの FVA と MVA、資本のコストの KVA がある。KVA を除いた合計は 16.80 で、利ざやより大きくなりうる。</p>
+<p>次の⑬では、同じエクスポージャを、規制はどう資本にし、与信枠でどう抑えるかを見る。3.4節の CVA の資本と、6.4節の KVA の元になる資本も、そこで扱う。</p>
+<h2 id="s10">演習</h2>
+<ol>
+<li>
+<p>要件に「相手方ごとに CVA を計算する」とある。何を確認するか。</p>
+</li>
+<li>
+<p>B社のスプレッドが 1.00% から 2.00% に広がった。CVA はおよそどうなるか。それはなぜか。</p>
+</li>
+<li>
+<p>B社と、T1 の金利のリスクを打ち消す向きのスワップを新しく結ぶ。その取引の値段に入れる CVA は、その取引だけで計算した CVA と比べて、どうなるか。</p>
+</li>
+</ol>
+<h2 id="s11">解答例</h2>
+<ol>
+<li>
+<p>(1) 倒れる確率の源。相手方ごとに、CDS、社債、代わりのスプレッドのどれを使うか。代わりなら、どの指数を、どんな理由で当てたかの記録があるか。回収率をいくらと置くか。(2) EE。⑩の EE の計算を、同じ経路、同じネッティングセット、同じ担保の条件で使うか。ネッティングセットの記録が違えば、5取引の CVA は 11.17 にも、取引ごとの合計の 16.68 にもなる。閾値0の担保の契約が記録から落ちれば、0.46 が 11.17 になる。(3) 単位。相手方ごとに出すのか、ネッティングセットごとに出してから足すのか。取引ごとの値段のためには、増分の CVA も出すか。(4) 誤方向リスク。倒れやすさとエクスポージャの関係を入れるか。入れると、この章の例では 11.17 が 12.79 になる。(5) 何を含めるか。CVA だけか、DVA や FVA も出すか。(6) 感応度と損益の説明。CVA の動きを、スプレッド、EE、担保、取引の要因に分けて出すか。</p>
+</li>
+<li>
+<p>CVA は、11.17 から 21.12 になる。2倍に近いが、2倍より少し小さい。CVA は、およそ「割り引いた EE の平均 × スプレッド × 期間」なので、スプレッドにほぼ比例する。2倍に届かないのは、倒れる確率が大きくなると、早い年に倒れる分が増え、CVA が集まる3〜5年目まで残ってから倒れる確率が、その分だけ食われるからである。スプレッドが 5.0% なら 44.79 で、比例からのずれはもっと大きい。銀行Aから見れば、スプレッドが広がった分だけ CVA が増え、時価が下がって損になる。だから CVA デスクは、スプレッドの動きを CDS などで打ち消す。</p>
+</li>
+<li>
+<p>値段に入れるのは、その取引だけの CVA ではなく、5取引と同じネッティングセットに入れたときの増分の CVA である。この章の例（銀行Aが固定 1.30% を払う5年のスワップ、想定元本 5,000）では、その取引だけなら CVA は 0.13 だが、5取引に足すと CVA は 11.17 から 9.81 に下がり、増分は −1.36 になる。新しい取引は、T1 の時価が大きくプラスになる、金利が下がる経路でマイナスになり、差し引きのプラスを削るからである。銀行Aは、増分の分だけ B社に有利な値段を出せる。ただし、これはネッティングが効く場合である。別のネッティングセットなら、打ち消しは効かず、その取引だけの 0.13 がそのまま足される。</p>
+</li>
+</ol>
+<h2 id="s12">さらに読むなら</h2>
+<ul>
+<li>Gregory『The xVA Challenge』第4版。CVA、DVA、FVA、MVA、KVA と、誤方向リスク、代わりのスプレッドを、英語の言葉で詳しく読める。</li>
+<li>IFRS 第13号「公正価値測定」。3.4節と5.3節の、時価に相手方と自分の不履行のリスクを入れる考え方の原文である。</li>
+<li>企業会計基準第30号「時価の算定に関する会計基準」。日本で同じ考え方を取り入れた基準である。</li>
+<li>バーゼル委員会の CVA の基準（MAR50）。3.4節の CVA の資本と、⑬への入口である。</li>
+<li>Hull『Options, Futures, and Other Derivatives』の CVA の章。倒産の強さ、CDS、CVA の計算を、短い例で確かめられる。</li>
+</ul>
+<h2 id="s13">付録：この章の計算</h2>
+<p>次の Python は、標準ライブラリだけで、EE を一定とした場合の CVA を出す。EE がずっと 100、期間5年、B社のスプレッド 1.00%、回収率 40% とする。月ごとに、その月に倒れる確率を出し、月の終わりの割引の係数で割り引いて足す。割引の係数は、③の円のカーブの、今日、半年、1〜5年の点の値を使い、間の月は、隣り合う2つの点の間で対数を直線で補う。③と同じ補い方である。</p>
+<pre><code class="language-python">from math import exp, log
+
+# 割引の係数（③の円のカーブ）: (年, 係数)
+DF = [(0, 1.0), (0.5, 0.99576799), (1, 0.99108028), (2, 0.98028633),
+      (3, 0.96767059), (4, 0.95329205), (5, 0.93721591)]
+EE, YEARS, SPREAD, RECOVERY = 100.0, 5, 0.01, 0.40
+
+
+def discount(t):
+    &quot;&quot;&quot;隣り合う2つの点の間で、対数を直線で補う&quot;&quot;&quot;
+    for (t0, d0), (t1, d1) in zip(DF, DF[1:]):
+        if t &lt;= t1:
+            w = (t - t0) / (t1 - t0)
+            return exp((1 - w) * log(d0) + w * log(d1))
+
+
+lam = SPREAD / (1 - RECOVERY)          # 倒産の強さ（1年あたり）
+cva = 0.0
+for m in range(1, YEARS * 12 + 1):
+    start, end = (m - 1) / 12, m / 12
+    pd = exp(-lam * start) - exp(-lam * end)   # その月に倒れる確率
+    cva += (1 - RECOVERY) * EE * pd * discount(end)
+
+print(f&quot;CVA: {cva:.4f}&quot;)
+print(f&quot;目安（EE × スプレッド × 期間、割引なし）: {EE * SPREAD * YEARS:.4f}&quot;)
+</code></pre>
+<p>出力は次のとおりである。</p>
+<pre><code>CVA: 4.6636
+目安（EE × スプレッド × 期間、割引なし）: 5.0000
+</code></pre>
+<p>目安の 5.0000 より、計算の 4.6636 の方が小さい。差は2つの所から来る。1つは割引で、先の年の損ほど、今日の値に割り引くと小さくなる。もう1つは、2.5節で見たとおり、早い年に倒れてしまえば後の年には倒れようがない分である。目安の式は、どちらも無視している。</p>
+</article></main>
+<script>
+{
+const root=document.documentElement, tbs=[...document.querySelectorAll('.theme button')];
+function setTheme(t,save){
+  if(t==='auto')delete root.dataset.theme; else root.dataset.theme=t;
+  if(save)try{t==='auto'?localStorage.removeItem('theme'):localStorage.setItem('theme',t)}catch(e){}
+  tbs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
+}
+setTheme(root.dataset.theme||'auto',false);
+tbs.forEach(b=>b.onclick=()=>setTheme(b.dataset.t,true));
+
+const links=[...document.querySelectorAll('nav .row a')];
+const heads=links.map(a=>document.getElementById(a.hash.slice(1)));
+const bar=document.querySelector('.prog');
+let cur=null;
+function onScroll(){
+  const h=document.documentElement, max=h.scrollHeight-innerHeight;
+  bar.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';
+  let k=-1; heads.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<120)k=i});
+  const a=links[k]||null;
+  if(a!==cur){cur&&cur.classList.remove('on');cur=a;if(a){a.classList.add('on');const r=a.parentElement;r.scrollTo({left:a.offsetLeft-r.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}}
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+document.querySelectorAll('pre').forEach((pre,i)=>{
+  const w=document.createElement('div');w.className='code';pre.before(w);
+  const b=document.createElement('button');b.type='button';b.id='copy'+i;b.textContent='コピー';
+  b.onclick=()=>navigator.clipboard.writeText(pre.innerText).then(()=>{b.textContent='コピーしました';setTimeout(()=>b.textContent='コピー',1600)});
+  w.append(b,pre);
+});
+
+let pop=null;
+function closePop(){if(pop){pop.remove();pop=null}}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('sup.footnote-ref a');
+  if(a){e.preventDefault(); closePop();
+    const li=document.getElementById(a.getAttribute('href').slice(1)); if(!li)return;
+    const c=li.cloneNode(true); c.querySelectorAll('.footnote-backref').forEach(x=>x.remove());
+    pop=document.createElement('div'); pop.className='pop'; pop.innerHTML=c.innerHTML; document.body.appendChild(pop);
+    const r=a.getBoundingClientRect(), w=pop.offsetWidth;
+    pop.style.top=(window.scrollY+r.bottom+6)+'px';
+    pop.style.left=Math.max(12,Math.min(window.scrollX+r.left-w/2,window.scrollX+document.documentElement.clientWidth-w-12))+'px';
+    return;}
+  if(pop&&!e.target.closest('.pop'))closePop();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+
+const wide=matchMedia('(min-width:1240px)');
+const terms=[...document.querySelectorAll('details.term')];
+function syncTerms(){terms.forEach(d=>d.open=wide.matches)}
+syncTerms();wide.addEventListener('change',syncTerms);
+document.addEventListener('click',e=>{if(wide.matches&&e.target.closest('.term summary'))e.preventDefault()});
+}
+</script>
+</body>
+</html>
