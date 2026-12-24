@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>⑪ 中央清算と証拠金</title>
+<meta name="claude:search" content="清算機関を通すと何が変わるか。当初証拠金の測り方、清算機関を通さない取引の証拠金規制、損失の負担の順序とカバー2、お金が先に出ていく資金流動性。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Caslon+Text&family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e3e9ea);--mute:light-dark(#5b6266,#98a6a8);--acc:light-dark(#0b5d63,#6cc3c8);--blue:var(--acc);--rule:light-dark(#dcdfe1,#26393c);--zone:light-dark(#f1f5f5,#132023);--hero:light-dark(#0b5d63,#0f3b3f);
+--sans:"Inter","Noto Sans JP","Hiragino Sans",system-ui,sans-serif;--serif:"Libre Caslon Text","Noto Serif JP","Hiragino Mincho ProN",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 var(--sans);overflow-x:clip;font-feature-settings:"palt" 0}
+a{color:var(--acc)}
+.pad{padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
+.in{max-width:720px;margin:0 auto}
+
+header{position:relative;background:var(--hero);color:#fff;padding-top:clamp(56px,8vw,88px);padding-bottom:clamp(28px,5vw,48px)}
+header h1{font:600 clamp(30px,6.2vw,50px)/1.2 var(--serif);margin:0 0 .5em;letter-spacing:.01em}
+header p{margin:0;max-width:40em;font-size:16px;line-height:1.8;color:#d7ebec}
+header .meta{margin-top:1.4em;font-size:14px;color:#a9d3d6}
+.theme{position:absolute;top:10px;right:max(5vw,18px,env(safe-area-inset-right,0px));display:flex;border:1px solid rgb(255 255 255/.35);border-radius:999px;overflow:hidden}
+.theme button{font:13px/1 var(--sans);color:#d7ebec;background:none;border:0;padding:7px 11px;cursor:pointer}
+.theme button[aria-pressed=true]{background:rgb(255 255 255/.2);color:#fff;font-weight:600}
+
+nav{position:sticky;top:0;z-index:4;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:10px;max-width:1080px;margin:0 auto}
+nav .row::-webkit-scrollbar{display:none}
+nav a{flex:none;max-width:15em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;line-height:1;padding:10px 13px;border-radius:999px;color:var(--mute);text-decoration:none;border:1px solid var(--rule)}
+nav a .no{color:var(--acc);font-weight:600;margin-right:.35em}
+nav a.on{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+nav a.on .no{color:inherit}
+nav a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--acc);transform-origin:left;transform:scaleX(0)}
+
+main{padding-top:8px;padding-bottom:96px}
+h1,h2,h3{text-wrap:balance;word-break:auto-phrase}
+article>h1{display:none}
+h2{font:600 clamp(24px,3.6vw,31px)/1.35 var(--serif);margin:2.6em 0 .7em}
+h2 .no{display:block;font:400 clamp(40px,6vw,56px)/1 var(--serif);color:var(--acc);margin-bottom:.2em}
+h3{font-size:19px;line-height:1.5;margin:2.2em 0 .5em}
+p{margin:0 0 1.15em}
+ul,ol{padding-left:1.4em;margin:0 0 1.2em}
+li{margin:.25em 0}
+strong{font-weight:700}
+p.src{font-size:14px;line-height:1.75;color:var(--mute);border-top:1px solid var(--rule);padding-top:.9em;margin-top:1.6em}
+
+.steps{list-style:none;padding:0;margin:1.6em 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;counter-reset:s}
+.steps li{counter-increment:s;margin:0;background:var(--zone);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.6}
+.steps li::before{content:counter(s);display:block;font:400 22px/1 var(--serif);color:var(--acc);margin-bottom:6px}
+
+.scroll{overflow-x:auto;margin:1.5em 0}
+table{border-collapse:collapse;font-size:15px;line-height:1.6;width:100%}
+th,td{border-bottom:1px solid var(--rule);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-weight:700;font-size:13.5px;color:var(--mute);border-bottom:2px solid var(--ink);word-break:auto-phrase}
+th,td{min-width:4.2em}
+td:not(:first-child){font-variant-numeric:tabular-nums}
+
+code{font-size:.9em;background:var(--zone);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.code{margin:1.5em 0;border-radius:12px;background:var(--zone)}
+.code button{display:block;margin-left:auto;font:600 13px var(--sans);color:var(--acc);background:none;border:0;min-height:44px;padding:0 16px;cursor:pointer}
+pre{overflow-x:auto;margin:0;padding:0 18px 18px;font-size:13.5px;line-height:1.65}
+pre code{font-size:inherit;background:none;padding:0;overflow-wrap:normal}
+
+figure{margin:2em 0}
+figcaption{font-size:14px;line-height:1.75;color:var(--mute);margin-top:12px}
+.figsum{text-align:center;font-weight:700;margin:16px 0 0}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);align-items:center}
+.flow .box{border:1.5px solid var(--ink);border-radius:12px;padding:26px 6px;text-align:center;font-weight:700;line-height:1.5}
+.ar{display:grid;gap:22px;padding:0 6px}
+.ar span{position:relative;display:block;text-align:center;font-size:14px;line-height:1.4;padding-bottom:7px;border-bottom:2px solid}
+.ar .fx{color:var(--acc)}
+.ar .fl{color:var(--mute);border-bottom-style:dashed}
+.ar span::after{content:"";position:absolute;bottom:-7px;border:6px solid transparent}
+.ar .fx::after{right:-3px;border-left:10px solid currentColor;border-right:0}
+.ar .fl::after{left:-3px;border-right:10px solid currentColor;border-left:0}
+@media(max-width:600px){
+ .flow{grid-template-columns:minmax(0,1fr);justify-items:center}
+ .flow .box{width:min(100%,240px);padding:14px 6px}
+ .ar{grid-template-columns:auto auto;gap:28px;padding:10px 0}
+ .ar span{text-align:left;border:0;padding:14px 0 14px 14px;border-left:2px solid}
+ .ar .fl{border-left-style:dashed}
+ .ar span::after{left:-7px;right:auto}
+ .ar .fx::after{bottom:-3px;top:auto;border:6px solid transparent;border-top:10px solid currentColor;border-bottom:0}
+ .ar .fl::after{top:-3px;bottom:auto;border:6px solid transparent;border-bottom:10px solid currentColor;border-top:0}
+}
+.chart{display:block;width:100%;max-width:520px;margin:0 auto;overflow:visible}
+.chart text{fill:var(--mute);font:13px var(--sans)}.chart .em{fill:var(--acc);font-weight:700}
+.chart .ax{stroke:var(--rule);stroke-width:1}.chart .zr{stroke:var(--ink);stroke-width:1.2}
+.chart .ln{stroke:var(--acc);stroke-width:2.6;fill:none;stroke-linejoin:round}.chart .ln2{stroke:var(--ink);stroke-width:1.8;fill:none;stroke-dasharray:6 4}.chart .lg{fill:var(--ink)}.chart .pt{fill:var(--acc)}.chart .gd{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 3}
+.doc{border:1.5px solid var(--ink);border-radius:14px;padding:14px;display:grid;gap:10px}
+.doc .hd{font-weight:700;text-align:center}
+.doc .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.doc .part{background:var(--zone);border-radius:10px;padding:10px 12px;font-size:14.5px;line-height:1.6}
+.doc .part b{display:block;color:var(--acc);margin-bottom:2px}
+.doc .pr{display:block;margin-top:4px;font-size:13px;color:var(--mute)}
+.doc .confs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:6px}
+.doc .confs span{border:1.5px solid var(--acc);border-radius:8px;text-align:center;padding:4px 0;font-weight:700;font-size:14px;background:var(--bg)}
+@media(max-width:600px){.doc .two{grid-template-columns:minmax(0,1fr)}}
+.gantt{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:10px 14px;align-items:center}
+.gantt .lb{font-size:14px;line-height:1.45}.gantt .lb b{display:block}
+.gantt .tk{position:relative;height:36px;background:linear-gradient(var(--mute),var(--mute)) 50% 0/1px 100% no-repeat}
+.gantt .sc{height:22px;background:none;font-size:13px;color:var(--mute)}
+.gantt .sc span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}.gantt .sc span:first-child{transform:none}.gantt .sc span:last-child{transform:translateX(-100%)}
+.gantt .br{position:absolute;top:4px;bottom:4px;display:flex;align-items:center;padding:0 8px;border-radius:4px;font-size:14px;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
+.gantt .buy{background:var(--acc);color:var(--bg);font-weight:700}
+.gantt .sell{border:1.5px solid var(--ink);background:var(--bg)}
+.gantt .zero{border:1.5px dashed var(--mute);color:var(--mute);background:var(--bg)}
+.gantt .net{border-top:1px solid var(--rule);padding-top:10px}
+.tl{list-style:none;padding:0;margin:0}
+.tl li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:0 18px;margin:0}
+.tl .d{text-align:right;font-size:14px;color:var(--mute);padding:9px 0;font-variant-numeric:tabular-nums}
+.tl .e{position:relative;padding:9px 0 9px 20px;border-left:2px solid var(--rule);font-size:15px;line-height:1.6}
+.tl .e::before{content:"";position:absolute;left:-7px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.tl .hit .e{color:var(--acc);font-weight:700}
+.tl .hit .e::before{background:var(--acc)}
+.tl .bar{display:block;height:8px;min-width:3px;margin-top:6px;border-radius:2px;background:var(--acc)}
+@media(max-width:600px){
+ body{font-size:16px;line-height:1.85}
+ table{font-size:13.5px}
+ table:not(.stack) :is(th,td){padding:8px 6px;min-width:3.4em}
+ .tl li{grid-template-columns:5.6em minmax(0,1fr);gap:0 12px}
+ .tl .d{font-size:13px}
+ .gantt{grid-template-columns:minmax(0,1fr);gap:2px 0}.gantt .tk{margin-bottom:10px}.gantt .lb.sp{display:none}.gantt .lb b{display:inline;margin-right:.6em}.gantt .net{border-top:0;padding-top:0}.gantt .tk.net{border:0}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;min-width:0}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-size:12.5px;color:var(--mute)}.stack td:empty{display:none}
+}
+sup.footnote-ref a{color:var(--acc);text-decoration:none;font-size:12px;padding:0 2px;font-weight:700}
+.footnotes{font-size:14px;line-height:1.7;color:var(--mute);border-top:1px solid var(--rule);margin-top:3em}
+.footnotes-sep{display:none}
+.pop{position:absolute;z-index:5;max-width:min(420px,calc(100vw - 24px));background:var(--bg);color:var(--ink);border:1px solid var(--rule);box-shadow:0 8px 28px rgb(0 0 0/.18);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.7}
+.pop p{margin:0}
+.terms{margin:-.3em 0 1.5em}
+.term{background:var(--zone);border-radius:10px;font-size:14.5px;line-height:1.75;margin:0 0 8px}
+.term summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:.55em;min-height:44px;padding:8px 14px;font-weight:700;color:var(--acc)}
+.term summary::-webkit-details-marker{display:none}
+.term summary::before{content:"";flex:none;border:5px solid transparent;border-left:7px solid currentColor;border-right:0;transition:transform .15s}
+.term[open] summary::before{transform:rotate(90deg)}
+.term .tb{padding:0 14px 12px}
+.term .tb :is(p,ul){margin:0 0 .5em}.term .tb ul{padding-left:1.2em}.term .tb li{margin:.15em 0}.term .tb>:last-child{margin-bottom:0}
+@media(min-width:1240px){
+ header .in,article.in{margin-left:calc((100% - 1016px)/2)}
+ .tw{position:relative}
+ .terms{position:absolute;top:.35em;left:calc(100% + 36px);width:260px;margin:0}
+ .term{font-size:14px;line-height:1.7}
+ .term summary{cursor:default;min-height:0;padding:12px 14px 4px}
+ .term summary::before{display:none}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<script>try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="pad">
+<div class="theme" role="group" aria-label="表示の明るさ"><button type="button" data-t="auto">自動</button><button type="button" data-t="light">明るい</button><button type="button" data-t="dark">暗い</button></div>
+<div class="in">
+<h1>⑪ 中央清算と証拠金</h1>
+<p>清算機関を通すと何が変わるか。当初証拠金の測り方、清算機関を通さない取引の証拠金規制、損失の負担の順序とカバー2、お金が先に出ていく資金流動性。</p>
+<p class="meta">本文 約15,000字・読む時間の目安 約30分</p>
+</div></header>
+<nav class="pad" aria-label="この章の節"><div class="row"><a href="#s1">この章の位置</a><a href="#s2"><span class="no">1</span>清算機関を通す</a><a href="#s3"><span class="no">2</span>当初証拠金（IM）</a><a href="#s4"><span class="no">3</span>清算機関を通さない取引の証拠金規制</a><a href="#s5"><span class="no">4</span>清算機関が倒れないための仕組み</a><a href="#s6"><span class="no">5</span>お金が先に出ていく：資金流動性</a><a href="#s7"><span class="no">6</span>システムに要るもの</a><a href="#s8">まとめ</a><a href="#s9">演習</a><a href="#s10">解答例</a><a href="#s11">さらに読むなら</a><a href="#s12">付録：この章の計算</a></div><div class="prog"></div></nav>
+<main class="pad"><article class="in"><h1>⑪ 中央清算と証拠金</h1>
+<h2 id="s1">この章の位置</h2>
+<p>この本は、取引のデータが処理されていく順番を地図として使う。</p>
+<ol class="steps"><li>取引を登録する</li><li>市場の金利や為替のデータを集める</li><li>今の価値（時価）を計算する</li><li>市場が少し動いたら時価がいくら変わるかを計算する</li><li>起こりうる損失の大きさを見積もる</li><li>決めた上限と比べる</li><li>規制で求められる資本を計算する</li><li>集計して報告する</li></ol>
+<p>この章は、第4部「相手が倒れたら」の2つ目の章である。⑩では、1つの相手 B社との間で、一括清算ネッティングと VM がどこまでエクスポージャを減らすかを見た。VM を毎日受け渡しても、MPOR の間の動きの分は残った。この章では、相手そのものを清算機関に替えたら何が変わるか、そして VM の後に残る分を何で覆うかを見る。</p>
+<p>①で、銀行は顧客と結んだ取引のリスクを、市場で逆向きの取引を結んで打ち消すと見た。この章はその打ち消しの取引を使う。銀行Aは、B社との T1 と T2 の金利のリスクを、ほかの銀行とのスワップで打ち消している。</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>取引</th>
+<th>中身</th>
+<th>相手</th>
+<th style="text-align:right">銀行Aから見た時価</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1</td>
+<td>T1 の逆。銀行Aが固定 1.826% を払う。想定元本 10,000、残り7年</td>
+<td>D1</td>
+<td style="text-align:right">−250.18</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>T2 の逆。銀行Aが固定 1.866% を受け取る。想定元本 8,000、残り3年</td>
+<td>D2</td>
+<td style="text-align:right">+180.10</td>
+</tr>
+</tbody>
+</table></div>
+<p>単純にするため、H1 と H2 は、T1、T2 と同じ日に同じ固定金利で結んだとする。だから時価は T1、T2 のちょうど逆になる。実際は、顧客との取引には銀行の利幅が乗るので、固定金利は少し違う。D1 と D2 はほかの銀行である。B社は事業会社で、担保をやり取りしない。</p>
+<p>3つの問いに答える。</p>
+<ol>
+<li>清算機関を通すと、取引と相手はどう変わるか（1節）。</li>
+<li>VM の後に残るリスクを、何で、いくら覆うか（2、3節）。</li>
+<li>清算機関が倒れないための仕組みは何か。銀行の側に残る負担は何か（4、5、6節）。</li>
+</ol>
+<p><strong>取引と時点。</strong> 評価日は2026年12月14日（月）である。今日の市場の値と T1、T2 は、②〜⑩と同じ仮想のものを使う。<strong>この章で足す H1、H2、相手の D1、D2、清算機関の参加者、清算基金と損失の額は、この章で置いた仮のもの</strong>で、実際の銀行や清算機関の値ではない。法律と規制は、2026年12月の時点のものを書く。</p>
+<p><strong>単位。</strong> 金額は、断りがなければ百万円である。計算には丸める前の数を使うので、表の値を足し引きしても、最後の桁が合わないことがある。</p>
+<h2 id="s2"><span class="no">1</span>清算機関を通す</h2>
+<h3>1.1 相手が3社ある</h3>
+<p>銀行Aの取引を、相手ごとに並べ直す。B社とは T1 と T2、D1 とは H1、D2 とは H2 を結んでいる。金利が動いたときの時価の動きは、T1 と H1、T2 と H2 でちょうど打ち消し合う。相場が動いても、銀行Aの損益は動かない。</p>
+<p>しかし、相手の倒産のリスクは打ち消せていない。銀行Aの相手は B社、D1、D2 の3社で、3つは別々の会社である。⑩で見たとおり、エクスポージャは相手ごと、ネッティングセットごとに測る。相手が違えば、差し引けない。今日の時価で見ると、D1 との H1 は −250.18 で、銀行Aが払う側なので、エクスポージャは0である。D2 との H2 は +180.10 で、担保を考えなければ、D2 が倒れたら 180.10 を失いうる。H1 と H2 を合わせれば −70.08 で銀行Aが払う側なのに、相手が別なので、この差し引きは使えない。</p>
+<h3>1.2 清算機関が間に入る</h3>
+<p>②で、取引所の先物では、清算機関が取引の相手になり、毎日の値動きの分を受け払いすると見た。そのとき、店頭の取引も清算機関を通すことがあると書いた。それがこの章の話である。</p>
+<div class="tw"><p>銀行Aと D1 が H1 を結んだ後、2社がそれを清算機関に持ち込むとする。すると、銀行Aと D1 の間の1本の取引は消え、2本の取引に置き換わる。銀行Aと清算機関の取引（銀行Aが固定を払い、清算機関が受け取る）と、清算機関と D1 の取引（清算機関が固定を払い、D1 が受け取る）である。条件は元の H1 と同じで、相手だけが替わる。この置き換えを、<strong>ノベーション</strong>と呼ぶ。清算機関は、英語の頭文字で CCP とも呼ぶ。</p><div class="terms"><details class="term" open><summary>清算機関（CCP）とは</summary><div class="tb"><p>参加者どうしの取引の間に入り、すべての参加者の相手になる機関。</p>
+<ul>
+<li>2社が結んだ取引は、ノベーションで、それぞれと清算機関の2本の取引に置き換わる。</li>
+<li>清算機関の持ち高は、いつも差し引き0。</li>
+<li>参加者の取引は、清算機関との1つのネッティングセットにまとまる。</li>
+</ul>
+<p>詳しくは1節。</p>
+</div></details></div></div>
+<p>清算機関から見ると、銀行Aから固定を受け取り、同じ額の固定を D1 に払っている。買いと売りがいつも釣り合っていて、持ち高は差し引き0である。H2 も同じく、銀行Aと清算機関、清算機関と D2 の2本に置き換わる。ノベーションの後、銀行Aが VM を受け払いする相手も、D1、D2 ではなく清算機関になる。清算機関は、相場が動いても損益が動かない。動くのは、参加者のだれかが倒れたときだけである（4節）。</p>
+<figure><svg class="chart" viewBox="0 0 360 322" role="img" aria-label="清算機関を通す前は、銀行Aは B社と T1、T2、D1 と H1、D2 と H2 を、それぞれ別々に結ぶ。通した後は、H1 と H2 はどちらも清算機関との取引になり、清算機関はその反対側を D1、D2 と結ぶ。B社との T1、T2 は清算機関を通さない。"><text class="lg" x="4" y="16">清算機関を通す前</text><text class="lg" x="4" y="176">通した後</text><line class="zr" x1="68" y1="96" x2="98" y2="96"/><text x="83.0" y="76.0" text-anchor="middle">T1、T2</text><line class="zr" x1="162" y1="90" x2="302" y2="46"/><text x="226.0" y="60.0" text-anchor="middle">H1</text><line class="zr" x1="162" y1="102" x2="302" y2="146"/><text x="226.0" y="144.0" text-anchor="middle">H2</text><rect class="zr" fill="none" x="4.0" y="82" width="64" height="28" rx="4"/><text class="lg" x="36" y="101" text-anchor="middle">B社</text><rect class="zr" fill="none" x="98.0" y="82" width="64" height="28" rx="4"/><text class="lg" x="130" y="101" text-anchor="middle">銀行A</text><rect class="zr" fill="none" x="302.0" y="32" width="48" height="28" rx="4"/><text class="lg" x="326" y="51" text-anchor="middle">D1</text><rect class="zr" fill="none" x="302.0" y="132" width="48" height="28" rx="4"/><text class="lg" x="326" y="151" text-anchor="middle">D2</text><line class="zr" x1="68" y1="256" x2="98" y2="256"/><text x="83.0" y="236.0" text-anchor="middle">T1、T2</text><line class="zr" x1="162" y1="256" x2="202" y2="256"/><text x="182.0" y="236.0" text-anchor="middle">H1、H2</text><line class="zr" x1="262" y1="250" x2="302" y2="210"/><text x="282.0" y="224.0" text-anchor="middle"></text><line class="zr" x1="262" y1="262" x2="302" y2="302"/><text x="282.0" y="276.0" text-anchor="middle"></text><rect class="zr" fill="none" x="4.0" y="242" width="64" height="28" rx="4"/><text class="lg" x="36" y="261" text-anchor="middle">B社</text><rect class="zr" fill="none" x="98.0" y="242" width="64" height="28" rx="4"/><text class="lg" x="130" y="261" text-anchor="middle">銀行A</text><rect class="zr" fill="none" x="202.0" y="242" width="60" height="28" rx="4"/><text class="lg" x="232" y="261" text-anchor="middle">清算機関</text><rect class="zr" fill="none" x="302.0" y="196" width="48" height="28" rx="4"/><text class="lg" x="326" y="215" text-anchor="middle">D1</text><rect class="zr" fill="none" x="302.0" y="288" width="48" height="28" rx="4"/><text class="lg" x="326" y="307" text-anchor="middle">D2</text><text x="286" y="260" text-anchor="start" font-size="11">反対側</text></svg><figcaption>図　清算機関を通す前と後の、銀行Aの相手のつながり。ノベーションの後、H1 と H2 は清算機関との1つのネッティングセットに入る。清算機関の持ち高は差し引き0。B社は事業会社なので、T1、T2 は清算機関を通さないまま残る。</figcaption></figure>
+<h3>1.3 1つの相手にまとまる</h3>
+<p>清算機関は、持ち込まれたすべての取引で、すべての参加者の相手になる。だから、銀行Aの H1 と H2 は、どちらも清算機関との取引になり、清算機関との間で1つのネッティングセットに入る。もとは D1 と D2 という別々の相手で、差し引けなかったものである。</p>
+<p>1.1節の数で見る。担保を考えなければ、D2 に対して持っていた 180.10 のエクスポージャは、清算機関との1つのネッティングセットの中で H1 と差し引かれ、合計 −70.08 になる。今日のエクスポージャは0である。</p>
+<p>システムの言葉で言えば、多くの相手と1対1でつながっていた網を、真ん中の1点を通る星の形に組み替えることに当たる。つながりの数が減り、それぞれの相手とのやり取りが、真ん中との1本にまとまる。</p>
+<p>銀行は、ふつう何百、何千もの相手と取引をしている。その多くを1つの相手との取引にまとめ、差し引けるようにすることが、中央清算の大きな効果である。差し引けると、エクスポージャが減るだけではない。2節で見るとおり、積む担保も減る。</p>
+<h3>1.4 清算の義務が入った経緯</h3>
+<p>店頭の取引を清算機関に通すことは、いまは多くの取引で義務になっている。きっかけは、2008年の金融危機である。店頭のデリバティブは、相手と1対1で結ぶので、ある大手の金融機関が倒れると、その相手が損をし、その相手の相手も損をする、という連鎖が起こりうる。だれがだれにいくらのエクスポージャを持っているかも、外からは見えにくかった。</p>
+<p>2009年、G20 の首脳がピッツバーグ・サミットで合意した。標準化された店頭のデリバティブは、遅くとも2012年末までに清算機関を通す。通さない取引には、より高い資本を求める。取引を清算機関に集めれば、1.3節の差し引きが効くうえに、だれがどれだけの取引を持っているかも、清算機関の記録で見えるようになる。2011年のカンヌ・サミットで、清算機関を通さない取引に証拠金を求めることが加わった（3節）。</p>
+<p>日本では、2012年11月から、金融商品取引法の清算集中義務によって、一部の円の金利スワップと CDS を清算機関に通すことになった。円の金利スワップを清算する清算機関に、日本証券クリアリング機構（JSCC）がある。この章では、清算機関ごとの具体的な規則には入らず、仕組みの形だけを見る。</p>
+<h3>1.5 清算参加者と、通さない取引</h3>
+<p>清算機関に直接参加できるのは、清算参加者と呼ばれる会社である。ほかの会社は、清算参加者を通して清算する。これを、顧客の清算と呼ぶ。この章では、銀行Aも D1、D2 も清算参加者とする。</p>
+<p>B社との T1、T2 は、清算機関を通さない。だから、銀行Aは、金利のリスクは打ち消せても、2つのものを残す。1つは、B社が倒れるリスクである。⑩で見たエクスポージャは、そのまま残る。もう1つは、担保の差である。清算機関とは毎日 VM を受け払いするのに、B社とは担保をやり取りしない。この差がお金の出入りにどう効くかは、5節で見る。</p>
+<h2 id="s3"><span class="no">2</span>当初証拠金（IM）</h2>
+<h3>2.1 VM の後に残る分</h3>
+<p>⑩の4節で、VM を毎日受け渡しても、エクスポージャは0にならなかった。相手が担保を渡さなくなってから取引を手じまうまでの MPOR の間に、相場が動くからである。MPOR 10日の例では、1年間の EPE は担保なしの 94.06 から 19.04 に下がったが、0にはならなかった。</p>
+<div class="tw"><p>残る分を覆うには、相手が倒れる前に、担保を先に受け取っておけばよい。相手が倒れた後の10日で時価がどれだけ動きうるかを見積もり、その分を取引の初めから預かっておく。この担保を、<strong>当初証拠金</strong>（IM）と呼ぶ。</p><div class="terms"><details class="term" open><summary>当初証拠金（IM）とは</summary><div class="tb"><p>相手が倒れてから手じまうまでの間（MPOR）の時価の動きに備えて、取引の初めから預ける担保。</p>
+<ul>
+<li>VM の後に残る分を覆う。この章では 99%、荒れた時期を含むデータで測る。</li>
+<li>清算機関を通さない取引では双方向に積み、分別管理する。</li>
+<li>清算機関では、参加者だけが預ける。</li>
+</ul>
+<p>詳しくは2節。</p>
+</div></details></div></div>
+<p>2つの担保の役目は違う。VM は、今日までの時価の動きを受け渡す。昨日から今日に時価が 10 動けば、10 を渡す。IM は、相手が倒れてから手じまうまでに動きうる分を、あらかじめ預かる。まだ起きていない動きのための担保である。</p>
+<h3>2.2 IM の大きさを測る</h3>
+<p>動きうる分は、どこまで見るかを決めないと1つの数にならない。IM は、MPOR の間の損の、決めた割合の所で決める。この章では 99% とする。⑥の VaR と同じ考え方で、損を悪い方から並べて、上の1%を除いた所の値を取る。</p>
+<p>この章のモデルは単純にした。⑥の500日の値動きから、重なる10日の動きを作る。1日目〜10日目、2日目〜11日目と1日ずつずらすので、491個の10日の動きができる。それを今日の取引に当てて損益を出し、悪い方から5番目の損を 99% の所とする。491個の1%はおよそ5個なので、悪い方から5個目までが、上の1%に当たる。⑥で見たとおり、10日の動きを重ねて作る方法である。実際の IM のモデルは、もっと長い期間のデータや、別の測り方を使う。</p>
+<p>データの期間には注意が要る。⑥の500日には、2025年4月22日〜10月6日の荒れた時期が入っている。落ち着いた時期だけで測ると、IM は小さすぎ、荒れたときに足りなくなる。だから IM は、荒れた時期を含むデータで測る。⑥のストレス VaR と同じ考え方である。</p>
+<p>どちらの向きの動きで測るかも見ておく。銀行Aが差し入れる IM は、銀行Aが倒れたときの、相手の備えである。銀行Aが倒れると、相手は、最後に受け取った VM を持ったまま、手じまうまでの日数を待つ。その間に相手から見た時価が上がると、上がった分を銀行Aから受け取れない。相手から見た時価が上がるのは、銀行Aから見た時価が下がるとき、つまり銀行Aの持ち高が損をするときである。だから、銀行Aが差し入れる IM は、銀行Aの持ち高の損で測る。銀行Aが受け取る IM は、その逆で、銀行Aの持ち高の益で測る。</p>
+<h3>2.3 まとめると小さくなる</h3>
+<p>H1 と H2 に当てた結果は次のとおりである。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>持ち高</th>
+<th style="text-align:right">銀行Aが差し入れる IM</th>
+<th style="text-align:right">銀行Aが受け取る IM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1 だけ</td>
+<td style="text-align:right">197.43</td>
+<td style="text-align:right">125.15</td>
+</tr>
+<tr>
+<td>H2 だけ</td>
+<td style="text-align:right">26.05</td>
+<td style="text-align:right">48.66</td>
+</tr>
+<tr>
+<td>H1 と H2 をまとめる</td>
+<td style="text-align:right">146.54</td>
+<td style="text-align:right">105.03</td>
+</tr>
+</tbody>
+</table></div>
+<p>H1 は、銀行Aが固定を払う7年のスワップで、金利が下がると損をする。期間が長いので、金利が動いたときの時価の動きも大きい。H1 だけで銀行Aが差し入れる IM は 197.43 になる。H2 は、銀行Aが固定を受け取る3年のスワップで、金利が上がると損をする。期間が短いので、26.05 にとどまる。</p>
+<p>清算機関を通さず、H1 を D1 と、H2 を D2 と別々に結ぶと、銀行Aは2社にそれぞれ IM を差し入れる。合計は 223.48 である。2本を同じ相手と結ぶか、同じ清算機関に持ち込むと、1つのネッティングセットの中で損益を合わせてから 99% の所を取るので、146.54 になる。H1 と H2 は逆の向きに金利に反応するので、多くの日に一方の損を他方の益が打ち消す。⑩でネッティングがエクスポージャを減らしたのと同じように、ネッティングセットは IM も減らす。</p>
+<p>表には、もう1つ読めることがある。H1 だけでは、差し入れる 197.43 の方が、受け取る 125.15 より大きい。H2 だけでは、逆に受け取る 48.66 の方が大きい。H1 は金利が下がると損をし、H2 は金利が上がると損をする取引なので、どちらの数も、この500日の中では、金利が下がる向きの大きな動きが、上がる向きより大きかったことを表している、と読める。IM の大きさは、取引だけでなく、どのデータの期間を使うかで変わる。</p>
+<h3>2.4 清算機関の IM：5日</h3>
+<p>清算機関に預ける IM も、同じ形で測る。違うのは日数である。清算機関は、参加者が倒れたとき、倒れた参加者の取引を自ら手じまう。その日数を、この章では5日とし、清算機関の IM を5日の動きで測るとした。この5日は、この章で置いた仮の値である。</p>
+<p>5日の重なる動きは 496 個で、悪い方から5番目を取ると、銀行Aが清算機関に預ける IM は 103.78 になる。10日の 146.54 を √2 で割ると 103.62 で、近い値になる。⑩で、MPOR を10日から20日にすると、EPE がおよそ √2 倍になった。動きの大きさは日数の平方根に比例するので、日数が半分なら、およそ √2 分の1になる。</p>
+<figure><svg class="chart" viewBox="0 0 360 230" role="img" aria-label="銀行Aが差し入れる IM。モデル（99%）で、別々の相手 223.48、同じ相手 146.54、清算機関（5日）103.78。規制の標準の表で、別々の相手 560、同じ相手 318.1。"><line class="ax" x1="210.0" x2="210.0" y1="6" y2="206"/><text x="210.0" y="222" text-anchor="middle">200</text><line class="ax" x1="270.0" x2="270.0" y1="6" y2="206"/><text x="270.0" y="222" text-anchor="middle">400</text><line class="ax" x1="330.0" x2="330.0" y1="6" y2="206"/><text x="330.0" y="222" text-anchor="middle">600</text><line class="zr" x1="150" x2="150" y1="6" y2="206"/><text x="150" y="222" text-anchor="middle">0</text><text x="4" y="23">別々の相手（D1、D2）</text><text x="4" y="38" font-size="11">モデル、10日</text><rect class="pt" x="150" y="15" width="67.0" height="22"/><text class="em" x="221.0" y="30">223.48</text><text x="4" y="63">同じ相手にまとめる</text><text x="4" y="78" font-size="11">モデル、10日</text><rect class="pt" x="150" y="55" width="44.0" height="22"/><text class="em" x="198.0" y="70">146.54</text><text x="4" y="103">清算機関</text><text x="4" y="118" font-size="11">モデル、5日</text><rect class="pt" x="150" y="95" width="31.1" height="22"/><text class="em" x="185.1" y="110">103.78</text><text x="4" y="143">別々の相手</text><text x="4" y="158" font-size="11">標準の表</text><rect class="pt" opacity="0.4" x="150" y="135" width="168.0" height="22"/><text class="em" x="322.0" y="150">560</text><text x="4" y="183">同じ相手にまとめる</text><text x="4" y="198" font-size="11">標準の表</text><rect class="pt" opacity="0.4" x="150" y="175" width="95.4" height="22"/><text class="em" x="249.4" y="190">318.1</text></svg><figcaption>図　H1 と H2 について、銀行Aが差し入れる IM。上の3本はモデル（過去500日の動きの99%）、下の2本は規制の標準の表。まとめると打ち消しが効いて下がり、清算機関では見る期間が5日に短くなるので、さらに下がる。表はモデルよりずっと大きい。</figcaption></figure>
+<p>IM を減らした要因は2つある。1つはネッティングの範囲で、相手を1つにまとめると 223.48 が 146.54 になった。もう1つは MPOR で、10日を5日にすると 146.54 が 103.78 になった。IM の額が動いたら、まずこの2つと、データの期間に荒れた時期が入っているかを確かめる。</p>
+<h3>2.5 双方向と分別管理</h3>
+<p>清算機関を通さない取引では、IM は両方が差し入れる。どちらが倒れるかは、前もって分からないからである。2本を同じ相手とまとめたとき、銀行Aは 146.54 を差し入れ、相手からは 105.03 を受け取る。清算機関では違う。IM を預けるのは参加者だけで、清算機関は参加者に IM を預けない。清算機関の側の備えは、4節の損失の負担の順序である。VM は、その日の時価に合わせて、どちらか一方だけが渡す。IM は、両方が同時に積む。</p>
+<p>⑩の4節で、差し入れた担保は、受け取った側が倒れると戻らないおそれがあった。⑩の4.1節の3か月後の行では、銀行Aが B社に差し入れていた 11.37 も、B社が倒れれば戻らないおそれがあり、エクスポージャに加わった。IM でこれが起きると、IM を積むほど、相手の倒産で失うものが増えてしまう。そこで、清算機関を通さない取引の規制（3節）は、IM を受け取った側の財産と分けて管理することを求める。受け取った側が倒れても、差し入れた側に戻るようにするためである。これを<strong>分別管理</strong>と呼ぶ。原則として、受け取った IM を、ほかの取引の担保に回すなどの使い回しもできない。清算機関に預けた IM がどう守られるかは、清算機関の規則と口座の分け方で決まる。</p>
+<p>だから IM は、VM と違って、受け取っても自由に使えるお金ではない。受け取った側にとっては、相手が倒れたときにだけ使える備えである。差し入れた側にとっては、手元から離れて、戻るまで使えないお金である。この点は5節の資金の話につながる。</p>
+<h2 id="s4"><span class="no">3</span>清算機関を通さない取引の証拠金規制</h2>
+<h3>3.1 何を、だれに求めるか</h3>
+<p>すべての取引が清算機関を通るわけではない。標準化されていない取引や、清算機関が扱わない取引は、相手と1対1のまま残る。H1、H2 を、清算機関を通さず D1、D2 と直接結ぶ場合も、これに当たる。こうした取引にも、IM と VM の受け渡しを求める国際的な規制がある。1.4節のカンヌ・サミットの合意を受けて、バーゼル委員会と、証券の監督当局の国際的な組織である IOSCO が決めた。2013年に最初の版が出て、その後に改訂された。この章は2020年の版による。</p>
+<p>対象は、金融機関どうしと、金融機関とシステム上重要な事業会社の間の取引である。システム上重要でない事業会社は、対象にならない。B社はこれに当たるので、T1、T2 で担保をやり取りしなくてよい。銀行Aと D1、D2 の H1、H2 は、対象になる。</p>
+<h3>3.2 いつ、何が変わったか</h3>
+<p>規制は、VM と IM で、入り方が違う。</p>
+<p>VM は、閾値を0にして、毎日など定期的に、時価の全額を受け渡すことを求める。⑩の4節の「閾値100」のように、一定の額まで担保を受け取らない置き方は、VM では認められない。大手どうしの取引には2016年9月から、すべての対象の取引には2017年3月から求められた。</p>
+<p>IM は、段階を踏んで広げられた。IM には閾値が認められていて、5,000万ユーロ以下の額までは受け渡さなくてよい。この閾値は、取引の相手のグループの単位で数える。受け渡しの最低の額は、50万ユーロ以下とする。最後の段階は2022年9月1日からで、店頭のデリバティブの想定元本の合計が80億ユーロを超えるグループが対象になった。取引の量が小さい会社には、IM を求めない形である。筆者の読み方では、大きな会社から順に始めたのは、IM を計算し、相手と照合し、分別管理の口座を開く仕組みを作るのに、時間がかかるからである。</p>
+<p>IM の閾値は、⑩の閾値と同じ働きをする。⑩の4節の閾値100の場合、100までの分は担保で覆われなかった。IM の閾値も、その額までは IM を積まないので、その分は覆われずに残る。規制は、VM では閾値を認めず、IM では一定の額まで認めている。</p>
+<p>日本でも、金融庁の府令などで、同じ枠組みを取り入れた。</p>
+<h3>3.3 IM の計算(1)：規制の標準の表</h3>
+<p>規制は、IM の計算に2通りを認める。1つ目は、規制が決めた表を使う方法である。想定元本に、資産の種類と期間ごとに決められた率を掛ける。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>資産の種類</th>
+<th>期間</th>
+<th style="text-align:right">想定元本に掛ける率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>金利</td>
+<td>2年以下</td>
+<td style="text-align:right">1%</td>
+</tr>
+<tr>
+<td>金利</td>
+<td>2年超、5年以下</td>
+<td style="text-align:right">2%</td>
+</tr>
+<tr>
+<td>金利</td>
+<td>5年超</td>
+<td style="text-align:right">4%</td>
+</tr>
+<tr>
+<td>為替</td>
+<td></td>
+<td style="text-align:right">6%</td>
+</tr>
+</tbody>
+</table></div>
+<p>H1 は7年なので 4%、H2 は3年なので 2% である。</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>取引</th>
+<th style="text-align:right">想定元本</th>
+<th>残りの期間</th>
+<th style="text-align:right">率</th>
+<th style="text-align:right">表の額</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1</td>
+<td style="text-align:right">10,000</td>
+<td>7年</td>
+<td style="text-align:right">4%</td>
+<td style="text-align:right">400</td>
+</tr>
+<tr>
+<td>H2</td>
+<td style="text-align:right">8,000</td>
+<td>3年</td>
+<td style="text-align:right">2%</td>
+<td style="text-align:right">160</td>
+</tr>
+<tr>
+<td>合計（総額）</td>
+<td style="text-align:right"></td>
+<td></td>
+<td style="text-align:right"></td>
+<td style="text-align:right">560</td>
+</tr>
+</tbody>
+</table></div>
+<p>表の額は、取引の向きを見ない。H1 が固定を払い、H2 が受け取って、金利のリスクが逆向きでも、400 と 160 をそのまま足す。差し引きの効果は、別の比で一部だけ認める。</p>
+<p>比は、相手が倒れたときに結び直す費用で作る。⑩で見たとおり、結び直す費用は時価にほぼ等しく、プラスの時価の分だけかかる。差し引きの後の再構築コストを、差し引きの前の再構築コストで割った比を、<strong>NGR</strong>と呼ぶ。正味の IM は、次の式で出す。</p>
+<blockquote>
+<p>正味の IM = 0.4 × 総額 + 0.6 × NGR × 総額</p>
+</blockquote>
+<div class="tw"><p>総額の4割は、差し引きがあっても必ず残る。残りの6割に NGR を掛ける。</p><div class="terms"><details class="term" open><summary>NGR とは</summary><div class="tb"><p>差し引きの後の再構築コストを、差し引きの前の再構築コストで割った比。</p>
+<ul>
+<li>規制の標準の表で IM を出すときに、打ち消しの効果を入れるのに使う。</li>
+<li>正味の IM = 0.4 × 総額 + 0.6 × NGR × 総額。</li>
+<li>総額の4割は、差し引きがあっても残る。</li>
+</ul>
+<p>詳しくは3節。</p>
+</div></details></div></div>
+<p>なぜ全部を NGR に任せないのか。ここは筆者の読み方である。NGR は今日の時価で作るので、明日には変わりうる。今日は2本が打ち消し合っていても、相場が動けば、打ち消しは崩れうる。IM は、相手が倒れてから手じまうまでの動きに備えるものなので、今日の打ち消しだけを頼りに小さくしすぎないよう、4割を残すのだと考えられる。</p>
+<p>例で見る。H1 を D1 と、H2 を D2 と別々に結ぶと、相手ごとに1取引しかなく、打ち消すものがないので、表の額がそのまま IM になる。IM は双方向なので、銀行Aと D1 がそれぞれ 400 を、銀行Aと D2 がそれぞれ 160 を差し入れる。銀行Aが差し入れる合計は 560 である。</p>
+<p>2本を同じ相手と結ぶと、総額は 560 で、NGR の分だけ減る。</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>向き</th>
+<th>だれから見た時価で比を作るか</th>
+<th style="text-align:right">NGR</th>
+<th style="text-align:right">正味の IM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>銀行Aが差し入れる</td>
+<td>相手（H1 が +250.18、H2 が −180.10）</td>
+<td style="text-align:right">0.28</td>
+<td style="text-align:right">318.1</td>
+</tr>
+<tr>
+<td>銀行Aが受け取る</td>
+<td>銀行A（H1 が −250.18、H2 が +180.10）</td>
+<td style="text-align:right">0.00</td>
+<td style="text-align:right">224.0</td>
+</tr>
+</tbody>
+</table></div>
+<p>銀行Aが差し入れる IM は、相手から見た比で決まる。相手から見ると、差し引きの前に結び直す費用は H1 の 250.18 で、差し引きの後は合計の 70.08 なので、NGR は 0.28 である。銀行Aが受け取る IM は、銀行Aから見た比で決まる。銀行Aから見ると、差し引きの後は合計がマイナスで結び直す費用は0なので、NGR は0で、総額の4割の 224.0 だけが残る。差し引いても、4割は下がらない。</p>
+<h3>3.4 IM の計算(2)：モデル</h3>
+<p>2つ目は、モデルで測る方法である。規制は、99%、10日、荒れた時期を含むデータで測ることを求める。2節の 146.54 は、この形で出したものである。MPOR の10日は、⑩で見た手じまいまでの日数と同じ考え方である。</p>
+<p>モデルは、銀行ごとに作ると、相手と額が合わない。銀行Aが「差し入れるのは 146.54」と計算しても、D1 が別の額を計算すれば、その差で争いになる。そこで、業界で共通に使うモデルがある。ISDA が作った SIMM である。</p>
+<p>SIMM の形は、⑧の感応度方式と同じである。取引の感応度に、リスク・ウェイトを掛け、相関でまとめる。H1 と H2 なら、入力は、金利が 1bp 動いたときの時価の動きで、7年の点で +6.68、3年の点で −2.36 である（T1 と T2 の逆）。7年と3年の金利はよく似た向きに動くので、相関でまとめると、逆向きの感応度が打ち消し合う。この章では、SIMM のリスク・ウェイトや相関の値には入らない。</p>
+<p>SIMM を使えば、銀行Aと D1 は、同じ式とパラメータに、それぞれの感応度を入れる。だから額は合いやすい。それでも、感応度を出すのに使うカーブや、取引のデータが違えば、額は合わない。式を共通にしても、入力の照合は残る。</p>
+<h3>3.5 表とモデル</h3>
+<p>同じ H1、H2 を同じ相手と結んで、銀行Aが差し入れる IM は、表で 318.1、モデルで 146.54 だった。表は、想定元本と期間だけで計算でき、相手と額が食い違うこともほとんどない。しかし、向きを見ず、差し引きも一部しか認めないので、大きく出る。モデルは、取引の向きと相関を見るので小さく出るが、感応度の計算や、使うデータの期間が相手と違えば、額が合わない。毎日、相手と同じ数を出すための照合が要る（6節）。</p>
+<p>清算機関に通した場合と並べると、同じ2本で、銀行Aが差し入れる IM は、清算機関なら 103.78、通さずにモデルなら 146.54、表なら 318.1 である。筆者の読み方では、通さない取引をより重くするという1.4節の G20 の合意の向きが、ここにも表れている。清算機関に通せる取引を通さずに残すと、担保の負担が重くなる。ただし、この比べには、清算機関の参加者が負う清算基金への拠出と、4節の追加の負担が入っていない。また、清算機関の IM が小さいのは、この章で置いた5日と10日の差による。清算機関を通せば担保がいつも軽くなる、とまでは言えない。</p>
+<h2 id="s5"><span class="no">4</span>清算機関が倒れないための仕組み</h2>
+<h3>4.1 損失の負担の順序</h3>
+<p>1節で、清算機関は持ち高が差し引き0で、相場が動いても損益が動かないと見た。損が出るのは、参加者が倒れたときである。D1 が倒れたとする。清算機関は、D1 との取引を手じまうが、銀行Aとの取引は続けなければならない。手じまうまでの間に相場が動けば、その分を清算機関がかぶる。</p>
+<div class="tw"><p>清算機関は、すべての参加者の相手になっている。清算機関が倒れると、すべての参加者の取引が一度に宙に浮き、市場全体が止まる。だから清算機関は、参加者が倒れても損を吸収できる仕組みを、使う順番を決めて持っている。この順番を、<strong>損失の負担の順序</strong>（ウォーターフォール）と呼ぶ。</p><div class="terms"><details class="term" open><summary>損失の負担の順序とは</summary><div class="tb"><p>清算機関の参加者が倒れたとき、その損を、決めた順番で埋める仕組み（ウォーターフォール）。</p>
+<ul>
+<li>倒れた参加者の IM、その清算基金、清算機関の資本、ほかの参加者の清算基金、参加者への追加の負担の順。</li>
+<li>倒れた参加者と取引していなくても、清算基金の拠出の割合で損を負担する。</li>
+</ul>
+<p>詳しくは4節。</p>
+</div></details></div></div>
+<ol>
+<li>倒れた参加者の IM</li>
+<li>倒れた参加者が清算基金に拠出した分</li>
+<li>清算機関自身の資本の一部</li>
+<li>ほかの参加者が清算基金に拠出した分</li>
+<li>参加者への追加の負担</li>
+</ol>
+<p><strong>清算基金</strong>は、参加者が IM とは別に、清算機関に拠出しておく資金である。IM は自分の取引のための備えだが、清算基金は、だれかが倒れて IM で足りなかったときに、参加者全体で分け合うための備えである。順番は、倒れた本人の分を先に使い、清算機関の分を挟んで、ほかの参加者の分を後に使う形になっている。筆者の読み方では、倒れた本人の分が先なのは、自分の取引の損は自分で払うのが筋だからである。清算機関自身の資本を、ほかの参加者の分より前に置くのは、清算機関にも、IM や清算基金の額を甘く決めない動機を持たせるためと読める。</p>
+<h3>4.2 仮の例で追う</h3>
+<p>仮の例で順番を追う。次の参加者と額は、仕組みを見せるためにこの章で置いた仮のものである。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>参加者</th>
+<th style="text-align:right">IM</th>
+<th style="text-align:right">清算基金への拠出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>銀行A</td>
+<td style="text-align:right">60</td>
+<td style="text-align:right">15</td>
+</tr>
+<tr>
+<td>D1</td>
+<td style="text-align:right">80</td>
+<td style="text-align:right">20</td>
+</tr>
+<tr>
+<td>D2</td>
+<td style="text-align:right">70</td>
+<td style="text-align:right">18</td>
+</tr>
+<tr>
+<td>D3</td>
+<td style="text-align:right">50</td>
+<td style="text-align:right">12</td>
+</tr>
+<tr>
+<td>D4</td>
+<td style="text-align:right">40</td>
+<td style="text-align:right">10</td>
+</tr>
+<tr>
+<td>清算機関自身の資本</td>
+<td style="text-align:right"></td>
+<td style="text-align:right">10</td>
+</tr>
+</tbody>
+</table></div>
+<p>1節で見たとおり、清算機関の持ち高は、D1 との取引と、銀行Aなどほかの参加者との取引で釣り合っている。D1 が倒れると、D1 との側だけが消え、清算機関の持ち高は釣り合わなくなる。清算機関は、銀行Aとの取引を続けたまま、D1 との取引に代わる取引を結び直して、持ち高を差し引き0に戻す。その間の相場の動きと、結び直す費用が、手じまいの損になる。</p>
+<p>D1 が倒れ、清算機関が D1 の取引を手じまったら、損が 140 出たとする。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>順番</th>
+<th>財源</th>
+<th style="text-align:right">あった額</th>
+<th style="text-align:right">使った額</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>D1 の IM</td>
+<td style="text-align:right">80</td>
+<td style="text-align:right">80</td>
+</tr>
+<tr>
+<td>2</td>
+<td>D1 の清算基金への拠出</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">20</td>
+</tr>
+<tr>
+<td>3</td>
+<td>清算機関自身の資本</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">10</td>
+</tr>
+<tr>
+<td>4</td>
+<td>ほかの参加者の清算基金への拠出</td>
+<td style="text-align:right">55</td>
+<td style="text-align:right">30</td>
+</tr>
+<tr>
+<td>5</td>
+<td>参加者への追加の負担</td>
+<td style="text-align:right"></td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>D1 自身の分と清算機関の分で 110 を覆い、残りの 30 を、ほかの4社の清算基金から出す。4社は、拠出の額に比例して負担する。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>参加者</th>
+<th style="text-align:right">拠出</th>
+<th style="text-align:right">負担</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>銀行A</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">8.18</td>
+</tr>
+<tr>
+<td>D2</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">9.82</td>
+</tr>
+<tr>
+<td>D3</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">6.55</td>
+</tr>
+<tr>
+<td>D4</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">5.45</td>
+</tr>
+</tbody>
+</table></div>
+<p>銀行Aは、D1 と取引していなくても、D1 が倒れた損の一部 8.18 を負担する。負担の割合は、拠出の割合で決まる。拠出の大きい参加者ほど、多く負担する。</p>
+<p>損がもっと大きく、200 だったらどうなるか。清算基金を使い切っても、なお 35 足りない。清算機関は、最後の段の、参加者に追加の負担を求める段階に進む。参加者から見ると、拠出した清算基金だけでなく、追加の負担も求められうる。どこまで求められるかは、清算機関の規則で決まる。追加の負担は、銀行Aにとって、自分では決められない支払いである。どの参加者がいつ倒れるかも、損がいくらになるかも、銀行Aには前もって分からない。だから6節で、追加の負担の上限をデータとして持つ。</p>
+<figure><svg class="chart" viewBox="0 0 360 200" role="img" aria-label="損失の負担の順序。D1 の IM 80、D1 の清算基金 20、清算機関の資本 10、ほかの参加者の清算基金 55、その先は追加の負担。損 140 は、ほかの参加者の清算基金の途中で止まる。損 200 は、合計 165 を 35 超える。"><rect class="pt" x="20.0" y="60" width="101.8" height="34" stroke="var(--bg)" stroke-width="1.5"/><rect class="pt" x="20" y="109" width="12" height="12"/><text x="38" y="120">1. D1 の IM 80</text><rect class="pt" opacity="0.75" x="121.8" y="60" width="25.5" height="34" stroke="var(--bg)" stroke-width="1.5"/><rect class="pt" opacity="0.75" x="180" y="109" width="12" height="12"/><text x="198" y="120">2. D1 の清算基金 20</text><rect class="lg" opacity="0.5" x="147.3" y="60" width="12.7" height="34" stroke="var(--bg)" stroke-width="1.5"/><rect class="lg" opacity="0.5" x="20" y="131" width="12" height="12"/><text x="38" y="142">3. 清算機関の資本 10</text><rect class="pt" opacity="0.4" x="160.0" y="60" width="70.0" height="34" stroke="var(--bg)" stroke-width="1.5"/><rect class="pt" opacity="0.4" x="180" y="131" width="12" height="12"/><text x="198" y="142">4. ほかの参加者の清算基金 55</text><rect fill="none" class="gd" x="230.0" y="60" width="70.0" height="34"/><rect fill="none" class="gd" x="20" y="153" width="12" height="12"/><text x="38" y="164">5. 追加の負担（参加者に求める）</text><line class="zr" x1="198.2" x2="198.2" y1="38" y2="94"/><text class="em" x="198.2" y="32" text-anchor="middle">損 140</text><line class="zr" x1="274.5" x2="274.5" y1="38" y2="94"/><text class="em" x="274.5" y="32" text-anchor="middle">損 200</text><text x="20" y="190">1 から順に使う。1〜4 の合計は 165</text></svg><figcaption>図　D1 が倒れたときの損失の負担の順序（仮の数）。損 140 なら、ほかの参加者の清算基金を 30 使ったところで止まる。損 200 なら、清算基金を使い切ってなお 35 足りず、参加者に追加の負担を求める段階に進む。</figcaption></figure>
+<h3>4.3 清算基金の大きさ：カバー2</h3>
+<p>清算基金は、どれだけあれば足りるか。清算機関などの金融市場インフラについては、決済の制度を扱う国際的な委員会 CPMI（2012年当時の名前は CPSS）と IOSCO が、2012年に原則をまとめた。金融市場インフラの原則（PFMI）である。</p>
+<div class="tw"><p>PFMI は、複雑なリスクを持つ清算機関や、複数の国でシステム上重要な清算機関には、極端だがありうる市場で、最も大きいエクスポージャを生む2社とその関連会社が倒れても足りる財源を求める。これを<strong>カバー2</strong>と呼ぶ。ほかの清算機関には、最も大きい1社が倒れても足りること（カバー1）を求める。また、IM は、片側 99% 以上で決めることを求める。2節で 99% の所を取ったのは、この形である。</p><div class="terms"><details class="term" open><summary>カバー2 とは</summary><div class="tb"><p>極端だがありうる市場で、最も大きいエクスポージャを生む2社（とその関連会社）が倒れても足りる財源を、清算機関に求める基準。</p>
+<ul>
+<li>PFMI（2012年）が、複雑なリスクを持つ清算機関などに求める。ほかはカバー1。</li>
+<li>「極端だがありうる市場」は、ストレステストで作る。</li>
+</ul>
+<p>詳しくは4節。</p>
+</div></details></div></div>
+<p>「極端だがありうる市場」は、⑦のストレステストの考え方である。過去の荒れた時期や、仮に置いた大きな動きを、参加者の持ち高に当てる。そのとき、IM を超えて出る損が、清算基金で覆うべき分になる。4.2節とは別の仮の例で見る。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>参加者</th>
+<th style="text-align:right">極端な市場で、IM を超えて出る損</th>
+<th style="text-align:right">拠出を損の大きさに比例させた場合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>銀行A</td>
+<td style="text-align:right">25</td>
+<td style="text-align:right">15.56</td>
+</tr>
+<tr>
+<td>D1</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">29.87</td>
+</tr>
+<tr>
+<td>D2</td>
+<td style="text-align:right">41</td>
+<td style="text-align:right">25.52</td>
+</tr>
+<tr>
+<td>D3</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">12.45</td>
+</tr>
+<tr>
+<td>D4</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">5.60</td>
+</tr>
+</tbody>
+</table></div>
+<p>なぜ1社ではなく2社なのか。ここは筆者の読み方である。荒れた市場では、1社が倒れると、その損を負担したほかの参加者も弱り、2社目が倒れうる。倒産は、ばらばらにではなく、重なって起きやすい。大きな清算機関ほど、重なったときにも耐えるよう求められている。</p>
+<p>最も大きいのは D1 と D2 で、合計 89 である。カバー2 なら、清算基金はこれ以上にする。1社だけのカバー1 なら 48 で済む。右の列は、89 を、損の大きさに比例して5社に割り振った例である。持ち高のリスクが大きい参加者ほど、多く拠出する。</p>
+<h3>4.4 リスクは消えずに移る</h3>
+<p>この節の例から分かるのは、銀行Aが自分では倒れなくても、ほかの参加者の倒産の損を負担しうる、ということである。清算基金への拠出を失うことがあり、追加の負担を求められることもある。</p>
+<p>銀行Aの側で見直す。清算機関を通す前、銀行Aは、D2 が倒れたら H2 の 180.10 を失いうる立場だった。清算機関を通した後は、D2 へのエクスポージャはなくなる。代わりに、清算機関に預けた IM と清算基金の拠出が、清算機関の側に置かれる。そして、D2 に限らず、どの参加者が倒れても、その損の一部を負担しうる立場になる。</p>
+<p>清算機関に取引を通すと、相手の倒産のリスクは消えるのではない。1対1の相手に集まっていたリスクが、清算機関と参加者全体に移り、決まった順番で分け合う形に変わる。その代わり、IM と清算基金で厚く備え、倒れた本人の分から使うので、1社の倒産が連鎖しにくくなる。筆者の読み方では、これが1.4節の G20 の合意がねらった形である。</p>
+<p>清算機関へのエクスポージャには、取引の分と清算基金の分がある。それに銀行がどれだけの資本を持つかは、⑬で扱う。</p>
+<h2 id="s6"><span class="no">5</span>お金が先に出ていく：資金流動性</h2>
+<h3>5.1 リスクは打ち消せても、お金は打ち消せない</h3>
+<p>①で、お金が先に出ていくリスクを予告した。ここで、それを数で見る。</p>
+<p>銀行Aは、清算機関との H1、H2 で、毎日 VM を受け払いする。一方、B社とは担保をやり取りしない。金利が動いて、T1、T2 の時価が上がり、H1、H2 の時価が下がったとする。銀行Aの損益は動かない。しかし、清算機関には、H1、H2 の時価が下がった分の VM を払わなければならない。B社との T1、T2 は時価が上がっても、B社からはお金が入らない。リスクは打ち消せていても、お金の出入りは打ち消せない。</p>
+<p>逆向きに動けば、銀行Aは清算機関から VM を受け取る。VM は受け取れば使えるお金なので、そのときは資金に余裕ができる。問題は出ていく向きで、相場の動きしだいで、いつでも、どちらの向きにも起こりうる。</p>
+<p>⑥の500日の動きを、今日の H1、H2 に当てて、VM の支払いを見る。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>見る期間</th>
+<th style="text-align:right">最も大きい VM の支払い</th>
+<th>時期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1日</td>
+<td style="text-align:right">99.59</td>
+<td>2025年5月21日</td>
+</tr>
+<tr>
+<td>21営業日（約1か月）</td>
+<td style="text-align:right">304.31</td>
+<td>2025年6月2日〜6月30日</td>
+</tr>
+</tbody>
+</table></div>
+<p>21営業日では、最も大きい支払いは 304.31 だった。同じ期間に、T1、T2 の時価は +304.31 上がっている。銀行Aは、帳簿の上では1円も損をしていないのに、1か月で 304.31 のお金を清算機関に払う。そのお金は、金利が戻るか、B社から T1、T2 の受け取りが満期までに少しずつ入るまで、戻らない。B社が途中で倒れれば、戻らないおそれもある。</p>
+<h3>5.2 何で備えるか</h3>
+<p>B社と担保をやり取りしていれば、304.31 は B社から入り、そのまま清算機関に払えた。担保をやり取りしない顧客との取引を、担保をやり取りする市場の取引で打ち消すと、その差の分だけ、銀行がお金を立て替える形になる。1日の支払いは最大でも 99.59 だが、同じ向きの動きが続くと、1か月でそれを大きく超える額が積み上がる。</p>
+<p>銀行は、この支払いに備えて、すぐ使えるお金や国債を持っておく必要がある。VM は、清算機関が決めた時刻までに払わなければならない。払えなければ、銀行A自身が不履行になる。1日で 99.59、1か月で 304.31 という額は、ふだんの資金繰りに上乗せして、いつでも出せるようにしておく額の目安になる。</p>
+<p>IM も、資金の負担になる。清算機関に預けた 103.78 は、銀行Aは手じまうまで使えない。相場が荒れて清算機関が IM の額を引き上げれば、その分も追加で預ける。VM と IM の両方が、相場が荒れたときにお金を求める。</p>
+<h3>5.3 規制での位置づけ</h3>
+<p>銀行のお金の備えには、規制が2つの比率を求めている。</p>
+<p>1つは、<strong>LCR</strong>（流動性カバレッジ比率）である。30日のストレスの間に出ていくお金を、すぐ現金にできる資産で賄えるかを見る。デリバティブの担保の出入りも、出ていくお金に入る。過去24か月で、30日の正味の担保の出入りが最も大きかった額を使う、という考え方がある。相場が荒れると、VM の支払いと、IM の引き上げが同時に来うる。それをストレスの30日に出ていくお金に入れておかないと、比率は高く見えても、実際には足りなくなる。この章の 304.31 は、⑥の500日の中で、21営業日の正味の出入りが最も大きかった額で、同じ発想の数である。</p>
+<p>もう1つは、<strong>NSFR</strong>（安定調達比率）である。1年を超える期間で、資産を、預金や長い借入れのような安定した調達で賄えているかを見る。LCR が30日の急な出入りを見るのに対し、NSFR は長い期間のお金の形を見る。</p>
+<p>日本では、国際統一基準行に、LCR は2015年3月末から、NSFR は2021年9月末から適用された。この章では、2つの比率の計算の細部には入らない。VM と IM の出入りが、LCR の出ていくお金に効くという位置づけだけを押さえる。</p>
+<p>お金を用意するには費用がかかる。B社との取引で担保を受け取らず、清算機関には担保を払う。その資金の費用を取引の値段に入れる話（FVA、MVA）は、⑫で扱う。</p>
+<h2 id="s7"><span class="no">6</span>システムに要るもの</h2>
+<p>ここまでの仕組みから逆算すると、システムには少なくとも次のデータが要る。これは要件とこの章の計算から筆者が導いたもので、実際の銀行のデータ設計を確かめたものではない。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>目的</th>
+<th>必要なデータ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>取引の記録（1節）</td>
+<td>清算機関に持ち込んだ取引と、元の取引（D1 との H1）を結ぶ識別子／元の取引が消えた日と、清算機関との取引ができた日／どの清算機関か／顧客の清算なら、どの清算参加者を通したか／清算の義務の対象か</td>
+</tr>
+<tr>
+<td>IM の計算（2、3節）</td>
+<td>清算機関や相手が出した額と、自分で出した額／計算の方法（表か、モデルか）／モデルの入力（感応度、過去のデータの期間、荒れた時期の選び方、MPOR の日数）とモデルの版／照合の結果と、差の理由</td>
+</tr>
+<tr>
+<td>担保（2、3節）</td>
+<td>IM と VM を分けた残高／IM は分別管理の口座ごとの残高／担保の種類（現金か国債か）と掛け目／閾値と最低の受け渡し額の使用の状況</td>
+</tr>
+<tr>
+<td>清算基金（4節）</td>
+<td>清算機関ごとの拠出の額／追加の負担の上限</td>
+</tr>
+<tr>
+<td>資金（5節）</td>
+<td>毎日の VM の出入りの見込み／ストレスのときの VM と IM の出入りの見込み</td>
+</tr>
+</tbody>
+</table></div>
+<p>1行目は、②の7節の取引の一生の続きである。H1 を清算機関に持ち込むと、D1 との H1 は消え、清算機関との取引に置き換わる。元の取引を消すだけで、新しい取引とのつながりを残さなければ、後で、なぜ D1 へのエクスポージャが消え、清算機関への取引が増えたのかを説明できない。例えば、H1 が清算機関に持ち込まれたのに、D1 との H1 が消えずに残っていると記録されたとする。H1 は、D1 との分と清算機関との分で二重に数えられる。金利のリスクは T1 を打ち消しすぎて見え、D1 へのエクスポージャも、ないはずのものが残る。取引は1つも変わっていないのに、数がずれる。⑩の6節で、取引と基本契約の対応の記録だけで EPE が動いたのと同じ形である。</p>
+<p>顧客の清算なら、相手は清算機関でも、倒産のリスクと手続には清算参加者が関わるので、どの清算参加者を通したかも持つ。</p>
+<p>1行目の「清算の義務の対象か」は、1.4節の清算集中義務に当たる取引かどうかの印である。対象の取引を清算機関に通さずに残していれば、それ自体が問題になる。対象でない取引は、3節の証拠金規制の対象かどうかを、相手の種類（金融機関か、システム上重要な事業会社か、B社のような事業会社か）で判定する。どちらの規制が当たるかで、IM と VM の要否が決まる。</p>
+<p>2行目は、⑩の担保の争いの続きである。IM は、清算機関や相手が出した額で受け渡すが、自分でも毎日計算して照合する。3節で見たように、モデルの入力のどれかが違えば額は合わない。違いが大きければ争いになり、その間は担保が動かない。2節で見たとおり、IM の額はネッティングの範囲、MPOR、荒れた時期のデータで大きく動く。データの期間を変えただけで額が動いたのか、取引が変わったのかを切り分けるには、入力と版の記録が要る。</p>
+<p>3行目では、IM と VM を混ぜない。VM は受け取れば使えるが、IM は分別管理されていて使えない。2つを1つの担保の残高にまとめてしまうと、使えるお金を大きく見積もる。IM は、分別管理の口座ごとに残高を持つ。担保が国債なら、相手が倒れた後に売るまでの値下がりに備えて、時価に掛け目を掛けて評価する。</p>
+<p>4行目と5行目は、4節と5節の負担を、前もって見積もるためのデータである。清算基金の拠出と追加の負担の上限が分かれば、ほかの参加者が倒れたときに銀行Aが失いうる額の上限が見える。VM の出入りの見込みは、5節の 304.31 のような額を、資金の部署が前もって用意するために使う。</p>
+<p>これらのデータは、額が動いたときの説明にも使う。IM が前の日から大きく動いたら、次の順に見る。取引が増えたか減ったか。ネッティングの範囲が変わったか（清算機関に持ち込んだ取引が、元の相手のネッティングセットから外れたか）。MPOR の日数が変わったか。データの期間がずれて、荒れた時期が入ったか抜けたか。清算基金の負担が動いたら、参加者の数と、それぞれの拠出が変わっていないかも見る。参加者が減れば、1社が倒れたときの負担は、残った参加者に重くかかる。</p>
+<h2 id="s8">まとめ</h2>
+<p>1つ目の問いへの答え。清算機関を通すと、ノベーションで、銀行Aと D1、D2 の取引は、清算機関との取引に置き換わる。清算機関の持ち高は差し引き0である。銀行Aの相手は清算機関1つになり、もとは差し引けなかった H1 と H2 が、1つのネッティングセットに入る。</p>
+<p>2つ目の問いへの答え。VM の後に残る MPOR の間の動きは、IM で覆う。IM は、99%、荒れた時期を含むデータで測る。清算機関を通さない取引では、双方向に積み、分別管理する。銀行Aが差し入れる IM は、別々の相手なら 223.48、まとめると 146.54、5日で測る清算機関では 103.78 だった。清算機関を通さない取引にも、規制が IM と VM を求める。規制の標準の表では 318.1 で、モデルよりずっと大きい。</p>
+<p>3つ目の問いへの答え。清算機関は、倒れた参加者の IM と清算基金から順に使う損失の負担の順序と、2社の倒産に備えるカバー2 で、倒れないようにする。銀行の側には、ほかの参加者の損の負担と、毎日の VM と IM のお金の出入りが残る。</p>
+<p>次の⑫では、担保のない B社との取引に残る、相手の倒産のリスクと資金のコストを、値段にするとどうなるかを見る。</p>
+<h2 id="s9">演習</h2>
+<ol>
+<li>
+<p>要件に「清算した取引の IM を毎日計算する」とある。何を確認するか。</p>
+</li>
+<li>
+<p>H1 を D1 と、H2 を D2 と結ぶのと、2本を清算機関に持ち込むのとで、銀行Aが差し入れる IM はどう違うか。それはなぜか。</p>
+</li>
+<li>
+<p>清算機関の参加者 D1 が倒れ、手じまいの損が 140 だった。銀行Aは何を負担するか。</p>
+</li>
+</ol>
+<h2 id="s10">解答例</h2>
+<ol>
+<li>
+<p>(1) どの取引か。清算機関に持ち込んだ取引を、元の取引と識別子でつなぎ、元の取引が二重に数えられていないか。(2) どの額を正とするか。受け渡しは清算機関が出した額で行うので、自分で出した額は照合のためのものか。差が出たときに、だれが、いつまでに理由を調べるか。(3) 計算の方法とその入力。日数（この章では清算機関は5日、相手と直接なら10日）、99% の所の取り方、データの期間に荒れた時期を含むか。荒れた時期を含めずに測ると小さすぎる。(4) ネッティングの範囲。清算機関ごとに、どの取引を1つにまとめて計算するか。H1 と H2 をまとめると、10日で 223.48 が 146.54 になる。(5) 向き。差し入れる分と受け取る分を分けて持つか。清算機関に預ける IM は、分別管理の口座ごとの残高とつながっているか。(6) 版の記録。モデルの版と入力を記録して、額が前の日から動いたとき、取引、データ、モデルのどれが効いたかを切り分けられるか。</p>
+</li>
+<li>
+<p>銀行Aが差し入れる IM は、モデルで測ると、別々の相手なら 223.48（H1 の 197.43 と H2 の 26.05 の合計）、清算機関なら 103.78 である。違いは2つの要因から来る。1つはネッティングの範囲である。別々の相手なら、H1 と H2 は別々のネッティングセットで、それぞれの悪い場合を足す。清算機関なら1つのネッティングセットになり、逆向きに金利に反応する2本が打ち消し合うので、同じ10日でも 146.54 になる。もう1つは MPOR である。この章では、清算機関の IM を5日で測るとした。動きは日数の平方根に比例するので、10日の 146.54 を √2 で割った 103.62 に近い 103.78 になる。なお、規制の標準の表を使えば、別々の相手で 560、同じ相手で 318.1 で、モデルよりずっと大きい。</p>
+</li>
+<li>
+<p>この章の仮の例では、損 140 のうち、D1 の IM 80、D1 の清算基金への拠出 20、清算機関自身の資本 10 で 110 を覆う。残りの 30 を、ほかの4社の清算基金への拠出（合計 55）から、拠出に比例して負担する。銀行Aの拠出は 15 なので、負担は 30 × 15 ÷ 55 の 8.18 である。追加の負担はない。銀行Aは D1 と直接取引していなくても、清算基金を通して負担する。損が 200 なら、清算基金を使い切ってなお 35 足りず、参加者に追加の負担が求められる。</p>
+</li>
+</ol>
+<h2 id="s11">さらに読むなら</h2>
+<ul>
+<li>BCBS-IOSCO「Margin requirements for non-centrally cleared derivatives」（2020年4月の版）。3節の対象、VM と IM の入り方、閾値、標準の表、NGR の式の原文である。</li>
+<li>CPMI-IOSCO「Principles for financial market infrastructures」（2012年）。原則4、6、7。4節のカバー2、IM の 99% と、清算機関の資金の備えの原文である。</li>
+<li>G20 ピッツバーグ・サミットの首脳声明（2009年）。1.4節の、店頭のデリバティブを清算機関に通す合意の原文である。</li>
+<li>Gregory『The xVA Challenge』の清算機関と証拠金の章。ノベーション、損失の負担の順序、IM のモデルを、英語の言葉で詳しく読める。</li>
+<li>バーゼル委員会の LCR と NSFR の基準。5節の、担保の出入りを出ていくお金に入れる考え方を、原文で確かめられる。</li>
+</ul>
+<h2 id="s12">付録：この章の計算</h2>
+<p>次の Python は、標準ライブラリだけで、3.3節の規制の標準の表の IM を出す。H1（想定元本 10,000、7年、時価 −250.18）と H2（8,000、3年、時価 +180.10）を同じ相手と結んだとき、銀行Aが差し入れる IM と受け取る IM を、表の率と NGR の式で計算する。差し入れる IM は相手から見た時価で、受け取る IM は銀行Aから見た時価で NGR を作る。</p>
+<pre><code class="language-python"># 取引: (名前, 想定元本, 残りの年数, 銀行Aから見た時価)
+TRADES = [(&quot;H1&quot;, 10_000, 7, -250.18), (&quot;H2&quot;, 8_000, 3, +180.10)]
+
+
+def rate(years):
+    &quot;&quot;&quot;金利の取引の、想定元本に掛ける率（規制の標準の表）&quot;&quot;&quot;
+    if years &lt;= 2:
+        return 0.01
+    if years &lt;= 5:
+        return 0.02
+    return 0.04
+
+
+def net_im(values, gross):
+    &quot;&quot;&quot;正味の IM = 0.4 × 総額 + 0.6 × NGR × 総額&quot;&quot;&quot;
+    before = sum(max(v, 0.0) for v in values)   # 差し引きの前の再構築コスト
+    after = max(sum(values), 0.0)               # 差し引きの後の再構築コスト
+    ngr = after / before if before &gt; 0 else 0.0
+    return 0.4 * gross + 0.6 * ngr * gross, ngr
+
+
+gross = sum(n * rate(y) for _, n, y, _ in TRADES)   # 表の総額（400 + 160）
+mine = [v for *_, v in TRADES]                      # 銀行Aから見た時価
+theirs = [-v for v in mine]                         # 相手から見た時価
+
+post, ngr_post = net_im(theirs, gross)   # 銀行Aが差し入れる（相手から見た時価で比を作る）
+recv, ngr_recv = net_im(mine, gross)     # 銀行Aが受け取る
+print(f&quot;表の総額: {gross:.0f}&quot;)
+print(f&quot;銀行Aが差し入れる IM: {post:.1f}（NGR {ngr_post:.2f}）&quot;)
+print(f&quot;銀行Aが受け取る IM: {recv:.1f}（NGR {ngr_recv:.2f}）&quot;)
+</code></pre>
+<p>出力は次のとおりである。</p>
+<pre><code>表の総額: 560
+銀行Aが差し入れる IM: 318.1（NGR 0.28）
+銀行Aが受け取る IM: 224.0（NGR 0.00）
+</code></pre>
+<p>差し入れる IM が受け取る IM より大きいのは、相手から見ると H1 の 250.18 を結び直す費用が残るからである。銀行Aから見ると、2本を差し引くと払う側になり、結び直す費用は0なので、NGR は0で、総額の4割だけが残る。</p>
+</article></main>
+<script>
+{
+const root=document.documentElement, tbs=[...document.querySelectorAll('.theme button')];
+function setTheme(t,save){
+  if(t==='auto')delete root.dataset.theme; else root.dataset.theme=t;
+  if(save)try{t==='auto'?localStorage.removeItem('theme'):localStorage.setItem('theme',t)}catch(e){}
+  tbs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
+}
+setTheme(root.dataset.theme||'auto',false);
+tbs.forEach(b=>b.onclick=()=>setTheme(b.dataset.t,true));
+
+const links=[...document.querySelectorAll('nav .row a')];
+const heads=links.map(a=>document.getElementById(a.hash.slice(1)));
+const bar=document.querySelector('.prog');
+let cur=null;
+function onScroll(){
+  const h=document.documentElement, max=h.scrollHeight-innerHeight;
+  bar.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';
+  let k=-1; heads.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<120)k=i});
+  const a=links[k]||null;
+  if(a!==cur){cur&&cur.classList.remove('on');cur=a;if(a){a.classList.add('on');const r=a.parentElement;r.scrollTo({left:a.offsetLeft-r.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}}
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+document.querySelectorAll('pre').forEach((pre,i)=>{
+  const w=document.createElement('div');w.className='code';pre.before(w);
+  const b=document.createElement('button');b.type='button';b.id='copy'+i;b.textContent='コピー';
+  b.onclick=()=>navigator.clipboard.writeText(pre.innerText).then(()=>{b.textContent='コピーしました';setTimeout(()=>b.textContent='コピー',1600)});
+  w.append(b,pre);
+});
+
+let pop=null;
+function closePop(){if(pop){pop.remove();pop=null}}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('sup.footnote-ref a');
+  if(a){e.preventDefault(); closePop();
+    const li=document.getElementById(a.getAttribute('href').slice(1)); if(!li)return;
+    const c=li.cloneNode(true); c.querySelectorAll('.footnote-backref').forEach(x=>x.remove());
+    pop=document.createElement('div'); pop.className='pop'; pop.innerHTML=c.innerHTML; document.body.appendChild(pop);
+    const r=a.getBoundingClientRect(), w=pop.offsetWidth;
+    pop.style.top=(window.scrollY+r.bottom+6)+'px';
+    pop.style.left=Math.max(12,Math.min(window.scrollX+r.left-w/2,window.scrollX+document.documentElement.clientWidth-w-12))+'px';
+    return;}
+  if(pop&&!e.target.closest('.pop'))closePop();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+
+const wide=matchMedia('(min-width:1240px)');
+const terms=[...document.querySelectorAll('details.term')];
+function syncTerms(){terms.forEach(d=>d.open=wide.matches)}
+syncTerms();wide.addEventListener('change',syncTerms);
+document.addEventListener('click',e=>{if(wide.matches&&e.target.closest('.term summary'))e.preventDefault()});
+}
+</script>
+</body>
+</html>
