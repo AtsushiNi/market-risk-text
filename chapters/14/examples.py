@@ -102,6 +102,11 @@ for rate in (0.65, 0.725):
     print(f"  アウトプット・フロア {rate * 100:.1f}%: 標準的手法の {floor:,.1f}、内部モデルの {RWA_IM:,.1f} -> 使うリスク・アセット {use:,.1f}"
           f"（フロアが効く: {'はい' if floor > RWA_IM else 'いいえ'}）")
 RWA = max(RWA_IM, 0.725 * RWA_SA)
+print(f"  フロアが効き始める率: 内部モデルの合計 ÷ 標準的手法の合計 = {RWA_IM / RWA_SA * 100:.2f}%（これより高い率なら効く）")
+print("  経過措置の率ごと（率 | フロア | 使うリスク・アセット | CET1 比率）:")
+for rate in (0.50, 0.55, 0.60, 0.65, 0.70, 0.725):
+    use = max(RWA_IM, rate * RWA_SA)
+    print(f"    {rate * 100:.1f}% | {rate * RWA_SA:,.1f} | {use:,.1f}（{'フロア' if rate * RWA_SA > RWA_IM else '内部モデル'}） | {pct(CET1, use):.2f}%")
 print("  比率 | 内部モデルのまま | フロア 72.5% の後 | 標準的手法だけ")
 for n, c in (("CET1 比率", CET1), ("Tier1 比率", TIER1), ("総自己資本比率", TOTAL)):
     print(f"    {n} | {pct(c, RWA_IM):.2f}% | {pct(c, RWA):.2f}% | {pct(c, RWA_SA):.2f}%")
